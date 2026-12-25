@@ -1080,6 +1080,62 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .dpe-foot .btn-primary { flex: 2; }
 @media (max-width: 380px) { .dpe-foot { flex-direction: column-reverse; } }
 
+/* ===== 우리동네 모아 v2.1 — 사장님 간편 가입 · 업종별 맞춤 등록 폼 ===== */
+.entry-page { padding: 12px 14px 0; }
+.entry-hero { display: flex; align-items: center; gap: 10px; margin: 4px 2px 12px; }
+.entry-hero-emoji { font-size: 32px; line-height: 1; }
+.entry-hero h2 { font-size: 20px; font-weight: 900; letter-spacing: -.4px; }
+.entry-tabs { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+@media (min-width: 760px) { .entry-tabs { grid-template-columns: 1fr 1fr; } }
+.entry-tab { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 13px; box-shadow: var(--shadow); }
+.entry-tab .et-emoji { font-size: 26px; line-height: 1; flex: none; }
+.entry-tab .et-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.entry-tab .et-body b { font-size: 15px; font-weight: 900; letter-spacing: -.3px; }
+.entry-tab .et-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.entry-tab.on { border-color: var(--green); background: var(--green-tint); box-shadow: 0 0 0 2px #86EFAC, var(--shadow); }
+#entryTabSignup.on .et-body b { color: var(--green-dark); }
+.entry-steps { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 2px 2px 12px; flex-wrap: wrap; row-gap: 4px; }
+.entry-step { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.entry-step b { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--line-2); color: var(--muted); font-size: 10.5px; }
+.entry-step.now { color: var(--green-dark); }
+.entry-step.now b { background: var(--green); color: #fff; }
+.entry-step.done b { background: var(--green-soft); color: var(--green-dark); }
+.entry-step-line { flex: 0 1 14px; height: 2px; background: var(--line); min-width: 4px; }
+.entry-step-line.done { background: var(--green-soft); }
+.biz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+@media (min-width: 760px) { .biz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .biz-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.biz-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 11px 11px; box-shadow: var(--shadow); min-height: 104px; }
+.biz-card:active { transform: scale(.98); }
+.biz-card .bc-emoji { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; font-size: 24px; line-height: 1; }
+.biz-card .bc-title { font-size: 13.5px; font-weight: 900; letter-spacing: -.3px; line-height: 1.3; }
+.biz-card .bc-desc { font-size: 11px; color: var(--muted); line-height: 1.38; font-weight: 600; }
+.biz-card .bc-check { position: absolute; top: 7px; right: 7px; font-size: 15px; line-height: 1; }
+.biz-card.on { border-color: var(--green); background: var(--green-tint); box-shadow: 0 0 0 2px #86EFAC, var(--shadow); }
+.sports-sub-card { margin-top: 10px; border: 1.5px solid #99F6E4; background: #F0FDFA; }
+.bf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bf-chip { border: 1.5px solid var(--line); background: #fff; color: var(--ink-2); padding: 8px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.bf-chip.on { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 3px 8px rgba(22, 163, 74, .25); }
+.biz-fields { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 10px; }
+.biz-card .biz-fields { border-top: 0; margin-top: 0; padding-top: 0; }
+.bf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 13px; margin-bottom: 8px; }
+.bf-head .bf-emoji { font-size: 18px; }
+.bf-field { margin-bottom: 10px; }
+.bf-field:last-child { margin-bottom: 0; }
+.biz-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 8px 0 10px; padding: 9px 11px; border: 1.5px dashed #86EFAC; border-radius: 14px; background: #F8FFFA; }
+.biz-switch-label { font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.biz-switch-select { width: auto; flex: 1 1 150px; min-width: 130px; padding: 7px 9px; font-size: 12.5px; font-weight: 800; }
+.biz-switch-hint { flex: 1 0 100%; margin-top: -2px; }
+.biz-badge { font-size: 11.5px; }
+.biz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.biz-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; background: var(--green-tint); border: 1px solid #BBF7D0; color: var(--green-dark); line-height: 1.25; }
+.pd-biz .biz-chips { margin-top: 2px; }
+.pd-biz h4 { margin-bottom: 7px; }
+.biz-pos-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 11px; margin-bottom: 10px; border: 1.5px solid #99F6E4; border-radius: 13px; background: #F0FDFA; }
+.biz-pos-banner > div:first-child { flex: 1 1 160px; font-size: 12.5px; line-height: 1.4; }
+.biz-pos-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.dpe-biz-card { background: #F8FFFA; border: 1.5px solid #BBF7D0; }
+
 </style>
 
 <script>
@@ -1261,6 +1317,11 @@ window.QRGen = (function () {
     { key: 'life', label: '생활/기타', emoji: '🔧' },
     { key: 'daeri', label: '대리운전', emoji: '🚗' },
     { key: 'flower', label: '꽃배달', emoji: '💐' },
+    { key: 'sports', label: '스포츠·당구·골프', emoji: '🎱' },
+    { key: 'beauty', label: '미용·네일·마사지', emoji: '💇' },
+    { key: 'service', label: '세탁·수선·수리', emoji: '🧺' },
+    { key: 'delivery', label: '배달 전문', emoji: '🛵' },
+    { key: 'etc', label: '꽃집·대리·기타', emoji: '✨' },
   ];
   var BIZ_MAP = {}; BIZ.forEach(function (b) { BIZ_MAP[b.key] = b; });
   // v1.6.0 — 🌾 농부·어부 산지직송 생산자 업종 (매장 업종 칩 BIZ에는 넣지 않음)
@@ -1408,7 +1469,7 @@ window.QRGen = (function () {
   var db = null;
   function normalize(raw) {
     var d = raw || {};
-    ['stores', 'products', 'master_catalog', 'members', 'orders', 'point_ledger', 'coupons', 'notices', 'flyers', 'riders', 'jobs', 'job_applications', 'revenue_ledger', 'pos_import_logs', 'pos_price_sync_logs', 'pos_sync_settings', 'ai_food_photos', 'subscription_payment_logs', 'settlement_actions', 'delivery_recipients'].forEach(function (t) { d[t] = d[t] || []; });
+    ['stores', 'products', 'master_catalog', 'members', 'orders', 'point_ledger', 'coupons', 'notices', 'flyers', 'riders', 'jobs', 'job_applications', 'revenue_ledger', 'pos_import_logs', 'pos_price_sync_logs', 'pos_sync_settings', 'ai_food_photos', 'subscription_payment_logs', 'settlement_actions', 'delivery_recipients', 'sellers'].forEach(function (t) { d[t] = d[t] || []; });
     d.stores.forEach(function (s) {
       if (!s.slug) s.slug = KNOWN_SLUGS[s.name] || ('store-' + s.id);
       if (!s.hours) s.hours = '매일 08:00 ~ 22:00';
@@ -1441,6 +1502,7 @@ window.QRGen = (function () {
       if (p.barcode === undefined || p.barcode === null) p.barcode = '';
       if (p.pos_match === undefined || p.pos_match === null) p.pos_match = '';
       if (!p.ai_photo_key) p.ai_photo_key = '';
+      if (!p.biz_meta || typeof p.biz_meta !== 'object' || Array.isArray(p.biz_meta)) p.biz_meta = {};
     });
     d.master_catalog.forEach(function (c) {
       if (c.barcode === undefined || c.barcode === null) c.barcode = '';
@@ -1525,7 +1587,7 @@ window.QRGen = (function () {
     var fee = Math.round(st.redeemed * s.fee_rate);
     var canOrder = !!ORDERABLE_STATUS[s.status];
     return {
-      id: s.id, name: s.name, biz_type: s.biz_type, biz_label: biz.label, emoji: s.emoji, color: s.color,
+      id: s.id, name: s.name, biz_type: s.biz_type, biz_label: biz.label, emoji: s.emoji, color: s.color, biz_subtype: s.biz_subtype || '', business_no: s.business_no || '',
       address: s.address, phone: s.phone, owner_name: s.owner_name, description: s.description, status: s.status,
       fee_rate: s.fee_rate, earn_rate: s.earn_rate, delivery_fee: s.delivery_fee, free_delivery_from: s.free_delivery_from,
       deposit_balance: s.deposit_balance, deposit_locked: s.deposit_balance <= 0, can_earn: canOrder && s.deposit_balance > 0,
@@ -1553,7 +1615,7 @@ window.QRGen = (function () {
       option_hint: p.option_hint || '', ch_delivery: !!p.ch_delivery, ch_pickup: !!p.ch_pickup, ch_visit: !!p.ch_visit,
       orderable: !!(p.ch_delivery || p.ch_pickup), status: p.status, created_at: p.created_at,
       catalog_id: p.catalog_id === undefined ? null : p.catalog_id, spec: p.spec || '', origin: p.origin || '',
-      storage: p.storage || '', detail_html: p.detail_html || '', detail_text: p.detail_text || '', shipping_note: p.shipping_note || '', has_detail: !!(p.detail_html && p.detail_html.trim()),
+      storage: p.storage || '', detail_html: p.detail_html || '', detail_text: p.detail_text || '', shipping_note: p.shipping_note || '', biz_meta: p.biz_meta || {}, has_detail: !!(p.detail_html && p.detail_html.trim()),
       barcode: p.barcode || '', pos_match: p.pos_match || '', pos_match_label: POS_MATCH_LABELS[p.pos_match || ''] || '',
       ai_photo_key: p.ai_photo_key || '', ai_original: !!(p.ai_photo_key || ''),
     };
@@ -1668,7 +1730,7 @@ window.QRGen = (function () {
     var s = {
       id: id, name: name, biz_type: bt, emoji: data.emoji || biz.emoji, color: data.color || '#16A34A',
       address: String(data.address || '').trim(), phone: String(data.phone || '').trim(), owner_name: String(data.owner_name || '').trim(),
-      description: String(data.description || '').trim(), status: data.status || 'pending', fee_rate: 0.015, earn_rate: 0.02,
+      description: String(data.description || '').trim(), status: data.status || 'pending', fee_rate: 0.015, earn_rate: (data.earn_rate !== undefined && data.earn_rate !== null && data.earn_rate !== '') ? Number(data.earn_rate) : 0.02, biz_subtype: data.biz_subtype || '', business_no: data.business_no || '',
       delivery_fee: 3000, free_delivery_from: 30000, deposit_balance: 0, api_key: genApiKey(), mall_connected: 0,
       slug: data.slug || ('store-' + id), hours: data.hours || '매일 08:00 ~ 22:00', delivery_radius: data.delivery_radius || '반경 2km', created_at: nowIso(),
       subscription_plan: data.subscription_plan || 'free', monthly_fee: data.monthly_fee !== undefined ? Number(data.monthly_fee) : 0,
@@ -1709,7 +1771,7 @@ window.QRGen = (function () {
     }
     if (data.monthly_fee !== undefined && data.monthly_fee !== null) s.monthly_fee = Math.max(0, Number(data.monthly_fee));
     if (data.subscription_status) s.subscription_status = data.subscription_status;
-    ['subscription_expires_at', 'virtual_bank', 'virtual_account', 'virtual_account_holder', 'payout_bank', 'payout_account', 'payout_holder', 'producer_type', 'origin_area', 'region'].forEach(function (k) { if (data[k] !== undefined && data[k] !== null) s[k] = String(data[k]).trim(); });
+    ['subscription_expires_at', 'virtual_bank', 'virtual_account', 'virtual_account_holder', 'payout_bank', 'payout_account', 'payout_holder', 'producer_type', 'origin_area', 'region', 'biz_subtype', 'business_no'].forEach(function (k) { if (data[k] !== undefined && data[k] !== null) s[k] = String(data[k]).trim(); });
     ['producer_verified', 'telecom_verified', 'settlement_points'].forEach(function (k) { if (data[k] !== undefined && data[k] !== null) s[k] = Number(data[k]); });
     save();
     return serStore(s);
@@ -1766,6 +1828,11 @@ window.QRGen = (function () {
     if ('earn_rate' in data && data.earn_rate !== null && data.earn_rate !== '') { var er = Number(data.earn_rate); if (!(er >= 0 && er <= 0.5)) fail('INVALID_EARN_RATE', '적립률은 0~50% 사이여야 합니다.'); f.earn_rate = er; }
     if ('option_hint' in data) f.option_hint = String(data.option_hint || '').trim();
     ['spec', 'origin', 'storage', 'detail_html', 'detail_text', 'shipping_note'].forEach(function (k) { if (k in data && data[k] !== undefined && data[k] !== null) f[k] = String(data[k]).trim(); });
+    if ('biz_meta' in data && data.biz_meta && typeof data.biz_meta === 'object' && !Array.isArray(data.biz_meta)) {
+      var bm0 = {};
+      Object.keys(data.biz_meta).forEach(function (k) { if (/^[a-z0-9_]{1,30}$/.test(k) && data.biz_meta[k] !== undefined && data.biz_meta[k] !== null) bm0[k] = String(data.biz_meta[k]).trim().slice(0, 300); });
+      f.biz_meta = bm0;
+    }
     if ('catalog_id' in data) f.catalog_id = data.catalog_id === null || data.catalog_id === '' ? null : Number(data.catalog_id);
     if ('barcode' in data && data.barcode !== undefined && data.barcode !== null) f.barcode = String(data.barcode).replace(/[^0-9]/g, '').slice(0, 20);
     if ('pos_match' in data && data.pos_match !== undefined && data.pos_match !== null) { var pm = String(data.pos_match).trim().slice(0, 20); if (['', 'exact', 'review', 'manual'].indexOf(pm) >= 0) f.pos_match = pm; }
@@ -1788,7 +1855,7 @@ window.QRGen = (function () {
       ch_delivery: f.ch_delivery !== undefined ? f.ch_delivery : 1, ch_pickup: f.ch_pickup !== undefined ? f.ch_pickup : 1,
       ch_visit: f.ch_visit !== undefined ? f.ch_visit : 1, status: f.status || 'on',
       catalog_id: f.catalog_id !== undefined ? f.catalog_id : null, spec: f.spec || '', origin: f.origin || '',
-      storage: f.storage || '', detail_html: f.detail_html || '', detail_text: f.detail_text || '', shipping_note: f.shipping_note || '', barcode: f.barcode || '', pos_match: f.pos_match || '', ai_photo_key: f.ai_photo_key || '', created_at: nowIso(),
+      storage: f.storage || '', detail_html: f.detail_html || '', detail_text: f.detail_text || '', shipping_note: f.shipping_note || '', biz_meta: f.biz_meta || {}, barcode: f.barcode || '', pos_match: f.pos_match || '', ai_photo_key: f.ai_photo_key || '', created_at: nowIso(),
     });
     if (!(p.ch_delivery || p.ch_pickup || p.ch_visit)) fail('NO_CHANNEL', '배달·픽업·매장 방문 중 하나 이상을 선택해 주세요.');
     db.products.push(p); save();
@@ -3796,6 +3863,31 @@ window.QRGen = (function () {
     return { inputs: p, axes: axes, monthly_total: monthlyTotal, annual_total: monthlyTotal * 12, vertical_count: axes.length, safety_notice: REVENUE_SAFETY_NOTICE, assumptions_note: '9개 축 통합 수입구조 시뮬레이터 — 모든 슬라이더는 시제품 가정값이며 실제 요율·계약과 다를 수 있습니다.' };
   }
 
+  /* ---------- v2.1 — 🆕 사장님 간편 가입 (매장 + 판매자 계정 저장) ---------- */
+  function sellerSignup(data) {
+    data = data || {};
+    var name = String(data.name || '').trim();
+    if (name.length < 2) fail('INVALID_STORE_NAME', '상호명을 2자 이상 입력해 주세요.');
+    var owner = String(data.owner_name || '').trim();
+    if (owner.length < 1) fail('INVALID_OWNER_NAME', '사장님 이름을 입력해 주세요.');
+    var phone = digits(data.phone);
+    if (phone.length < 9) fail('INVALID_PHONE', '휴대폰 번호를 정확히 입력해 주세요.');
+    var pw = String(data.password || '');
+    if (pw.length < 4) fail('INVALID_PASSWORD', '비밀번호를 4자 이상 입력해 주세요.');
+    var bizno = String(data.business_no || '').replace(/[^0-9]/g, '').slice(0, 12);
+    var store = createStore({
+      name: name, biz_type: data.biz_type || 'mart', biz_subtype: data.biz_subtype || '',
+      owner_name: owner, phone: fmtPhone(phone), address: data.address || '',
+      description: data.description || '', status: 'active', emoji: data.emoji, color: data.color,
+      earn_rate: data.earn_rate, business_no: bizno,
+    });
+    var sid = nextId('sellers');
+    var seller = { id: sid, store_id: store.id, name: owner, phone: fmtPhone(phone), password: pw, business_no: bizno,
+      biz_type: store.biz_type, biz_subtype: store.biz_subtype || '', address: store.address || '', created_at: nowIso() };
+    db.sellers.push(seller); save();
+    return { store: store, seller: { id: seller.id, store_id: seller.store_id, name: seller.name, phone: seller.phone,
+      biz_type: seller.biz_type, biz_subtype: seller.biz_subtype, business_no: seller.business_no, created_at: seller.created_at } };
+  }
   /* ---------- MoaAPI 노출 ---------- */
   window.MoaAPI = {
     mode: 'local',
@@ -3819,6 +3911,8 @@ window.QRGen = (function () {
     store: function (id) { load(); return serStore(findStore(id)); },
     createStore: function (data) { load(); return createStore(data); },
     updateStore: function (id, data) { load(); return updateStore(id, data); },
+    sellerSignup: function (data) { load(); return sellerSignup(data); },
+    sellers: function () { load(); return db.sellers.map(function (s) { return { id: s.id, store_id: s.store_id, name: s.name, phone: s.phone, biz_type: s.biz_type, biz_subtype: s.biz_subtype || '', business_no: s.business_no || '', created_at: s.created_at }; }); },
     chargeDeposit: function (id, amount) { load(); return chargeDeposit(id, amount); },
     storeLedger: function (id) { load(); return storeLedger(id); },
     qrEarn: function (id, code, amount) { load(); return qrEarn(id, code, amount); },
@@ -5778,45 +5872,7 @@ function enterOwnerStore(id) {
 function ownerRefreshStore() { S.ownerStore = null; render(); }
 
 /* ---------- 사장님: 매장 선택 / 새 매장 등록 ---------- */
-async function screenOwnerStores() {
-  var stores = await MoaAPI.stores({ include_pending: true });
-  if (!S.storeForm) S.storeForm = { name: '', biz_type: 'mart', owner_name: '', address: '', phone: '', description: '' };
-  var f = S.storeForm;
-  var biz = S.meta.biz_types || [];
-  var html = '<div class="page">' + ownerTabsHtml('') +
-    '<div class="section-title"><h2>🏪 매장 선택</h2><span class="tiny muted">데모 매장 ' + stores.length + '곳</span></div>' +
-    '<div class="banner banner-green">💡 매장을 고르면 <b>📱 폰 간편 상품 등록 · 💻 PC 대량·POS 등록 · 📝 상세페이지 작성·미리보기</b>를 바로 쓸 수 있어요.</div>' +
-    stores.map(function (s) {
-      return '<div class="store-card">' +
-        '<div class="store-avatar" style="background:' + esc(s.color) + '">' + esc(s.emoji) + '</div>' +
-        '<div class="grow">' +
-          '<div class="store-name">' + esc(s.name) + ' ' + statusBadge(s.status) + '</div>' +
-          '<div class="tiny muted mt4">' + esc(s.biz_label) + ' · ' + esc(s.owner_name || '') + '</div>' +
-          '<div class="store-meta"><span class="badge badge-gray">예치금 ' + money(s.deposit_balance) + '</span>' + (s.mall_connected ? '<span class="badge badge-purple">🛍️ 쇼핑몰 연동</span>' : '') + '</div>' +
-        '</div>' +
-        '<button class="btn btn-primary btn-sm" onclick="enterOwnerStore(' + s.id + ')">관리 시작</button>' +
-      '</div>';
-    }).join('') +
-
-    '<div class="card mt16">' +
-      '<div class="card-title">➕ 새 매장 등록 <span class="tiny muted" style="font-weight:600">마트·식당·카페·옷가게… 어떤 업종이든</span></div>' +
-      '<div class="field"><label class="label">업종 선택 <span class="req">*</span></label>' +
-        '<div class="chips wrap">' + biz.map(function (b) {
-          return '<button class="chip chip-sm ' + (f.biz_type === b.key ? 'active' : '') + '" onclick="S.storeForm.biz_type=\'' + b.key + '\';render()">' + b.emoji + ' ' + esc(b.label) + '</button>';
-        }).join('') + '</div>' +
-      '</div>' +
-      '<div class="field"><label class="label">매장 이름 <span class="req">*</span></label><input class="input" placeholder="예: 어머니 손맛 국밥집" value="' + esc(f.name) + '" oninput="S.storeForm.name=this.value"></div>' +
-      '<div class="form-row2">' +
-        '<div class="field"><label class="label">사장님 성함</label><input class="input" placeholder="예: 김사장" value="' + esc(f.owner_name) + '" oninput="S.storeForm.owner_name=this.value"></div>' +
-        '<div class="field"><label class="label">매장 전화</label><input class="input" type="tel" placeholder="031-000-0000" value="' + esc(f.phone) + '" oninput="S.storeForm.phone=this.value"></div>' +
-      '</div>' +
-      '<div class="field"><label class="label">매장 주소</label><input class="input" placeholder="예: 경기 안산시 단원구 원곡로 10" value="' + esc(f.address) + '" oninput="S.storeForm.address=this.value"></div>' +
-      '<div class="field"><label class="label">한 줄 소개</label><input class="input" placeholder="예: 매일 굽는 수제 빵과 커피" value="' + esc(f.description) + '" oninput="S.storeForm.description=this.value"></div>' +
-      '<button class="btn btn-primary btn-block" onclick="createOwnerStore()">매장 등록하기 (본사 승인 후 영업 시작)</button>' +
-    '</div>' +
-  '</div>';
-  return { html: html, noNav: true };
-}
+async function screenOwnerStores() { return moaSellerEntryScreen(); }
 async function createOwnerStore() {
   var f = S.storeForm;
   if ((f.name || '').trim().length < 2) { toast('매장 이름을 2자 이상 입력해 주세요.', 'err'); return; }
@@ -5850,6 +5906,7 @@ async function screenOwnerHome() {
         '<div class="small muted mt4">' + esc(store.biz_label) + ' · ' + esc(store.owner_name || '사장님') + ' · ' + statusBadge(store.status) + '</div></div>' +
       '<button class="btn btn-sm" onclick="go(\'#/owner/stores\')">매장 변경</button>' +
     '</div>' +
+    moaBizHomeBarHtml(store) +
     (store.status !== 'active' ? '<div class="banner banner-warn">⏳ 본사 승인 대기 중이에요. <b>본사 관리자 → 매장 관리</b>에서 승인하면 주문·적립이 열립니다.</div>' : '') +
     (locked ? '<div class="banner banner-danger">🔒 선불 예치금이 0원이라 <b>손님 포인트 적립이 자동 잠겼어요.</b> 아래에서 충전하면 바로 풀립니다.</div>' : '') +
     ownerFlowCardsHtml(store) +
@@ -5983,6 +6040,7 @@ function defaultProductForm(bizType) {
     ch_delivery: true, ch_pickup: true, ch_visit: true, status: 'on',
     image_data: null, image_url: null, biz_type: bizType,
     ai_photo_key: '', detail_text: '', origin: '', spec: '', storage: '', shipping_note: '', detail_html: '', detail_dirty: false,
+    barcode: '', biz_meta: moaDefaultBizMeta(bizType),
   };
 }
 async function openProductForm(id) {
@@ -6017,13 +6075,9 @@ async function screenOwnerProductForm() {
     detailCtaCardHtml(f) +
 
     '<div class="card">' +
-      '<div class="field"><label class="label">업종 선택 <span class="req">*</span> <span class="muted" style="font-weight:600">— 업종마다 옵션 예시가 바뀌어요</span></label>' +
-        '<div class="chips wrap">' + biz.map(function (b) {
-          return '<button class="chip chip-sm ' + (f.biz_type === b.key ? 'active' : '') + '" onclick="setProductBiz(\'' + b.key + '\')">' + b.emoji + ' ' + esc(b.label) + '</button>';
-        }).join('') + '</div>' +
-      '</div>' +
-      '<div class="field"><label class="label">상품 이름 <span class="req">*</span></label>' +
-        '<input class="input" id="pfName" placeholder="예: ' + (f.biz_type === 'fashion' ? '데일리 오버핏 맨투맨' : f.biz_type === 'restaurant' ? '돼지국밥' : f.biz_type === 'cafe' ? '소금빵 4개' : f.biz_type === 'life' ? '남성 커트' : '국내산 삼겹살 1kg') + '" value="' + esc(f.name) + '" oninput="S.productForm.name=this.value"></div>' +
+      moaBizSwitcherHtml(store) +
+      '<div class="field"><label class="label" for="pfName">' + esc(moaBizNameLabel(f.biz_type)) + ' <span class="req">*</span></label>' +
+        '<input class="input" id="pfName" placeholder="' + esc(moaBizNamePh(f.biz_type)) + '" value="' + esc(f.name) + '" oninput="S.productForm.name=this.value"></div>' +
       '<div class="field"><label class="label">카테고리</label>' +
         '<div class="chips wrap" style="margin-bottom:6px">' + cats.map(function (c) {
           return '<button class="chip chip-sm ' + (f.category === c ? 'active' : '') + '" onclick="S.productForm.category=\'' + esc(c) + '\';render()">' + esc(c) + '</button>';
@@ -6043,6 +6097,8 @@ async function screenOwnerProductForm() {
       '</div>' +
       '<div class="field"><label class="label">한 줄 소개 <span class="muted" style="font-weight:600">— 상품 카드·상세페이지 맨 위에 보여요</span></label><input class="input" id="pfDesc" placeholder="예: 제주 노지에서 갓 딴 새콤달콤 감귤" value="' + esc(f.description) + '" oninput="S.productForm.description=this.value"></div>' +
     '</div>' +
+
+    moaBizFieldsCardHtml('pf') +
 
     '<div class="card">' +
       '<div class="card-title">🖼️ 대표 이미지</div>' +
@@ -10766,6 +10822,11 @@ function buildDetailHtml(p, store) {
   store = store || {};
   p = p || {};
   var h = '<div class="pd-rich">';
+  var bizChipsTop = moaBizChipsHtml(p, store);
+  if (bizChipsTop) {
+    var bizDefTop = moaBizDef(((p.biz_meta || {})._biz) || moaBizFormKey(store.biz_type || ''));
+    h += '<div class="pd-block pd-biz"><h4>🏷️ ' + esc(bizDefTop ? (bizDefTop.emoji + ' ' + bizDefTop.label + ' 안내') : '맞춤 안내') + '</h4>' + bizChipsTop + '</div>';
+  }
   h += '<div class="pd-block"><h4>✨ 상품 특징</h4><p>' + esc(p.description || '매장에서 정성껏 준비한 상품입니다.') + '</p>';
   if (p.option_hint) h += '<p style="margin-top:6px"><b>추천 옵션:</b> ' + esc(p.option_hint) + '</p>';
   h += '</div>';
@@ -10813,6 +10874,8 @@ function detailPreviewProduct(d) {
     detail_text: d.detail_text || '', origin: d.origin || '', spec: d.spec || '', storage: d.storage || '',
     shipping_note: d.shipping_note || '', status: f.status || 'on', orderable: true,
     ch_delivery: true, ch_pickup: true, ch_visit: true,
+    biz_meta: Object.assign({ _biz: moaBizFormKey(f.biz_type || ((S._dpeStore || S.ownerStore || {}).biz_type) || '') }, d.biz_meta || {}),
+    barcode: d.barcode || f.barcode || '',
   };
 }
 function detailPreviewHtml(d, store) {
@@ -10855,7 +10918,10 @@ function detailEditorFormHtml(d) {
     '<div class="ai-photo-picks" id="dpeAiPicks">' + photos.map(function (p) {
       return '<button type="button" class="ai-photo-pick ' + (d.ai_photo_key === p.key ? 'on' : '') + '" data-ai-key="' + esc(p.key) + '" onclick="dpePickAiPhoto(\'' + esc(p.key) + '\')" title="' + esc(p.name) + '"><img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '"><span>' + esc(p.name) + '</span></button>';
     }).join('') + '</div></div>') : '';
-  return '<div class="field"><label class="label">🖼️ 대표 이미지</label>' +
+  var dpeBizTop = moaBizTopKeys(moaBizKindType('dpe'));
+  var dpeBizFields = moaBizFieldsHtml('dpe', true);
+  return (dpeBizFields ? '<div class="card flat tight dpe-biz-card" style="margin-bottom:10px">' + dpeBizFields + '</div>' : '') +
+    '<div class="field"><label class="label">🖼️ 대표 이미지</label>' +
       '<div class="upload-box"><div class="upload-preview" id="dpeImgPreview" style="width:76px;height:76px;background:' + thumbColor(f.name || 'x') + '">' + (img ? '<img src="' + esc(img) + '" alt="">' : esc(f.emoji || '🛍️')) + '</div>' +
         '<div class="grow"><input type="file" id="dpePhoto" accept="image/*" style="display:none" onchange="dpeOnPhoto(this)">' +
           '<div class="flex" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-outline btn-sm" onclick="qs(\'#dpePhoto\').click()">📷 사진 올리기</button>' +
@@ -10866,10 +10932,10 @@ function detailEditorFormHtml(d) {
     '<div class="field"><label class="label">상세 설명 <span class="muted" style="font-weight:600">— 여러 줄로 편하게 쓰세요</span></label>' +
       '<textarea class="textarea" id="dpeDetail" rows="5" placeholder="예:&#10;· 제주 서귀포 노지에서 직접 키운 감귤이에요.&#10;· 당도 높은 것만 골라 아침에 수확했어요.&#10;· 껍질이 얇고 과즙이 많아요." oninput="dpeInput(\'detail_text\', this.value)">' + esc(d.detail_text || '') + '</textarea></div>' +
     '<div class="form-row2">' +
-      '<div class="field"><label class="label">원산지</label><input class="input" id="dpeOrigin" placeholder="예: 제주 서귀포시" value="' + esc(d.origin || '') + '" oninput="dpeInput(\'origin\', this.value)"></div>' +
+      (dpeBizTop.indexOf('origin') < 0 ? '<div class="field"><label class="label">원산지</label><input class="input" id="dpeOrigin" placeholder="예: 제주 서귀포시" value="' + esc(d.origin || '') + '" oninput="dpeInput(\'origin\', this.value)"></div>' : '') +
       '<div class="field"><label class="label">용량·규격</label><input class="input" id="dpeSpec" placeholder="예: 3kg 1박스" value="' + esc(d.spec || '') + '" oninput="dpeInput(\'spec\', this.value)"></div>' +
     '</div>' +
-    '<div class="field"><label class="label">보관방법</label><input class="input" id="dpeStorage" placeholder="예: 수령 후 냉장 보관 (0~5℃)" value="' + esc(d.storage || '') + '" oninput="dpeInput(\'storage\', this.value)"></div>' +
+    (dpeBizTop.indexOf('storage') < 0 ? '<div class="field"><label class="label">보관방법</label><input class="input" id="dpeStorage" placeholder="예: 수령 후 냉장 보관 (0~5℃)" value="' + esc(d.storage || '') + '" oninput="dpeInput(\'storage\', this.value)"></div>' : '') +
     '<div class="field"><label class="label">배송·교환 안내</label>' +
       '<textarea class="textarea" id="dpeShip" rows="3" placeholder="예:&#10;· 오후 2시 이전 주문 시 당일 발송&#10;· 신선식품은 수령 후 24시간 이내 이상 시 교환·환불" oninput="dpeInput(\'shipping_note\', this.value)">' + esc(d.shipping_note || '') + '</textarea></div>' +
     '<div class="hint">💡 여기서 저장하면 <b>소비자 페이지</b>의 가게 상세·전용 쇼핑몰 상세페이지에 <b>바로</b> 보여요.</div>';
@@ -10881,6 +10947,7 @@ function openDetailEditor() {
     image_data: null, image_url: f.image_url || null, ai_photo_key: f.ai_photo_key || '',
     description: f.description || '', detail_text: f.detail_text || '', origin: f.origin || '',
     spec: f.spec || '', storage: f.storage || '', shipping_note: f.shipping_note || '',
+    biz_meta: Object.assign({}, f.biz_meta || {}), barcode: f.barcode || '',
   };
   var store = S.ownerStore || {};
   S._dpeStore = store;
@@ -10956,7 +11023,7 @@ function dpeRemovePhoto() {
   dpeRefreshImage();
 }
 function productDetailHtmlFromForm(f, store) {
-  if (f.detail_dirty || (!f.detail_html && (f.detail_text || f.shipping_note || f.origin || f.spec || f.storage))) {
+  if (f.detail_dirty || moaBizHasValues(f.biz_meta) || (!f.detail_html && (f.detail_text || f.shipping_note || f.origin || f.spec || f.storage))) {
     return buildDetailHtml(f, store || {});
   }
   return f.detail_html || '';
@@ -10972,6 +11039,8 @@ function buildProductPayload(f, store) {
     spec: (f.spec || '').trim(), origin: (f.origin || '').trim(), storage: (f.storage || '').trim(),
     detail_text: (f.detail_text || '').trim(), shipping_note: (f.shipping_note || '').trim(),
     detail_html: productDetailHtmlFromForm(f, store), ai_photo_key: f.ai_photo_key || '',
+    barcode: String(f.barcode || '').replace(/[^0-9]/g, ''),
+    biz_meta: moaCleanBizMeta(f.biz_meta, f.biz_type || (store && store.biz_type) || ''),
   };
   if (f.image_data === 'REMOVE') payload.remove_image = true;
   else if (f.image_data) payload.image_data = f.image_data;
@@ -10992,6 +11061,8 @@ async function saveDetailEditor() {
   f.spec = (d.spec || '').trim();
   f.storage = (d.storage || '').trim();
   f.shipping_note = (d.shipping_note || '').trim();
+  f.biz_meta = Object.assign({}, d.biz_meta || {});
+  f.barcode = (d.barcode || f.barcode || '').trim();
   f.ai_photo_key = d.ai_photo_key || '';
   if (d.image_data === 'REMOVE') { f.image_data = 'REMOVE'; f.image_url = null; f.ai_photo_key = ''; }
   else if (d.image_data) { f.image_data = d.image_data; }
@@ -11068,6 +11139,8 @@ function productFormFrom(found, store) {
     storage: found.storage || '', shipping_note: found.shipping_note || '',
     detail_html: found.detail_html || '', detail_dirty: false,
     biz_type: found.biz_type || (store && store.biz_type) || 'mart',
+    barcode: found.barcode || '',
+    biz_meta: (found.biz_meta && Object.keys(found.biz_meta).length) ? Object.assign({}, found.biz_meta) : moaDefaultBizMeta(found.biz_type || (store && store.biz_type) || 'mart'),
   };
 }
 
@@ -11100,7 +11173,13 @@ function ownerFlowCardsHtml(store) {
 
 /* ---------- 사장님: 📱 폰 간편 상품 등록 ---------- */
 function defaultQuickForm() {
-  return { image_data: null, ai_photo_key: '', name: '', price: '', category: '', stock: '30', origin: '' };
+  return { image_data: null, ai_photo_key: '', name: '', price: '', category: '', stock: '30', origin: '', storage: '', barcode: '', biz_meta: {} };
+}
+function moaQuickEnsureBizDefaults(store) {
+  if (!S.quickForm) S.quickForm = defaultQuickForm();
+  if (!S.quickForm.biz_meta) S.quickForm.biz_meta = {};
+  if (!S.quickForm.biz_meta._biz) S.quickForm.biz_meta._biz = moaBizFormKey(store && store.biz_type);
+  if (moaBizFormKey(store && store.biz_type) === 'sports' && !S.quickForm.biz_meta.sport_type && store.biz_subtype) S.quickForm.biz_meta.sport_type = store.biz_subtype;
 }
 function onQuickPhoto(input) {
   var file = input.files && input.files[0];
@@ -11129,9 +11208,10 @@ async function screenOwnerQuickAdd() {
   var store = await ensureOwnerStore();
   if (!store) return screenOwnerStores();
   await ensureAiPhotos();
-  if (!S.quickForm) S.quickForm = defaultQuickForm();
+  moaQuickEnsureBizDefaults(store);
   var f = S.quickForm;
   var cats = OWNER_BIZ_CATS[store.biz_type] || [];
+  var qBizTop = moaBizTopKeys(store.biz_type);
   var img = (f.image_data && f.image_data !== 'REMOVE') ? f.image_data : null;
   var photos = S.aiPhotosCache || [];
   var aiButtons = photos.map(function (p) {
@@ -11139,6 +11219,7 @@ async function screenOwnerQuickAdd() {
   }).join('');
   var html = '<div class="page quick-page">' + ownerTabsHtml('quick') +
     '<div class="section-title" style="margin-top:12px"><h2>📱 폰 간편 상품 등록</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
+    moaBizSwitcherHtml(store) +
     '<div class="banner banner-green">📱 사진 · 상품명 · 가격만 넣으면 <b>바로 등록</b>돼요. <b>빠른 등록 → 상세페이지</b>를 누르면 상세페이지 작성·미리보기가 이어서 열려요.</div>' +
     '<div class="card">' +
       '<div class="card-title">1️⃣ 사진 <span class="tiny muted" style="font-weight:600">내 사진 올리기 또는 🛡️ AI 원본 사진 6종</span></div>' +
@@ -11153,9 +11234,9 @@ async function screenOwnerQuickAdd() {
     '</div>' +
     '<div class="card">' +
       '<div class="card-title">2️⃣ 상품 정보</div>' +
-      '<div class="field"><label class="label">상품명 <span class="req">*</span></label><input class="input" id="qfName" placeholder="예: 국내산 삼겹살 1kg" value="' + esc(f.name) + '" oninput="S.quickForm.name=this.value"></div>' +
+      '<div class="field"><label class="label" for="qfName">' + esc(moaBizNameLabel(store.biz_type)) + ' <span class="req">*</span></label><input class="input" id="qfName" placeholder="' + esc(moaBizNamePh(store.biz_type)) + '" value="' + esc(f.name) + '" oninput="S.quickForm.name=this.value"></div>' +
       '<div class="form-row2">' +
-        '<div class="field"><label class="label">가격 <span class="req">*</span></label><div class="input-wrap"><input class="input" id="qfPrice" type="number" inputmode="numeric" placeholder="10000" value="' + esc(f.price) + '" oninput="S.quickForm.price=this.value"><span class="suffix">원</span></div></div>' +
+        '<div class="field"><label class="label" for="qfPrice">' + esc(moaBizPriceLabel(store.biz_type)) + ' <span class="req">*</span></label><div class="input-wrap"><input class="input" id="qfPrice" type="number" inputmode="numeric" placeholder="10000" value="' + esc(f.price) + '" oninput="S.quickForm.price=this.value"><span class="suffix">원</span></div></div>' +
         '<div class="field"><label class="label">재고</label><input class="input" id="qfStock" type="number" inputmode="numeric" placeholder="30" value="' + esc(f.stock) + '" oninput="S.quickForm.stock=this.value"></div>' +
       '</div>' +
       '<div class="field"><label class="label">카테고리</label>' +
@@ -11163,8 +11244,9 @@ async function screenOwnerQuickAdd() {
           return '<button type="button" class="chip chip-sm ' + (f.category === c ? 'active' : '') + '" onclick="S.quickForm.category=\'' + esc(c) + '\';render()">' + esc(c) + '</button>';
         }).join('') + '</div>' : '') +
         '<input class="input" id="qfCat" placeholder="직접 입력도 가능 (예: 신상품)" value="' + esc(f.category) + '" oninput="S.quickForm.category=this.value"></div>' +
-      '<div class="field"><label class="label">원산지</label><input class="input" id="qfOrigin" placeholder="예: 국내산 / 제주 서귀포시" value="' + esc(f.origin) + '" oninput="S.quickForm.origin=this.value"></div>' +
+      (qBizTop.indexOf('origin') < 0 ? '<div class="field"><label class="label" for="qfOrigin">원산지</label><input class="input" id="qfOrigin" placeholder="예: 국내산 / 제주 서귀포시" value="' + esc(f.origin) + '" oninput="S.quickForm.origin=this.value"></div>' : '') +
     '</div>' +
+    moaBizFieldsCardHtml('quick') +
     '<div class="flex" style="gap:8px">' +
       '<button type="button" class="btn btn-block btn-lg" onclick="saveQuickProduct(false)">등록만</button>' +
       '<button type="button" class="btn btn-primary btn-block btn-lg" id="quickSaveBtn" onclick="saveQuickProduct(true)">✅ 빠른 등록 → 상세페이지</button>' +
@@ -11178,7 +11260,7 @@ async function saveQuickProduct(withDetail) {
   var store = await ensureOwnerStore();
   if (!store) return;
   var f = S.quickForm || defaultQuickForm();
-  if ((f.name || '').trim().length < 1) { toast('상품명을 입력해 주세요.', 'err'); return; }
+  if ((f.name || '').trim().length < 1) { toast(moaBizNameLabel(store.biz_type) + '을 입력해 주세요.', 'err'); return; }
   var price = Math.floor(Number(f.price));
   if (!price || price <= 0) { toast('가격을 입력해 주세요.', 'err'); return; }
   var payload = {
@@ -11186,7 +11268,9 @@ async function saveQuickProduct(withDetail) {
     stock: Math.max(0, Math.floor(Number(f.stock) || 0)), description: '',
     emoji: (OWNER_BIZ_EMOJIS[store.biz_type] || ['🛍️'])[0], option_hint: '', earn_rate: 0.03,
     ch_delivery: true, ch_pickup: true, ch_visit: true, status: 'on',
-    origin: (f.origin || '').trim(), spec: '', storage: '', detail_text: '', shipping_note: '', detail_html: '',
+    origin: (f.origin || '').trim(), spec: '', storage: (f.storage || '').trim(), detail_text: '', shipping_note: '', detail_html: '',
+    barcode: String(f.barcode || '').replace(/[^0-9]/g, ''),
+    biz_meta: moaCleanBizMeta(f.biz_meta, store.biz_type),
     ai_photo_key: f.ai_photo_key || '',
   };
   if (f.image_data && f.image_data !== 'REMOVE') payload.image_data = f.image_data;
@@ -11237,6 +11321,569 @@ async function screenOwnerDetailPages() {
     '<div class="mt16"></div>' +
   '</div>';
   return { html: html, nav: 'products', wide: true };
+}
+
+/* ==========================================================================
+   v2.1 — 🏪 사장님 간편 가입(업종 선택 → 기본 정보) · 업종별 맞춤 등록 폼(biz_meta)
+            · 매장 업종 변경 드롭다운(11종) · 소비자 상세페이지 맞춤 칩
+   ========================================================================== */
+var MOA_SPORT_SUBS = ['당구장', '실내골프', '실내파크골프', '헬스/기타'];
+
+var MOA_BIZ_TYPES = [
+  { key: 'mart', db: 'mart', emoji: '🛒', label: '마트 · 슈퍼', desc: 'POS · 전단 · 배달 · 픽업', color: '#16A34A',
+    nameLabel: '상품명', namePh: '예: 국내산 삼겹살 1kg · 서울우유 1L', priceLabel: '가격' },
+  { key: 'restaurant', db: 'restaurant', emoji: '🍚', label: '식당 · 배달', desc: '방문 예약 시간 · 테이크아웃 픽업 시간 · 배달', color: '#EA580C',
+    nameLabel: '메뉴명', namePh: '예: 돼지국밥 · 보쌈 (중) · 김치찌개 정식', priceLabel: '가격' },
+  { key: 'delivery', db: 'delivery', emoji: '🛵', label: '배달 전문', desc: '최소주문 · 배달비 · 배달구역 · 예상 시간', color: '#F97316',
+    nameLabel: '메뉴명', namePh: '예: 후라이드 치킨 · 불고기 피자 (L) · 야식 도시락', priceLabel: '가격' },
+  { key: 'cafe', db: 'cafe', emoji: '☕', label: '커피숍 · 카페', desc: 'HOT/ICE · 사이즈 · 테이크아웃 예상 시간', color: '#D97706',
+    nameLabel: '메뉴명', namePh: '예: 아메리카노 · 카페라떼 · 소금빵 4개', priceLabel: '가격' },
+  { key: 'sports', db: 'sports', emoji: '🎱', label: '스포츠', desc: '당구장 · 실내골프(스크린골프) · 실내파크골프 · 헬스', color: '#0D9488',
+    nameLabel: '이용권 · 상품명', namePh: '예: 18홀 라운드 · 당구 1시간 · 실내파크골프 2시간', priceLabel: '가격' },
+  { key: 'butcher', db: 'meat', emoji: '🥩', label: '정육 · 수산 · 반찬', desc: '중량 · 원산지 · 보관법 · 픽업/배달', color: '#DC2626',
+    nameLabel: '상품명', namePh: '예: 한우 등심 500g · 국내산 삼겹살 1kg', priceLabel: '가격' },
+  { key: 'fashion', db: 'fashion', emoji: '👗', label: '옷가게 · 잡화', desc: '사이즈 · 색상 · 소재 · 교환/반품', color: '#7C3AED',
+    nameLabel: '상품명', namePh: '예: 데일리 오버핏 맨투맨 · 워시드 데님 팬츠', priceLabel: '가격' },
+  { key: 'beauty', db: 'beauty', emoji: '💇', label: '미용 · 네일 · 마사지', desc: '시술 시간 · 예약 가능 시간', color: '#DB2777',
+    nameLabel: '시술명', namePh: '예: 남성 커트 · 젤 네일 · 아로마 마사지 60분', priceLabel: '가격' },
+  { key: 'service', db: 'service', emoji: '🧺', label: '세탁 · 수선 · 집수리', desc: '수거/배달·출장 여부 · 소요 시간', color: '#2563EB',
+    nameLabel: '서비스명', namePh: '예: 정장 드라이 세탁 · 바지 기장 수선', priceLabel: '기본 요금' },
+  { key: 'producer', db: 'farm', emoji: '🌾', label: '농부 · 어부 (산지직송)', desc: '원산지 필수 · 중량 · 택배비', color: '#65A30D',
+    nameLabel: '상품명', namePh: '예: 제주 노지 감귤 3kg · 통영 생물 고등어 1kg', priceLabel: '가격' },
+  { key: 'etc', db: 'etc', emoji: '✨', label: '꽃집 · 대리 · 기타', desc: '직접 업종명 입력 · 판매 형태', color: '#6B7280',
+    nameLabel: '상품명', namePh: '예: 3단 축하 화환 · 시내 대리 5km · 현관 열쇠 수리', priceLabel: '가격' },
+];
+
+/* 업종별 맞춤 입력칸 — type: text | chips(하나) | multi(여러 개) | toggle
+   top: 'origin' | 'storage' | 'barcode' → 상품의 기존 필드에 저장, 나머지는 product.biz_meta 에 저장 */
+var MOA_BIZ_FIELDS = {
+  mart: [
+    { k: 'barcode', label: '바코드', type: 'text', ph: '예: 8801234567890', opt: true, top: 'barcode' },
+    { k: 'volume', label: '용량 / 규격', type: 'text', ph: '예: 1kg · 500ml · 10개입' },
+    { k: 'origin', label: '원산지', type: 'text', ph: '예: 국내산 · 제주 서귀포시', top: 'origin' },
+    { k: 'expiry', label: '소비기한 / 보관법', type: 'text', ph: '예: 2026-12-30까지 · 냉장 보관' },
+    { k: 'sale_mode', label: '판매 방식', type: 'multi', opts: ['배달', '직접 픽업', '매장 전용'] },
+  ],
+  restaurant: [
+    { k: 'reserve_on', label: '방문 예약 가능', type: 'toggle', onLabel: '예약 받아요', offLabel: '예약 안 받아요' },
+    { k: 'reserve_hours', label: '예약 가능 시간대', type: 'text', ph: '예: 11:30 ~ 21:00' },
+    { k: 'reserve_people', label: '예약 인원 (최소~최대)', type: 'text', ph: '예: 1~8명' },
+    { k: 'pickup_time', label: '테이크아웃 찾으러 가는 시간', type: 'chips', opts: ['10분 후', '15분 후', '20분 후', '30분 후'] },
+    { k: 'pickup_time_custom', label: '직접 지정', type: 'text', ph: '예: 45분 후 · 주문 즉시', opt: true },
+    { k: 'delivery_on', label: '배달 가능', type: 'toggle', onLabel: '배달해요', offLabel: '배달 안 해요' },
+    { k: 'origin', label: '원산지 표시', type: 'text', ph: '예: 국내산 돼지고기 · 쌀 국내산', top: 'origin' },
+    { k: 'options', label: '맵기 · 사이드 옵션', type: 'text', ph: '예: 맵기(보통/매움) · 곱빼기 +2,000원 · 밥 추가' },
+  ],
+  delivery: [
+    { k: 'min_order', label: '최소 주문 금액', type: 'text', ph: '예: 15,000원' },
+    { k: 'delivery_fee_note', label: '기본 배달비 / 무료 배달 기준', type: 'text', ph: '예: 3,000원 · 30,000원 이상 무료' },
+    { k: 'eta', label: '예상 배달 시간', type: 'chips', opts: ['20~30분', '30~40분', '40~50분'] },
+    { k: 'eta_custom', label: '예상 배달 시간 직접 입력', type: 'text', ph: '예: 25~35분', opt: true },
+    { k: 'prep_time', label: '조리 준비 시간', type: 'chips', opts: ['10분', '15분', '20분', '30분'] },
+    { k: 'area', label: '배달 가능 구역 · 반경', type: 'text', ph: '예: 고잔동·초지동·반경 3km' },
+    { k: 'method', label: '배달 방식', type: 'chips', opts: ['자체 배달', '동네 도보 콜', '배달대행'] },
+    { k: 'pickup_time', label: '포장(테이크아웃) 찾으러 가는 시간', type: 'chips', opts: ['10분 후', '15분 후', '20분 후', '30분 후'] },
+    { k: 'options', label: '맵기 · 사이드 · 음료 옵션', type: 'text', ph: '예: 맵기(순한/매움) · 치즈 추가 +2,000원 · 콜라 1.5L' },
+    { k: 'origin', label: '원산지 표시', type: 'text', ph: '예: 국내산 닭고기 · 쌀 국내산', top: 'origin' },
+  ],
+  cafe: [
+    { k: 'prep_time', label: '테이크아웃 예상 준비시간', type: 'chips', opts: ['5분', '10분', '15분', '20분'] },
+    { k: 'temp', label: '온도 옵션', type: 'multi', opts: ['HOT', 'ICE'] },
+    { k: 'size', label: '사이즈 옵션', type: 'multi', opts: ['R', 'L', '벤티'] },
+    { k: 'extras', label: '추가 옵션', type: 'multi', opts: ['샷 추가', '시럽', '디카페인'] },
+  ],
+  sports: [
+    { k: 'sport_type', label: '하위 종목', type: 'chips', opts: ['당구장', '실내골프', '실내파크골프', '헬스·PT', '기타'] },
+    { k: 'duration', label: '이용 시간 단위', type: 'chips', opts: ['30분', '1시간', '2시간', '1게임', '1일권'] },
+    { k: 'reserve_hours', label: '예약 가능 시간대', type: 'text', ph: '예: 09:00 ~ 23:00' },
+    { k: 'people', label: '최소~최대 인원', type: 'text', ph: '예: 2~4명' },
+    { k: 'capacity', label: '타석 · 테이블 · 룸 수', type: 'text', ph: '예: 룸 6개 / 타석 12개' },
+    { k: 'price_note', label: '평일/주말 · 시간대 안내', type: 'text', ph: '예: 평일 20,000원 · 주말 25,000원 · 야간 +5,000원' },
+    { k: 'gear', label: '장비 대여 여부', type: 'chips', opts: ['무료 대여', '유료 대여', '개인 지참'] },
+  ],
+  butcher: [
+    { k: 'weight', label: '중량 / 단위', type: 'chips', opts: ['100g', '500g', '1kg', '1팩'] },
+    { k: 'origin', label: '원산지 (필수)', type: 'text', ph: '예: 국내산 · 한우 1++', req: true, top: 'origin' },
+    { k: 'grade_part', label: '등급 / 부위', type: 'text', ph: '예: 한우 1++ 등심 · 국내산 삼겹살' },
+    { k: 'keep', label: '보관법', type: 'chips', opts: ['냉장', '냉동'], top: 'storage' },
+    { k: 'pickup_prep', label: '픽업 준비시간', type: 'chips', opts: ['즉시', '30분', '1시간', '당일 예약'] },
+    { k: 'delivery_on', label: '배달 가능', type: 'toggle', onLabel: '배달해요', offLabel: '배달 안 해요' },
+  ],
+  fashion: [
+    { k: 'sizes', label: '사이즈 옵션', type: 'multi', opts: ['S', 'M', 'L', 'XL', 'FREE'] },
+    { k: 'colors', label: '색상 옵션', type: 'text', ph: '예: 블랙 · 베이지 · 화이트' },
+    { k: 'material', label: '소재', type: 'text', ph: '예: 면 100% · 울 혼방' },
+    { k: 'exchange', label: '교환 · 반품 안내', type: 'text', ph: '예: 수령 후 7일 이내 미사용 시 교환·환불' },
+    { k: 'visit_ship', label: '매장 방문 / 택배 가능 여부', type: 'multi', opts: ['매장 방문', '택배'] },
+  ],
+  beauty: [
+    { k: 'duration', label: '소요 시간', type: 'chips', opts: ['30분', '1시간', '1시간 30분', '2시간'] },
+    { k: 'reserve_hours', label: '예약 가능 시간대', type: 'text', ph: '예: 10:00 ~ 20:00' },
+    { k: 'assign', label: '담당 지정 여부', type: 'chips', opts: ['담당 지정 가능', '지정 불가'] },
+    { k: 'notice', label: '사전 안내', type: 'text', ph: '예: 시술 10분 전 도착 · 주차 가능' },
+  ],
+  service: [
+    { k: 'method', label: '작업 / 수거 방식', type: 'chips', opts: ['매장 방문', '수거·배달', '출장 방문'] },
+    { k: 'duration', label: '예상 소요 기간 / 시간', type: 'chips', opts: ['1시간', '당일', '1~2일', '3일 이상'] },
+    { k: 'extra_fee', label: '추가 요금 기준', type: 'text', ph: '예: 급행 +3,000원 · 이불 대형 +5,000원' },
+  ],
+  producer: [
+    { k: 'origin', label: '원산지 (필수)', type: 'text', ph: '예: 제주 서귀포시 · 경남 통영시', req: true, top: 'origin' },
+    { k: 'weight', label: '중량 / 수량', type: 'text', ph: '예: 3kg 1박스 · 10마리' },
+    { k: 'harvest', label: '출고일 / 수확일', type: 'text', ph: '예: 주문 후 당일 수확 · 화·금 출고' },
+    { k: 'shipping_fee', label: '택배 배송비', type: 'chips', opts: ['무료배송', '2,500원', '3,000원', '4,000원', '착불'] },
+  ],
+  etc: [
+    { k: 'custom_name', label: '직접 업종명', type: 'text', ph: '예: 꽃집 · 대리운전 · 열쇠 수리' },
+    { k: 'forms', label: '판매 형태', type: 'multi', opts: ['예약', '픽업', '배달', '방문', '전국 택배'] },
+    { k: 'note', label: '자유 안내', type: 'text', ph: '예: 24시간 연중무휴 · 당일 3시간 배송' },
+  ],
+};
+
+OWNER_BIZ_CATS = Object.assign({}, OWNER_BIZ_CATS, {
+  sports: ['당구', '실내골프', '실내파크골프', '헬스·PT', '이용권'],
+  beauty: ['헤어', '네일', '피부', '마사지', '왁싱'],
+  service: ['세탁', '수선', '집수리', '청소', '이사'],
+  delivery: ['치킨', '피자', '야식', '도시락', '반찬', '음료'],
+  etc: ['꽃집', '대리운전', '기타'],
+  farm: ['과일', '채소', '쌀·잡곡', '수산', '가공품'],
+  fisher: ['생선', '조개·굴', '건어물', '해산물'],
+});
+OWNER_BIZ_EMOJIS = Object.assign({}, OWNER_BIZ_EMOJIS, {
+  sports: ['🎱', '⛳', '🏌️', '🏋️', '🎯'],
+  beauty: ['💇', '💅', '💆', '✂️', '🧴'],
+  service: ['🧺', '🧵', '🔧', '🛠️', '👔'],
+  delivery: ['🍗', '🍕', '🍜', '🍱', '🥡', '🥤'],
+  etc: ['✨', '💐', '🚗', '🔑', '🎈'],
+  farm: ['🍊', '🍎', '🥬', '🍚', '🥔'],
+  fisher: ['🐟', '🦐', '🦪', '🦑', '🐙'],
+});
+OWNER_BIZ_OPTION_HINT = Object.assign({}, OWNER_BIZ_OPTION_HINT, {
+  sports: '예: 18홀 라운드 · 2시간 · 룸/타석 지정',
+  beauty: '예: 담당자 지정 · 시술 시간 · 첫 방문 할인',
+  service: '예: 급행 여부 · 수거/배달 · 방문 시간',
+  delivery: '예: 맵기 · 사이즈업 · 음료 추가 · 수저/피클',
+  etc: '예: 리본 문구 · 희망 배송 시간 · 요청 사항',
+  farm: '예: 3kg 1박스 · 당일 수확 · 무료배송',
+  fisher: '예: 손질 여부 · 냉장/냉동 · 1kg',
+});
+
+/* ---------- 업종 도우미 ---------- */
+function moaBizDef(key) {
+  for (var i = 0; i < MOA_BIZ_TYPES.length; i++) if (MOA_BIZ_TYPES[i].key === key) return MOA_BIZ_TYPES[i];
+  return null;
+}
+function moaBizFormKey(bt) {
+  bt = bt || '';
+  if (bt === 'meat') return 'butcher';
+  if (bt === 'producer' || bt === 'farm' || bt === 'fisher') return 'producer';
+  if (bt === 'life') return 'beauty';
+  if (bt === 'daeri' || bt === 'flower') return 'etc';
+  for (var i = 0; i < MOA_BIZ_TYPES.length; i++) if (MOA_BIZ_TYPES[i].key === bt) return bt;
+  return 'etc';
+}
+function moaBizFieldsFor(bt) { return MOA_BIZ_FIELDS[moaBizFormKey(bt)] || []; }
+function moaBizTopKeys(bt) {
+  var out = [];
+  moaBizFieldsFor(bt).forEach(function (f) { if (f.top && out.indexOf(f.top) < 0) out.push(f.top); });
+  return out;
+}
+function moaBizNameLabel(bt) { var d = moaBizDef(moaBizFormKey(bt)); return (d && d.nameLabel) || '상품명'; }
+function moaBizNamePh(bt) { var d = moaBizDef(moaBizFormKey(bt)); return (d && d.namePh) || '예: 국내산 삼겹살 1kg'; }
+function moaBizPriceLabel(bt) { var d = moaBizDef(moaBizFormKey(bt)); return (d && d.priceLabel) || '가격'; }
+function moaBizBadgeText(store) {
+  var key = moaBizFormKey((store && store.biz_type) || '');
+  var def = moaBizDef(key) || {};
+  var t = (def.emoji || '🏪') + ' ' + (def.label || '기타');
+  if (store && store.biz_subtype) t += ' · ' + store.biz_subtype;
+  return t;
+}
+function moaBizBadgeHtml(store) {
+  return '<span class="badge badge-green biz-badge" id="ownerBizBadge">' + esc(moaBizBadgeText(store)) + '</span>';
+}
+function moaBizSwitcherHtml(store) {
+  var cur = moaBizFormKey((store && store.biz_type) || '');
+  return '<div class="biz-switch" id="ownerBizSwitch">' +
+    moaBizBadgeHtml(store) +
+    '<label class="biz-switch-label" for="ownerBizSelect">업종 변경</label>' +
+    '<select class="select sm biz-switch-select" id="ownerBizSelect" onchange="moaChangeStoreBiz(this.value)">' +
+      MOA_BIZ_TYPES.map(function (t) {
+        return '<option value="' + t.key + '"' + (t.key === cur ? ' selected' : '') + '>' + t.emoji + ' ' + esc(t.label) + '</option>';
+      }).join('') +
+    '</select>' +
+    '<div class="tiny muted biz-switch-hint">업종을 바꾸면 <b>등록 폼·맞춤 입력칸</b>이 바로 그 업종에 맞게 바뀌어요.</div>' +
+  '</div>';
+}
+function moaBizHomeBarHtml(store) { return moaBizSwitcherHtml(store); }
+async function moaChangeStoreBiz(uiKey) {
+  try {
+    var store = await ensureOwnerStore();
+    if (!store) return;
+    var def = moaBizDef(uiKey);
+    if (!def) return;
+    await MoaAPI.updateStore(store.id, { biz_type: def.db, biz_subtype: (uiKey === 'sports' ? (store.biz_subtype || '') : '') });
+    S.ownerStore = null;
+    if (S.productForm) {
+      S.productForm.biz_type = def.db;
+      S.productForm.biz_meta = moaDefaultBizMeta(def.db);
+      S.productForm.barcode = '';
+      S.productForm.emoji = (OWNER_BIZ_EMOJIS[def.db] || [def.emoji])[0];
+    }
+    if (S.quickForm) S.quickForm = null;
+    if (S.detailDraft) S.detailDraft = null;
+    toast('업종을 「' + def.emoji + ' ' + def.label + '」으로 바꿨어요 — 맞춤 입력칸이 바로 바뀝니다.', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) {
+    toast((e && e.message) || '업종을 바꾸지 못했어요.', 'err');
+  }
+}
+
+/* ---------- biz_meta 도우미 ---------- */
+function moaDefaultBizMeta(bizType) {
+  var m = {};
+  var key = moaBizFormKey(bizType);
+  if (key === 'sports' && S.ownerStore && S.ownerStore.biz_subtype) m.sport_type = S.ownerStore.biz_subtype;
+  return m;
+}
+function moaCleanBizMeta(meta, bizType) {
+  var out = { _biz: moaBizFormKey(bizType) };
+  Object.keys(meta || {}).forEach(function (k) {
+    if (k.charAt(0) === '_') return;
+    var v = meta[k];
+    v = (v === undefined || v === null) ? '' : String(v).trim();
+    if (v) out[k] = v.slice(0, 300);
+  });
+  return out;
+}
+function moaBizHasValues(meta) {
+  var m = meta || {};
+  for (var k in m) { if (k.charAt(0) !== '_' && String(m[k] || '').trim()) return true; }
+  return false;
+}
+
+/* ---------- 맞춤 입력칸 렌더 ---------- */
+function moaBizCtxStore(kind) {
+  if (kind === 'dpe') return S._dpeStore || S.ownerStore || null;
+  return S.ownerStore || S._dpeStore || null;
+}
+function moaBizCtx(kind) {
+  if (kind === 'pf') return S.productForm;
+  if (kind === 'quick') return S.quickForm;
+  if (kind === 'dpe') return S.detailDraft;
+  return null;
+}
+function moaBizKindType(kind) {
+  if (kind === 'pf' && S.productForm && S.productForm.biz_type) return S.productForm.biz_type;
+  var st = moaBizCtxStore(kind);
+  return (st && st.biz_type) || 'mart';
+}
+function moaBizKindKey(kind) { return moaBizFormKey(moaBizKindType(kind)); }
+function moaBizFieldDef(kind, k) {
+  var list = MOA_BIZ_FIELDS[moaBizKindKey(kind)] || [];
+  for (var i = 0; i < list.length; i++) if (list[i].k === k) return list[i];
+  return null;
+}
+function moaBizGet(kind, fd) {
+  var st = moaBizCtx(kind) || {};
+  if (!fd) return '';
+  if (fd.top) return st[fd.top] || '';
+  var m = st.biz_meta || {};
+  return m[fd.k] || '';
+}
+function moaDpeRefreshBizChips() {
+  var root = document.getElementById('dpeBizFields');
+  if (!root) return;
+  var nodes = root.querySelectorAll('[data-bf-k]');
+  Array.prototype.forEach.call(nodes, function (b) {
+    var k = b.getAttribute('data-bf-k');
+    var opt = b.getAttribute('data-bf-opt');
+    var kindAttr = b.getAttribute('data-bf-kind');
+    var fd = moaBizFieldDef('dpe', k);
+    var val = fd ? String(moaBizGet('dpe', fd)) : '';
+    var on = kindAttr === 'toggle' ? val === '1' : (kindAttr === 'multi' ? val.split(',').indexOf(opt) >= 0 : val === opt);
+    b.classList.toggle('on', on);
+    var ck = b.querySelector('.ck'); if (ck) ck.textContent = on ? '✅' : '⬜';
+    var tg = b.querySelector('.bf-tg-txt'); if (tg && fd) tg.textContent = on ? (fd.onLabel || '가능') : (fd.offLabel || '안 함');
+  });
+}
+function moaBizSetVal(kind, k, v, needRender) {
+  var st = moaBizCtx(kind);
+  if (!st) return;
+  var fd = moaBizFieldDef(kind, k);
+  if (fd && fd.top) st[fd.top] = v;
+  else { if (!st.biz_meta) st.biz_meta = {}; st.biz_meta[k] = v; }
+  if (kind === 'dpe') { updateDetailPreview(); moaDpeRefreshBizChips(); }
+  else if (needRender) { S._keepScroll = window.scrollY || 0; render(); }
+}
+function moaBizPickOne(kind, k, opt) {
+  var fd = moaBizFieldDef(kind, k);
+  var cur = fd ? moaBizGet(kind, fd) : '';
+  moaBizSetVal(kind, k, cur === opt ? '' : opt, true);
+}
+function moaBizPickMulti(kind, k, opt) {
+  var fd = moaBizFieldDef(kind, k);
+  var cur = fd ? moaBizGet(kind, fd) : '';
+  var arr = cur ? String(cur).split(',') : [];
+  var i = arr.indexOf(opt);
+  if (i >= 0) arr.splice(i, 1); else arr.push(opt);
+  moaBizSetVal(kind, k, arr.join(','), true);
+}
+function moaBizToggle(kind, k) {
+  var fd = moaBizFieldDef(kind, k);
+  var cur = fd ? moaBizGet(kind, fd) : '';
+  moaBizSetVal(kind, k, cur === '1' ? '0' : '1', true);
+}
+function moaBizFieldsHtml(kind, withHead) {
+  var key = moaBizKindKey(kind);
+  var def = moaBizDef(key) || { emoji: '🏷️', label: '맞춤' };
+  var fields = MOA_BIZ_FIELDS[key] || [];
+  if (!fields.length) return '';
+  var wrapId = kind === 'dpe' ? 'dpeBizFields' : (kind === 'pf' ? 'pfBizFields' : 'qfBizFields');
+  var h = '<div class="biz-fields" id="' + wrapId + '" data-biz="' + key + '">';
+  if (withHead) {
+    h += '<div class="bf-head"><span class="bf-emoji">' + def.emoji + '</span><b>' + esc(def.label) + '</b> 맞춤 입력칸' +
+      '<div class="tiny muted" style="font-weight:600;margin-top:2px">' + esc(def.emoji + ' ' + def.label) + '에 맞는 항목만 자동으로 보여요 — 비워도 등록은 돼요.</div></div>';
+  }
+  if (key === 'mart' && kind !== 'dpe') {
+    h += '<div class="biz-pos-banner" id="martPosBanner"><div><b>🛒 마트 · 슈퍼 빠른 등록</b><div class="tiny muted">바코드·가격이 한 번에 들어 있는 <b>POS 파일</b>이나 <b>전단</b>으로 여러 상품을 한꺼번에 올릴 수 있어요.</div></div><div class="biz-pos-btns"><button type="button" class="btn btn-outline btn-sm" onclick="go(\'#/owner/pos-import\')">⚡ POS 일괄등록</button><button type="button" class="btn btn-outline btn-sm" onclick="go(\'#/owner/flyers\')">📰 전단 등록</button></div></div>';
+  }
+  fields.forEach(function (fd) {
+    var v = moaBizGet(kind, fd);
+    h += '<div class="field bf-field" data-bf-field="' + fd.k + '">';
+    h += '<label class="label" for="' + wrapId + '_' + fd.k + '">' + esc(fd.label) + (fd.req ? ' <span class="req">*</span>' : '') + (fd.opt ? ' <span class="muted" style="font-weight:600">(선택)</span>' : '') + '</label>';
+    if (fd.type === 'text') {
+      h += '<input class="input" id="' + wrapId + '_' + fd.k + '" data-bf-input="' + fd.k + '" placeholder="' + esc(fd.ph || '') + '" value="' + esc(v) + '" oninput="moaBizSetVal(\'' + kind + '\',\'' + fd.k + '\',this.value,false)">';
+    } else if (fd.type === 'toggle') {
+      var on0 = v === '1';
+      h += '<button type="button" class="check-chip bf-toggle ' + (on0 ? 'on' : '') + '" id="' + wrapId + '_' + fd.k + '" data-bf-k="' + fd.k + '" data-bf-kind="toggle" onclick="moaBizToggle(\'' + kind + '\',\'' + fd.k + '\')"><span class="ck">' + (on0 ? '✅' : '⬜') + '</span><span class="bf-tg-txt">' + esc(on0 ? (fd.onLabel || '가능') : (fd.offLabel || '안 함')) + '</span></button>';
+    } else {
+      var arr = v ? String(v).split(',') : [];
+      var fn = fd.type === 'multi' ? 'moaBizPickMulti' : 'moaBizPickOne';
+      h += '<div class="bf-chips">' + fd.opts.map(function (o) {
+        var on1 = arr.indexOf(o) >= 0;
+        return '<button type="button" class="bf-chip ' + (on1 ? 'on' : '') + '" data-bf-k="' + fd.k + '" data-bf-opt="' + esc(o) + '" data-bf-kind="' + fd.type + '" onclick="' + fn + '(\'' + kind + '\',\'' + fd.k + '\',\'' + esc(o) + '\')">' + esc(o) + '</button>';
+      }).join('') + '</div>';
+    }
+    h += '</div>';
+  });
+  h += '</div>';
+  return h;
+}
+function moaBizFieldsCardHtml(kind) {
+  var inner = moaBizFieldsHtml(kind, false);
+  if (!inner) return '';
+  var key = moaBizKindKey(kind);
+  var def = moaBizDef(key) || {};
+  return '<div class="card biz-card" id="' + (kind === 'pf' ? 'pfBizCard' : 'quickBizCard') + '">' +
+    '<div class="card-title">' + (def.emoji || '🏷️') + ' ' + esc(def.label || '맞춤') + ' 맞춤 입력칸 <span class="badge badge-green">' + esc((def.emoji || '') + ' ' + (def.label || '')) + (kind === 'pf' ? '' : '') + '</span></div>' + inner + '</div>';
+}
+
+/* ---------- 맞춤 칩 (미리보기 · 소비자 상세페이지) ---------- */
+function moaSportIcon(t) {
+  if (t === '실내골프' || t === '실내파크골프') return '⛳';
+  if (t === '당구장') return '🎱';
+  if (t === '헬스·PT' || t === '헬스/기타') return '🏋️';
+  return '🏅';
+}
+function moaShortAfter(s) { return String(s || '').replace(/\s*후\s*$/, '').trim(); }
+function moaJoinDot(s) {
+  return String(s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(' · ');
+}
+function moaBizChips(p, store) {
+  p = p || {};
+  var m = p.biz_meta || {};
+  var key = m._biz || moaBizFormKey((store && store.biz_type) || '');
+  var origin = p.origin || '', storage = p.storage || '', barcode = p.barcode || '';
+  var out = [];
+  function add(ico, txt) { if (txt !== undefined && txt !== null && String(txt).trim() !== '') out.push((ico ? ico + ' ' : '') + String(txt).trim()); }
+  var pk = (m.pickup_time_custom && String(m.pickup_time_custom).trim()) ? m.pickup_time_custom : m.pickup_time;
+  var eta = (m.eta_custom && String(m.eta_custom).trim()) ? m.eta_custom : m.eta;
+  if (key === 'mart') {
+    add('📦', m.volume); add('📍 원산지', origin); add('📅', m.expiry); add('🛵', moaJoinDot(m.sale_mode)); if (barcode) add('🔖', barcode);
+  } else if (key === 'restaurant') {
+    if (m.reserve_on === '1' || (m.reserve_hours && m.reserve_on !== '0')) add('🗓️ 예약', m.reserve_hours || '가능');
+    add('👥', m.reserve_people);
+    if (pk) add('🛍️ 포장', moaShortAfter(pk));
+    if (m.delivery_on === '1') add('🛵', '배달 가능');
+    add('📍 원산지', origin); add('🌶️', m.options);
+  } else if (key === 'delivery') {
+    add('🛵', eta); add('최소', m.min_order); add('배달비', m.delivery_fee_note); add('👨‍🍳 조리', m.prep_time);
+    add('📍', m.area); add('🚚', m.method); if (pk) add('🛍️ 포장', moaShortAfter(pk)); add('🌶️', m.options); add('📍 원산지', origin);
+  } else if (key === 'cafe') {
+    add('⏱️ 테이크아웃', m.prep_time); add('☕', moaJoinDot(m.temp)); add('📏', moaJoinDot(m.size)); add('➕', moaJoinDot(m.extras));
+  } else if (key === 'sports') {
+    add(moaSportIcon(m.sport_type), m.sport_type); add('⏱️', m.duration); add('🗓️ 예약', m.reserve_hours); add('👥', m.people);
+    add('🎱', m.capacity); add('💬', m.price_note); add('🎒 장비', m.gear);
+  } else if (key === 'butcher') {
+    add('⚖️', m.weight); add('📍 원산지', origin); add('🥩', m.grade_part); add('❄️', storage);
+    add('⏱️ 픽업', m.pickup_prep); if (m.delivery_on === '1') add('🛵', '배달 가능');
+  } else if (key === 'fashion') {
+    add('📏', moaJoinDot(m.sizes)); add('🎨', m.colors); add('🧵', m.material); add('🔄', m.exchange); add('🚚', moaJoinDot(m.visit_ship));
+  } else if (key === 'beauty') {
+    add('⏱️', m.duration); add('🗓️ 예약', m.reserve_hours); add('💇', m.assign); add('📢', m.notice);
+  } else if (key === 'service') {
+    add('🚚', m.method); add('⏱️', m.duration); add('➕', m.extra_fee);
+  } else if (key === 'producer') {
+    add('🌾 원산지', origin); add('⚖️', m.weight); add('📅', m.harvest); add('📦 택배비', m.shipping_fee);
+  } else if (key === 'etc') {
+    add('🏷️', m.custom_name); add('🛍️', moaJoinDot(m.forms)); add('ℹ️', m.note);
+  }
+  return out;
+}
+function moaBizChipsHtml(p, store) {
+  var list = moaBizChips(p, store);
+  if (!list.length) return '';
+  return '<div class="biz-chips">' + list.map(function (c) { return '<span class="biz-chip">' + esc(c) + '</span>'; }).join('') + '</div>';
+}
+
+/* ==========================================================================
+   🆕 사장님 간편 가입 첫 화면 (/seller/) — 업종 선택 → 기본 정보 → 가입 완료
+   ========================================================================== */
+function moaSellerEntryState() {
+  if (!S.sellerEntry) S.sellerEntry = { tab: 'signup', step: 1, biz: '', sub: '', name: '', owner: '', phone: '', pw: '', addr: '', rate: '3', bizno: '' };
+  return S.sellerEntry;
+}
+function moaEntrySet(k, v) { var st = moaSellerEntryState(); st[k] = v; S._keepScroll = window.scrollY || 0; render(); }
+function moaEntryPickBiz(key) {
+  var st = moaSellerEntryState();
+  st.biz = key;
+  if (key !== 'sports') st.sub = '';
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaEntryPickSub(s) { var st = moaSellerEntryState(); st.sub = (st.sub === s ? '' : s); S._keepScroll = window.scrollY || 0; render(); }
+function moaEntryStep(step) {
+  var st = moaSellerEntryState();
+  if (step === 2 && !st.biz) { toast('먼저 업소 유형을 골라 주세요.', 'err'); return; }
+  st.step = step;
+  S._keepScroll = 0;
+  render();
+}
+function moaEntryStepsHtml(step) {
+  var steps = [['1', '업소 유형 선택'], ['2', '기본 정보 입력'], ['3', '가입 완료']];
+  return '<div class="entry-steps">' + steps.map(function (s, i) {
+    var n = i + 1, cls = n < step ? 'done' : (n === step ? 'now' : '');
+    return '<span class="entry-step ' + cls + '"><b>' + (n < step ? '✓' : n) + '</b>' + s[1] + '</span>' + (i < 2 ? '<span class="entry-step-line ' + (n < step ? 'done' : '') + '"></span>' : '');
+  }).join('') + '</div>';
+}
+function moaEntryStep1Html(st) {
+  var h = moaEntryStepsHtml(1);
+  h += '<div class="banner banner-green">① <b>내 가게 업종</b>을 골라 주세요 — 업종마다 등록 폼·입력칸이 자동으로 맞춰져요.</div>';
+  h += '<div class="biz-grid" id="bizTypeGrid">' + MOA_BIZ_TYPES.map(function (t) {
+    var on = st.biz === t.key;
+    return '<button type="button" class="biz-card ' + (on ? 'on' : '') + '" id="bizCard_' + t.key + '" data-biz-key="' + t.key + '" onclick="moaEntryPickBiz(\'' + t.key + '\')">' +
+      '<span class="bc-check">' + (on ? '✅' : '') + '</span>' +
+      '<span class="bc-emoji" style="background:' + t.color + '1f">' + t.emoji + '</span>' +
+      '<span class="bc-title">' + t.emoji + ' ' + esc(t.label) + '</span>' +
+      '<span class="bc-desc">' + esc(t.desc) + '</span>' +
+    '</button>';
+  }).join('') + '</div>';
+  if (st.biz === 'sports') {
+    h += '<div class="card tight sports-sub-card" id="sportsSubCard"><div class="card-title" style="font-size:14px">🎱 스포츠 하위 종목 <span class="tiny muted" style="font-weight:600">하나만 골라 주세요</span></div>' +
+      '<div class="bf-chips">' + MOA_SPORT_SUBS.map(function (s) {
+        return '<button type="button" class="bf-chip ' + (st.sub === s ? 'on' : '') + '" data-sport-sub="' + s + '" onclick="moaEntryPickSub(\'' + s + '\')">' + s + '</button>';
+      }).join('') + '</div></div>';
+  }
+  h += '<button type="button" class="btn btn-primary btn-lg btn-block" id="entryNextBtn" style="margin-top:12px" onclick="moaEntryStep(2)">다음 — 기본 정보 입력 →</button>';
+  h += '<div class="hint" style="text-align:center;margin-top:8px">🔑 이미 데모 매장이 있으면 위의 <b>기존 데모 매장으로 바로 둘러보기</b>를 누르세요.</div>';
+  return h;
+}
+function moaEntryStep2Html(st) {
+  var def = moaBizDef(st.biz) || { emoji: '🏷️', label: '업종' };
+  var h = moaEntryStepsHtml(2);
+  h += '<div class="card" id="entryBasicCard">' +
+    '<div class="card-title">② 기본 정보 입력 <span class="badge badge-green" id="entryChosenBiz">' + def.emoji + ' ' + esc(def.label) + (st.sub ? ' · ' + esc(st.sub) : '') + '</span></div>' +
+    '<div class="field"><label class="label" for="suName">상호명 <span class="req">*</span></label><input class="input" id="suName" placeholder="예: 안산 실내파크골프장 · 왕십리 치킨" value="' + esc(st.name) + '" oninput="S.sellerEntry.name=this.value"></div>' +
+    '<div class="field"><label class="label" for="suOwner">사장님 이름 <span class="req">*</span></label><input class="input" id="suOwner" placeholder="예: 김사장" value="' + esc(st.owner) + '" oninput="S.sellerEntry.owner=this.value"></div>' +
+    '<div class="field"><label class="label" for="suPhone">휴대폰 번호 <span class="req">*</span></label><input class="input" id="suPhone" type="tel" inputmode="numeric" placeholder="010-1234-5678" value="' + esc(st.phone) + '" oninput="S.sellerEntry.phone=this.value"></div>' +
+    '<div class="field"><label class="label" for="suPw">비밀번호 <span class="req">*</span> <span class="muted" style="font-weight:600">— 4자 이상</span></label><input class="input" id="suPw" type="password" placeholder="나중에 다시 로그인할 때 쓰는 비밀번호" value="' + esc(st.pw) + '" oninput="S.sellerEntry.pw=this.value"></div>' +
+    '<div class="field"><label class="label" for="suAddr">동네 주소 <span class="req">*</span></label><input class="input" id="suAddr" placeholder="예: 경기 안산시 단원구" value="' + esc(st.addr) + '" oninput="S.sellerEntry.addr=this.value">' +
+      '<div class="bf-chips" style="margin-top:6px">' + ['경기 안산시 단원구', '서울 강남구', '제주 서귀포시', '경남 통영시'].map(function (r) {
+        return '<button type="button" class="bf-chip ' + (st.addr === r ? 'on' : '') + '" onclick="moaEntrySet(\'addr\',\'' + r + '\')">' + r + '</button>';
+      }).join('') + '</div></div>' +
+    '<div class="field"><label class="label" for="suRate">대표 적립률 <span class="muted" style="font-weight:600">— 기본 2~3%</span></label><div class="input-wrap"><input class="input" id="suRate" type="number" inputmode="decimal" step="0.5" placeholder="3" value="' + esc(st.rate) + '" oninput="S.sellerEntry.rate=this.value"><span class="suffix">%</span></div>' +
+      '<div class="bf-chips" style="margin-top:6px">' + ['2', '3'].map(function (r) {
+        return '<button type="button" class="bf-chip ' + (String(st.rate) === r ? 'on' : '') + '" onclick="moaEntrySet(\'rate\',\'' + r + '\')">' + r + '%</button>';
+      }).join('') + '</div>' +
+      '<div class="hint">손님이 살 때 자동으로 적립되는 비율이에요 (우리동네 모아 통합 포인트).</div></div>' +
+    '<div class="field"><label class="label" for="suBizno">사업자등록번호 <span class="muted" style="font-weight:600">(선택)</span></label><input class="input" id="suBizno" inputmode="numeric" placeholder="예: 123-45-67890" value="' + esc(st.bizno) + '" oninput="S.sellerEntry.bizno=this.value"></div>' +
+  '</div>' +
+  '<div class="flex" style="gap:8px">' +
+    '<button type="button" class="btn btn-block" onclick="moaEntryStep(1)">← 이전</button>' +
+    '<button type="button" class="btn btn-primary btn-lg btn-block" id="entrySubmitBtn" style="flex:2" onclick="moaEntrySubmit()">✅ 가입하고 내 가게 등록 시작</button>' +
+  '</div>' +
+  '<div class="hint" style="text-align:center;margin-top:8px">시연판이라 가입하면 <b>바로 영업 가능한 상태</b>로 열리고, 내 폰·PC 브라우저에만 저장돼요.</div>';
+  return h;
+}
+function moaEntryDemoHtml(stores) {
+  var h = '<div class="banner banner-info">🔑 데모 매장은 손님이 이미 쓰고 있는 가게예요. <b>관리 시작</b>을 누르면 바로 사장님 홈으로 들어가요.</div>';
+  h += stores.map(function (s) {
+    var def = moaBizDef(moaBizFormKey(s.biz_type));
+    return '<div class="store-card demo-store-card" data-store-id="' + s.id + '">' +
+      '<div class="store-avatar" style="background:' + esc(s.color) + '">' + esc(s.emoji) + '</div>' +
+      '<div class="grow">' +
+        '<div class="store-name">' + esc(s.name) + ' ' + statusBadge(s.status) + '</div>' +
+        '<div class="tiny muted mt4">' + (def ? def.emoji + ' ' + esc(def.label) : esc(s.biz_label)) + ' · ' + esc(s.owner_name || '') + '</div>' +
+        '<div class="store-meta"><span class="badge badge-gray">예치금 ' + money(s.deposit_balance) + '</span>' + (s.mall_connected ? '<span class="badge badge-purple">🛍️ 쇼핑몰 연동</span>' : '') + '</div>' +
+      '</div>' +
+      '<button class="btn btn-primary btn-sm" onclick="enterOwnerStore(' + s.id + ')">관리 시작</button>' +
+    '</div>';
+  }).join('');
+  return h;
+}
+async function moaSellerEntryScreen() {
+  var stores = await MoaAPI.stores({ include_pending: true });
+  var st = moaSellerEntryState();
+  var html = '<div class="page entry-page">' +
+    '<div class="entry-hero">' +
+      '<div class="entry-hero-emoji">🏪</div>' +
+      '<div><h2>사장님 페이지</h2><div class="small muted">업종을 고르면 <b>딱 맞는 등록 폼</b>이 자동으로 열려요</div></div>' +
+    '</div>' +
+    '<div class="entry-tabs">' +
+      '<button type="button" class="entry-tab ' + (st.tab === 'signup' ? 'on' : '') + '" id="entryTabSignup" onclick="moaEntrySet(\'tab\',\'signup\')">' +
+        '<span class="et-emoji">🆕</span><span class="et-body"><b>새 사장님 간편 가입</b><span class="et-sub">업종 고르고 3분 만에 내 가게 등록</span></span></button>' +
+      '<button type="button" class="entry-tab ' + (st.tab === 'demo' ? 'on' : '') + '" id="entryTabDemo" onclick="moaEntrySet(\'tab\',\'demo\')">' +
+        '<span class="et-emoji">🔑</span><span class="et-body"><b>기존 데모 매장으로 바로 둘러보기</b><span class="et-sub">데모 매장 ' + stores.length + '곳 — 눌러서 바로 체험</span></span></button>' +
+    '</div>';
+  if (st.tab === 'signup') html += (st.step === 1 ? moaEntryStep1Html(st) : moaEntryStep2Html(st));
+  else html += moaEntryDemoHtml(stores);
+  html += '<div class="mt16"></div></div>';
+  return { html: html, noNav: true, wide: true };
+}
+async function screenOwnerStores() { return moaSellerEntryScreen(); }
+async function moaEntrySubmit() {
+  var st = moaSellerEntryState();
+  var def = moaBizDef(st.biz);
+  if (!def) { toast('업소 유형을 먼저 골라 주세요.', 'err'); moaEntryStep(1); return; }
+  if ((st.name || '').trim().length < 2) { toast('상호명을 2자 이상 입력해 주세요.', 'err'); return; }
+  if ((st.owner || '').trim().length < 1) { toast('사장님 이름을 입력해 주세요.', 'err'); return; }
+  if (String(st.phone || '').replace(/[^0-9]/g, '').length < 9) { toast('휴대폰 번호를 정확히 입력해 주세요.', 'err'); return; }
+  if (String(st.pw || '').length < 4) { toast('비밀번호를 4자 이상 입력해 주세요.', 'err'); return; }
+  if ((st.addr || '').trim().length < 2) { toast('동네 주소를 입력해 주세요. (예: 경기 안산시 단원구)', 'err'); return; }
+  var rate = Number(st.rate);
+  if (isNaN(rate) || rate < 0 || rate > 50) { toast('대표 적립률은 0~50% 사이로 입력해 주세요.', 'err'); return; }
+  var btn = qs('#entrySubmitBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '가입 중…'; }
+  try {
+    var res = await MoaAPI.sellerSignup({
+      name: st.name.trim(), owner_name: st.owner.trim(), phone: st.phone, password: st.pw,
+      address: st.addr.trim(), earn_rate: rate / 100, business_no: st.bizno,
+      biz_type: def.db, biz_subtype: (st.biz === 'sports' ? st.sub : ''), emoji: def.emoji, color: def.color,
+    });
+    S.ownerStoreId = res.store.id;
+    S.ownerStore = res.store;
+    S.sellerEntry = null;
+    S.productForm = null;
+    S.quickForm = null;
+    lsSet('moa_owner_store_id', String(res.store.id));
+    toast('🎉 가입 완료! ' + def.emoji + ' ' + def.label + ' 맞춤 등록 폼이 준비됐어요.', 'ok');
+    go('#/owner/home');
+    if (location.hash === '#/owner/home') render();
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = '✅ 가입하고 내 가게 등록 시작'; }
+    toast((e && e.message) || '가입에 실패했어요.', 'err');
+  }
 }
 
 </script>
