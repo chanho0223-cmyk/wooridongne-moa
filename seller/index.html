@@ -2,7 +2,33 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<script>
+(function () {
+  var de = document.documentElement;
+  function moaVpGuard() {
+    try {
+      var iw = window.innerWidth || de.clientWidth || 0;
+      var swCur = screen.width || 0;
+      var swMin = Math.min(screen.width || 0, screen.height || 0);
+      var wide = iw >= 760 && swMin > 0 && swMin <= 520 && swCur > 0 && iw > swCur * 1.15;
+      if (wide) {
+        de.style.setProperty('--moa-fb-zoom', String(iw / swCur));
+        de.classList.add('moa-vp-fallback');
+      } else if (de.classList.contains('moa-vp-fallback') && iw < 760) {
+        de.classList.remove('moa-vp-fallback');
+        de.style.removeProperty('--moa-fb-zoom');
+      }
+    } catch (e) {}
+  }
+  moaVpGuard();
+  window.addEventListener('resize', moaVpGuard);
+  window.addEventListener('orientationchange', moaVpGuard);
+  window.addEventListener('load', moaVpGuard);
+  document.addEventListener('DOMContentLoaded', moaVpGuard);
+})();
+</script>
+
 <meta name="theme-color" content="#16a34a">
 <meta name="description" content="마트·식당·카페·정육·옷가게·대리운전·전국 꽃배달·일일/장기 알바·동네 심부름·파출부청소 통합 포인트, 전용 쇼핑몰, 공용 카탈로그 44종, POS 일괄등록·실시간 가격 연동, 가상계좌 월 구독 자동 연장·토스페이먼츠 지급대행 정산 지갑·농부·어부 산지직송·🛡️ AI 원본 사진·9개 축 통합 수입구조·통합 상품 검색·지역 검색·부모님께 보내기 시연판">
 <title>우리동네 모아 · 판매자(사장님)</title>
@@ -1049,7 +1075,8 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .page-badge { display: inline-block; vertical-align: middle; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--green); border-radius: 999px; padding: 2px 7px; margin-left: 3px; letter-spacing: 0; }
 .moa-site-footer { padding: 18px 14px 24px; text-align: center; }
 .moa-site-footer a { display: inline-block; font-size: 12.5px; font-weight: 800; color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
-.owner-flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+.owner-flow-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 4px 0 12px; }
+@media (min-width: 768px) { .owner-flow-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
 .flow-card.flow-detail { grid-column: 1 / -1; }
 .flow-card { background: #fff; border: 1.5px solid var(--green-soft); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
 .flow-card .fc-emoji { font-size: 26px; line-height: 1; }
@@ -1079,6 +1106,70 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .dpe-foot .btn { flex: 1; }
 .dpe-foot .btn-primary { flex: 2; }
 @media (max-width: 380px) { .dpe-foot { flex-direction: column-reverse; } }
+
+/* ==========================================================================
+   v2.2 — 📱 폰에서 열자마자 화면 꽉 차게
+   · 폰 폭(≤767px)에서는 480px 가운데 상자 대신 가장자리까지 100% 폭
+   · 흐름 카드(폰 간편 등록 / PC 대량·POS / 상세페이지)는 폰에서 1열 (2열은 768px 이상)
+   · 긴 URL·긴 상호명 줄바꿈, 가로 넘침 차단
+   · viewport 메타를 무시하고 넓은 레이아웃(≈980px)으로 여는 인앱 브라우저용 폴백(JS 가드가 html.moa-vp-fallback 부여)
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { max-width: 100%; }
+html { overflow-x: hidden; overflow-x: clip; }
+body { overflow-x: hidden; overflow-x: clip; }
+.owner-mall-link, .owner-mall-hash, .store-name, .hint, .brand-sub { overflow-wrap: anywhere; }
+.grow, .store-head > div, .flow-card, .card { min-width: 0; }
+
+@media (max-width: 767px) {
+  .shell, .shell.wide, .shell.owner-wide { width: 100%; max-width: 100%; margin: 0; box-shadow: none; }
+  .page.wide { padding: 14px 14px 8px; }
+  .owner-flow-grid, .seller-flow-grid { grid-template-columns: 1fr; }
+  .bottom-nav { width: 100%; max-width: 100%; }
+  .toast-root, #toast-root { width: calc(100% - 28px); max-width: none; }
+}
+
+/* 넓은 레이아웃 폴백 — html.moa-vp-fallback 이 붙으면 폰 화면 폭 기준으로 확대해 꽉 채움 */
+html.moa-vp-fallback { zoom: var(--moa-fb-zoom, 1); }
+html.moa-vp-fallback body { width: calc(100vw / var(--moa-fb-zoom, 1)); max-width: none; margin: 0; }
+html.moa-vp-fallback .shell,
+html.moa-vp-fallback .shell.wide,
+html.moa-vp-fallback .shell.owner-wide { max-width: 100%; margin: 0; box-shadow: none; }
+html.moa-vp-fallback .owner-flow-grid,
+html.moa-vp-fallback .seller-flow-grid { grid-template-columns: 1fr; }
+html.moa-vp-fallback .page.wide { padding: 14px 14px 8px; }
+html.moa-vp-fallback .bottom-nav,
+html.moa-vp-fallback .rider-nav { width: 100%; max-width: none; }
+html.moa-vp-fallback .modal,
+html.moa-vp-fallback .modal.dpe-modal { width: 100%; max-width: none; }
+html.moa-vp-fallback .modal.center-modal { width: calc(100% - 60px); margin: auto; }
+html.moa-vp-fallback .toast-root,
+html.moa-vp-fallback #toast-root { width: calc(100% - 60px); max-width: none; }
+html.moa-vp-fallback .mall-cart-bar { width: calc(100% - 40px); }
+html.moa-vp-fallback .center-card { max-width: none; }
+html.moa-vp-fallback .entry-tabs { grid-template-columns: 1fr; }
+html.moa-vp-fallback .biz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.moa-vp-fallback .wallet-balance-grid,
+html.moa-vp-fallback .rev9-live-grid,
+html.moa-vp-fallback .rev9-axis-grid,
+html.moa-vp-fallback .dpe-body { grid-template-columns: 1fr; }
+html.moa-vp-fallback .dpe-preview-col { border-left: 0; }
+html.moa-vp-fallback .ai-photo-picks { grid-template-columns: repeat(3, 1fr); }
+html.moa-vp-fallback .flyer-owner-grid,
+html.moa-vp-fallback .cat-layout,
+html.moa-vp-fallback .admin-cat-layout,
+html.moa-vp-fallback .sim-layout,
+html.moa-vp-fallback .owner-jobs-layout,
+html.moa-vp-fallback .pos-grid { grid-template-columns: 1fr; }
+html.moa-vp-fallback .cat-side { position: static; }
+html.moa-vp-fallback .cat-side-list { display: none; }
+html.moa-vp-fallback .cat-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+html.moa-vp-fallback .pos-map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.moa-vp-fallback .detail-cta-card .btn { width: 100%; margin-left: 0; }
+html.moa-vp-fallback .dpe-screen { max-height: calc(44vh / var(--moa-fb-zoom, 1)); }
+html.moa-vp-fallback .shell { min-height: calc(100vh / var(--moa-fb-zoom, 1)); }
+html.moa-vp-fallback .modal { max-height: calc(90vh / var(--moa-fb-zoom, 1)); }
+html.moa-vp-fallback .modal.dpe-modal { max-height: calc(94vh / var(--moa-fb-zoom, 1)); }
 
 /* ===== 우리동네 모아 v2.1 — 사장님 간편 가입 · 업종별 맞춤 등록 폼 ===== */
 .entry-page { padding: 12px 14px 0; }
