@@ -191,6 +191,21 @@ h1,h2,h3,p,ul{margin-top:0}
 body.modal-open .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-12px)}
 body.modal-open .toast.show{transform:translate(-50%,0)}
 
+/* ---------- 📥 앱 받기 · 바로 열기 ---------- */
+.section-download{background:linear-gradient(#f3fbf5,#f7faf7);border-block:1px solid var(--line)}
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dl-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 22px 20px;box-shadow:var(--shadow)}
+.dl-card.dl-seller{border-color:#b5e3c5;background:linear-gradient(180deg,#f6fdf8,#fff 38%)}
+.dl-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:var(--mint-2);border:1px solid #d3f0dd;font-size:32px;margin-bottom:12px}
+.dl-card h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:22px;letter-spacing:-.03em;font-weight:900}
+.dl-card h3 small{font-size:12.5px;font-weight:800;color:var(--green-700);background:var(--mint);padding:3px 9px;border-radius:999px;letter-spacing:0}
+.dl-card .checks{margin-bottom:18px;flex:1}
+.dl-card .btn-block{margin-top:auto}
+.dl-note{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center}
+.dl-admin-row{display:flex;justify-content:center;margin-top:14px}
+.dl-admin-link{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:15px;font-weight:800;box-shadow:0 2px 8px rgba(16,80,40,.05)}
+.dl-admin-link:hover,.dl-admin-link:focus-visible{color:var(--green-700);border-color:#b5e3c5}
+
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:26px}
@@ -202,6 +217,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 }
 @media (max-width:720px){
   .grid-4{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr}
   .section{padding:44px 0}
 }
 @media (max-width:640px){
@@ -235,7 +251,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
       <span class="brand-mark" aria-hidden="true">모아</span>
       <span class="brand-name">우리동네 모아</span>
     </a>
-    <a class="top-link" href="https://chanho0223-cmyk.github.io/wooridongne-moa/" target="_blank" rel="noopener">시연 앱 열기 →</a>
+    <a class="top-link" href="#download">📥 앱 받기 · 바로 열기</a>
   </div>
 </header>
 
@@ -248,7 +264,8 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         <h1>동네 가게에서 적립하고,<br><span class="hl">옆 가게에서 그대로</span> 쓰세요</h1>
         <p class="lead">소비자와 사장님 부담은 최대한 줄이고, 본사는 유지되는 <b>착한 동네 플랫폼</b>이에요.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://chanho0223-cmyk.github.io/wooridongne-moa/" target="_blank" rel="noopener">📱 시연 앱 바로 열기</a>
+          <a class="btn btn-primary" href="#download">📥 앱 받기 · 바로 열기</a>
+          <a class="btn btn-ghost" href="https://chanho0223-cmyk.github.io/wooridongne-moa/" target="_blank" rel="noopener">📱 통합 시연 앱 열기</a>
           <button class="btn btn-kakao" type="button" data-share>💬 카톡으로 보내기</button>
         </div>
         <ul class="chips" aria-label="핵심 특징">
@@ -265,6 +282,47 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         </div>
         <img class="float-photo p1" src="assets/farm_strawberry.jpg" alt="국산 딸기" width="480" height="480">
         <img class="float-photo p2" src="assets/fish_mackerel.jpg" alt="통영 생물 고등어" width="480" height="480">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 📥 앱 받기 · 바로 열기 ================= -->
+  <section class="section section-download" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">📥 앱 받기 · 바로 열기</p>
+        <h2>지금 바로 내 폰에서<br>우리동네 모아를 열어 보세요</h2>
+        <p class="sub">쓰실 화면을 고르면 바로 열려요. 홈 화면에 추가하면 앱처럼 쓸 수 있어요.</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card dl-consumer" id="dl-consumer">
+          <div class="dl-icon" aria-hidden="true">🛒</div>
+          <h3>소비자용 <small>손님</small></h3>
+          <ul class="checks">
+            <li>동네 포인트 <b>적립 · 어느 가게서나 100% 사용</b></li>
+            <li>전단 · 특가 · 동네 가게 · 쇼핑몰 한눈에</li>
+            <li>배달 주문 · <b>부모님께 선물 배달</b></li>
+          </ul>
+          <a class="btn btn-primary btn-block btn-lg" href="../consumer/">🛒 소비자용 열기</a>
+          <p class="dl-note">홈 화면에 추가하면 앱처럼 바로 사용<br>(정식 출시 후 구글 플레이 스토어 등록 예정)</p>
+        </article>
+
+        <article class="dl-card dl-seller" id="dl-seller">
+          <div class="dl-icon" aria-hidden="true">🏪</div>
+          <h3>판매자(사장님)용 <small>사장님</small></h3>
+          <ul class="checks">
+            <li>📱 폰 간편 상품 등록 · 📝 상세페이지 작성·미리보기</li>
+            <li>💻 PC 대량 등록 · <b>POS 일괄 등록</b> · 실시간 가격 연동</li>
+            <li>주문 알림 · QR 적립 · 정산 · 홍보·쿠폰</li>
+          </ul>
+          <a class="btn btn-primary btn-block btn-lg" href="../seller/">🏪 판매자용 열기</a>
+          <p class="dl-note">폰 · 태블릿 · PC 어디서든 바로 사용<br>(정식 출시 후 구글 플레이 스토어 등록 예정)</p>
+        </article>
+      </div>
+
+      <div class="dl-admin-row">
+        <a class="dl-admin-link" href="../admin/" id="dl-admin">🏢 본사 관리자용 — 관리자 페이지 열기 →</a>
       </div>
     </div>
   </section>
@@ -404,7 +462,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 
 <!-- 모바일 하단 고정 버튼 -->
 <div class="sticky-cta" role="region" aria-label="바로 가기">
-  <a class="btn btn-primary" href="https://chanho0223-cmyk.github.io/wooridongne-moa/" target="_blank" rel="noopener">📱 시연 앱 열기</a>
+  <a class="btn btn-primary" href="#download">📥 앱 받기</a>
   <button class="btn btn-kakao" type="button" data-share>💬 카톡으로 보내기</button>
 </div>
 
