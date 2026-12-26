@@ -58,8 +58,8 @@ h1,h2,h3,p,ul{margin-top:0}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(22,163,74,.12)}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;flex:0 0 auto;white-space:nowrap}
 .brand-mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;font-weight:900;font-size:14px;letter-spacing:-.05em;box-shadow:0 4px 10px rgba(22,163,74,.28)}
 .brand-mark-img{padding:0;background:transparent;object-fit:cover;flex:none;box-shadow:0 4px 10px rgba(22,163,74,.28)}
 .hero-apps{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -73,8 +73,8 @@ h1,h2,h3,p,ul{margin-top:0}
 .hero-banner{display:block;width:min(100%,500px);border-radius:34px;overflow:hidden;border:5px solid #fff;background:#fff;box-shadow:0 26px 60px rgba(15,60,35,.22);transition:transform .15s ease,box-shadow .15s ease}
 .hero-banner:hover,.hero-banner:focus-visible{transform:translateY(-2px);box-shadow:0 32px 70px rgba(15,60,35,.28)}
 .hero-banner img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-.brand-name{font-size:19px;letter-spacing:-.03em}
-.top-link{flex:none;font-size:15px;font-weight:800;color:var(--green-700);padding:8px 14px;border-radius:999px;background:var(--mint)}
+.brand-name{font-size:19px;letter-spacing:-.03em;white-space:nowrap;line-height:1.2}
+.top-link{flex:none;font-size:15px;font-weight:800;color:var(--green-700);padding:8px 14px;border-radius:999px;background:var(--mint);white-space:nowrap;line-height:1.2}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -224,9 +224,6 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 .dl-card .checks{margin-bottom:18px;flex:1}
 .dl-card .btn-block{margin-top:auto}
 .dl-note{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center}
-.dl-admin-row{display:flex;justify-content:center;margin-top:14px}
-.dl-admin-link{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:15px;font-weight:800;box-shadow:0 2px 8px rgba(16,80,40,.05)}
-.dl-admin-link:hover,.dl-admin-link:focus-visible{color:var(--green-700);border-color:#b5e3c5}
 
 /* ---------- responsive ---------- */
 @media (max-width:860px){
@@ -252,10 +249,17 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
   .hero{padding:20px 0 34px}
   .cta-row .btn{flex:1 1 100%}
   .share-actions .btn{flex:1 1 100%}
-  .top-link{font-size:14px;padding:7px 11px}
-  .brand-name{font-size:18px}
+  .top-link{font-size:13.5px;padding:7px 11px}
+  .brand{gap:8px}
+  .brand-name{font-size:17px}
+  .brand-mark-img{width:34px;height:34px}
   .farm-photos{gap:6px}
   .farm-photos figcaption{font-size:11.5px}
+}
+@media (max-width:380px){
+  .top-link{font-size:12.5px;padding:6px 9px}
+  .brand-name{font-size:16px}
+  .brand-mark-img{width:32px;height:32px}
 }
 @media (min-width:641px){
   .modal{border-radius:26px;padding:26px}
@@ -358,10 +362,6 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
           <a class="btn btn-primary btn-block btn-lg" href="../seller/">🏪 판매자용 열기</a>
           <p class="dl-note">폰 · 태블릿 · PC 어디서든 바로 사용<br>(정식 출시 후 구글 플레이 스토어 등록 예정)</p>
         </article>
-      </div>
-
-      <div class="dl-admin-row">
-        <a class="dl-admin-link" href="../admin/" id="dl-admin">🏢 본사 관리자용 — 관리자 페이지 열기 →</a>
       </div>
     </div>
   </section>
