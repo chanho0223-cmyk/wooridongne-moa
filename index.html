@@ -1172,6 +1172,18 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .settle-breakdown { margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 5px; }
 .sb-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-2); padding: 2px 0; flex-wrap: wrap; }
 .sb-row.total { font-size: 13px; font-weight: 900; color: var(--ink); border-top: 1px dashed var(--line); margin-top: 3px; padding-top: 5px; }
+
+/* ---------- v1.9.0: 🎉 오픈 기념 당분간 무료 사용 (플랫폼 수수료 0%) · 관리자 입금 확인 ---------- */
+.free-mode-badge { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; background: linear-gradient(135deg, #FEF08A, #FDE68A); color: #713F12; border: 2px solid #F59E0B; border-radius: 14px; padding: 9px 10px; font-size: 13px; font-weight: 900; line-height: 1.35; letter-spacing: -.2px; box-shadow: 0 4px 12px rgba(245, 158, 11, .22); margin: 0 0 8px; }
+.free-mode-badge.sm { font-size: 11.5px; padding: 6px 8px; border-radius: 11px; }
+.paid-mode-badge { display: flex; align-items: center; justify-content: center; text-align: center; background: #EFF6FF; color: #1E3A8A; border: 2px solid #93C5FD; border-radius: 14px; padding: 9px 10px; font-size: 13px; font-weight: 900; margin: 0 0 8px; }
+.admin-fee-job-card { border: 1.5px solid #F59E0B; background: #FFFBEB; border-radius: 14px; padding: 11px 12px; margin-bottom: 9px; }
+.admin-fee-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 2px 0; flex-wrap: wrap; color: var(--ink-2); }
+.admin-fee-row b { color: var(--ink); }
+.mode-toggle-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.mode-toggle-btn { flex: 1 1 140px; border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 8px; font-weight: 800; font-size: 13px; color: var(--muted); }
+.mode-toggle-btn.active.free { border-color: #F59E0B; background: #FEF3C7; color: #92400E; }
+.mode-toggle-btn.active.paid { border-color: #3B82F6; background: #DBEAFE; color: #1E40AF; }
 </style>
 </head>
 <body>
@@ -1547,6 +1559,7 @@ window.QRGen = (function () {
         if (j.fee_paid_at === undefined) j.fee_paid_at = null;
         if (j.fee_depositor === undefined) j.fee_depositor = '';
         if (j.fee_confirmed_by === undefined) j.fee_confirmed_by = '';
+        if (j.fee_claimed_at === undefined) j.fee_claimed_at = null;
         if (j.worker_completed_at === undefined) j.worker_completed_at = null;
         if (j.auto_settle_at === undefined) j.auto_settle_at = null;
         if (j.settle_disputed_at === undefined) j.settle_disputed_at = null;
@@ -1560,8 +1573,9 @@ window.QRGen = (function () {
       d.settle_notices = d.settle_notices || [];
       d.worker_payouts = d.worker_payouts || [];
       if (!d.platform_settings || typeof d.platform_settings !== 'object' || Array.isArray(d.platform_settings)) {
-        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)' };
+        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)', fee_mode: 'free' };
       }
+      if (d.platform_settings.fee_mode !== 'paid') d.platform_settings.fee_mode = 'free'; // v1.9.0 — 기본: 🎉 오픈 기념 당분간 무료 사용 (0%)
       d.errand_chats.forEach(function (c) { if (c.poster_member_id === undefined) c.poster_member_id = null; if (c.helper_member_id === undefined) c.helper_member_id = null; });
       d.errand_pushes.forEach(function (p) { if (p.read === undefined) p.read = 0; if (p.quiet_held === undefined) p.quiet_held = 0; });
     })();
@@ -2824,12 +2838,10 @@ window.QRGen = (function () {
   function computeJobFee(jobType, payAmount) {
     payAmount = Math.floor(Number(payAmount) || 0);
     var meta = jobTypeMeta(jobType);
-    if (meta.fee_flat !== undefined) {
-      var flatFee = Math.min(Number(meta.fee_flat), payAmount);
-      return { fee: flatFee, net: payAmount - flatFee, rate: 0, label: meta.fee_label };
-    }
-    var fee = Math.min(floor(payAmount * meta.fee_rate + 0.5), payAmount);
-    return { fee: fee, net: payAmount - fee, rate: meta.fee_rate, label: meta.fee_label };
+    if (platformFeeMode() === 'free') return { fee: 0, net: payAmount, rate: 0, label: '무료 0%', free_mode: true };
+    var rate = 0.10;
+    var fee = Math.min(floor(payAmount * rate + 0.5), payAmount);
+    return { fee: fee, net: payAmount - fee, rate: rate, label: '10% (정식)', free_mode: false };
   }
   function serJobApp(a) {
     return {
@@ -2856,7 +2868,7 @@ window.QRGen = (function () {
       area: j.area || '', work_date: j.work_date || '', work_hours: j.work_hours || '', size_info: j.size_info || '', supplies: j.supplies || '',
       pay_type: j.pay_type, pay_amount: j.pay_amount, pay_note: j.pay_note || '',
       platform_fee_rate: j.platform_fee_rate || 0, platform_fee_amount: j.platform_fee_amount || 0, helper_net_pay: j.helper_net_pay || 0,
-      fee_label: meta.fee_label, fee_note: j.job_type === 'longterm' ? '정액 매칭 수수료 10,000원' : ('플랫폼 수수료 ' + meta.fee_label),
+      fee_label: j.fee_label || meta.fee_label, fee_note: (j.free_mode || Number(j.platform_fee_amount || 0) === 0) ? '오픈 기념 무료 (정상 10%)' : ('플랫폼 수수료 ' + (j.fee_label || meta.fee_label)), free_mode: !!j.free_mode,
       headcount: j.headcount || 1, hired_count: hired, status: j.status, applicants_count: apps.length, applications: apps,
       payouts: apps.filter(function (a) { return a.status === '완료'; }).map(function (a) { return { application_id: a.id, applicant_name: a.applicant_name, payout_amount: a.payout_amount, payout_mode: a.payout_mode }; }),
       created_at: j.created_at,
@@ -2878,11 +2890,11 @@ window.QRGen = (function () {
   function findJob(id) { var j = db.jobs.filter(function (x) { return x.id === id; })[0]; if (!j) fail('JOB_NOT_FOUND', '알바·심부름 공고를 찾을 수 없습니다.', 404); return j; }
   function listJobs(opts) {
     opts = opts || {};
-    var rank = { '모집중': 0, '배정·진행중': 1, '완료': 2, '마감': 3, '입금 대기': 4, '이의 신청 · 정산 보류': 5 };
+    var rank = { '모집중': 0, '배정·진행중': 1, '완료': 2, '마감': 3, '입금 대기': 4, '관리자 입금 확인 대기': 6, '이의 신청 · 정산 보류': 5 };
     var tRank = { daily: 0, longterm: 1, errand: 2, cleaning: 3, etc: 4 };
     var showUnpaid = opts.include_unpaid === true || opts.include_unpaid === 'true' || !!opts.store_id;
     var list = db.jobs.slice().filter(function (j) {
-      if (!showUnpaid && (j.status === '입금 대기' || j.status === '이의 신청 · 정산 보류')) return false;
+      if (!showUnpaid && (j.status === '입금 대기' || j.status === '관리자 입금 확인 대기' || j.status === '이의 신청 · 정산 보류')) return false;
       if (opts.poster_member_id && Number(j.poster_member_id) !== Number(opts.poster_member_id)) return false;
       if (opts.job_type && opts.job_type !== 'all' && j.job_type !== opts.job_type) return false;
       if (opts.status && opts.status !== 'all' && j.status !== opts.status) return false;
@@ -2938,6 +2950,7 @@ window.QRGen = (function () {
       size_info: String(data.size_info || '').trim().slice(0, 40), supplies: String(data.supplies || '').trim().slice(0, 60),
       pay_type: payType, pay_amount: payAmount, pay_note: String(data.pay_note || '').trim().slice(0, 120),
       platform_fee_rate: f.rate, platform_fee_amount: f.fee, helper_net_pay: f.net, headcount: headcount,
+      fee_label: f.label, free_mode: !!f.free_mode,
       status: isErrand ? '모집중' : '입금 대기', created_at: nowIso(),
       fee_status: isErrand ? '' : 'pending', fee_paid_at: null, fee_depositor: '', fee_confirmed_by: '',
       worker_completed_at: null, auto_settle_at: null, settle_disputed_at: null, settle_dispute_reason: '', settle_dispute_by: '', settled_at: null, settle_mode: '', worker_memo: '', proof_photo: null,
@@ -2967,7 +2980,7 @@ window.QRGen = (function () {
   function applyJob(jobId, data) {
     data = data || {};
     var j = findJob(jobId);
-    if (j.status === '입금 대기') fail('JOB_NOT_PAID', '수수료 입금이 확인되어야 지원할 수 있어요. (입금 확인 후 자동 노출)', 409);
+    if (j.status === '입금 대기' || j.status === '관리자 입금 확인 대기') fail('JOB_NOT_PAID', '관리자 입금 확인으로 공고가 공개되어야 지원할 수 있어요.', 409);
     if (j.status === '완료' || j.status === '마감' || j.status === '이의 신청 · 정산 보류') fail('JOB_CLOSED', '이미 마감된 공고에는 지원할 수 없습니다.', 409);
     var apps = db.job_applications.filter(function (a) { return a.job_id === jobId; });
     var hired = apps.filter(function (a) { return a.status === '채택됨' || a.status === '완료'; }).length;
@@ -2990,7 +3003,7 @@ window.QRGen = (function () {
   }
   function selectJobApplicant(jobId, appId) {
     var j = findJob(jobId);
-    if (j.status === '입금 대기') fail('JOB_NOT_PAID', '수수료 입금이 확인되어야 지원자를 채택할 수 있어요.', 409);
+    if (j.status === '입금 대기' || j.status === '관리자 입금 확인 대기') fail('JOB_NOT_PAID', '관리자 입금 확인으로 공고가 공개되어야 지원자를 채택할 수 있어요.', 409);
     if (j.status === '완료' || j.status === '마감' || j.status === '이의 신청 · 정산 보류') fail('JOB_CLOSED', '이미 종료된 공고입니다.', 409);
     var app = db.job_applications.filter(function (a) { return a.id === appId && a.job_id === jobId; })[0];
     if (!app) fail('APPLICATION_NOT_FOUND', '지원 내역을 찾을 수 없습니다.', 404);
@@ -3012,6 +3025,7 @@ window.QRGen = (function () {
     if (j.status === '완료') fail('ALREADY_COMPLETED', '이미 완료 정산된 공고입니다.', 409);
     if (j.status === '마감') fail('JOB_CLOSED', '마감된 공고입니다.', 409);
     if (j.status === '이의 신청 · 정산 보류') fail('DISPUTED', '⚠️ 이의 신청 · 정산 보류 중이에요. 관리자 확인 후 정산할 수 있어요.', 409);
+    if (j.status === '입금 대기' || j.status === '관리자 입금 확인 대기') fail('JOB_NOT_PAID', '아직 공개되지 않은 공고예요.', 409);
     var adopted = db.job_applications.filter(function (a) { return a.job_id === jobId && a.status === '채택됨'; }).sort(function (a, b) { return a.id - b.id; });
     if (data.app_id) { var want = Number(data.app_id); adopted = adopted.filter(function (a) { return a.id === want; }); }
     if (!adopted.length) fail('NO_HIRED_APPLICANT', '먼저 지원자를 채택해 주세요.', 400);
@@ -4458,13 +4472,31 @@ window.QRGen = (function () {
   }
 
   /* ---------- v1.8.0 — 💸 구인 공고(알바·파출부·기타) 수수료 자동계산 · 입금계좌 · 입금 확인 → 자동 노출 ---------- */
+  function platformFeeMode() {
+    return (db.platform_settings && db.platform_settings.fee_mode === 'paid') ? 'paid' : 'free';
+  }
+  function setPlatformFeeMode(mode) {
+    mode = (mode === 'paid') ? 'paid' : 'free';
+    db.platform_settings = db.platform_settings || {};
+    db.platform_settings.fee_mode = mode;
+    db.platform_settings.fee_mode_changed_at = nowIso();
+    save();
+    return platformFeeInfo();
+  }
   function platformFeeInfo() {
     var ps = db.platform_settings || {};
+    var mode = platformFeeMode();
     return {
       bank: ps.fee_bank || '토스뱅크',
       account: ps.fee_account || '901-0001-0001',
       holder: ps.fee_holder || '우리동네 모아(오리온시스템즈)',
       note: ps.note || '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)',
+      mode: mode,
+      free_mode: mode === 'free',
+      fee_rate: mode === 'free' ? 0 : 0.10,
+      mode_label: mode === 'free' ? '🎉 오픈 기념 당분간 무료 사용 중 (플랫폼 수수료 0%)' : '💸 정식 수수료 (10%) 적용 중',
+      fee_line: mode === 'free' ? '플랫폼 수수료: 0원 (오픈 기념 무료 · 정상 10%)' : '플랫폼 수수료: 10% (정식 수수료)',
+      free_badge: mode === 'free' ? '🎉 오픈 기념 당분간 무료 사용 중 (플랫폼 수수료 0%)' : '',
       demo: true
     };
   }
@@ -4478,23 +4510,45 @@ window.QRGen = (function () {
     save();
     return platformFeeInfo();
   }
+  function claimJobFeePayment(jobId, data) {
+    data = data || {};
+    var j = findJob(jobId);
+    if (j.job_type === 'errand') fail('NOT_FEE_JOB', '동네 심부름은 충전금 예치 방식이에요. (수수료 입금 대상 아님)');
+    if (j.fee_status === 'paid') fail('ALREADY_PAID', '이미 입금 확인되어 공개된 공고예요.', 409);
+    if (j.status === '관리자 입금 확인 대기') fail('ALREADY_CLAIMED', '이미 입금 완료 확인을 눌렀어요. ⏳ 관리자 입금 확인을 기다리는 중이에요.', 409);
+    if (j.status !== '입금 대기') fail('NOT_FEE_JOB', '입금 대기 상태의 공고만 입금 완료 확인을 누를 수 있어요.', 409);
+    var feeAmt = Number(j.platform_fee_amount || 0);
+    var depositor = String(data.depositor_name || '').trim();
+    if (feeAmt > 0 && depositor.length < 1) fail('DEPOSITOR_REQUIRED', '입금자명을 입력해 주세요.');
+    if (!depositor) depositor = String(data.poster_name || (j.poster_name || '주문자')).slice(0, 30);
+    j.fee_depositor = depositor.slice(0, 30);
+    j.fee_claimed_at = nowIso();
+    j.status = '관리자 입금 확인 대기';
+    save();
+    var out = serJob(j);
+    out.message = '⏳ 관리자 입금 확인 대기 (비공개) — 관리자 페이지에서 입금 확인을 누르면 공고가 자동으로 공개되고 알바에게 푸시 알림이 발송돼요.';
+    return out;
+  }
   function confirmJobFeePayment(jobId, data) {
     data = data || {};
     var j = findJob(jobId);
     if (j.job_type === 'errand') fail('NOT_FEE_JOB', '동네 심부름은 충전금 예치 방식이에요. (수수료 입금 대상 아님)');
-    if (j.fee_status === 'paid' || j.status !== '입금 대기') fail('ALREADY_PAID', '이미 입금 확인된 공고예요.', 409);
-    var depositor = String(data.depositor_name || '').trim();
-    if (depositor.length < 1) fail('DEPOSITOR_REQUIRED', '입금자명을 입력해 주세요.');
-    var feeAmt = Number(j.platform_fee_amount || 0);
-    // 시범: 가상계좌 입금 자동 확인 시뮬레이션 (실제 은행 웹훅/PG 연동 아님)
+    if (j.fee_status === 'paid') fail('ALREADY_PAID', '이미 입금 확인된 공고예요.', 409);
+    if (j.status !== '입금 대기' && j.status !== '관리자 입금 확인 대기') fail('NOT_PENDING', '입금 확인 대기 중인 공고가 아니에요.', 409);
+    var depositor = String(data.depositor_name || j.fee_depositor || '').trim();
+    if (Number(j.platform_fee_amount || 0) > 0 && depositor.length < 1) fail('DEPOSITOR_REQUIRED', '입금자명을 확인해 주세요.');
+    if (!depositor) depositor = String(j.poster_name || '주문자').slice(0, 30);
     var now = nowIso();
-    j.fee_status = 'paid'; j.fee_paid_at = now; j.fee_depositor = depositor.slice(0, 30);
-    j.fee_confirmed_by = data.by_admin ? 'admin' : 'auto_demo';
+    j.fee_depositor = depositor.slice(0, 30);
+    j.fee_status = 'paid'; j.fee_paid_at = now;
+    j.fee_confirmed_by = data.by_admin ? 'admin' : 'admin_demo';
     j.status = '모집중';
     save();
     var out = serJob(j);
     out.helper_pushes = errandNotifyHelpers(j);
-    out.message = '✅ 입금 완료 · 자동 노출 중! 공고가 동네 목록에 자동으로 노출돼요.';
+    if (out.helper_pushes.length) save();
+    out.push_count = out.helper_pushes.length;
+    out.message = '✅ 입금 확인 · 공고 공개 완료! 동네 목록에 자동 등록되었고, 조건이 맞는 알바 ' + out.push_count + '명에게 푸시 알림을 보냈어요.';
     return out;
   }
 
@@ -4749,7 +4803,10 @@ window.QRGen = (function () {
     errandChatSend: function (chatId, data) { load(); return sendErrandChatMessage(chatId, data); },
     errandChatSimulate: function (chatId, data) { load(); return simulateIncomingChat(chatId, data); },
     errandPushes: function (memberId) { load(); return listErrandPushes(memberId); },
-    confirmJobFee: function (jobId, data) { load(); return confirmJobFeePayment(jobId, data); },
+    claimJobFee: function (jobId, data) { load(); return claimJobFeePayment(jobId, data); },
+    confirmJobFee: function (jobId, data) { load(); return claimJobFeePayment(jobId, data); },
+    setPlatformFeeMode: function (mode) { load(); return setPlatformFeeMode(mode); },
+    platformFeeMode: function () { load(); return platformFeeMode(); },
     adminConfirmJobFee: function (jobId, data) { load(); return confirmJobFeePayment(jobId, Object.assign({}, data || {}, { by_admin: true })); },
     platformFeeInfo: function () { load(); return platformFeeInfo(); },
     savePlatformFeeAccount: function (data) { load(); return savePlatformFeeAccount(data); },
@@ -6462,6 +6519,7 @@ async function render() {
   lsSet('moa_role', role);
   try {
     if (!S.meta) S.meta = await MoaAPI.meta();
+    try { S.platformFee = await MoaAPI.platformFeeInfo(); } catch (e) {}
     if (role === 'consumer') {
       loadCart();
       var result = await screenConsumer(parsed.page || 'home', parsed.param);
@@ -9306,6 +9364,7 @@ function adminTabsHtml(active) {
     ['stores', '🏪 매장 관리', '#/admin/stores'],
     ['subscriptions', '💳 구독·가상계좌', '#/admin/subscriptions'],
     ['catalog', '📚 공용 상품 관리', '#/admin/catalog'],
+    ['jobfees', '💸 공고 입금·무료설정', '#/admin/jobfees'],
     ['revenue', '💰 수입구조', '#/admin/revenue'],
     ['ledger', '📜 전체 원장', '#/admin/ledger'],
   ];
@@ -9350,6 +9409,7 @@ async function screenAdminDashboard() {
       '<div class="flex wrap" style="gap:8px">' +
         '<button class="btn btn-primary" onclick="go(\'#/admin/settlements\')">🔄 교차 정산표 보기</button>' +
         '<button class="btn btn-outline" onclick="go(\'#/admin/stores\')">🏪 매장 승인 · 수수료 설정</button>' +
+        '<button class="btn btn-primary" onclick="go(\'#/admin/jobfees\')">💸 공고 입금 확인 · 무료설정</button>' +
         '<button class="btn btn-outline" onclick="go(\'#/admin/revenue\')">💰 수입구조 · 시뮬레이터 보기</button>' +
         '<button class="btn btn-outline" onclick="go(\'#/admin/ledger\')">📜 전체 원장 보기</button>' +
       '</div>' +
@@ -9699,6 +9759,7 @@ async function screenAdmin(page) {
     case 'subscriptions': return screenAdminSubscriptions();
     case 'catalog': return screenAdminCatalog();
     case 'revenue': return screenAdminRevenue();
+    case 'jobfees': return screenAdminJobFees();
     case 'ledger': return screenAdminLedger();
     case 'dashboard':
     default: return screenAdminDashboard();
@@ -10038,21 +10099,22 @@ function errandCategories() { return ['장보기', '약 심부름', '반려동�
 function cleaningCategories() { return (S.meta && S.meta.cleaning_categories) || ['가정 청소', '입주·이사 청소', '사무실·가게 청소', '주방·설거지 보조']; }
 function cleaningSupplies() { return (S.meta && S.meta.cleaning_supplies) || ['세제·청소도구 현장 비치', '도우미 지참']; }
 
+function platformFeeIsFree() { return !(S.platformFee && S.platformFee.mode === 'paid'); }
+function platformFreeBadgeHtml() {
+  return platformFeeIsFree() ? '<div class="free-mode-badge">🎉 오픈 기념 당분간 무료 사용 중 (플랫폼 수수료 0%)</div>' : '';
+}
 function jobFeeCalc(jobType, pay) {
   pay = Math.max(0, Math.floor(Number(pay) || 0));
   var def = jobTypeDef(jobType);
-  if (def.fee_flat !== undefined) {
-    var fl = Math.min(Number(def.fee_flat), pay);
-    return { fee: fl, net: pay - fl, label: def.fee_label };
-  }
-  var rate = Number(def.fee_rate || 0.05);
+  if (platformFeeIsFree()) return { fee: 0, net: pay, label: '무료 0%', normal_label: '10%', free: true, rate: 0 };
+  var rate = 0.10;
   var fee = Math.min(Math.floor(pay * rate + 0.5), pay);
-  return { fee: fee, net: pay - fee, label: Math.round(rate * 100) + '%' };
+  return { fee: fee, net: pay - fee, label: '10% (정식)', rate: rate, free: false };
 }
 
 function jobStatusBadge(status) {
-  var cls = { '모집중': 'badge-green', '배정·진행중': 'badge-blue', '완료': 'badge-purple', '마감': 'badge-amber', '입금 대기': 'badge-amber', '이의 신청 · 정산 보류': 'badge-red' }[status] || 'badge-gray';
-  var lbl = status === '입금 대기' ? '⏳ 입금 대기 (비공개)' : status;
+  var cls = { '모집중': 'badge-green', '배정·진행중': 'badge-blue', '완료': 'badge-purple', '마감': 'badge-amber', '입금 대기': 'badge-amber', '관리자 입금 확인 대기': 'badge-amber', '이의 신청 · 정산 보류': 'badge-red' }[status] || 'badge-gray';
+  var lbl = status === '입금 대기' ? '⏳ 입금 대기 (비공개)' : (status === '관리자 입금 확인 대기' ? '⏳ 관리자 입금 확인 대기 (비공개)' : status);
   return '<span class="badge ' + cls + '">' + esc(lbl) + '</span>';
 }
 function appStatusBadge(status) {
@@ -10061,11 +10123,13 @@ function appStatusBadge(status) {
 }
 
 function jobPayBoxHtml(j) {
+  var isFree = Number(j.platform_fee_amount || 0) === 0;
   return '<div class="job-pay-box">' +
     (j.job_type === 'errand' && j.errand_item_budget ? '<div class="jp-row muted"><span>🧾 물건 예상가 (영수증 실비·별도)</span><span>약 ' + money(j.errand_item_budget) + '</span></div>' : '') +
     '<div class="jp-row"><span>' + (j.job_type === 'errand' ? '심부름비 (사례금)' : ('급여 (' + esc(j.pay_type) + ')')) + '</span><b>' + money(j.pay_amount) + '</b></div>' +
-    '<div class="jp-row muted"><span>플랫폼 수수료 ' + esc(j.fee_label) + '</span><span>−' + money(j.platform_fee_amount) + '</span></div>' +
-    '<div class="jp-row net"><span>💵 예상 실수령액 (수수료 차감 후)</span><b>' + money(j.helper_net_pay) + '</b></div>' +
+    '<div class="jp-row muted"><span>플랫폼 수수료: ' + (isFree ? '0원 (오픈 기념 무료 · 정상 10%)' : esc(j.fee_label) + ' (' + money(j.platform_fee_amount) + ')') + '</span><span>' + (isFree ? '<span class="badge badge-green">무료</span>' : '−' + money(j.platform_fee_amount)) + '</span></div>' +
+    '<div class="jp-row net"><span>💵 ' + (isFree ? '실수령액 (수수료 0원)' : '예상 실수령액 (수수료 차감 후)') + '</span><b>' + money(j.helper_net_pay) + '</b></div>' +
+    (isFree ? '<div class="tiny green bold" style="margin-top:3px">🎉 오픈 기념 당분간 무료 사용 중 (플랫폼 수수료 0%)</div>' : '') +
   '</div>';
 }
 function jobInfoLinesHtml(j) {
@@ -10222,6 +10286,7 @@ async function screenConsumerJobs(param) {
   var html = '<div class="page jobs-hub-page">' +
     '<div class="section-title" style="margin-bottom:8px"><div><h2>🧑‍💼 일일·장기 알바 · 🏃 심부름 · 🧹 파출부·청소 · 📋 기타 구인</h2>' +
       '<div class="tiny muted">동네 가게와 이웃이 올린 일거리 · 수수료 차감 후 실수령액이 미리 보입니다</div></div></div>' +
+    platformFreeBadgeHtml() +
     '<div class="jobs-action-row">' +
       '<button class="btn btn-orange btn-sm" onclick="go(\'#/consumer/request/errand\')">🏃 동네 심부름 등록</button>' +
       '<button class="btn btn-outline btn-sm" onclick="go(\'#/consumer/request/cleaning\')">🧹 파출부·청소 요청</button>' +
@@ -10270,21 +10335,24 @@ function jobReqPreviewHtml() {
   if (q.kind === 'cleaning' || q.kind === 'etc') {
     var isClean = q.kind === 'cleaning';
     var c = jobFeeCalc(q.kind, pay);
-    var pct = isClean ? '8%' : '10%';
-    return '<div class="tiny bold">공고 금액 ' + money(pay) + ' · 플랫폼 수수료 ' + pct + '(' + money(c.fee) + ') · 일꾼 실수령 ' + money(c.net) + '</div>' +
-      '<div class="summary-line" style="margin-top:4px"><span>💰 입금할 금액 (플랫폼 수수료 ' + pct + ')</span><span class="v">' + money(c.fee) + '</span></div>' +
-      '<div class="summary-line"><span>플랫폼 수수료 ' + pct + '</span><span class="v red">−' + money(c.fee) + '</span></div>' +
+    var feeTxt = c.free ? '0원 (오픈 기념 무료 · 정상 10%)' : (money(c.fee) + ' (정식 10%)');
+    return platformFreeBadgeHtml() +
+      '<div class="tiny bold">공고 금액 ' + money(pay) + ' · 플랫폼 수수료: ' + feeTxt + ' · 일꾼 실수령 ' + money(c.net) + '</div>' +
+      '<div class="summary-line" style="margin-top:4px"><span>💰 입금할 수수료 충전금</span><span class="v">' + money(c.fee) + '</span></div>' +
+      '<div class="summary-line"><span>플랫폼 수수료: ' + feeTxt + '</span><span class="v ' + (c.free ? 'green' : 'red') + '">' + (c.free ? '0원' : '−' + money(c.fee)) + '</span></div>' +
       '<div class="summary-line total"><span>' + (isClean ? '🧹 청소 도우미' : '📋 지원자') + ' 실수령액</span><span>' + money(c.net) + '</span></div>' +
-      '<div class="hint">📌 <b>수수료 입금이 확인되면 공고가 자동으로 동네 목록에 노출</b>돼요. 입금 전에는 ⏳ 입금 대기(비공개) 상태예요. (시범 가상계좌)</div>' +
+      '<div class="hint">📌 [입금 완료 확인] → <b>⏳ 관리자 입금 확인 대기 (비공개)</b> → 관리자 페이지에서 <b>✅ 입금 확인 · 공고 공개</b>를 누르면 동네 목록에 <b>자동 등록</b>되고 조건이 맞는 알바에게 <b>푸시 알림이 자동 발송</b>돼요. (시범 가상계좌)</div>' +
       '<div class="hint">🧑‍💼 알바·파출부·기타 구인은 <b>거리 반경 없이 지역 기준</b>으로 알림이 가요.</div>';
   }
   var e = jobFeeCalc('errand', pay);
   var budget = Math.floor(Number(q.errand_item_budget) || 0);
   var w = S.errandWalletCache || null;
-  return '<div class="tiny bold" id="errandBreakdown">심부름비 ' + money(pay) + ' · 수수료 10%(' + money(e.fee) + ') · 알바 실수령 ' + money(e.net) + '</div>' +
+  var eFeeTxt = e.free ? '0원 (오픈 기념 무료 · 정상 10%)' : (money(e.fee) + ' (정식 10%)');
+  return platformFreeBadgeHtml() +
+    '<div class="tiny bold" id="errandBreakdown">심부름비 ' + money(pay) + ' · 플랫폼 수수료: ' + eFeeTxt + ' · 알바 실수령 ' + money(e.net) + '</div>' +
     '<div class="summary-line" style="margin-top:4px"><span>💸 지갑에서 예치(잠금)할 심부름비</span><span class="v">' + money(pay) + '</span></div>' +
     '<div class="summary-line"><span>🧾 물건 예상가 (영수증 실비)</span><span class="v">' + (budget > 0 ? '약 ' + money(budget) : '없음') + ' <span class="tiny muted">별도</span></span></div>' +
-    '<div class="summary-line"><span>플랫폼 수수료 10% (정산 시 차감)</span><span class="v red">−' + money(e.fee) + '</span></div>' +
+    '<div class="summary-line"><span>플랫폼 수수료: ' + eFeeTxt + '</span><span class="v ' + (e.free ? 'green' : 'red') + '">' + (e.free ? '0원' : '−' + money(e.fee)) + '</span></div>' +
     '<div class="summary-line total"><span>🏃 알바 실수령액</span><span>' + money(e.net) + '</span></div>' +
     (w ? '<div class="hint">지갑 잔액 ' + money(w.balance) + ' → 등록 후 ' + money(Math.max(0, Number(w.balance) - pay)) + ' (예치 ' + money(pay) + ')' + (Number(w.balance) < pay ? ' · <b class="red">잔액 부족 → 먼저 충전해 주세요</b>' : '') + '</div>' : '') +
     '<div class="hint">물건값은 영수증 실비로 심부름비와 <b>별도</b>예요. 완료 확인 시 심부름비가 알바에게 자동 정산돼요. (시범)</div>';
@@ -10586,10 +10654,13 @@ function ownerJobPreviewHtml() {
   var f = S.ownerJobForm; if (!f) return '';
   var pay = Math.floor(Number(f.pay_amount) || 0);
   var c = jobFeeCalc(f.job_type, pay);
-  var def = jobTypeDef(f.job_type);
-  return '<div class="tiny bold">급여 ' + money(pay) + ' · 수수료 ' + esc(def.fee_label) + '(' + money(c.fee) + ') · 일꾼 실수령 ' + money(c.net) + '</div>' +
-    '<div class="summary-line" style="margin-top:4px"><span>플랫폼 수수료 수익 (' + esc(def.fee_label) + ')</span><span class="v red">' + money(c.fee) + '</span></div>' +
-    '<div class="summary-line total"><span>💵 일꾼 예상 실수령액</span><span>' + money(c.net) + '</span></div>';
+  var feeTxt = c.free ? '0원 (오픈 기념 무료 · 정상 10%)' : (money(c.fee) + ' (정식 10%)');
+  return platformFreeBadgeHtml() +
+    '<div class="tiny bold">급여 ' + money(pay) + ' · 플랫폼 수수료: ' + feeTxt + ' · 일꾼 실수령 ' + money(c.net) + '</div>' +
+    '<div class="summary-line" style="margin-top:4px"><span>💰 입금할 수수료 충전금</span><span class="v">' + money(c.fee) + '</span></div>' +
+    '<div class="summary-line"><span>플랫폼 수수료: ' + feeTxt + '</span><span class="v ' + (c.free ? 'green' : 'red') + '">' + (c.free ? '0원' : '−' + money(c.fee)) + '</span></div>' +
+    '<div class="summary-line total"><span>💵 일꾼 예상 실수령액</span><span>' + money(c.net) + '</span></div>' +
+    '<div class="hint">📌 [입금 완료 확인] → ⏳ 관리자 입금 확인 대기 → 관리자 <b>✅ 입금 확인 · 공고 공개</b> 시 자동 등록 + 조건 맞는 알바에게 푸시 알림 자동 발송 (시범)</div>';
 }
 async function submitOwnerJob() {
   var f = S.ownerJobForm || ownerJobFormDefault(S.ownerStore);
@@ -11992,6 +12063,7 @@ async function screenConsumerErrandHub() {
   var html = '<div class="page errand-hub-page">' +
     '<div class="flex-between wrap" style="margin:2px 2px 8px;gap:5px"><button class="link-btn" onclick="go(\'#/consumer/jobs\')">‹ 알바·심부름 허브</button><span class="badge badge-amber">시범(데모) · 실제 결제·문자 아님</span></div>' +
     '<div class="section-title" style="margin-top:0"><div><h2>🏃 동네 심부름</h2><div class="tiny muted">충전금 예치 · 반경 푸시 · 🔒 안심 1:1 채팅 (번호 노출 0%)</div></div></div>' +
+    platformFreeBadgeHtml() +
     erpWalletCardHtml(w) +
     '<div class="er-hub-quick">' +
       '<button class="er-hub-qbtn" onclick="go(\'#/consumer/request/errand\')"><span class="qi">🏃</span><div class="qt">심부름 등록</div><div class="qs">충전금 예치</div></button>' +
@@ -12507,36 +12579,40 @@ function homeProductStripHtml() {
     }).join('') + '</div>';
 }
 
-/* ---------- 💸 v1.8.0 구인 공고(알바·파출부·기타) 수수료 자동계산 · 입금계좌 · 입금 확인 → 자동 노출 ---------- */
+/* ---------- 💸 v1.9.0 구인 공고 수수료 자동계산(무료 0% / 정식 10%) · 입금계좌 · 입금 완료 확인 → ⏳ 관리자 입금 확인 대기 → 관리자 ✅ 입금 확인 · 공고 공개 + 푸시 ---------- */
 async function openJobFeePayModal(jobId) {
   var job = null;
   try { job = await MoaAPI.job(jobId); } catch (e) { job = null; }
   if (!job) { toast('공고를 찾을 수 없어요.', 'err'); return; }
   S.feeModalJob = job;
   var info;
-  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정' }; }
+  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정', mode: 'free', free_mode: true }; }
   S.feeAccountInfo = info;
+  var free = info.mode === 'free';
   var fee = Number(job.platform_fee_amount || 0);
   var defaultDepositor = (S.member && S.member.name) || job.poster_name || '';
   if (S.feeDepositorFor !== job.id || S.feeDepositor === undefined) { S.feeDepositor = defaultDepositor; S.feeDepositorFor = job.id; }
-  var html = '<div class="modal-head"><h3>💸 구인 공고 수수료 입금</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
+  var feeCalcLine = free ? '플랫폼 수수료: <b>0원</b> (오픈 기념 무료 · 정상 10%)' : '플랫폼 수수료: <b>' + money(fee) + '</b> (정식 10%)';
+  var html = '<div class="modal-head"><h3>💸 구인 공고 수수료 · 충전금</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
+    (free ? '<div class="free-mode-badge">🎉 오픈 기념 당분간 무료 사용 중 (플랫폼 수수료 0%)</div>' : '<div class="paid-mode-badge">💸 정식 수수료 (10%) 적용 중</div>') +
     '<div class="fee-box">' +
       '<div class="tiny muted">' + esc(job.job_type_emoji + ' ' + job.job_type_label) + ' · ' + esc(job.title) + '</div>' +
-      '<div class="fee-row"><span>공고 금액 (' + esc(job.pay_type) + ')</span><b>' + money(job.pay_amount) + '</b></div>' +
-      '<div class="fee-row"><span>플랫폼 수수료 (' + esc(job.fee_label) + ')</span><span>' + money(fee) + '</span></div>' +
-      '<div class="fee-row total"><span>💰 입금할 금액 (플랫폼 수수료)</span><b>' + money(fee) + '</b></div>' +
+      '<div class="fee-row"><span>주문자 설정 금액 (' + esc(job.pay_type) + ')</span><b>' + money(job.pay_amount) + '</b></div>' +
+      '<div class="fee-row"><span>' + feeCalcLine + '</span><span>' + (free ? '<span class="badge badge-green">무료</span>' : '') + '</span></div>' +
+      '<div class="fee-row total"><span>💰 입금할 수수료 충전금</span><b>' + money(fee) + '</b></div>' +
     '</div>' +
+    (free ? '<div class="banner banner-info" style="font-size:12px">🎉 지금은 <b>오픈 기념 무료 기간</b>이라 입금할 수수료가 <b>0원</b>이에요. 계좌 입금 없이 <b>[입금 완료 확인]</b>만 누르면 관리자 확인 후 공고가 공개돼요.</div>' : '') +
     '<div class="fee-account-box">' +
       '<div class="tiny bold">🏦 입금 계좌 <span class="badge badge-amber">시범 가상계좌</span></div>' +
       '<div class="fee-acct-line"><b>' + esc(info.bank) + ' ' + esc(info.account) + '</b> <span class="tiny muted">예금주 ' + esc(info.holder) + '</span></div>' +
       '<button type="button" class="btn btn-outline btn-xs mt4" onclick="copyFeeAccount()">📋 계좌번호 복사</button>' +
-      '<div class="hint">' + esc(info.note) + '</div>' +
+      '<div class="hint">' + (free ? '지금은 무료 기간(0원)이라 실제 입금은 필요 없어요. 정식 수수료 전환 시 이 계좌로 입금해 주세요. ' : '') + esc(info.note) + '</div>' +
     '</div>' +
-    '<div class="field" style="margin-top:8px"><label class="label">입금자명 <span class="req">*</span></label>' +
+    '<div class="field" style="margin-top:8px"><label class="label">입금자명 ' + (fee > 0 ? '<span class="req">*</span>' : '<span class="muted" style="font-weight:600">(무료 · 선택)</span>') + '</label>' +
       '<input class="input" id="feeDepositorInput" placeholder="예: ' + esc(defaultDepositor) + '" value="' + esc(S.feeDepositor || '') + '" oninput="S.feeDepositor=this.value"></div>' +
-    '<div class="banner banner-info" style="font-size:12px">⏳ 입금 대기 중에는 공고가 <b>목록에 노출되지 않아요(비공개)</b>. 입금이 확인되면 <b>✅ 입금 완료 · 자동 노출 중</b>으로 바뀌고 동네 목록에 자동으로 올라가요.</div>' +
+    '<div class="banner banner-info" style="font-size:12px">⏳ 입금 완료 확인 후에는 <b>관리자 입금 확인 대기 (비공개)</b> 상태가 돼요. 관리자 페이지에서 <b>✅ 입금 확인 · 공고 공개</b>를 누르면 공고가 동네 목록에 <b>자동 등록</b>되고, 조건이 맞는 알바에게 <b>푸시 알림이 자동 발송</b>돼요.</div>' +
     '<div class="flex" style="gap:8px"><button class="btn btn-block" onclick="closeModal()">나중에 입금 확인</button>' +
-      '<button class="btn btn-primary btn-block" id="feeConfirmBtn" onclick="confirmJobFeeUI(' + job.id + ')">💸 입금 완료 확인</button></div>' +
+      '<button class="btn btn-primary btn-block" id="feeConfirmBtn" onclick="confirmJobFeeUI(' + job.id + ')">' + (free ? '✅ 입금 완료 확인 (무료 0원)' : '💸 입금 완료 확인') + '</button></div>' +
     '<div class="hint center mt8">📌 시범(데모): 실제 은행 입금 자동확인(웹훅)은 가상계좌/PG 계약 후 연동돼요.</div>';
   openModal(html, { center: true });
 }
@@ -12555,13 +12631,14 @@ function copyFeeAccount() {
 async function confirmJobFeeUI(jobId) {
   var btn = qs('#feeConfirmBtn'); if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
   try {
+    var job = S.feeModalJob || {};
+    var fee = Number(job.platform_fee_amount || 0);
     var dep = String(S.feeDepositor || '').trim();
-    if (!dep) { toast('입금자명을 입력해 주세요.', 'err'); if (btn) { btn.disabled = false; btn.textContent = '💸 입금 완료 확인'; } return; }
-    var res = await MoaAPI.confirmJobFee(jobId, { depositor_name: dep });
+    if (fee > 0 && !dep) { toast('입금자명을 입력해 주세요.', 'err'); if (btn) { btn.disabled = false; btn.textContent = '💸 입금 완료 확인'; } return; }
+    var res = await MoaAPI.claimJobFee(jobId, { depositor_name: dep || ((S.member && S.member.name) || job.poster_name || '주문자') });
     closeModal();
-    toast(res.message || '✅ 입금 완료 · 자동 노출 중!', 'ok');
+    toast(res.message || '⏳ 관리자 입금 확인 대기 (비공개)', 'ok');
     S.feeModalJob = null; S.feeDepositor = undefined; S.feeDepositorFor = null;
-    erpShowJobPushResult(res);
     S._keepScroll = window.scrollY || 0;
     render();
   } catch (e) {
@@ -12571,14 +12648,95 @@ async function confirmJobFeeUI(jobId) {
 }
 function jobFeeBoxHtml(j) {
   if (!j || j.job_type === 'errand') return '';
+  var fee = Number(j.platform_fee_amount || 0);
   if (j.fee_status === 'paid') {
-    return '<div class="fee-paid-line">✅ <b>입금 완료 · 자동 노출 중</b> <span class="tiny muted">입금자 ' + esc(j.fee_depositor || '-') + ' · ' + fmtDateTime(j.fee_paid_at) + '</span></div>';
+    return '<div class="fee-paid-line">✅ <b>입금 확인 · 공고 공개됨</b> <span class="tiny muted">입금자 ' + esc(j.fee_depositor || '-') + ' · ' + fmtDateTime(j.fee_paid_at) + '</span></div>';
+  }
+  if (j.status === '관리자 입금 확인 대기') {
+    return '<div class="fee-pending-box" style="border-color:#93C5FD;background:#EFF6FF">' +
+      '<div class="flex-between wrap" style="gap:5px"><b class="small">⏳ 관리자 입금 확인 대기 (비공개)</b><span class="badge badge-blue">수수료 ' + money(fee) + '</span></div>' +
+      '<div class="tiny muted mt4">주문자가 입금 완료 확인을 눌렀어요' + (j.fee_claimed_at ? ' · ' + fmtDateTime(j.fee_claimed_at) : '') + (j.fee_depositor ? ' · 입금자 ' + esc(j.fee_depositor) : '') + '</div>' +
+      '<div class="tiny muted mt4">🔔 관리자 페이지에서 <b>✅ 입금 확인 · 공고 공개</b>를 누르면 동네 목록에 자동 등록되고 조건이 맞는 알바에게 푸시 알림이 자동 발송돼요.</div>' +
+      '</div>';
   }
   return '<div class="fee-pending-box">' +
-    '<div class="flex-between wrap" style="gap:5px"><b class="small">⏳ 입금 대기 (비공개 · 목록 미노출)</b><span class="badge badge-amber">수수료 ' + money(j.platform_fee_amount) + '</span></div>' +
-    '<div class="tiny muted mt4">공고 금액 ' + money(j.pay_amount) + ' · 플랫폼 수수료 ' + esc(j.fee_label) + ' ' + money(j.platform_fee_amount) + ' → <b>입금할 금액 ' + money(j.platform_fee_amount) + '</b></div>' +
-    '<button class="btn btn-primary btn-sm btn-block mt8" onclick="openJobFeePayModal(' + j.id + ')">💸 입금 계좌 보기 · 입금 완료 확인</button>' +
+    '<div class="flex-between wrap" style="gap:5px"><b class="small">⏳ 입금 대기 (비공개 · 목록 미노출)</b><span class="badge badge-amber">' + (fee === 0 ? '🎉 무료 0원' : '수수료 ' + money(fee)) + '</span></div>' +
+    '<div class="tiny muted mt4">공고 금액 ' + money(j.pay_amount) + ' · ' + (fee === 0 ? '플랫폼 수수료 0원 (오픈 기념 무료 · 정상 10%)' : '플랫폼 수수료 ' + esc(j.fee_label) + ' ' + money(fee)) + ' → <b>입금할 금액 ' + money(fee) + '</b></div>' +
+    '<button class="btn btn-primary btn-sm btn-block mt8" onclick="openJobFeePayModal(' + j.id + ')">' + (fee === 0 ? '✅ 무료 등록 — 입금 완료 확인' : '💸 입금 계좌 보기 · 입금 완료 확인') + '</button>' +
     '</div>';
+}
+
+/* ---------- 🏢 본사 관리자: 💸 공고 입금 확인 · 🎉 무료 사용(0%) ↔ 정식 수수료(10%) 설정 ---------- */
+async function adminSetFeeMode(mode) {
+  try {
+    await MoaAPI.setPlatformFeeMode(mode);
+    S.platformFee = await MoaAPI.platformFeeInfo();
+    toast(mode === 'free' ? '🎉 무료 사용(0%) 모드로 전환했어요.' : '💸 정식 수수료(10%) 모드로 전환했어요.', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast(e.message || '설정 변경에 실패했어요.', 'err'); }
+}
+async function adminConfirmJobFeeUI(jobId) {
+  try {
+    var res = await MoaAPI.adminConfirmJobFee(jobId, {});
+    toast(res.message || '✅ 입금 확인 · 공고 공개 완료!', 'ok');
+    if (res && res.helper_pushes && res.helper_pushes.length) {
+      moaPushShow({ kind: 'errand', title: '📢 공고 자동 등록 완료 · 알바 푸시 ' + res.helper_pushes.length + '명 발송', body: res.helper_pushes[0].text + ' (' + res.job_type_label + ' · ' + res.title + ')', target: '#/admin/jobfees', sound: true, vibrate: true });
+    }
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast(e.message || '입금 확인에 실패했어요.', 'err'); }
+}
+async function screenAdminJobFees() {
+  var info = await MoaAPI.platformFeeInfo();
+  S.platformFee = info;
+  var free = info.mode === 'free';
+  var all = await MoaAPI.jobs({ include_unpaid: true });
+  var pending = all.filter(function (j) { return j.job_type !== 'errand' && j.fee_status !== 'paid'; });
+  var claimed = pending.filter(function (j) { return j.status === '관리자 입금 확인 대기'; });
+  var waiting = pending.filter(function (j) { return j.status === '입금 대기'; });
+  var done = all.filter(function (j) { return j.job_type !== 'errand' && j.fee_status === 'paid'; }).sort(function (a, b) { return String(b.fee_paid_at || '').localeCompare(String(a.fee_paid_at || '')); }).slice(0, 10);
+  function adminFeeJobCard(j, isClaimed) {
+    var fee = Number(j.platform_fee_amount || 0);
+    return '<div class="admin-fee-job-card" data-fee-admin-job="' + j.id + '" data-status="' + esc(j.status) + '">' +
+      '<div class="flex-between wrap" style="gap:5px"><div class="flex wrap" style="gap:4px"><span class="badge badge-blue">' + j.job_type_emoji + ' ' + esc(j.job_type_label) + '</span>' + jobStatusBadge(j.status) + '</div><span class="tiny muted">#' + j.id + '</span></div>' +
+      '<div class="bold" style="font-size:14px;margin-top:4px">' + esc(j.title) + '</div>' +
+      '<div class="tiny muted">' + jobPosterLine(j) + '</div>' +
+      '<div class="admin-fee-row"><span>주문자 설정 금액 (' + esc(j.pay_type) + ')</span><b>' + money(j.pay_amount) + '</b></div>' +
+      '<div class="admin-fee-row"><span>플랫폼 수수료 ' + (j.free_mode ? '(오픈 기념 무료 · 정상 10%)' : '(' + esc(j.fee_label) + ')') + '</span><b class="' + (fee === 0 ? 'green' : 'red') + '">' + (fee === 0 ? '0원 (무료)' : money(fee)) + '</b></div>' +
+      '<div class="admin-fee-row"><span>입금자명</span><b>' + esc(j.fee_depositor || '-') + '</b></div>' +
+      '<div class="admin-fee-row"><span>주문자 입금 완료 확인</span><b>' + (j.fee_claimed_at ? fmtDateTime(j.fee_claimed_at) : '아직 안 누름') + '</b></div>' +
+      '<div class="admin-fee-row"><span>실수령 (일꾼 지급액)</span><b>' + money(j.helper_net_pay) + '</b></div>' +
+      (j.free_mode || fee === 0 ? '<div class="tiny green bold mt4">🎉 오픈 기념 무료 사용 중 (플랫폼 수수료 0%)</div>' : '') +
+      '<button class="btn btn-primary btn-block mt8" onclick="adminConfirmJobFeeUI(' + j.id + ')">✅ 입금 확인 · 공고 공개' + (isClaimed ? '' : ' (주문자 미확인)') + '</button>' +
+      '<div class="tiny muted mt4">🔔 공개하면 동네 목록 자동 등록 + 조건 맞는 알바에게 푸시 알림 자동 발송 (시범)</div>' +
+      '</div>';
+  }
+  var html = adminTabsHtml('jobfees') +
+    '<div class="page wide" style="padding-top:14px">' +
+      (free ? '<div class="free-mode-badge">🎉 오픈 기념 당분간 무료 사용 중 (플랫폼 수수료 0%)</div>' : '<div class="paid-mode-badge">💸 정식 수수료 (10%) 적용 중</div>') +
+      '<div class="card"><div class="card-title">⚙️ 수수료 모드 설정 <span class="tiny muted" style="font-weight:600">관리자가 코드 수정 없이 전환</span></div>' +
+        '<div class="mode-toggle-row">' +
+          '<button class="mode-toggle-btn free ' + (free ? 'active' : '') + '" onclick="adminSetFeeMode(\'free\')">🎉 무료 사용 (0%)</button>' +
+          '<button class="mode-toggle-btn paid ' + (!free ? 'active' : '') + '" onclick="adminSetFeeMode(\'paid\')">💸 정식 수수료 (10%)</button>' +
+        '</div>' +
+        '<div class="hint">현재: <b>' + esc(info.mode_label) + '</b> · 주문자 화면 표시: 「' + esc(info.fee_line) + '」<br>🎉 무료(0%) 모드에서도 주문자가 금액을 입력하면 <b>수수료·필요 충전금(0원)</b>이 자동 계산되고, <b>입금 완료 확인 → 관리자 입금 확인 → 공고 공개 + 푸시 알림</b> 흐름은 그대로 동작해요.</div>' +
+        '<div class="fee-account-box"><div class="tiny bold">🏦 플랫폼 입금 계좌 <span class="badge badge-amber">시범 가상계좌</span></div>' +
+          '<div class="fee-acct-line"><b>' + esc(info.bank) + ' ' + esc(info.account) + '</b> <span class="tiny muted">예금주 ' + esc(info.holder) + '</span></div>' +
+          '<div class="hint">' + esc(info.note) + '</div></div>' +
+      '</div>' +
+      '<div class="section-title"><h2>⏳ 입금 완료 확인 — 관리자 확인 대기 (' + claimed.length + ')</h2><span class="tiny muted">주문자가 입금 완료 확인을 누른 공고</span></div>' +
+      (claimed.length ? claimed.map(function (j) { return adminFeeJobCard(j, true); }).join('') : '<div class="card flat tight small muted">지금 관리자 입금 확인을 기다리는 공고가 없어요.</div>') +
+      '<div class="section-title"><h2>📝 입금 대기 — 주문자 확인 전 (' + waiting.length + ')</h2><span class="tiny muted">관리자가 바로 확인·공개할 수도 있어요</span></div>' +
+      (waiting.length ? waiting.map(function (j) { return adminFeeJobCard(j, false); }).join('') : '<div class="card flat tight small muted">입금 대기 중인 공고가 없어요.</div>') +
+      '<div class="section-title"><h2>✅ 최근 공개 완료 (' + done.length + ')</h2><span class="tiny muted">입금 확인 → 자동 등록 · 푸시 발송</span></div>' +
+      (done.length ? done.map(function (j) {
+        return '<div class="card flat tight small" style="margin-bottom:6px"><div class="flex-between wrap" style="gap:5px"><span class="bold">' + j.job_type_emoji + ' ' + esc(j.title) + '</span><span class="badge badge-green">✅ 공개됨</span></div>' +
+          '<div class="tiny muted mt4">' + esc(j.job_type_label) + ' · ' + money(j.pay_amount) + ' · 입금자 ' + esc(j.fee_depositor || '-') + ' · ' + fmtDateTime(j.fee_paid_at) + ' · 실수령 ' + money(j.helper_net_pay) + '</div></div>';
+      }).join('') : '<div class="card flat tight small muted">아직 공개된 공고가 없어요.</div>') +
+      '<div class="mt16"></div>' +
+    '</div>';
+  return { html: html };
 }
 
 /* ---------- ⏳ v1.8.0 작업 완료 → 24시간 자동 정산(수수료 차감·자동 출금) · 이의 신청 · 시범 실행 ---------- */
@@ -12598,10 +12756,11 @@ function erpRemainCountdown(iso) {
 }
 function erpSettleBreakdownHtml(j) {
   var gross = Number(j.pay_amount || 0), fee = Number(j.platform_fee_amount || 0), net = Number(j.helper_net_pay != null ? j.helper_net_pay : (gross - fee));
+  var free = fee === 0;
   var rateLbl = j.fee_label || (j.platform_fee_rate ? Math.round(Number(j.platform_fee_rate) * 100) + '%' : '10%');
   return '<div class="settle-breakdown">' +
     '<div class="sb-row"><span>총액 (공고 금액)</span><b>' + money(gross) + '</b></div>' +
-    '<div class="sb-row"><span>플랫폼 수수료 ' + esc(rateLbl) + ' 출금</span><span class="red">−' + money(fee) + '</span></div>' +
+    '<div class="sb-row"><span>플랫폼 수수료 ' + (free ? '0원 (오픈 기념 무료 · 정상 10%)' : esc(rateLbl) + ' 출금') + '</span><span class="' + (free ? 'green' : 'red') + '">' + (free ? '0원' : '−' + money(fee)) + '</span></div>' +
     '<div class="sb-row total"><span>실수령 지급액 (일꾼 출금 완료)</span><b>' + money(net) + '</b></div>' +
   '</div>';
 }
