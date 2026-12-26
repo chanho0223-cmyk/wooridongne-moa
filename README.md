@@ -1,7 +1,7 @@
 > ## ⚠️ [중요 운영 규칙]
 > **우리동네 모아 수정·배포 시 반드시 본판 + `test/` 둘 다 업데이트할 것**
 > (`python3 ../wooridongne-moa-sync-test.py` 실행 후 커밋·푸시)
-> - 본판(`index.html`·`home/`·`consumer/`·`seller/`·`admin/`·`assets/`)을 수정한 뒤 위 스크립트를 실행하면 `test/` 전체가 최신본으로 **자동 재생성**됩니다(테스트 띠·저장소 키 분리·링크 격리·`TEST` 배지 아이콘 포함).
+> - 본판(`index.html`·`home/`·`consumer/`·`seller/`·`admin/`·`assets/`)을 수정한 뒤 위 스크립트를 실행하면 `test/` 전체가 최신본으로 **자동 재생성**됩니다(테스트 띠·저장소 키 분리·링크 격리·테스트 아이콘 포함 — 홈은 '테스트' 리본 커스텀 아이콘 고정, 소비자·사장님은 `TEST` 배지).
 > - `test/` 폴더는 직접 손으로 고치지 말고 항상 스크립트로 다시 만든 뒤 `main`·`gh-pages`에 함께 푸시합니다.
 > - 동기화 스크립트: `work/wooridongne-moa-sync-test.py` · 확인용 테스트 아이콘 3종: `work/wooridongne-moa-test-icons/`
 
@@ -21,7 +21,7 @@
 | `/consumer/` | **소비자 전용** — 손님 화면만 보이고 역할 전환 탭 없음 (상품 상세페이지 · 전단 · 쇼핑몰 · 주문 · 쿠폰) |
 | `/seller/` | **판매자(사장님) 전용** — 📱 폰 간편 상품 등록 · 💻 PC 전단·대량등록 / POS 일괄등록 · 📝 제품 상세페이지 작성·실시간 미리보기 · 주문·QR·정산 |
 | `/admin/` | **본사 관리자 전용** — 대시보드 · 교차 정산 · 매장 관리 · 구독·가상계좌 · 공용 상품 관리 · 9축 수입구조 · 전체 원장 (소개 홈에 버튼 없이 주소로 직접 접속) |
-| `/test/` · `/test/home/` · `/test/consumer/` · `/test/seller/` · `/test/admin/` | **🧪 테스트용 미러** — 본판과 데이터 완전 분리(`localStorage` 키 `moa_test_*`), `[테스트]` 타이틀·`noindex`·앰버 테스트 띠·`[데이터 초기화]` 버튼·`TEST` 배지 아이콘(`모아(T)` / `모아 홈(T)` / `모아사장(T)`) |
+| `/test/` · `/test/home/` · `/test/consumer/` · `/test/seller/` · `/test/admin/` | **🧪 테스트용 미러** — 본판과 데이터 완전 분리(`localStorage` 키 `moa_test_*`), `[테스트]` 타이틀·`noindex`·앰버 테스트 띠·`[데이터 초기화]` 버튼·테스트 아이콘(`모아(T)` / `모아 홈(T)` / `모아사장(T)` — 홈은 '테스트' 리본 커스텀 아이콘, 소비자·사장님은 `TEST` 배지) |
 
 - 세 페이지 모두 **같은 오리진의 `moa_local_db_v7` (localStorage)** 를 그대로 공유합니다 — 판매자에서 상세페이지를 저장하면 소비자 페이지의 가게·쇼핑몰 상품 상세에 바로 보입니다.
 - **🧪 `/test/` 페이지들은 완전히 분리된 `moa_test_local_db_v7`·`moa_test_role`·`moa_test_member_id`·`moa_test_owner_store_id`·`moa_test_rider_id`·`moa_test_cart` 를 사용**합니다 — 테스트에서 무엇을 바꿔도 본판 데이터에는 영향이 없고, 상단 `[데이터 초기화]` 버튼은 `moa_test_` 키만 지우고 새로 시작합니다.
@@ -63,6 +63,7 @@
 - `/home/` 히어로(홍보 배너 `assets/banner/promo-banner.png` + 소비자용·사장님용 앱 아이콘)와 「📥 앱 받기 · 바로 열기」 카드에 아이콘 표시
 - 카톡 공유 OG(`home/og-home.png` · `og-preview.png`)는 홍보 배너를 중심에 놓은 1200×630 이미지
 - 아이콘 에셋 생성: `work/wooridongne-moa-build-icons.py` · 소개 홈 전용 아이콘: `work/wooridongne-moa-build-home-icon.py` · 검증: `work/wooridongne-moa-verify-icons.py`
+- 🧪 **테스트용 아이콘** (`/test/`): 홈(`/test/home/`)은 사용자가 준 **'테스트' 리본 디자인**(상단 `OR` 원형 + 우상단 빨간 리본 `테스트` + `우리동네모아` + 하단 핀·P코인·가게)을 그대로 사용한다 — `test/assets/icons/home-icon-512/192.png`·`home-apple-touch-icon.png`(빨강 `#EE1740` 정사각)·`home-favicon(-32).png`, 원본 `work/wooridongne-moa-test-icons/home-test-icon-custom-source.png`(1024 RGBA, 생성 `work/wooridongne-moa-build-home-test-icon.py`). 소비자(`consumer-*`)·사장님(`seller-*`) 테스트 아이콘은 기존 `TEST` 배지 유지
 
 ## 시연판 기능 요약 (v1.6.0)
 
