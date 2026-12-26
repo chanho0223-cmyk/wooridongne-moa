@@ -69,6 +69,10 @@ h1,h2,h3,p,ul{margin-top:0}
 .hero-app span{display:flex;flex-direction:column;line-height:1.28}
 .hero-app b{font-size:15.5px;font-weight:900;letter-spacing:-.02em}
 .hero-app small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.hero-promo{display:flex;justify-content:center;margin-top:26px}
+.hero-banner{display:block;width:min(100%,500px);border-radius:34px;overflow:hidden;border:5px solid #fff;background:#fff;box-shadow:0 26px 60px rgba(15,60,35,.22);transition:transform .15s ease,box-shadow .15s ease}
+.hero-banner:hover,.hero-banner:focus-visible{transform:translateY(-2px);box-shadow:0 32px 70px rgba(15,60,35,.28)}
+.hero-banner img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .brand-name{font-size:19px;letter-spacing:-.03em}
 .top-link{flex:none;font-size:15px;font-weight:800;color:var(--green-700);padding:8px 14px;border-radius:999px;background:var(--mint)}
 
@@ -228,6 +232,7 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:26px}
   .hero-visual{min-height:0;margin-top:4px}
+  .hero-banner{width:min(100%,360px);border-radius:28px;border-width:4px}
   .sticky-cta{display:flex}
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
   .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -311,6 +316,12 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
         <img class="float-photo p1" src="assets/farm_strawberry.jpg" alt="국산 딸기" width="480" height="480">
         <img class="float-photo p2" src="assets/fish_mackerel.jpg" alt="통영 생물 고등어" width="480" height="480">
       </div>
+    </div>
+
+    <div class="wrap hero-promo">
+      <a class="hero-banner" href="#download" id="heroBanner" aria-label="우리동네 모아 홍보 배너 — 앱 받기·바로 열기로 이동">
+        <img src="../assets/banner/promo-banner.png" width="1024" height="1024" alt="동네 어디서 적립해도 옆 가게에서 그대로 100% 사용! 우리동네모아 — 소비자 부담 0원!">
+      </a>
     </div>
   </section>
 

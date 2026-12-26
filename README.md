@@ -46,11 +46,12 @@
 
 ### 🎨 앱 아이콘 (2026-12-26)
 
-- 글자 오타(`유니동네모아`)를 바로잡은 새 아이콘 2종: **소비자용**(`consumer-icon-512.png` 등) · **사장님용**(`seller-icon-512.png` 등)
+- 글자 오타(`유니동네모아`)를 바로잡은 소비자용 아이콘(초록, `consumer-icon-512.png` 등) · 파란 배경 + 빨간 `사장님` 배지 사장님용 아이콘(`seller-icon-512.png` 등)
 - `/` · `/home/` · `/admin/` → 소비자용 아이콘을 기본 파비콘·홈 화면 아이콘으로 사용
 - `/consumer/` → 소비자용 아이콘 + `consumer/manifest.webmanifest`(앱 이름 `우리동네 모아`) + `og-consumer.png`
 - `/seller/` → 사장님용 아이콘 + `seller/manifest.webmanifest`(앱 이름 `우리동네 모아 사장님`) + `og-seller.png`, 상단 헤더·사장님 가입 화면 로고에 사장님용 아이콘
-- `/home/` 히어로와 「📥 앱 받기 · 바로 열기」 카드에 소비자용·사장님용 아이콘 표시
+- `/home/` 히어로(홍보 배너 `assets/banner/promo-banner.png` + 소비자용·사장님용 앱 아이콘)와 「📥 앱 받기 · 바로 열기」 카드에 아이콘 표시
+- 카톡 공유 OG(`home/og-home.png` · `og-preview.png`)는 홍보 배너를 중심에 놓은 1200×630 이미지
 - 아이콘 에셋 생성: `work/wooridongne-moa-build-icons.py` · 검증: `work/wooridongne-moa-verify-icons.py`
 
 ## 시연판 기능 요약 (v1.6.0)
