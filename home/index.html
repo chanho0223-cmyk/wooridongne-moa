@@ -3,6 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<!-- 📱 2026-12-26 — 인앱 WebView(viewport 메타 무시 → 980px 축소 표시) 근본 대응. paint 전에 head에서 동기 실행 -->
+<script>
+(function () {
+  var de = document.documentElement;
+  function moaVpGuard() {
+    try {
+      var iw = window.innerWidth || de.clientWidth || 0;
+      var sw = (window.screen && screen.width) || 0;
+      var sh = (window.screen && screen.height) || 0;
+      var sMin = Math.min(sw || 9999, sh || 9999);
+      var ua = '';
+      try { ua = navigator.userAgent || ''; } catch (e) {}
+      var uaPhone = /iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua));
+      var uaMobile = uaPhone || /iPad/i.test(ua) || /Mobile/i.test(ua);
+      var coarse = false;
+      try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+      var screenSmall = sMin <= 767;
+      var isMobile = iw <= 767 || uaMobile || coarse || screenSmall;
+
+      // 폰 화면의 실제 폭(CSS px)
+      var targetW = 0;
+      var portrait = sh >= sw;
+      var dpr = window.devicePixelRatio || 1;
+      if (sw > 0 && sw <= 767) targetW = sw;
+      else if (uaPhone && sw > 767 && dpr > 1 && (portrait || iw < sw * 0.9)) targetW = Math.round(sw / dpr);   // 물리 픽셀로 보고하는 WebView 보정
+      if (!targetW) {
+        var vv = window.visualViewport;
+        var vs = (vv && vv.scale) || 0;
+        if (vs > 0 && vs < 0.95) targetW = Math.round(iw * vs);
+      }
+      if (!targetW && uaPhone && !sw && !sh) targetW = 390;
+
+      // viewport 메타를 무시하고 980px 등 넓은 레이아웃으로 여는 인앱 WebView
+      var wide = false, z = 1;
+      if (isMobile && iw >= 700 && targetW > 0 && iw > targetW * 1.15) {
+        wide = true;
+        z = Math.round((iw / targetW) * 1000) / 1000;
+        if (z < 1.15) z = 1.15;
+        if (z > 3.8) z = 3.8;
+      }
+
+      if (isMobile) de.classList.add('moa-is-mobile'); else de.classList.remove('moa-is-mobile');
+      if (wide) {
+        de.classList.add('moa-wide-mobile');
+        de.style.setProperty('--moa-wm-z', String(z));
+        de.style.setProperty('--moa-wm-w', (iw / z).toFixed(1) + 'px');
+      } else {
+        de.classList.remove('moa-wide-mobile');
+        de.style.removeProperty('--moa-wm-z');
+        de.style.removeProperty('--moa-wm-w');
+      }
+      de.setAttribute('data-moa-iw', String(iw));
+      de.setAttribute('data-moa-sw', String(sw));
+      de.setAttribute('data-moa-z', String(z));
+    } catch (e) {}
+  }
+  moaVpGuard();
+  window.addEventListener('resize', moaVpGuard);
+  window.addEventListener('orientationchange', function () { setTimeout(moaVpGuard, 120); });
+  window.addEventListener('load', moaVpGuard);
+  document.addEventListener('DOMContentLoaded', moaVpGuard);
+  window.moaVpGuard = moaVpGuard;
+})();
+</script>
 <title>우리동네 모아 — 동네 가게에서 적립, 옆 가게에서 그대로 사용</title>
 <meta name="description" content="동네 어디서 적립해도 옆 가게에서 그대로 100% 사용. 소비자 부담 0원, 사장님 부담은 최소로, 본사는 유지되는 착한 동네 플랫폼 우리동네 모아.">
 <meta name="theme-color" content="#16a34a">
@@ -267,6 +331,120 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+/* ==========================================================================
+   📱 2026-12-26 — 인앱 WebView 980px 축소 버그 근본 대응 · 모바일 큰 글씨
+   · html.moa-wide-mobile (JS 가드가 부여: viewport 메타를 무시하고 980px 레이아웃으로 여는
+     인앱 브라우저) → 폰 화면 폭(--moa-wm-w ≈ 390px) 기준으로 zoom 확대 + 1열 레이아웃 강제.
+     미디어쿼리는 980px 뷰포트라 반응하지 않으므로 ≤860/720/640/560 규칙을 그대로 미러링한다.
+     vh/vw 값은 zoom과 무관하게 980px 기준으로 계산되므로 꼭 필요한 곳만 고정 px·나눗셈으로 보정.
+   · 정상 폰(≤767px)은 기존 미디어쿼리 + 아래 '큰 글씨' 규칙이 그대로 적용된다.
+   · html.moa-is-mobile 은 모바일 판별 마커(스타일 없음).
+   ========================================================================== */
+html.moa-wide-mobile{
+  zoom:var(--moa-wm-z,2.5);
+  width:var(--moa-wm-w,390px);
+  min-width:0;
+  overflow-x:hidden;overflow-x:clip;
+  -webkit-text-size-adjust:100%;
+}
+html.moa-wide-mobile body{
+  width:var(--moa-wm-w,390px);max-width:none;margin:0;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  font-size:17.5px;
+  overflow-x:hidden;overflow-x:clip;
+}
+/* 1열 · 모바일 배치 (≤860 / ≤720 / ≤640 / ≤560 미러링) */
+html.moa-wide-mobile .hero{padding:20px 0 34px}
+html.moa-wide-mobile .hero-grid{grid-template-columns:1fr;gap:26px}
+html.moa-wide-mobile .hero-visual{min-height:0;margin-top:4px}
+html.moa-wide-mobile .hero-banner{width:min(100%,360px);border-radius:28px;border-width:4px}
+html.moa-wide-mobile .sticky-cta{display:flex;right:auto;width:var(--moa-wm-w,390px)}
+html.moa-wide-mobile .section{padding:44px 0}
+html.moa-wide-mobile .grid-4{grid-template-columns:1fr}
+html.moa-wide-mobile .dl-grid{grid-template-columns:1fr}
+html.moa-wide-mobile .fee-row{grid-template-columns:1fr;gap:4px;padding:18px 20px}
+html.moa-wide-mobile .fee-note{padding:14px 20px}
+html.moa-wide-mobile .modal-backdrop{width:var(--moa-wm-w,390px)}
+html.moa-wide-mobile .modal{width:var(--moa-wm-w,390px);max-width:100%;border-radius:26px 26px 0 0;padding:20px 20px calc(14px + env(safe-area-inset-bottom))}
+html.moa-wide-mobile .toast{bottom:calc(96px + env(safe-area-inset-bottom));max-width:calc(var(--moa-wm-w,390px) - 28px)}
+html.moa-wide-mobile body.modal-open .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-12px)}
+html.moa-wide-mobile body.modal-open .toast.show{transform:translate(-50%,0)}
+html.moa-wide-mobile .footer{padding-bottom:30px}
+html.moa-wide-mobile .cta-row .btn{flex:1 1 100%}
+html.moa-wide-mobile .share-actions .btn{flex:1 1 100%}
+html.moa-wide-mobile .top-link{font-size:13.5px;padding:7px 11px}
+html.moa-wide-mobile .brand{gap:8px}
+html.moa-wide-mobile .brand-name{font-size:17px}
+html.moa-wide-mobile .brand-mark-img{width:34px;height:34px}
+html.moa-wide-mobile .farm-photos{gap:6px}
+html.moa-wide-mobile .farm-photos figcaption{font-size:11.5px}
+/* vw/vh 는 zoom 과 무관하게 980px 뷰포트 기준 → 폰(390px) 기준 값으로 고정 */
+html.moa-wide-mobile .hero h1{font-size:32px}
+html.moa-wide-mobile .lead{font-size:18px}
+html.moa-wide-mobile .phone{width:226px}
+html.moa-wide-mobile .float-photo{width:94px}
+html.moa-wide-mobile .sec-head h2{font-size:27px}
+html.moa-wide-mobile .fee-big{font-size:22px}
+html.moa-wide-mobile .phil-card h2,
+html.moa-wide-mobile .share-card h2{font-size:27px}
+html.moa-wide-mobile .phil-card p{font-size:17.5px}
+html.moa-wide-mobile .share-msg{max-height:calc(42vh / var(--moa-wm-z,2.5))}
+/* 큰 글씨 (wide-mobile) */
+html.moa-wide-mobile .eyebrow{font-size:15px}
+html.moa-wide-mobile .chips li{font-size:15.5px;padding:8px 14px}
+html.moa-wide-mobile .btn{font-size:18px}
+html.moa-wide-mobile .btn-lg{font-size:19px}
+html.moa-wide-mobile .hero-app b{font-size:16px}
+html.moa-wide-mobile .hero-app small{font-size:13px}
+html.moa-wide-mobile .checks li{font-size:17.5px}
+html.moa-wide-mobile .card h3{font-size:22px}
+html.moa-wide-mobile .sec-head p.sub{font-size:17.5px}
+html.moa-wide-mobile .fee-desc{font-size:16.5px}
+html.moa-wide-mobile .dl-card h3{font-size:23px}
+html.moa-wide-mobile .dl-note{font-size:14px}
+html.moa-wide-mobile .foot-note{font-size:16px}
+html.moa-wide-mobile .share-card > p{font-size:17.5px}
+html.moa-wide-mobile .share-hint{font-size:15px !important}
+html.moa-wide-mobile .share-msg{font-size:16.5px}
+html.moa-wide-mobile .modal-desc{font-size:16px}
+html.moa-wide-mobile .phil-points li{font-size:15px}
+html.moa-wide-mobile .sticky-cta .btn{font-size:17px}
+
+/* 큰 글씨 (정상 모바일 브라우저 ≤767px) */
+@media (max-width:767px){
+  body{font-size:17.5px}
+  .eyebrow{font-size:15px}
+  .hero h1{font-size:32px}
+  .lead{font-size:18px}
+  .chips li{font-size:15.5px;padding:8px 14px}
+  .btn{font-size:18px}
+  .btn-lg{font-size:19px}
+  .hero-app b{font-size:16px}
+  .hero-app small{font-size:13px}
+  .checks li{font-size:17.5px}
+  .card h3{font-size:22px}
+  .sec-head h2{font-size:27px}
+  .sec-head p.sub{font-size:17.5px}
+  .fee-desc{font-size:16.5px}
+  .fee-big{font-size:22px}
+  .phil-card h2,.share-card h2{font-size:27px}
+  .phil-card p{font-size:17.5px}
+  .phil-points li{font-size:15px}
+  .dl-card h3{font-size:23px}
+  .dl-note{font-size:14px}
+  .foot-note{font-size:16px}
+  .share-card > p{font-size:17.5px}
+  .share-hint{font-size:15px !important}
+  .share-msg{font-size:16.5px}
+  .modal-desc{font-size:16px}
+  .sticky-cta .btn{font-size:17px}
+}
+@media (max-width:380px){
+  .hero h1{font-size:29px}
+  .lead{font-size:17px}
+  .btn{font-size:17px}
 }
 </style>
 </head>

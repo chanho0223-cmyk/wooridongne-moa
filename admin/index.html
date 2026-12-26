@@ -9,23 +9,61 @@
   function moaVpGuard() {
     try {
       var iw = window.innerWidth || de.clientWidth || 0;
-      var swCur = screen.width || 0;
-      var swMin = Math.min(screen.width || 0, screen.height || 0);
-      var wide = iw >= 760 && swMin > 0 && swMin <= 520 && swCur > 0 && iw > swCur * 1.15;
+      var sw = (window.screen && screen.width) || 0;
+      var sh = (window.screen && screen.height) || 0;
+      var sMin = Math.min(sw || 9999, sh || 9999);
+      var ua = '';
+      try { ua = navigator.userAgent || ''; } catch (e) {}
+      var uaPhone = /iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua));
+      var uaMobile = uaPhone || /iPad/i.test(ua) || /Mobile/i.test(ua);
+      var coarse = false;
+      try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+      var screenSmall = sMin <= 767;
+      var isMobile = iw <= 767 || uaMobile || coarse || screenSmall;
+
+      // 폰 화면의 실제 폭(CSS px)
+      var targetW = 0;
+      var portrait = sh >= sw;
+      var dpr = window.devicePixelRatio || 1;
+      if (sw > 0 && sw <= 767) targetW = sw;
+      else if (uaPhone && sw > 767 && dpr > 1 && (portrait || iw < sw * 0.9)) targetW = Math.round(sw / dpr);
+      if (!targetW) {
+        var vv = window.visualViewport;
+        var vs = (vv && vv.scale) || 0;
+        if (vs > 0 && vs < 0.95) targetW = Math.round(iw * vs);
+      }
+      if (!targetW && uaPhone && !sw && !sh) targetW = 390;
+
+      // viewport 메타를 무시하고 980px 등 넓은 레이아웃으로 여는 인앱 WebView
+      var wide = false, z = 1;
+      if (isMobile && iw >= 700 && targetW > 0 && iw > targetW * 1.15) {
+        wide = true;
+        z = Math.round((iw / targetW) * 1000) / 1000;
+        if (z < 1.15) z = 1.15;
+        if (z > 3.8) z = 3.8;
+      }
+
+      if (isMobile) de.classList.add('moa-is-mobile'); else de.classList.remove('moa-is-mobile');
       if (wide) {
-        de.style.setProperty('--moa-fb-zoom', String(iw / swCur));
+        de.classList.add('moa-wide-mobile');
         de.classList.add('moa-vp-fallback');
-      } else if (de.classList.contains('moa-vp-fallback') && iw < 760) {
+        de.style.setProperty('--moa-fb-zoom', String(z));
+      } else {
+        de.classList.remove('moa-wide-mobile');
         de.classList.remove('moa-vp-fallback');
         de.style.removeProperty('--moa-fb-zoom');
       }
+      de.setAttribute('data-moa-iw', String(iw));
+      de.setAttribute('data-moa-sw', String(sw));
+      de.setAttribute('data-moa-z', String(z));
     } catch (e) {}
   }
   moaVpGuard();
   window.addEventListener('resize', moaVpGuard);
-  window.addEventListener('orientationchange', moaVpGuard);
+  window.addEventListener('orientationchange', function () { setTimeout(moaVpGuard, 120); });
   window.addEventListener('load', moaVpGuard);
   document.addEventListener('DOMContentLoaded', moaVpGuard);
+  window.moaVpGuard = moaVpGuard;
 })();
 </script>
 
