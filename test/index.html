@@ -1152,6 +1152,26 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .home-prod-card .hpc-price .price-old { font-size: 10.5px; }
 .home-prod-card .hpc-store { font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+
+/* ---------- v1.8.0: 💸 구인 공고 수수료 자동계산 · 입금계좌 · 입금 확인 → 자동 노출 ---------- */
+.fee-box { background: #F8FAFC; border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; }
+.fee-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; padding: 4px 0; color: var(--ink-2); flex-wrap: wrap; }
+.fee-row.total { border-top: 1.5px dashed var(--line); margin-top: 5px; padding-top: 9px; font-size: 15px; font-weight: 900; color: var(--ink); }
+.fee-account-box { margin-top: 9px; padding: 10px 12px; border-radius: 13px; border: 1.5px solid #BBF7D0; background: #F0FDF4; }
+.fee-acct-line { font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.fee-pending-box { margin-top: 8px; padding: 9px 10px; border-radius: 12px; border: 1.5px dashed #F59E0B; background: #FFFBEB; }
+.fee-paid-line { margin-top: 8px; font-size: 12px; color: #166534; background: #F0FDF4; border: 1px solid #86EFAC; border-radius: 10px; padding: 6px 9px; line-height: 1.4; }
+.job-req-seg button { font-size: 12px; padding: 8px 3px; }
+
+/* ---------- v1.8.0: ⏳ 작업 완료 → 24시간 자동 정산(수수료 차감·자동 출금) · 이의 신청 ---------- */
+.settle-box { margin-top: 8px; padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: #F8FAFC; }
+.settle-box.waiting { border-color: #93C5FD; background: #EFF6FF; }
+.settle-box.disputed { border-color: #FCA5A5; background: #FEF2F2; }
+.settle-box.settled { border-color: #86EFAC; background: #F0FDF4; }
+.settle-countdown { font-size: 12.5px; font-weight: 800; color: #1D4ED8; line-height: 1.4; }
+.settle-breakdown { margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 5px; }
+.sb-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-2); padding: 2px 0; flex-wrap: wrap; }
+.sb-row.total { font-size: 13px; font-weight: 900; color: var(--ink); border-top: 1px dashed var(--line); margin-top: 3px; padding-top: 5px; }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -1434,9 +1454,10 @@ window.QRGen = (function () {
     { key: 'longterm', label: '장기알바', emoji: '🧑‍💼', fee_label: '정액 10,000원', fee_flat: 10000 },
     { key: 'errand', label: '동네 심부름', emoji: '🏃', fee_label: '10%', fee_rate: 0.10 },
     { key: 'cleaning', label: '파출부·청소', emoji: '🧹', fee_label: '8%', fee_rate: 0.08 },
+    { key: 'etc', label: '기타 구인', emoji: '📋', fee_label: '10%', fee_rate: 0.10 },
   ];
   var JOB_TYPE_MAP = {}; JOB_TYPES.forEach(function (j) { JOB_TYPE_MAP[j.key] = j; });
-  var JOB_STATUSES = ['모집중', '배정·진행중', '완료', '마감'];
+  var JOB_STATUSES = ['모집중', '배정·진행중', '완료', '마감', '입금 대기', '이의 신청 · 정산 보류'];
   var JOB_PAY_TYPES = ['건당', '일급', '시급', '월급'];
   var JOB_REWARD_MODES = { cash: '현금 정산 예정', point: '통합 포인트 적립' };
   var ERRAND_CATEGORIES = ['장보기', '약국·편의점', '택배·짐 옮기기', '반려동물 산책', '줄서기', '기타'];
@@ -1565,6 +1586,27 @@ window.QRGen = (function () {
         d.errand_pushes.push({ id: 1, member_id: m1.id, helper_name: m1.name, kind: 'errand', job_id: 5, chat_id: null,
           text: '📍 600m · 원곡동 감기약 · 실수령 9,000원', sub: '반경 1km 안 알바에게 발송 · 안전문자 스타일 푸시 (시범)',
           distance_m: 600, delivered: 1, quiet_held: 0, read: 0, sound: true, vibrate: true, created_at: seedNow });
+      }
+      // v1.8.0 — 구인 공고 수수료 입금 상태 · 플랫폼 입금계좌(시범)
+      d.jobs.forEach(function (j) {
+        if (j.fee_status === undefined || j.fee_status === null) j.fee_status = (j.job_type === 'errand') ? '' : 'paid';
+        if (j.fee_paid_at === undefined) j.fee_paid_at = null;
+        if (j.fee_depositor === undefined) j.fee_depositor = '';
+        if (j.fee_confirmed_by === undefined) j.fee_confirmed_by = '';
+        if (j.worker_completed_at === undefined) j.worker_completed_at = null;
+        if (j.auto_settle_at === undefined) j.auto_settle_at = null;
+        if (j.settle_disputed_at === undefined) j.settle_disputed_at = null;
+        if (j.settle_dispute_reason === undefined) j.settle_dispute_reason = '';
+        if (j.settle_dispute_by === undefined) j.settle_dispute_by = '';
+        if (j.settled_at === undefined) j.settled_at = (j.status === '완료' ? (j.errand_completed_at || j.created_at || null) : null);
+        if (j.settle_mode === undefined) j.settle_mode = (j.status === '완료' ? 'manual' : '');
+        if (j.worker_memo === undefined) j.worker_memo = '';
+        if (j.proof_photo === undefined) j.proof_photo = null;
+      });
+      d.settle_notices = d.settle_notices || [];
+      d.worker_payouts = d.worker_payouts || [];
+      if (!d.platform_settings || typeof d.platform_settings !== 'object' || Array.isArray(d.platform_settings)) {
+        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)' };
       }
       d.errand_chats.forEach(function (c) { if (c.poster_member_id === undefined) c.poster_member_id = null; if (c.helper_member_id === undefined) c.helper_member_id = null; });
       d.errand_pushes.forEach(function (p) { if (p.read === undefined) p.read = 0; if (p.quiet_held === undefined) p.quiet_held = 0; });
@@ -2873,14 +2915,21 @@ window.QRGen = (function () {
       errand_proof_photo: j.errand_proof_photo || null, errand_helper_payout: j.errand_helper_payout || 0, errand_platform_fee: j.errand_platform_fee || 0,
       errand_chat_id: erChatRow ? erChatRow.id : null,
       alba_gender: j.alba_gender || '무관', alba_age: j.alba_age || '무관',
+      fee_status: j.job_type === 'errand' ? '' : (j.fee_status || 'paid'), fee_paid_at: j.fee_paid_at || null, fee_depositor: j.fee_depositor || '', fee_confirmed_by: j.fee_confirmed_by || '',
+      worker_completed_at: j.worker_completed_at || null, auto_settle_at: j.auto_settle_at || null,
+      settle_disputed_at: j.settle_disputed_at || null, settle_dispute_reason: j.settle_dispute_reason || '', settle_dispute_by: j.settle_dispute_by || '',
+      settled_at: j.settled_at || null, settle_mode: j.settle_mode || '', worker_memo: j.worker_memo || '', proof_photo: j.proof_photo || null,
     };
   }
   function findJob(id) { var j = db.jobs.filter(function (x) { return x.id === id; })[0]; if (!j) fail('JOB_NOT_FOUND', '알바·심부름 공고를 찾을 수 없습니다.', 404); return j; }
   function listJobs(opts) {
     opts = opts || {};
-    var rank = { '모집중': 0, '배정·진행중': 1, '완료': 2, '마감': 3 };
-    var tRank = { daily: 0, longterm: 1, errand: 2, cleaning: 3 };
+    var rank = { '모집중': 0, '배정·진행중': 1, '완료': 2, '마감': 3, '입금 대기': 4, '이의 신청 · 정산 보류': 5 };
+    var tRank = { daily: 0, longterm: 1, errand: 2, cleaning: 3, etc: 4 };
+    var showUnpaid = opts.include_unpaid === true || opts.include_unpaid === 'true' || !!opts.store_id;
     var list = db.jobs.slice().filter(function (j) {
+      if (!showUnpaid && (j.status === '입금 대기' || j.status === '이의 신청 · 정산 보류')) return false;
+      if (opts.poster_member_id && Number(j.poster_member_id) !== Number(opts.poster_member_id)) return false;
       if (opts.job_type && opts.job_type !== 'all' && j.job_type !== opts.job_type) return false;
       if (opts.status && opts.status !== 'all' && j.status !== opts.status) return false;
       if (opts.store_id && Number(j.store_id) !== Number(opts.store_id)) return false;
@@ -2935,8 +2984,10 @@ window.QRGen = (function () {
       size_info: String(data.size_info || '').trim().slice(0, 40), supplies: String(data.supplies || '').trim().slice(0, 60),
       pay_type: payType, pay_amount: payAmount, pay_note: String(data.pay_note || '').trim().slice(0, 120),
       platform_fee_rate: f.rate, platform_fee_amount: f.fee, helper_net_pay: f.net, headcount: headcount,
-      status: '모집중', created_at: nowIso(),
-      poster_member_id: (isErrand && data.poster_member_id) ? Number(data.poster_member_id) : null,
+      status: isErrand ? '모집중' : '입금 대기', created_at: nowIso(),
+      fee_status: isErrand ? '' : 'pending', fee_paid_at: null, fee_depositor: '', fee_confirmed_by: '',
+      worker_completed_at: null, auto_settle_at: null, settle_disputed_at: null, settle_dispute_reason: '', settle_dispute_by: '', settled_at: null, settle_mode: '', worker_memo: '', proof_photo: null,
+      poster_member_id: data.poster_member_id ? Number(data.poster_member_id) : null,
       errand_neighborhood: isErrand ? erNeighKeyFromText(data.area) : '',
       errand_item_budget: isErrand ? itemBudget : 0,
       errand_restricted: isErrand ? restricted : '',
@@ -2956,13 +3007,14 @@ window.QRGen = (function () {
     }
     db.jobs.push(j); save();
     var outJ = serJob(j);
-    outJ.helper_pushes = errandNotifyHelpers(j);
+    outJ.helper_pushes = j.status === '입금 대기' ? [] : errandNotifyHelpers(j);
     return outJ;
   }
   function applyJob(jobId, data) {
     data = data || {};
     var j = findJob(jobId);
-    if (j.status === '완료' || j.status === '마감') fail('JOB_CLOSED', '이미 마감된 공고에는 지원할 수 없습니다.', 409);
+    if (j.status === '입금 대기') fail('JOB_NOT_PAID', '수수료 입금이 확인되어야 지원할 수 있어요. (입금 확인 후 자동 노출)', 409);
+    if (j.status === '완료' || j.status === '마감' || j.status === '이의 신청 · 정산 보류') fail('JOB_CLOSED', '이미 마감된 공고에는 지원할 수 없습니다.', 409);
     var apps = db.job_applications.filter(function (a) { return a.job_id === jobId; });
     var hired = apps.filter(function (a) { return a.status === '채택됨' || a.status === '완료'; }).length;
     if (hired >= (j.headcount || 1)) fail('JOB_FULL', '이미 모집이 끝난 공고입니다.', 409);
@@ -2984,7 +3036,8 @@ window.QRGen = (function () {
   }
   function selectJobApplicant(jobId, appId) {
     var j = findJob(jobId);
-    if (j.status === '완료' || j.status === '마감') fail('JOB_CLOSED', '이미 종료된 공고입니다.', 409);
+    if (j.status === '입금 대기') fail('JOB_NOT_PAID', '수수료 입금이 확인되어야 지원자를 채택할 수 있어요.', 409);
+    if (j.status === '완료' || j.status === '마감' || j.status === '이의 신청 · 정산 보류') fail('JOB_CLOSED', '이미 종료된 공고입니다.', 409);
     var app = db.job_applications.filter(function (a) { return a.id === appId && a.job_id === jobId; })[0];
     if (!app) fail('APPLICATION_NOT_FOUND', '지원 내역을 찾을 수 없습니다.', 404);
     if (app.status === '거절' || app.status === '완료') fail('APPLICATION_CLOSED', '이미 종료된 지원입니다.', 409);
@@ -3004,6 +3057,7 @@ window.QRGen = (function () {
     var j = findJob(jobId);
     if (j.status === '완료') fail('ALREADY_COMPLETED', '이미 완료 정산된 공고입니다.', 409);
     if (j.status === '마감') fail('JOB_CLOSED', '마감된 공고입니다.', 409);
+    if (j.status === '이의 신청 · 정산 보류') fail('DISPUTED', '⚠️ 이의 신청 · 정산 보류 중이에요. 관리자 확인 후 정산할 수 있어요.', 409);
     var adopted = db.job_applications.filter(function (a) { return a.job_id === jobId && a.status === '채택됨'; }).sort(function (a, b) { return a.id - b.id; });
     if (data.app_id) { var want = Number(data.app_id); adopted = adopted.filter(function (a) { return a.id === want; }); }
     if (!adopted.length) fail('NO_HIRED_APPLICANT', '먼저 지원자를 채택해 주세요.', 400);
@@ -3018,6 +3072,8 @@ window.QRGen = (function () {
     });
     var remaining = db.job_applications.filter(function (a) { return a.job_id === jobId && a.status === '채택됨'; }).length;
     if (!remaining) j.status = '완료';
+    j.settled_at = now; j.settle_mode = data.auto ? 'auto24' : 'manual';
+    adopted.forEach(function (a) { pushWorkerPayout(j, a.applicant_name, a.applicant_phone, j.settle_mode); });
     save();
     var res = serJob(j);
     res.payouts_done = payouts; res.fee_logged = fee * payouts.length;
@@ -4112,7 +4168,7 @@ window.QRGen = (function () {
   function errandNotifyHelpers(j) {
     var results = [];
     if (!j) return results;
-    if (j.job_type !== 'errand' && j.job_type !== 'cleaning' && j.job_type !== 'daily' && j.job_type !== 'longterm') return results;
+    if (j.job_type !== 'errand' && j.job_type !== 'cleaning' && j.job_type !== 'daily' && j.job_type !== 'longterm' && j.job_type !== 'etc') return results;
     var key = erJobNeighborhood(j);
     var net = Number(j.helper_net_pay || 0);
     var titleShort = erPushKeyword(j);
@@ -4135,7 +4191,7 @@ window.QRGen = (function () {
         text = '📍 ' + erFmtDist(dist) + ' · ' + key + ' ' + titleShort + ' · 실수령 ' + (net.toLocaleString('ko-KR') + '원');
         sub = '반경 ' + (Number(hp.radius_m || 1000) >= 1000 ? (Number(hp.radius_m) / 1000 + 'km') : (hp.radius_m + 'm')) + ' 안 알바에게 발송 · 안전문자 스타일 푸시 (시범)';
       } else {
-        var em = j.job_type === 'cleaning' ? '🧹 파출부·청소' : (j.job_type === 'daily' ? '🧑‍💼 일일알바' : '🧑‍💼 장기알바');
+        var em = j.job_type === 'cleaning' ? '🧹 파출부·청소' : (j.job_type === 'daily' ? '🧑‍💼 일일알바' : (j.job_type === 'longterm' ? '🧑‍💼 장기알바' : '📋 기타 구인'));
         text = em + ' · ' + key + ' ' + titleShort + ' · 실수령 ' + (net.toLocaleString('ko-KR') + '원');
         sub = '거리 제한 없음 · 지역 기준 알림(' + (hp.alba_regions || []).join(', ') + ') · 안전문자 스타일 푸시 (시범)';
       }
@@ -4335,6 +4391,8 @@ window.QRGen = (function () {
     var pay = Number(j.pay_amount || 0), fee = Number(j.platform_fee_amount || 0), net = Number(j.helper_net_pay || 0);
     j.status = '완료';
     j.errand_completed_at = now;
+    j.settled_at = now; j.settle_mode = data.auto ? 'auto24' : 'manual';
+    pushWorkerPayout(j, j.errand_helper_name || '', '', j.settle_mode);
     var wasHeld = j.errand_escrow_status === 'held';
     j.errand_escrow_status = 'settled';
     j.errand_helper_payout = net;
@@ -4445,6 +4503,159 @@ window.QRGen = (function () {
     };
   }
 
+  /* ---------- v1.8.0 — 💸 구인 공고(알바·파출부·기타) 수수료 자동계산 · 입금계좌 · 입금 확인 → 자동 노출 ---------- */
+  function platformFeeInfo() {
+    var ps = db.platform_settings || {};
+    return {
+      bank: ps.fee_bank || '토스뱅크',
+      account: ps.fee_account || '901-0001-0001',
+      holder: ps.fee_holder || '우리동네 모아(오리온시스템즈)',
+      note: ps.note || '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)',
+      demo: true
+    };
+  }
+  function savePlatformFeeAccount(data) {
+    data = data || {};
+    db.platform_settings = db.platform_settings || {};
+    if (data.bank !== undefined && String(data.bank).trim()) db.platform_settings.fee_bank = String(data.bank).trim().slice(0, 20);
+    if (data.account !== undefined && String(data.account).trim()) db.platform_settings.fee_account = String(data.account).trim().slice(0, 40);
+    if (data.holder !== undefined && String(data.holder).trim()) db.platform_settings.fee_holder = String(data.holder).trim().slice(0, 40);
+    if (data.note !== undefined) db.platform_settings.note = String(data.note || '').trim().slice(0, 120);
+    save();
+    return platformFeeInfo();
+  }
+  function confirmJobFeePayment(jobId, data) {
+    data = data || {};
+    var j = findJob(jobId);
+    if (j.job_type === 'errand') fail('NOT_FEE_JOB', '동네 심부름은 충전금 예치 방식이에요. (수수료 입금 대상 아님)');
+    if (j.fee_status === 'paid' || j.status !== '입금 대기') fail('ALREADY_PAID', '이미 입금 확인된 공고예요.', 409);
+    var depositor = String(data.depositor_name || '').trim();
+    if (depositor.length < 1) fail('DEPOSITOR_REQUIRED', '입금자명을 입력해 주세요.');
+    var feeAmt = Number(j.platform_fee_amount || 0);
+    // 시범: 가상계좌 입금 자동 확인 시뮬레이션 (실제 은행 웹훅/PG 연동 아님)
+    var now = nowIso();
+    j.fee_status = 'paid'; j.fee_paid_at = now; j.fee_depositor = depositor.slice(0, 30);
+    j.fee_confirmed_by = data.by_admin ? 'admin' : 'auto_demo';
+    j.status = '모집중';
+    save();
+    var out = serJob(j);
+    out.helper_pushes = errandNotifyHelpers(j);
+    out.message = '✅ 입금 완료 · 자동 노출 중! 공고가 동네 목록에 자동으로 노출돼요.';
+    return out;
+  }
+
+  /* ---------- v1.8.0 — ⏳ 작업 완료 → 24시간 자동 정산(수수료 차감·자동 출금) · 이의 신청 · 시범 실행 ---------- */
+  var AUTO_SETTLE_MS = 24 * 3600 * 1000;
+  function pushWorkerPayout(j, workerName, workerPhone, mode) {
+    var meta = jobTypeMeta(j.job_type);
+    var rec = { id: nextId('worker_payouts'), job_id: j.id, job_type: j.job_type, job_type_label: meta.label, job_title: j.title,
+      worker_name: workerName || '', worker_phone: workerPhone || '',
+      gross: Number(j.pay_amount || 0), fee: Number(j.platform_fee_amount || 0), net: Number(j.helper_net_pay || 0),
+      fee_label: meta.fee_label, mode: mode || 'manual', mode_label: (mode === 'auto24' ? '24시간 자동 정산' : '완료 확인 정산'),
+      status: '출금 완료', settled_at: nowIso(), demo: true };
+    db.worker_payouts.push(rec);
+    return rec;
+  }
+  function pushSettleNotice(j, mode) {
+    var meta = jobTypeMeta(j.job_type);
+    var gross = Number(j.pay_amount || 0), fee = Number(j.platform_fee_amount || 0), net = Number(j.helper_net_pay || 0);
+    var n = { id: nextId('settle_notices'), job_id: j.id, job_type: j.job_type, job_title: j.title,
+      poster_member_id: j.poster_member_id || null, helper_member_id: j.errand_helper_member_id || null,
+      applicant_id: null, applicant_phone: '', applicant_name: '',
+      gross: gross, fee: fee, net: net, mode: mode || 'auto24',
+      title: '⏰ 완료 확인 요청 · 이의가 없어 수수료 차감 후 자동 정산/출금되었습니다.',
+      body: '총액 ' + gross.toLocaleString('ko-KR') + '원 · 수수료 ' + meta.fee_label + ' ' + fee.toLocaleString('ko-KR') + '원 출금 · 실수령 ' + net.toLocaleString('ko-KR') + '원 출금 완료 (24시간 자동 정산 · 시범)',
+      created_at: nowIso(), read: false };
+    var appRow = db.job_applications.filter(function (a) { return Number(a.job_id) === Number(j.id) && a.status === '완료'; })[0];
+    if (appRow) { n.applicant_id = appRow.id; n.applicant_phone = appRow.applicant_phone || ''; n.applicant_name = appRow.applicant_name || ''; }
+    db.settle_notices.push(n);
+    return n;
+  }
+  function jobWorkerComplete(jobId, data) {
+    data = data || {};
+    var j = findJob(jobId);
+    if (j.status === '입금 대기') fail('JOB_NOT_PAID', '수수료 입금이 확인되어야 작업을 시작할 수 있어요.', 409);
+    if (j.status === '완료') fail('ALREADY_COMPLETED', '이미 완료 정산된 일이에요.', 409);
+    if (j.status === '이의 신청 · 정산 보류') fail('DISPUTED', '⚠️ 이의 신청 · 정산 보류 중이에요 (관리자 확인 대기).', 409);
+    if (j.status !== '배정·진행중') fail('NOT_ASSIGNED', '매칭·채택된 일에서만 작업 완료를 제출할 수 있어요.', 400);
+    var app = null;
+    if (data.app_id) app = db.job_applications.filter(function (a) { return Number(a.id) === Number(data.app_id) && Number(a.job_id) === Number(jobId); })[0];
+    else app = db.job_applications.filter(function (a) { return Number(a.job_id) === Number(jobId) && a.status === '채택됨'; })[0];
+    if (!app || app.status !== '채택됨') fail('NOT_HIRED', '채택된 일꾼만 작업 완료를 제출할 수 있어요.', 409);
+    var now = nowIso();
+    if (!j.worker_completed_at) { j.worker_completed_at = now; j.auto_settle_at = new Date(Date.now() + AUTO_SETTLE_MS).toISOString(); }
+    if (data.proof_photo) j.proof_photo = String(data.proof_photo).slice(0, 900000);
+    if (data.memo) j.worker_memo = String(data.memo).trim().slice(0, 200);
+    app.worker_completed_at = j.worker_completed_at;
+    var chat = findChatByJob(j.id);
+    if (chat) addChatSystem(chat.id, '📸 알바 작업 완료 · 인증 제출! 주문자 확인을 기다려요. ⏳ 24시간 내 이의가 없으면 수수료 차감 후 자동 정산·출금돼요. (시범)');
+    save();
+    var out = serJob(j);
+    out.message = '📸 작업 완료 · 인증 제출! ⏳ 24시간 내 주문자 확인·이의가 없으면 수수료 차감 후 자동 정산·출금돼요. (시범)';
+    out.notice = { title: '⏰ 완료 확인 요청', body: '작업이 끝났어요. 24시간 내 확인하거나 이의를 신청해 주세요. 이의가 없으면 수수료 차감 후 자동 정산·출금돼요.' };
+    return out;
+  }
+  function raiseSettleDispute(jobId, data) {
+    data = data || {};
+    var j = findJob(jobId);
+    if (j.status === '완료') fail('ALREADY_COMPLETED', '이미 정산 완료된 일이에요. 이의 신청할 수 없어요.', 409);
+    if (!j.worker_completed_at) fail('NOT_WORKER_DONE', '먼저 [작업 완료 · 인증 제출] 후에 이의 신청할 수 있어요.', 400);
+    if (j.settle_disputed_at) fail('ALREADY_DISPUTED', '이미 이의 신청 · 정산 보류 중이에요.', 409);
+    j.settle_disputed_at = nowIso();
+    j.settle_dispute_reason = String(data.reason || '').trim().slice(0, 200);
+    j.settle_dispute_by = String(data.by || 'poster').slice(0, 10);
+    j.status = '이의 신청 · 정산 보류';
+    var chat = findChatByJob(j.id);
+    if (chat) addChatSystem(chat.id, '🚨 이의 신청 · 정산 보류 (관리자 확인 대기)' + (j.settle_dispute_reason ? ' — ' + j.settle_dispute_reason : '') + ' · 24시간 자동 정산이 멈췄어요.');
+    save();
+    var out = serJob(j);
+    out.message = '🚨 이의 신청 · 정산 보류! 24시간 자동 정산이 멈췄어요 (관리자 확인 대기).';
+    return out;
+  }
+  function resolveSettleDispute(jobId, data) {
+    data = data || {};
+    var j = findJob(jobId);
+    if (!j.settle_disputed_at) fail('NOT_DISPUTED', '이의 신청 상태가 아니에요.');
+    j.settle_disputed_at = null; j.settle_dispute_reason = ''; j.settle_dispute_by = '';
+    j.status = '배정·진행중';
+    if (data.resume) {
+      j.auto_settle_at = new Date(Date.now() + AUTO_SETTLE_MS).toISOString();
+      save();
+      var r0 = serJob(j); r0.message = '▶️ 이의 검토 후 진행 상태로 되돌렸어요. 24시간 뒤 다시 자동 정산돼요.';
+      return r0;
+    }
+    save();
+    var res = j.job_type === 'errand' ? errandComplete(j.id, { auto: false }) : completeJobPosting(j.id, { auto: false });
+    res.message = '✅ 관리자 확인 완료 — 수수료 차감 후 정산·출금 완료! ' + (res.message || '');
+    return res;
+  }
+  function autoSettleSweep() {
+    var nowMs = Date.now(), settled = [], notices = [];
+    var due = db.jobs.filter(function (j) {
+      return j.worker_completed_at && !j.settled_at && j.status === '배정·진행중' && !j.settle_disputed_at && j.auto_settle_at && (Date.parse(j.auto_settle_at) || 0) <= nowMs;
+    });
+    due.forEach(function (j) {
+      try {
+        if (j.job_type === 'errand') errandComplete(j.id, { auto: true }); else completeJobPosting(j.id, { auto: true });
+        var n = pushSettleNotice(j, 'auto24');
+        settled.push({ job_id: j.id, title: j.title, gross: n.gross, fee: n.fee, net: n.net });
+        notices.push(n);
+      } catch (e) {}
+    });
+    if (settled.length) save();
+    return { now: nowIso(), settled: settled, notices: notices };
+  }
+  function demoPass24h(jobId) {
+    var j = findJob(jobId);
+    if (j.status === '완료') fail('ALREADY_COMPLETED', '이미 정산 완료된 일이에요.', 409);
+    if (j.status === '이의 신청 · 정산 보류' || j.settle_disputed_at) fail('DISPUTED', '⚠️ 이의 신청 · 정산 보류 중이라 자동 정산이 멈췄어요 (관리자 확인 대기).', 409);
+    if (!j.worker_completed_at) fail('NOT_WORKER_DONE', '먼저 [작업 완료 · 인증 제출]을 눌러야 24시간 카운트다운이 시작돼요.', 400);
+    j.auto_settle_at = new Date(Date.now() - 1000).toISOString();
+    save();
+    var sw = autoSettleSweep();
+    sw.demo = true;
+    return sw;
+  }
   /* ---------- MoaAPI 노출 ---------- */
   window.MoaAPI = {
     mode: 'local',
@@ -4584,6 +4795,16 @@ window.QRGen = (function () {
     errandChatSend: function (chatId, data) { load(); return sendErrandChatMessage(chatId, data); },
     errandChatSimulate: function (chatId, data) { load(); return simulateIncomingChat(chatId, data); },
     errandPushes: function (memberId) { load(); return listErrandPushes(memberId); },
+    confirmJobFee: function (jobId, data) { load(); return confirmJobFeePayment(jobId, data); },
+    adminConfirmJobFee: function (jobId, data) { load(); return confirmJobFeePayment(jobId, Object.assign({}, data || {}, { by_admin: true })); },
+    platformFeeInfo: function () { load(); return platformFeeInfo(); },
+    savePlatformFeeAccount: function (data) { load(); return savePlatformFeeAccount(data); },
+    jobWorkerComplete: function (jobId, data) { load(); return jobWorkerComplete(jobId, data); },
+    raiseSettleDispute: function (jobId, data) { load(); return raiseSettleDispute(jobId, data); },
+    resolveSettleDispute: function (jobId, data) { load(); return resolveSettleDispute(jobId, data); },
+    autoSettleSweep: function () { load(); return autoSettleSweep(); },
+    demoPass24h: function (jobId) { load(); return demoPass24h(jobId); },
+    workerPayouts: function () { load(); return db.worker_payouts.slice(); },
   };
 })();
 
@@ -9852,6 +10073,7 @@ function jobTypeDefs() {
     { key: 'longterm', label: '장기알바', emoji: '🧑‍💼', fee_label: '정액 10,000원', fee_flat: 10000 },
     { key: 'errand', label: '동네 심부름', emoji: '🏃', fee_label: '10%', fee_rate: 0.10 },
     { key: 'cleaning', label: '파출부·청소', emoji: '🧹', fee_label: '8%', fee_rate: 0.08 },
+    { key: 'etc', label: '기타 구인', emoji: '📋', fee_label: '10%', fee_rate: 0.10 },
   ];
 }
 function jobTypeDef(key) {
@@ -9875,8 +10097,9 @@ function jobFeeCalc(jobType, pay) {
 }
 
 function jobStatusBadge(status) {
-  var cls = { '모집중': 'badge-green', '배정·진행중': 'badge-blue', '완료': 'badge-purple', '마감': 'badge-amber' }[status] || 'badge-gray';
-  return '<span class="badge ' + cls + '">' + esc(status) + '</span>';
+  var cls = { '모집중': 'badge-green', '배정·진행중': 'badge-blue', '완료': 'badge-purple', '마감': 'badge-amber', '입금 대기': 'badge-amber', '이의 신청 · 정산 보류': 'badge-red' }[status] || 'badge-gray';
+  var lbl = status === '입금 대기' ? '⏳ 입금 대기 (비공개)' : status;
+  return '<span class="badge ' + cls + '">' + esc(lbl) + '</span>';
 }
 function appStatusBadge(status) {
   var cls = { '지원됨': 'badge-amber', '채택됨': 'badge-green', '거절': 'badge-gray', '완료': 'badge-blue' }[status] || 'badge-gray';
@@ -9917,9 +10140,14 @@ function jobPosterLine(j) {
 function jobCardHtml(j, opts) {
   opts = opts || {};
   var canApply = j.status === '모집중' && j.hired_count < j.headcount && !opts.noApply;
+  var feeBadge = '';
+  if (j.job_type !== 'errand') {
+    if (j.fee_status === 'pending') feeBadge = '<span class="badge badge-amber">⏳ 입금 대기 (비공개)</span>';
+    else if (j.fee_status === 'paid') feeBadge = '<span class="badge badge-green">✅ 입금 완료 · 자동 노출 중</span>';
+  }
   return '<div class="job-post-card" data-job-id="' + j.id + '" data-job-type="' + esc(j.job_type) + '">' +
     '<div class="flex-between wrap" style="gap:6px">' +
-      '<div class="flex wrap" style="gap:5px"><span class="badge badge-blue">' + j.job_type_emoji + ' ' + esc(j.job_type_label) + '</span>' + jobStatusBadge(j.status) + (j.job_type === 'errand' ? '' : erpAlbaPrefBadge(j)) + '</div>' +
+      '<div class="flex wrap" style="gap:5px"><span class="badge badge-blue">' + j.job_type_emoji + ' ' + esc(j.job_type_label) + '</span>' + jobStatusBadge(j.status) + (j.job_type === 'errand' ? '' : erpAlbaPrefBadge(j)) + feeBadge + '</div>' +
       '<span class="tiny muted">👥 ' + j.hired_count + '/' + j.headcount + '명 · 지원 ' + j.applicants_count + '명</span>' +
     '</div>' +
     '<div class="job-post-title">' + esc(j.title) + '</div>' +
@@ -9930,7 +10158,7 @@ function jobCardHtml(j, opts) {
     jobPayBoxHtml(j) +
     (canApply
       ? '<button class="btn btn-primary btn-block mt8" onclick="openJobApply(' + j.id + ',\'' + (opts.source || '') + '\')">🙋 지원하기 · 실수령 ' + money(j.helper_net_pay) + '</button>'
-      : '<div class="hint mt8">' + (j.status === '모집중' ? '모집 정원이 찬 공고입니다.' : (j.status === '배정·진행중' ? '✅ 배정 완료 · 진행 중인 공고입니다.' : '종료된 공고입니다.')) + '</div>') +
+      : '<div class="hint mt8">' + (j.status === '모집중' ? '모집 정원이 찬 공고입니다.' : (j.status === '배정·진행중' ? '✅ 배정 완료 · 진행 중인 공고입니다.' : (j.status === '입금 대기' ? '⏳ 수수료 입금 대기 중인 공고입니다.' : '종료된 공고입니다.'))) + '</div>') +
   '</div>';
 }
 
@@ -10022,25 +10250,42 @@ function setConsumerJobFilter(key) {
 
 async function screenConsumerJobs(param) {
   await bootMember();
-  if (!S.member) return { html: screenConsumerLogin(), noNav: true };
+  if (!S.member) { return { html: screenConsumerLogin(), noNav: true }; }
   var filter = param || 'all';
   S.consumerJobFilter = filter;
   var all = await MoaAPI.jobs({});
   S.jobListCache = all;
+  var ownAll = [];
+  try { ownAll = (await MoaAPI.jobs({ include_unpaid: true, poster_member_id: S.member.id })) || []; } catch (e) { ownAll = []; }
+  var myFeeJobs = ownAll.filter(function (j) { return j.job_type !== 'errand' && j.poster_type === 'consumer'; });
+  try { var swj = await MoaAPI.autoSettleSweep(); if (swj && swj.notices && swj.notices.length) erpShowSettleNotices(swj.notices, { target: '#/consumer/jobs' }); } catch (e) {}
   var counts = { all: all.length };
   all.forEach(function (j) { counts[j.job_type] = (counts[j.job_type] || 0) + 1; });
   var list = filter === 'all' ? all : all.filter(function (j) { return j.job_type === filter; });
-  var chips = [['all', '✨ 전체'], ['daily', '🧑‍💼 일일알바'], ['longterm', '🧑‍💼 장기알바'], ['errand', '🏃 동네 심부름'], ['cleaning', '🧹 파출부·청소']].map(function (c) {
+  var chips = [['all', '✨ 전체'], ['daily', '🧑‍💼 일일알바'], ['longterm', '🧑‍💼 장기알바'], ['errand', '🏃 동네 심부름'], ['cleaning', '🧹 파출부·청소'], ['etc', '📋 기타 구인']].map(function (c) {
     return '<button class="chip chip-sm ' + (filter === c[0] ? 'active' : '') + '" onclick="setConsumerJobFilter(\'' + c[0] + '\')">' + c[1] + ' (' + (counts[c[0]] || 0) + ')</button>';
   }).join('');
   var html = '<div class="page jobs-hub-page">' +
-    '<div class="section-title" style="margin-bottom:8px"><div><h2>🧑‍💼 일일·장기 알바 · 🏃 심부름 · 🧹 파출부·청소</h2>' +
+    '<div class="section-title" style="margin-bottom:8px"><div><h2>🧑‍💼 일일·장기 알바 · 🏃 심부름 · 🧹 파출부·청소 · 📋 기타 구인</h2>' +
       '<div class="tiny muted">동네 가게와 이웃이 올린 일거리 · 수수료 차감 후 실수령액이 미리 보입니다</div></div></div>' +
     '<div class="jobs-action-row">' +
       '<button class="btn btn-orange btn-sm" onclick="go(\'#/consumer/request/errand\')">🏃 동네 심부름 등록</button>' +
       '<button class="btn btn-outline btn-sm" onclick="go(\'#/consumer/request/cleaning\')">🧹 파출부·청소 요청</button>' +
+      '<button class="btn btn-outline btn-sm" onclick="go(\'#/consumer/request/etc\')">📋 기타 구인 등록</button>' +
       '<button class="btn btn-outline btn-sm" onclick="go(\'#/consumer/errand\')">💳 심부름 지갑·안심채팅</button>' +
     '</div>' +
+    (myFeeJobs.length
+      ? '<div class="section-title"><h2>📋 내가 올린 구인 공고</h2><span class="tiny muted">' + myFeeJobs.length + '건 · 수수료 입금 확인 후 자동 노출</span></div>' +
+        myFeeJobs.map(function (j) {
+          return '<div class="job-post-card" data-fee-job="' + j.id + '">' +
+            '<div class="flex-between wrap" style="gap:5px"><div class="flex wrap" style="gap:4px"><span class="badge badge-blue">' + j.job_type_emoji + ' ' + esc(j.job_type_label) + '</span>' + jobStatusBadge(j.status) + erpAlbaPrefBadge(j) + '</div><span class="tiny muted">#' + j.id + '</span></div>' +
+            '<div class="job-post-title">' + esc(j.title) + '</div>' +
+            jobInfoLinesHtml(j) +
+            jobPayBoxHtml(j) +
+            jobFeeBoxHtml(j) +
+          '</div>';
+        }).join('')
+      : '') +
     '<div class="tab-chips jobs-filter-chips">' + chips + '</div>' +
     (list.length ? list.map(function (j) { return jobCardHtml(j, { source: 'consumer' }); }).join('')
       : '<div class="empty"><div class="e-ico">🧑‍💼</div>이 종류의 공고가 아직 없어요.</div>') +
@@ -10052,11 +10297,12 @@ async function screenConsumerJobs(param) {
 /* ---------- 손님: 🏃 동네 심부름 / 🧹 파출부·청소 요청 폼 ---------- */
 function defaultJobReq(kind, member) {
   var isClean = kind === 'cleaning';
+  var isEtc = kind === 'etc';
   return {
     kind: kind, title: '', description: '',
-    category: isClean ? cleaningCategories()[0] : errandCategories()[0],
+    category: isClean ? cleaningCategories()[0] : (isEtc ? '기타 구인' : errandCategories()[0]),
     area: '경기 안산시 단원구 원곡동',
-    work_date: isClean ? '' : '', work_hours: '',
+    work_date: '', work_hours: '',
     size_info: isClean ? '' : '', supplies: isClean ? cleaningSupplies()[0] : '',
     pay_amount: '', poster_name: member ? member.name : '',
     errand_detail_address: '', errand_contact: member ? member.phone : '',
@@ -10067,12 +10313,16 @@ function defaultJobReq(kind, member) {
 function jobReqPreviewHtml() {
   var q = S.jobReq; if (!q) return '';
   var pay = Math.floor(Number(q.pay_amount) || 0);
-  if (q.kind === 'cleaning') {
-    var c = jobFeeCalc('cleaning', pay);
-    return '<div class="tiny bold">금액 ' + money(pay) + ' · 수수료 8%(' + money(c.fee) + ') · 청소 도우미 수령 ' + money(c.net) + '</div>' +
-      '<div class="summary-line" style="margin-top:4px"><span>플랫폼 수수료 8%</span><span class="v red">−' + money(c.fee) + '</span></div>' +
-      '<div class="summary-line total"><span>🧹 청소 도우미 실수령액</span><span>' + money(c.net) + '</span></div>' +
-      '<div class="hint">🧑‍💼 파출부·청소는 <b>거리 반경 없이 지역 기준</b>으로 알림이 가요.</div>';
+  if (q.kind === 'cleaning' || q.kind === 'etc') {
+    var isClean = q.kind === 'cleaning';
+    var c = jobFeeCalc(q.kind, pay);
+    var pct = isClean ? '8%' : '10%';
+    return '<div class="tiny bold">공고 금액 ' + money(pay) + ' · 플랫폼 수수료 ' + pct + '(' + money(c.fee) + ') · 일꾼 실수령 ' + money(c.net) + '</div>' +
+      '<div class="summary-line" style="margin-top:4px"><span>💰 입금할 금액 (플랫폼 수수료 ' + pct + ')</span><span class="v">' + money(c.fee) + '</span></div>' +
+      '<div class="summary-line"><span>플랫폼 수수료 ' + pct + '</span><span class="v red">−' + money(c.fee) + '</span></div>' +
+      '<div class="summary-line total"><span>' + (isClean ? '🧹 청소 도우미' : '📋 지원자') + ' 실수령액</span><span>' + money(c.net) + '</span></div>' +
+      '<div class="hint">📌 <b>수수료 입금이 확인되면 공고가 자동으로 동네 목록에 노출</b>돼요. 입금 전에는 ⏳ 입금 대기(비공개) 상태예요. (시범 가상계좌)</div>' +
+      '<div class="hint">🧑‍💼 알바·파출부·기타 구인은 <b>거리 반경 없이 지역 기준</b>으로 알림이 가요.</div>';
   }
   var e = jobFeeCalc('errand', pay);
   var budget = Math.floor(Number(q.errand_item_budget) || 0);
@@ -10097,64 +10347,75 @@ function setJobReqSupplies(s) { if (S.jobReq) { S.jobReq.supplies = s; render();
 async function screenConsumerJobRequest(kind) {
   await bootMember();
   if (!S.member) return { html: screenConsumerLogin(), noNav: true };
-  var k = kind === 'cleaning' ? 'cleaning' : 'errand';
+  var k = (kind === 'cleaning' || kind === 'etc') ? kind : 'errand';
   if (!S.jobReq || S.jobReq.kind !== k) S.jobReq = defaultJobReq(k, S.member);
   var q = S.jobReq;
   if (q.errand_restricted === undefined) q.errand_restricted = '없음';
   if (q.alba_gender === undefined) q.alba_gender = '무관';
   if (q.alba_age === undefined) q.alba_age = '무관';
+  var isErrand = k === 'errand';
   var isClean = k === 'cleaning';
-  var cats = isClean ? cleaningCategories() : errandCategories();
+  var isEtc = k === 'etc';
+  var isAlba = !isErrand;
+  var cats = cleaningCategories();
   var supplies = cleaningSupplies();
   var w = null;
-  if (!isClean) { try { w = await MoaAPI.errandWallet(S.member.id); S.errandWalletCache = w; } catch (e) { w = null; } }
-  var autoRestricted = !isClean ? erpDetectRestrictedText((q.title || '') + ' ' + (q.description || '')) : '';
-  var selRestricted = (!isClean && q.errand_restricted && q.errand_restricted !== '없음') ? q.errand_restricted : '';
+  if (isErrand) { try { w = await MoaAPI.errandWallet(S.member.id); S.errandWalletCache = w; } catch (e) { w = null; } }
+  var autoRestricted = isErrand ? erpDetectRestrictedText((q.title || '') + ' ' + (q.description || '')) : '';
+  var selRestricted = (isErrand && q.errand_restricted && q.errand_restricted !== '없음') ? q.errand_restricted : '';
   var restrictedWarn = selRestricted || autoRestricted;
   var html = '<div class="page job-request-page" data-request-kind="' + k + '">' +
-    '<div class="flex-between" style="margin:2px 2px 8px"><button class="link-btn" onclick="go(\'' + (isClean ? '#/consumer/jobs' : '#/consumer/errand') + '\')">‹ ' + (isClean ? '알바·심부름 허브' : '동네 심부름') + '</button>' +
+    '<div class="flex-between" style="margin:2px 2px 8px"><button class="link-btn" onclick="go(\'' + (isErrand ? '#/consumer/errand' : '#/consumer/jobs') + '\')">‹ ' + (isErrand ? '동네 심부름' : '알바·심부름 허브') + '</button>' +
       '<span class="tiny muted">' + esc(S.member.name) + ' 님 · ' + esc(S.member.phone) + '</span></div>' +
-    '<div class="seg job-req-seg">' +
-      '<button class="' + (!isClean ? 'active' : '') + '" onclick="S.jobReq=null;go(\'#/consumer/request/errand\')">🏃 동네 심부름</button>' +
+    '<div class="seg job-req-seg" style="gap:2px">' +
+      '<button class="' + (isErrand ? 'active' : '') + '" onclick="S.jobReq=null;go(\'#/consumer/request/errand\')">🏃 심부름</button>' +
       '<button class="' + (isClean ? 'active' : '') + '" onclick="S.jobReq=null;go(\'#/consumer/request/cleaning\')">🧹 파출부·청소</button>' +
+      '<button class="' + (isEtc ? 'active' : '') + '" onclick="S.jobReq=null;go(\'#/consumer/request/etc\')">📋 기타 구인</button>' +
     '</div>' +
-    (!isClean && w ? erpWalletMiniHtml(w) : '') +
-    '<div class="card ' + (isClean ? 'clean-req-card' : 'errand-req-card') + '">' +
-      '<div class="card-title">' + (isClean ? '🧹 파출부·청소 요청하기' : '🏃 동네 심부름 등록하기') + ' <span class="tiny muted" style="font-weight:600">' +
-        (isClean ? '가정·입주·사무실·주방 청소 · 수수료 8% · 거리 제한 없음' : '심부름비 예치 · 수수료 10% · 반경 푸시') + '</span></div>' +
+    (isErrand && w ? erpWalletMiniHtml(w) : '') +
+    '<div class="card ' + (isErrand ? 'errand-req-card' : (isClean ? 'clean-req-card' : '')) + '">' +
+      '<div class="card-title">' + (isErrand ? '🏃 동네 심부름 등록하기' : (isClean ? '🧹 파출부·청소 요청하기' : '📋 기타 구인 공고 등록')) + ' <span class="tiny muted" style="font-weight:600">' +
+        (isErrand ? '심부름비 예치 · 수수료 10% · 반경 푸시' : (isClean ? '청소 · 수수료 8% · 거리 제한 없음' : '할 사람 구하기 · 수수료 10% · 입금 후 자동 노출')) + '</span></div>' +
       (isClean
         ? '<div class="field"><label class="label">청소 종류 <span class="req">*</span></label><div class="chips wrap" style="margin:0;padding:0;overflow:visible">' + cats.map(function (c) {
             return '<button class="chip chip-sm ' + (q.category === c ? 'active' : '') + '" onclick="setJobReqCategory(\'' + c + '\')">' + esc(c) + '</button>';
           }).join('') + '</div></div>'
-        : '<div class="field"><label class="label">심부름 종류 <span class="req">*</span></label><div class="chips wrap" style="margin:0;padding:0;overflow:visible">' + cats.map(function (c) {
-            return '<button class="chip chip-sm ' + (q.category === c ? 'active' : '') + '" onclick="setJobReqCategory(\'' + c + '\')">' + esc(c) + '</button>';
-          }).join('') + '</div></div>') +
+        : (isErrand
+          ? '<div class="field"><label class="label">심부름 종류 <span class="req">*</span></label><div class="chips wrap" style="margin:0;padding:0;overflow:visible">' + errandCategories().map(function (c) {
+              return '<button class="chip chip-sm ' + (q.category === c ? 'active' : '') + '" onclick="setJobReqCategory(\'' + c + '\')">' + esc(c) + '</button>';
+            }).join('') + '</div></div>'
+          : '')) +
       '<div class="field"><label class="label">제목 <span class="req">*</span></label>' +
-        '<input class="input" id="jobReqTitle" placeholder="' + (isClean ? '예: 24평 아파트 가정 청소 (거실·주방·화장실)' : '예: 감기약 사다 주기') + '" value="' + esc(q.title) + '" oninput="onJobReqField(\'title\', this.value);erpRefreshReqWarn();"></div>' +
+        '<input class="input" id="jobReqTitle" placeholder="' + (isClean ? '예: 24평 아파트 가정 청소 (거실·주방·화장실)' : (isEtc ? '예: 주말 행사 도우미 · 이삿짐 나르기 보조' : '예: 감기약 사다 주기')) + '" value="' + esc(q.title) + '" oninput="onJobReqField(\'title\', this.value);erpRefreshReqWarn();"></div>' +
       '<div class="field"><label class="label">자세한 내용 <span class="muted" style="font-weight:600">(선택)</span></label>' +
-        '<textarea class="textarea" id="jobReqDesc" placeholder="' + (isClean ? '예: 연말 대청소 · 거실·주방·화장실 중심, 반려동물 1마리 있어요' : '예: 감기약과 두루마리 휴지, 생수 2L를 사서 문 앞까지') + '" oninput="onJobReqField(\'description\', this.value);erpRefreshReqWarn();">' + esc(q.description) + '</textarea></div>' +
-      (!isClean
+        '<textarea class="textarea" id="jobReqDesc" placeholder="' + (isClean ? '예: 연말 대청소 · 거실·주방·화장실 중심, 반려동물 1마리 있어요' : (isEtc ? '예: 3시간 정도 표고버섯 수확 보조 · 초보 가능, 점심 제공' : '예: 감기약과 두루마리 휴지, 생수 2L를 사서 문 앞까지')) + '" oninput="onJobReqField(\'description\', this.value);erpRefreshReqWarn();">' + esc(q.description) + '</textarea></div>' +
+      (isClean
         ? '<div class="form-row2">' +
-            '<div class="field"><label class="label">동네 (공개 · 동네만 노출) <span class="req">*</span></label><input class="input" id="jobReqArea" placeholder="예: 경기 안산시 단원구 원곡동" value="' + esc(q.area) + '" oninput="onJobReqField(\'area\', this.value)"></div>' +
-            '<div class="field"><label class="label">희망 시각</label><input class="input" id="jobReqDate" placeholder="예: 지금 바로 (14:00)" value="' + esc(q.work_date) + '" oninput="onJobReqField(\'work_date\', this.value)"></div>' +
-          '</div>' +
-          '<div class="form-row2">' +
-            '<div class="field"><label class="label">예상 소요 시간 <span class="muted" style="font-weight:600">(선택)</span></label><input class="input" id="jobReqHours" placeholder="예: 약 30분" value="' + esc(q.work_hours) + '" oninput="onJobReqField(\'work_hours\', this.value)"></div>' +
-            '<div class="field"><label class="label">상세 주소 <span class="tiny muted" style="font-weight:600">(매칭 후 공개)</span></label><input class="input" id="jobReqDetailAddr" placeholder="예: 101동 502호" value="' + esc(q.errand_detail_address || '') + '" oninput="onJobReqField(\'errand_detail_address\', this.value)"></div>' +
-          '</div>' +
-          '<div class="field"><label class="label">상세 연락처 <span class="tiny muted" style="font-weight:600">(매칭 후 공개 · 번호 노출 0%)</span></label><input class="input" id="jobReqContact" type="tel" placeholder="예: 010-1111-2222" value="' + esc(q.errand_contact || '') + '" oninput="onJobReqField(\'errand_contact\', this.value)">' +
-            '<div class="hint">📍 목록·알림에는 <b>동네(원곡동)</b>만 보이고, 상세 주소·연락처는 <b>매칭 확정 후에만</b> 알바에게 공개돼요. 채팅은 번호 노출 없는 안심 1:1 채팅으로 이뤄져요.</div></div>'
-        : '<div class="form-row2">' +
             '<div class="field"><label class="label">평수 / 규모 <span class="req">*</span></label><input class="input" id="jobReqSize" placeholder="예: 24평 · 사무실 15평" value="' + esc(q.size_info) + '" oninput="onJobReqField(\'size_info\', this.value)"></div>' +
             '<div class="field"><label class="label">예상 소요 시간</label><input class="input" id="jobReqHours" placeholder="예: 4시간 (10:00~14:00)" value="' + esc(q.work_hours) + '" oninput="onJobReqField(\'work_hours\', this.value)"></div>' +
           '</div>' +
           '<div class="field"><label class="label">희망 날짜 · 시간 <span class="req">*</span></label><input class="input" id="jobReqDate" placeholder="예: 2026-12-27 (일) 10:00" value="' + esc(q.work_date) + '" oninput="onJobReqField(\'work_date\', this.value)"></div>' +
           '<div class="field"><label class="label">준비물 여부</label><div class="chips wrap" style="margin:0;padding:0;overflow:visible">' + supplies.map(function (s) {
             return '<button class="chip chip-sm ' + (q.supplies === s ? 'active' : '') + '" onclick="setJobReqSupplies(\'' + s + '\')">🧴 ' + esc(s) + '</button>';
-          }).join('') + '</div></div>') +
-      (isClean
+          }).join('') + '</div></div>'
+        : (isEtc
+          ? '<div class="form-row2">' +
+              '<div class="field"><label class="label">근무 날짜 · 시간 <span class="req">*</span></label><input class="input" id="jobReqDate" placeholder="예: 2026-12-27 (일) 09:00" value="' + esc(q.work_date) + '" oninput="onJobReqField(\'work_date\', this.value)"></div>' +
+              '<div class="field"><label class="label">예상 소요 시간</label><input class="input" id="jobReqHours" placeholder="예: 3시간 (09:00~12:00)" value="' + esc(q.work_hours) + '" oninput="onJobReqField(\'work_hours\', this.value)"></div>' +
+            '</div>'
+          : '<div class="form-row2">' +
+              '<div class="field"><label class="label">동네 (공개 · 동네만 노출) <span class="req">*</span></label><input class="input" id="jobReqArea" placeholder="예: 경기 안산시 단원구 원곡동" value="' + esc(q.area) + '" oninput="onJobReqField(\'area\', this.value)"></div>' +
+              '<div class="field"><label class="label">희망 시각</label><input class="input" id="jobReqDate" placeholder="예: 지금 바로 (14:00)" value="' + esc(q.work_date) + '" oninput="onJobReqField(\'work_date\', this.value)"></div>' +
+            '</div>' +
+            '<div class="form-row2">' +
+              '<div class="field"><label class="label">예상 소요 시간 <span class="muted" style="font-weight:600">(선택)</span></label><input class="input" id="jobReqHours" placeholder="예: 약 30분" value="' + esc(q.work_hours) + '" oninput="onJobReqField(\'work_hours\', this.value)"></div>' +
+              '<div class="field"><label class="label">상세 주소 <span class="tiny muted" style="font-weight:600">(매칭 후 공개)</span></label><input class="input" id="jobReqDetailAddr" placeholder="예: 101동 502호" value="' + esc(q.errand_detail_address || '') + '" oninput="onJobReqField(\'errand_detail_address\', this.value)"></div>' +
+            '</div>' +
+            '<div class="field"><label class="label">상세 연락처 <span class="tiny muted" style="font-weight:600">(매칭 후 공개 · 번호 노출 0%)</span></label><input class="input" id="jobReqContact" type="tel" placeholder="예: 010-1111-2222" value="' + esc(q.errand_contact || '') + '" oninput="onJobReqField(\'errand_contact\', this.value)">' +
+              '<div class="hint">📍 목록·알림에는 <b>동네(원곡동)</b>만 보이고, 상세 주소·연락처는 <b>매칭 확정 후에만</b> 알바에게 공개돼요. 채팅은 번호 노출 없는 안심 1:1 채팅으로 이뤄져요.</div></div>')) +
+      (isAlba
         ? '<div class="field"><label class="label">동네 <span class="req">*</span></label><input class="input" id="jobReqArea" placeholder="예: 경기 안산시 단원구 원곡동" value="' + esc(q.area) + '" oninput="onJobReqField(\'area\', this.value)">' +
-          '<div class="hint">🧑‍💼 알바·파출부는 <b>거리 반경 없이 희망 지역 기준</b>으로 알림이 가요.</div></div>' +
+          '<div class="hint">🧑‍💼 알바·파출부·기타 구인은 <b>거리 반경 없이 희망 지역 기준</b>으로 알림이 가요.</div></div>' +
           '<div class="form-row2">' +
             '<div class="field"><label class="label">성별 조건 <span class="muted" style="font-weight:600">(선택)</span></label><div class="seg" style="margin-bottom:0">' +
               ['무관', '남', '여'].map(function (g) { return '<button class="' + ((q.alba_gender || '무관') === g ? 'active' : '') + '" onclick="setJobReqAlbaPref(\'alba_gender\',\'' + g + '\')">' + g + '</button>'; }).join('') +
@@ -10165,10 +10426,10 @@ async function screenConsumerJobRequest(kind) {
           '</div>' +
           '<div class="hint" style="margin:-6px 0 10px">※ 성별·연령은 선택·희망 사항이며, 채용 시 관련 법령상 차별 금지 기준을 준수해 주세요. (알바·파출부 전용)</div>'
         : '') +
-      '<div class="field"><label class="label">' + (isClean ? '금액 (청소비) ' : '심부름비 (사례금) ') + '<span class="req">*</span></label>' +
-        '<div class="input-wrap"><input class="input" id="jobReqPay" type="number" inputmode="numeric" min="1000" step="1000" placeholder="' + (isClean ? '예: 80000' : '예: 10000') + '" value="' + esc(q.pay_amount) + '" oninput="onJobReqPay(this.value)"><span class="suffix">원</span></div>' +
-        '<div class="hint">' + (isClean ? '파출부·청소 수수료 8% — 서버가 계산해 등록합니다.' : '동네 심부름 수수료 10% — 등록하면 심부름비가 충전금 지갑에서 <b>자동 예치(잠금)</b>돼요. (시범)') + '</div></div>' +
-      (!isClean
+      '<div class="field"><label class="label">' + (isErrand ? '심부름비 (사례금) ' : (isClean ? '금액 (청소비) ' : '급여 · 단가 ')) + '<span class="req">*</span></label>' +
+        '<div class="input-wrap"><input class="input" id="jobReqPay" type="number" inputmode="numeric" min="1000" step="1000" placeholder="' + (isErrand ? '예: 10000' : (isClean ? '예: 80000' : '예: 100000')) + '" value="' + esc(q.pay_amount) + '" oninput="onJobReqPay(this.value)"><span class="suffix">원</span></div>' +
+        '<div class="hint">' + (isErrand ? '동네 심부름 수수료 10% — 등록하면 심부름비가 충전금 지갑에서 <b>자동 예치(잠금)</b>돼요. (시범)' : (isClean ? '파출부·청소 수수료 8% — <b>수수료를 입금 확인하면 자동 노출</b>돼요. (시범 가상계좌)' : '기타 구인 수수료 10% — <b>수수료를 입금 확인하면 자동 노출</b>돼요. (시범 가상계좌)')) + '</div></div>' +
+      (isErrand
         ? '<div class="field"><label class="label">물건 예상가 (영수증 실비) <span class="muted" style="font-weight:600">(선택 · 심부름비와 별도)</span></label>' +
             '<div class="input-wrap"><input class="input" id="jobReqBudget" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 8000" value="' + esc(q.errand_item_budget) + '" oninput="onJobReqBudget(this.value)"><span class="suffix">원</span></div>' +
             '<div class="hint">알바가 대신 결제한 물건값(영수증 실비)이에요. 심부름비와 <b>따로</b> 표시·정산돼요. (시범)</div></div>' +
@@ -10180,7 +10441,7 @@ async function screenConsumerJobRequest(kind) {
             '<div class="hint">의약품(약국 구매)·담배·주류·도박·복권은 법령상 대행이 제한될 수 있어요. 선택하거나 제목에 입력하면 경고가 표시돼요.</div></div>'
         : '') +
       '<div class="card flat tight" id="jobReqPreview" style="margin-bottom:10px">' + jobReqPreviewHtml() + '</div>' +
-      '<button class="btn btn-primary btn-lg btn-block" id="jobReqSubmitBtn" onclick="submitJobRequest()">' + (isClean ? '🧹 청소 요청 등록하기' : '🏃 심부름 등록하기 (심부름비 예치)') + '</button>' +
+      '<button class="btn btn-primary btn-lg btn-block" id="jobReqSubmitBtn" onclick="submitJobRequest()">' + (isErrand ? '🏃 심부름 등록하기 (심부름비 예치)' : (isClean ? '🧹 청소 요청 등록하기' : '📋 기타 구인 공고 등록하기')) + '</button>' +
     '</div>' +
     '<div class="banner banner-warn">' + esc((S.meta && S.meta.job_safety_notice) || '일일·장기 알바는 2026년 최저임금 이상 준수 및 근로계약서 작성 안내 / 심부름·청소는 시제품 시뮬레이션입니다.') + '</div>' +
   '</div>';
@@ -10189,6 +10450,7 @@ async function screenConsumerJobRequest(kind) {
 
 async function submitJobRequest() {
   var q = S.jobReq; if (!q) return;
+  var isErrand = q.kind === 'errand';
   var isClean = q.kind === 'cleaning';
   if ((q.title || '').trim().length < 2) { toast('제목을 2자 이상 입력해 주세요.', 'err'); var t = qs('#jobReqTitle'); if (t) t.focus(); return; }
   var pay = Math.floor(Number(q.pay_amount) || 0);
@@ -10211,14 +10473,21 @@ async function submitJobRequest() {
     var job = await MoaAPI.createJob(payload);
     var kind = q.kind;
     S.jobReq = null;
-    if (!isClean) { try { S.errandWalletCache = await MoaAPI.errandWallet(S.member.id); } catch (e) {} }
-    toast((isClean ? '🧹 청소 요청' : '🏃 심부름') + '을 등록했어요! 실수령 ' + money(job.helper_net_pay) + ' (수수료 ' + money(job.platform_fee_amount) + ')', 'ok');
-    erpShowJobPushResult(job);
-    var target = isClean ? '#/consumer/jobs/' + kind : '#/consumer/errand';
-    go(target);
-    if (location.hash === target) render();
+    if (isErrand) {
+      try { S.errandWalletCache = await MoaAPI.errandWallet(S.member.id); } catch (e) {}
+      toast('🏃 심부름을 등록했어요! 실수령 ' + money(job.helper_net_pay) + ' (수수료 ' + money(job.platform_fee_amount) + ')', 'ok');
+      erpShowJobPushResult(job);
+      go('#/consumer/errand');
+      if (location.hash === '#/consumer/errand') render();
+    } else {
+      toast('공고를 등록했어요! ⏳ 입금 대기 중 — 수수료 ' + money(job.platform_fee_amount) + ' 입금 확인 후 자동 노출돼요.', 'ok');
+      var target = '#/consumer/jobs/' + kind;
+      go(target);
+      if (location.hash === target) render();
+      setTimeout(function () { openJobFeePayModal(job.id); }, 120);
+    }
   } catch (e) {
-    if (btn) { btn.disabled = false; btn.textContent = isClean ? '🧹 청소 요청 등록하기' : '🏃 심부름 등록하기 (심부름비 예치)'; }
+    if (btn) { btn.disabled = false; btn.textContent = isErrand ? '🏃 심부름 등록하기 (심부름비 예치)' : (isClean ? '🧹 청소 요청 등록하기' : '📋 기타 구인 공고 등록하기'); }
     toast(e.message, 'err');
   }
 }
@@ -10286,6 +10555,7 @@ async function screenRiderIncome() {
   var jobs = await MoaAPI.jobs({});
   S.jobListCache = jobs;
   var myPhone = rider ? String(rider.phone || '').replace(/[^0-9]/g, '') : '';
+  try { var swInc = await MoaAPI.autoSettleSweep(); if (swInc && swInc.notices && swInc.notices.length) erpShowSettleNotices(swInc.notices, { target: '#/rider/income' }); } catch (e) {}
   var mine = [];
   jobs.forEach(function (j) {
     (j.applications || []).forEach(function (a) {
@@ -10322,6 +10592,7 @@ async function screenRiderIncome() {
             '<div class="tiny muted mt4">' + jobPosterLine(j) + ' · 안심번호 ' + esc(a.masked_phone) + '</div>' +
             '<div class="flex-between mt8"><span class="small muted">' + (a.status === '완료' ? '✅ 정산 완료' : (a.status === '채택됨' ? '⏳ 진행 중 (완료 정산 대기)' : '지원함')) + ' · ' + esc(a.reward_mode_label) + '</span>' +
               '<b class="' + (a.status === '완료' ? 'green' : '') + '">' + money(a.status === '완료' ? a.payout_amount : j.helper_net_pay) + '</b></div>' +
+            riderJobSettleHtml(j, a) +
           '</div>';
         }).join('') : '<div class="card flat tight small muted">' + esc(rider.name) + ' 님의 알바·심부름 지원 내역이 없어요. <button class="link-btn" onclick="go(\'#/rider/alba\')">일일·장기 알바 보기 ›</button></div>')
       : '<div class="card flat tight small muted">배달기사를 선택하면 내 수입이 여기에 표시됩니다.</div>') +
@@ -10383,9 +10654,10 @@ async function submitOwnerJob() {
     };
     var job = await MoaAPI.createJob(payload);
     S.ownerJobForm = null;
-    toast('공고를 등록했어요! 수수료 ' + money(job.platform_fee_amount) + ' · 일꾼 실수령 ' + money(job.helper_net_pay), 'ok');
+    toast('공고를 등록했어요! ⏳ 입금 대기 — 수수료 ' + money(job.platform_fee_amount) + ' 입금 확인 후 자동 노출돼요.', 'ok');
     S._keepScroll = 0;
     render();
+    setTimeout(function () { openJobFeePayModal(job.id); }, 120);
   } catch (e) {
     if (btn) { btn.disabled = false; btn.textContent = '알바·청소 공고 등록하기'; }
     toast(e.message, 'err');
@@ -10428,12 +10700,13 @@ async function screenOwnerJobs() {
   if (!store) return screenOwnerStores();
   var jobs = await MoaAPI.jobs({ store_id: store.id });
   S.ownerJobListCache = jobs;
+  try { var swOwn = await MoaAPI.autoSettleSweep(); if (swOwn && swOwn.notices && swOwn.notices.length) erpShowSettleNotices(swOwn.notices, { target: '#/owner/jobs' }); } catch (e) {}
   var f = S.ownerJobForm || (S.ownerJobForm = ownerJobFormDefault(store));
   var jt = f.job_type;
   var isClean = jt === 'cleaning';
   var cats = cleaningCategories();
   var supplies = cleaningSupplies();
-  var typeSeg = [['daily', '🧑‍💼 일일알바'], ['longterm', '🧑‍💼 장기알바'], ['cleaning', '🧹 파출부·청소']].map(function (t) {
+  var typeSeg = [['daily', '🧑‍💼 일일알바'], ['longterm', '🧑‍💼 장기알바'], ['cleaning', '🧹 파출부·청소'], ['etc', '📋 기타 구인']].map(function (t) {
     return '<button class="' + (jt === t[0] ? 'active' : '') + '" onclick="setOwnerJobType(\'' + t[0] + '\')">' + t[1] + '</button>';
   }).join('');
   var paySeg = ['건당', '일급', '시급', '월급'].map(function (p) {
@@ -10495,6 +10768,8 @@ async function screenOwnerJobs() {
         '<div class="job-post-title">' + esc(j.title) + '</div>' +
         jobInfoLinesHtml(j) +
         jobPayBoxHtml(j) +
+        jobFeeBoxHtml(j) +
+        ownerJobSettleHtml(j) +
         (jobLevelComplete ? '<button class="btn btn-orange btn-block mt8" onclick="completeJobOwner(' + j.id + ')">💰 채택된 지원자 완료 정산</button>' : '') +
         appsHtml +
       '</div>';
@@ -11697,7 +11972,7 @@ function erpErrandCardHtml(j, opts) {
     distBadge = '<span class="badge ' + (inR ? 'badge-green' : 'badge-gray') + '">📍 ' + erpFmtDist(dist) + (hp ? (inR ? ' · 반경 안' : ' · 반경 밖') : '') + '</span>';
   }
   var restricted = j.errand_restricted || '';
-  var matched = j.status === '배정·진행중' || j.status === '완료';
+  var matched = j.status === '배정·진행중' || j.status === '완료' || j.status === '이의 신청 · 정산 보류';
   var escrowBadge = '';
   if (j.errand_escrow_status === 'held') escrowBadge = '<span class="badge badge-green">💸 예치중 ' + money(j.errand_escrow_amount || j.pay_amount) + '</span>';
   else if (j.errand_escrow_status === 'settled') escrowBadge = '<span class="badge badge-blue">✅ 정산 완료</span>';
@@ -11709,19 +11984,22 @@ function erpErrandCardHtml(j, opts) {
       actions = '<button class="btn btn-primary btn-block mt8" onclick="errandMatchDemo(' + j.id + ')">🤝 알바 매칭 (데모: 박단골)</button>' +
         '<button class="btn btn-danger btn-sm btn-block mt4" onclick="errandCancelMine(' + j.id + ')">❌ 취소하고 전액 환불</button>';
     } else if (j.status === '배정·진행중') {
-      actions = '<div class="flex mt8" style="gap:6px">' +
-        '<button class="btn btn-outline btn-sm" style="flex:1" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 안심 1:1 채팅</button>' +
-        '<button class="btn btn-primary btn-sm" style="flex:1" onclick="errandCompleteMine(' + j.id + ')">✅ 완료 확인 · 정산</button></div>';
+      actions = '<button class="btn btn-outline btn-sm btn-block mt8" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 안심 1:1 채팅</button>' +
+        erpSettleBoxHtml(j, 'poster');
+    } else if (j.status === '이의 신청 · 정산 보류') {
+      actions = '<button class="btn btn-outline btn-sm btn-block mt8" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 안심 1:1 채팅</button>' +
+        erpSettleBoxHtml(j, 'any');
     } else if (j.status === '완료') {
       actions = '<button class="btn btn-outline btn-sm btn-block mt8" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 채팅 보기 (24시간 뒤 자동 잠금)</button>' +
-        '<div class="tiny green bold mt4">✅ 정산 완료 · 알바 실수령 ' + money(j.errand_helper_payout || j.helper_net_pay) + ' (수수료 ' + money(j.platform_fee_amount) + ' 차감)</div>';
+        erpSettleBoxHtml(j, 'any');
     } else {
       actions = '<div class="hint mt8">' + (j.errand_escrow_status === 'refunded' ? '↩️ 취소·전액 환불된 심부름이에요.' : '종료된 심부름이에요.') + '</div>';
     }
   } else if (mode === 'taken') {
-    if (j.status === '배정·진행중') actions = '<button class="btn btn-primary btn-block mt8" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 안심 1:1 채팅 (매칭됨)</button>';
+    if (j.status === '배정·진행중') actions = '<button class="btn btn-outline btn-sm btn-block mt8" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 안심 1:1 채팅 (매칭됨)</button>' + erpSettleBoxHtml(j, 'helper');
+    else if (j.status === '이의 신청 · 정산 보류') actions = '<button class="btn btn-outline btn-sm btn-block mt8" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 안심 1:1 채팅</button>' + erpSettleBoxHtml(j, 'any');
     else if (j.status === '완료') actions = '<button class="btn btn-outline btn-sm btn-block mt8" onclick="go(\'#/consumer/errand/chat/' + (j.errand_chat_id || '') + '\')">💬 채팅 보기 (24시간 뒤 자동 잠금)</button>' +
-      '<div class="tiny green bold mt4">✅ 완료 · 알바 실수령 ' + money(j.errand_helper_payout || j.helper_net_pay) + '</div>';
+      erpSettleBoxHtml(j, 'any');
   } else {
     actions = '<button class="btn btn-primary btn-block mt8" onclick="errandTake(' + j.id + ')">🙋 이 심부름 맡기 (알바로 매칭)</button>';
   }
@@ -11754,6 +12032,7 @@ async function screenConsumerErrandHub() {
   var b = await MoaAPI.errandBoard(member.id);
   S.errandBoard = b;
   S.errandHelper = b.helper;
+  try { var swHub = await MoaAPI.autoSettleSweep(); if (swHub && swHub.notices && swHub.notices.length) erpShowSettleNotices(swHub.notices, { target: '#/consumer/errand' }); } catch (e) {}
   var w = b.wallet, hp = b.helper;
   var myJobs = b.my_jobs || [], otherJobs = b.other_jobs || [], takenJobs = b.taken_jobs || [], chats = b.chats || [], pushes = b.pushes || [];
   var html = '<div class="page errand-hub-page">' +
@@ -12086,10 +12365,11 @@ async function screenConsumerErrandChat(chatId) {
   else if (lock.lock_at) lockBanner = '<div class="banner banner-info">🔒 <b>심부름 완료 후 24시간 뒤 자동 잠금</b> · 잠금 예정 ' + fmtDateTime(lock.lock_at) + ' (' + erpRemainText(lock.remaining_ms) + ' 남음)</div>';
   else lockBanner = '<div class="banner banner-info">🔒 <b>심부름 완료 후 24시간 뒤 자동 잠금</b> · 완료 확인하면 잠금 예정 시간이 표시돼요.</div>';
 
-  var matched = j.status === '배정·진행중' || j.status === '완료';
+  var matched = j.status === '배정·진행중' || j.status === '완료' || j.status === '이의 신청 · 정산 보류';
   var completeBtn = '';
-  if (j.status === '배정·진행중') completeBtn = '<button class="btn btn-primary btn-block mt8" onclick="errandCompleteFromChat(' + j.id + ',' + chat.id + ')">✅ 주문자 완료 확인 · 정산하기 (알바 실수령 ' + money(j.helper_net_pay) + ')</button>';
-  else if (j.status === '완료') completeBtn = '<div class="tiny green bold mt8">✅ 완료 확인·정산 완료 · 알바 실수령 ' + money(j.errand_helper_payout || j.helper_net_pay) + ' (수수료 ' + money(j.platform_fee_amount) + ' 차감)</div>';
+  if (j.status === '배정·진행중') completeBtn = erpSettleBoxHtml(j, as === 'helper' ? 'helper' : 'poster');
+  else if (j.status === '이의 신청 · 정산 보류') completeBtn = erpSettleBoxHtml(j, 'any');
+  else if (j.status === '완료') completeBtn = '<div class="tiny green bold mt8">✅ 완료 확인·정산 완료 · 알바 실수령 ' + money(j.errand_helper_payout || j.helper_net_pay) + ' (수수료 ' + money(j.platform_fee_amount) + ' 차감' + (j.settle_mode === 'auto24' ? ' · 24시간 자동 정산' : '') + ')</div>' + erpSettleBoxHtml(j, 'any');
 
   var msgsHtml = chat.messages.length ? chat.messages.map(function (m) { return erChatBubbleHtml(m, as); }).join('')
     : '<div class="er-chat-sys">첫 메시지를 보내 보세요. 실제 전화번호는 서로 보이지 않아요.</div>';
@@ -12142,6 +12422,7 @@ async function screenConsumerErrandChat(chatId) {
     composerHtml +
     '<div class="mt16"></div>' +
   '</div>';
+  try { var swCh = await MoaAPI.autoSettleSweep(); if (swCh && swCh.notices && swCh.notices.length) erpShowSettleNotices(swCh.notices, { target: '#/consumer/errand/chat/' + chatId }); } catch (e) {}
   return { html: html, nav: 'home' };
 }
 function erChatSetAs(as) { S.erChatAs = as === 'poster' ? 'poster' : 'helper'; S._keepScroll = window.scrollY || 0; render(); }
@@ -12270,6 +12551,242 @@ function homeProductStripHtml() {
           '<div class="hpc-store">' + esc(st ? (st.emoji + ' ' + st.name) : '') + '</div></div>' +
       '</div>';
     }).join('') + '</div>';
+}
+
+/* ---------- 💸 v1.8.0 구인 공고(알바·파출부·기타) 수수료 자동계산 · 입금계좌 · 입금 확인 → 자동 노출 ---------- */
+async function openJobFeePayModal(jobId) {
+  var job = null;
+  try { job = await MoaAPI.job(jobId); } catch (e) { job = null; }
+  if (!job) { toast('공고를 찾을 수 없어요.', 'err'); return; }
+  S.feeModalJob = job;
+  var info;
+  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정' }; }
+  S.feeAccountInfo = info;
+  var fee = Number(job.platform_fee_amount || 0);
+  var defaultDepositor = (S.member && S.member.name) || job.poster_name || '';
+  if (S.feeDepositorFor !== job.id || S.feeDepositor === undefined) { S.feeDepositor = defaultDepositor; S.feeDepositorFor = job.id; }
+  var html = '<div class="modal-head"><h3>💸 구인 공고 수수료 입금</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
+    '<div class="fee-box">' +
+      '<div class="tiny muted">' + esc(job.job_type_emoji + ' ' + job.job_type_label) + ' · ' + esc(job.title) + '</div>' +
+      '<div class="fee-row"><span>공고 금액 (' + esc(job.pay_type) + ')</span><b>' + money(job.pay_amount) + '</b></div>' +
+      '<div class="fee-row"><span>플랫폼 수수료 (' + esc(job.fee_label) + ')</span><span>' + money(fee) + '</span></div>' +
+      '<div class="fee-row total"><span>💰 입금할 금액 (플랫폼 수수료)</span><b>' + money(fee) + '</b></div>' +
+    '</div>' +
+    '<div class="fee-account-box">' +
+      '<div class="tiny bold">🏦 입금 계좌 <span class="badge badge-amber">시범 가상계좌</span></div>' +
+      '<div class="fee-acct-line"><b>' + esc(info.bank) + ' ' + esc(info.account) + '</b> <span class="tiny muted">예금주 ' + esc(info.holder) + '</span></div>' +
+      '<button type="button" class="btn btn-outline btn-xs mt4" onclick="copyFeeAccount()">📋 계좌번호 복사</button>' +
+      '<div class="hint">' + esc(info.note) + '</div>' +
+    '</div>' +
+    '<div class="field" style="margin-top:8px"><label class="label">입금자명 <span class="req">*</span></label>' +
+      '<input class="input" id="feeDepositorInput" placeholder="예: ' + esc(defaultDepositor) + '" value="' + esc(S.feeDepositor || '') + '" oninput="S.feeDepositor=this.value"></div>' +
+    '<div class="banner banner-info" style="font-size:12px">⏳ 입금 대기 중에는 공고가 <b>목록에 노출되지 않아요(비공개)</b>. 입금이 확인되면 <b>✅ 입금 완료 · 자동 노출 중</b>으로 바뀌고 동네 목록에 자동으로 올라가요.</div>' +
+    '<div class="flex" style="gap:8px"><button class="btn btn-block" onclick="closeModal()">나중에 입금 확인</button>' +
+      '<button class="btn btn-primary btn-block" id="feeConfirmBtn" onclick="confirmJobFeeUI(' + job.id + ')">💸 입금 완료 확인</button></div>' +
+    '<div class="hint center mt8">📌 시범(데모): 실제 은행 입금 자동확인(웹훅)은 가상계좌/PG 계약 후 연동돼요.</div>';
+  openModal(html, { center: true });
+}
+function copyFeeAccount() {
+  var info = S.feeAccountInfo || {};
+  var txt = (info.bank || '') + ' ' + (info.account || '');
+  function fbCopy() {
+    try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); } catch (e) {}
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { var pr = navigator.clipboard.writeText(txt); if (pr && pr.catch) pr.catch(function () { fbCopy(); }); }
+    else fbCopy();
+  } catch (e) { fbCopy(); }
+  toast('📋 계좌번호 복사됨: ' + txt, 'ok');
+}
+async function confirmJobFeeUI(jobId) {
+  var btn = qs('#feeConfirmBtn'); if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+  try {
+    var dep = String(S.feeDepositor || '').trim();
+    if (!dep) { toast('입금자명을 입력해 주세요.', 'err'); if (btn) { btn.disabled = false; btn.textContent = '💸 입금 완료 확인'; } return; }
+    var res = await MoaAPI.confirmJobFee(jobId, { depositor_name: dep });
+    closeModal();
+    toast(res.message || '✅ 입금 완료 · 자동 노출 중!', 'ok');
+    S.feeModalJob = null; S.feeDepositor = undefined; S.feeDepositorFor = null;
+    erpShowJobPushResult(res);
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = '💸 입금 완료 확인'; }
+    toast(e.message || '입금 확인에 실패했어요.', 'err');
+  }
+}
+function jobFeeBoxHtml(j) {
+  if (!j || j.job_type === 'errand') return '';
+  if (j.fee_status === 'paid') {
+    return '<div class="fee-paid-line">✅ <b>입금 완료 · 자동 노출 중</b> <span class="tiny muted">입금자 ' + esc(j.fee_depositor || '-') + ' · ' + fmtDateTime(j.fee_paid_at) + '</span></div>';
+  }
+  return '<div class="fee-pending-box">' +
+    '<div class="flex-between wrap" style="gap:5px"><b class="small">⏳ 입금 대기 (비공개 · 목록 미노출)</b><span class="badge badge-amber">수수료 ' + money(j.platform_fee_amount) + '</span></div>' +
+    '<div class="tiny muted mt4">공고 금액 ' + money(j.pay_amount) + ' · 플랫폼 수수료 ' + esc(j.fee_label) + ' ' + money(j.platform_fee_amount) + ' → <b>입금할 금액 ' + money(j.platform_fee_amount) + '</b></div>' +
+    '<button class="btn btn-primary btn-sm btn-block mt8" onclick="openJobFeePayModal(' + j.id + ')">💸 입금 계좌 보기 · 입금 완료 확인</button>' +
+    '</div>';
+}
+
+/* ---------- ⏳ v1.8.0 작업 완료 → 24시간 자동 정산(수수료 차감·자동 출금) · 이의 신청 · 시범 실행 ---------- */
+function erpSettleState(j) {
+  if (!j) return 'none';
+  if (j.status === '완료' || j.settled_at) return 'settled';
+  if (j.settle_disputed_at || j.status === '이의 신청 · 정산 보류') return 'disputed';
+  if (j.worker_completed_at) return 'waiting24';
+  return 'working';
+}
+function erpRemainCountdown(iso) {
+  var ms = (Date.parse(iso) || 0) - Date.now();
+  if (ms <= 0) return '00:00';
+  var mins = Math.floor(ms / 60000), h = Math.floor(mins / 60), m = mins % 60;
+  if (h >= 24) return '24:00';
+  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+}
+function erpSettleBreakdownHtml(j) {
+  var gross = Number(j.pay_amount || 0), fee = Number(j.platform_fee_amount || 0), net = Number(j.helper_net_pay != null ? j.helper_net_pay : (gross - fee));
+  var rateLbl = j.fee_label || (j.platform_fee_rate ? Math.round(Number(j.platform_fee_rate) * 100) + '%' : '10%');
+  return '<div class="settle-breakdown">' +
+    '<div class="sb-row"><span>총액 (공고 금액)</span><b>' + money(gross) + '</b></div>' +
+    '<div class="sb-row"><span>플랫폼 수수료 ' + esc(rateLbl) + ' 출금</span><span class="red">−' + money(fee) + '</span></div>' +
+    '<div class="sb-row total"><span>실수령 지급액 (일꾼 출금 완료)</span><b>' + money(net) + '</b></div>' +
+  '</div>';
+}
+function erpSettleCountdownHtml(j) {
+  var at = j.auto_settle_at || '';
+  return '<div class="settle-countdown" data-auto-settle-at="' + esc(at) + '">⏳ 자동 정산까지 <b class="sc-time">' + erpRemainCountdown(at) + '</b> 남음 — 24시간 내 이의 없으면 수수료 차감 후 자동 출금 <span class="badge badge-amber">시범(데모)</span></div>';
+}
+function erpSettleBoxHtml(j, mode) {
+  var st = erpSettleState(j);
+  if (st === 'settled') {
+    return '<div class="settle-box settled">✅ <b>정산 완료 · 출금 완료</b> <span class="tiny muted">' + (j.settle_mode === 'auto24' ? '24시간 자동 정산' : '완료 확인 정산') + ' · ' + fmtDateTime(j.settled_at || j.errand_completed_at) + '</span>' + erpSettleBreakdownHtml(j) + '</div>';
+  }
+  if (st === 'disputed') {
+    return '<div class="settle-box disputed">⚠️ <b>이의 신청 · 정산 보류 (관리자 확인 대기)</b>' +
+      '<div class="tiny muted mt4">🚨 이의 신청으로 24시간 자동 정산이 멈췄어요' + (j.settle_dispute_reason ? ' — ' + esc(j.settle_dispute_reason) : '') + ' <span class="badge badge-amber">시범(데모)</span></div>' + erpSettleBreakdownHtml(j) + '</div>';
+  }
+  if (st === 'waiting24') {
+    return '<div class="settle-box waiting">' + erpSettleCountdownHtml(j) + erpSettleBreakdownHtml(j) +
+      '<div class="flex" style="gap:6px;flex-wrap:wrap;margin-top:7px">' +
+        '<button class="btn btn-primary btn-sm" style="flex:1 1 130px" onclick="erpManualConfirm(' + j.id + ')">✅ 완료 확인 · 정산(수수료 차감)</button>' +
+        '<button class="btn btn-outline btn-sm" style="flex:1 1 100px" onclick="erpAskDispute(' + j.id + ')">🚨 이의 신청 (정산 보류)</button>' +
+        '<button class="btn btn-sm" style="flex:1 1 100%" onclick="erpDemoPass24(' + j.id + ')">⏩ 24시간 경과 시범 실행</button>' +
+      '</div>' +
+      '<div class="hint">📌 24시간 동안 완료 확인을 누르지 않으면 <b>푸시 알림(⏰ 완료 확인 요청)</b>을 보내고 이의가 없는 것을 확인한 뒤 <b>수수료 차감 후 자동 출금</b>돼요. (시범 · 실제 자동이체 아님)</div>' +
+    '</div>';
+  }
+  if (mode === 'helper') {
+    return '<div class="settle-box working"><div class="tiny muted">일이 끝났으면 [작업 완료 · 인증 제출]을 눌러 주세요. → 24시간 자동 정산 카운트다운 시작</div>' +
+      '<button class="btn btn-primary btn-block mt4" onclick="erpWorkerComplete(' + j.id + ')">📸 작업 완료 · 인증 제출</button></div>';
+  }
+  return '<div class="settle-box working">' +
+    '<button class="btn btn-primary btn-block" onclick="erpManualConfirm(' + j.id + ')">✅ 완료 확인 · 정산(수수료 차감)</button>' +
+    '<div class="tiny muted mt4">⏳ 알바가 [작업 완료 · 인증 제출]을 누르면 24시간 자동 정산 카운트다운이 시작돼요. 완료 확인을 누르면 <b>즉시 수수료 차감·정산</b>돼요.</div>' +
+    '<div class="tiny muted mt4">※ 작업 완료 후 완료 확인 없이도 24시간 뒤 이의가 없으면 자동 정산·출금돼요. (시범)</div></div>';
+}
+function riderJobSettleHtml(j, a) {
+  if (!j || !a) return '';
+  if (a.status === '완료' || j.status === '완료') return '';
+  if (a.status !== '채택됨') return '';
+  var st = erpSettleState(j);
+  if (st === 'disputed') return '<div class="settle-box disputed">⚠️ <b>이의 신청 · 정산 보류 (관리자 확인 대기)</b> <span class="tiny muted">자동 정산이 멈췄어요</span></div>';
+  if (st === 'waiting24') {
+    return '<div class="settle-box waiting">' + erpSettleCountdownHtml(j) + erpSettleBreakdownHtml(j) +
+      '<div class="flex" style="gap:6px;flex-wrap:wrap;margin-top:7px">' +
+        '<button class="btn btn-outline btn-sm" style="flex:1 1 100px" onclick="erpAskDisputeFor(\'' + j.id + '\',\'helper\')">🚨 이의 신청 (정산 보류)</button>' +
+        '<button class="btn btn-sm" style="flex:1 1 100px" onclick="erpDemoPass24(' + j.id + ')">⏩ 24시간 경과 시범 실행</button>' +
+      '</div>' +
+      '<div class="hint">📌 주문자(사장님)가 <b>완료 확인</b>을 누르면 즉시 정산, 24시간 동안 확인이 없으면 푸시 알림 후 이의가 없는 것을 확인하고 <b>수수료 차감 후 자동 출금</b>돼요. (시범)</div></div>';
+  }
+  return '<div class="settle-box working"><button class="btn btn-primary btn-sm btn-block" onclick="erpWorkerComplete(' + j.id + ',' + a.id + ')">📸 작업 완료 · 인증 제출</button>' +
+    '<div class="tiny muted mt4">제출하면 24시간 자동 정산 카운트다운 시작 → 수수료 ' + money(j.platform_fee_amount) + ' 차감 · 실수령 ' + money(j.helper_net_pay) + '</div></div>';
+}
+function ownerJobSettleHtml(j) {
+  if (!j || j.job_type === 'errand') return '';
+  if (j.status === '완료') return '<div class="fee-paid-line">✅ <b>정산 완료 · 출금 완료</b> <span class="tiny muted">' + (j.settle_mode === 'auto24' ? '24시간 자동 정산' : '완료 확인 정산') + ' · ' + fmtDateTime(j.settled_at) + '</span></div>' + erpSettleBreakdownHtml(j);
+  if (j.status !== '배정·진행중' && j.status !== '이의 신청 · 정산 보류') return '';
+  if (j.status === '이의 신청 · 정산 보류' || j.settle_disputed_at) {
+    return '<div class="settle-box disputed">⚠️ <b>이의 신청 · 정산 보류 (관리자 확인 대기)</b>' + (j.settle_dispute_reason ? ' <span class="tiny muted">— ' + esc(j.settle_dispute_reason) + '</span>' : '') + '</div>';
+  }
+  if (j.worker_completed_at) {
+    return '<div class="settle-box waiting">' + erpSettleCountdownHtml(j) + erpSettleBreakdownHtml(j) +
+      '<div class="flex" style="gap:6px;flex-wrap:wrap;margin-top:7px">' +
+        '<button class="btn btn-orange btn-sm" style="flex:1 1 140px" onclick="completeJobOwner(' + j.id + ')">✅ 완료 확인 · 정산(수수료 차감)</button>' +
+        '<button class="btn btn-outline btn-sm" style="flex:1 1 100px" onclick="erpAskDisputeFor(\'' + j.id + '\',\'poster\')">🚨 이의 신청 (정산 보류)</button>' +
+        '<button class="btn btn-sm" style="flex:1 1 100%" onclick="erpDemoPass24(' + j.id + ')">⏩ 24시간 경과 시범 실행</button>' +
+      '</div>' +
+      '<div class="hint">📌 24시간 동안 완료 확인을 누르지 않으면 푸시 알림(⏰ 완료 확인 요청)을 보내고 이의가 없는 것을 확인한 뒤 <b>수수료 차감 후 자동 출금</b>돼요. (시범)</div></div>';
+  }
+  return '<div class="settle-box working"><div class="tiny muted">⏳ 일꾼이 [작업 완료 · 인증 제출]을 누르면 24시간 자동 정산 카운트다운이 시작돼요. 아래 [채택된 지원자 완료 정산]으로 바로 정산할 수도 있어요.</div></div>';
+}
+async function erpManualConfirm(jobId) {
+  try {
+    var job = await MoaAPI.job(jobId);
+    if (job && job.job_type === 'errand') { await errandCompleteMine(jobId); return; }
+    var res = await MoaAPI.completeJobPosting(jobId, {});
+    toast(res.message || '✅ 완료 확인·정산 완료!', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast(e.message || '정산에 실패했어요.', 'err'); }
+}
+async function erpWorkerComplete(jobId, appId) {
+  try {
+    var payload = {};
+    if (appId) payload.app_id = appId;
+    if (S.erChatPhoto) payload.proof_photo = S.erChatPhoto;
+    var res = await MoaAPI.jobWorkerComplete(jobId, payload);
+    if (S.erChatPhoto) S.erChatPhoto = null;
+    toast(res.message || '📸 작업 완료 · 인증 제출!', 'ok');
+    if (res && res.notice) moaPushShow({ kind: 'settle', title: '⏰ 완료 확인 요청', body: res.notice.body, target: location.hash || '#/consumer/jobs', sound: true, vibrate: true });
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast(e.message || '작업 완료 제출에 실패했어요.', 'err'); }
+}
+async function erpAskDispute(jobId) {
+  var by = (S.erChatAs === 'helper') ? 'helper' : 'poster';
+  await erpAskDisputeFor(jobId, by);
+}
+async function erpAskDisputeFor(jobId, by) {
+  var reason = '';
+  try { reason = window.prompt('🚨 이의 신청 (정산 보류) — 어떤 문제인지 간단히 적어 주세요. (예: 작업 미완료·금액 불일치)', '') || ''; } catch (e) { reason = ''; }
+  try {
+    var res = await MoaAPI.raiseSettleDispute(Number(jobId), { reason: reason, by: by || 'poster' });
+    toast(res.message || '🚨 이의 신청 · 정산 보류', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast(e.message || '이의 신청에 실패했어요.', 'err'); }
+}
+async function erpDemoPass24(jobId) {
+  try {
+    var sw = await MoaAPI.demoPass24h(Number(jobId));
+    if (sw && sw.notices && sw.notices.length) erpShowSettleNotices(sw.notices, { force: true, target: location.hash || '#/consumer/jobs' });
+    toast('⏩ 24시간 경과 시범 실행 — 수수료 차감 후 자동 정산·출금 완료!', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast(e.message || '시범 실행에 실패했어요.', 'err'); }
+}
+function erpShowSettleNotices(notices, opts) {
+  opts = opts || {};
+  if (!notices || !notices.length) return;
+  S.shownSettleNotices = S.shownSettleNotices || {};
+  for (var i = 0; i < notices.length; i++) {
+    var n = notices[i];
+    if (!opts.force && S.shownSettleNotices[n.id]) continue;
+    S.shownSettleNotices[n.id] = true;
+    moaPushShow({ kind: 'settle', title: n.title || '⏰ 완료 확인 요청 · 이의가 없어 수수료 차감 후 자동 정산/출금되었습니다.', body: n.body || '', target: opts.target || '#/consumer/jobs', sound: true, vibrate: true });
+    break;
+  }
+}
+if (!window.__erpSettleTimer) {
+  window.__erpSettleTimer = setInterval(function () {
+    try {
+      var els = document.querySelectorAll('[data-auto-settle-at]');
+      for (var i = 0; i < els.length; i++) {
+        var at = els[i].getAttribute('data-auto-settle-at');
+        var t = els[i].querySelector('.sc-time');
+        if (t) t.textContent = erpRemainCountdown(at);
+      }
+    } catch (e) {}
+  }, 1000);
 }
 
 </script>
