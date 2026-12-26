@@ -279,7 +279,8 @@ body.modal-open .toast.show{transform:translate(-50%,0)}
 /* ---------- 📥 앱 받기 · 바로 열기 ---------- */
 .section-download{background:linear-gradient(#f3fbf5,#f7faf7);border-block:1px solid var(--line)}
 .dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.dl-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 22px 20px;box-shadow:var(--shadow)}
+.dl-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 22px 20px;box-shadow:var(--shadow);scroll-margin-top:84px}
+#download{scroll-margin-top:84px}
 .dl-card.dl-seller{border-color:#b5e3c5;background:linear-gradient(180deg,#f6fdf8,#fff 38%)}
 .dl-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:var(--mint-2);border:1px solid #d3f0dd;font-size:32px;margin-bottom:12px}
 .dl-icon-img{display:block;width:78px;height:78px;border-radius:22px;margin-bottom:14px;box-shadow:0 10px 22px rgba(16,80,40,.18);flex:none}
@@ -479,11 +480,11 @@ html.moa-wide-mobile .sticky-cta .btn{font-size:17px}
           <li>온라인 주문 <b>0.5%</b></li>
         </ul>
         <div class="hero-apps" aria-label="우리동네 모아 앱 아이콘">
-          <a class="hero-app" href="#download">
+          <a class="hero-app" href="#dl-consumer-card">
             <img src="../assets/icons/consumer-icon-192.png" width="60" height="60" alt="우리동네 모아 소비자용 앱 아이콘">
             <span><b>소비자용 앱</b><small>손님 · 적립 · 주문</small></span>
           </a>
-          <a class="hero-app" href="#download">
+          <a class="hero-app" href="#dl-seller-card">
             <img src="../assets/icons/seller-icon-192.png" width="60" height="60" alt="우리동네 모아 사장님용 앱 아이콘">
             <span><b>사장님용 앱</b><small>가게 · 등록 · 정산</small></span>
           </a>
@@ -517,7 +518,7 @@ html.moa-wide-mobile .sticky-cta .btn{font-size:17px}
       </div>
 
       <div class="dl-grid">
-        <article class="dl-card dl-consumer" id="dl-consumer">
+        <article class="dl-card dl-consumer" id="dl-consumer-card">
           <img class="dl-icon-img" src="../assets/icons/consumer-icon-192.png" width="78" height="78" alt="우리동네 모아 소비자용 앱 아이콘">
           <h3>소비자용 <small>손님</small></h3>
           <ul class="checks">
@@ -529,7 +530,7 @@ html.moa-wide-mobile .sticky-cta .btn{font-size:17px}
           <p class="dl-note">홈 화면에 추가하면 앱처럼 바로 사용<br>(정식 출시 후 구글 플레이 스토어 등록 예정)</p>
         </article>
 
-        <article class="dl-card dl-seller" id="dl-seller">
+        <article class="dl-card dl-seller" id="dl-seller-card">
           <img class="dl-icon-img" src="../assets/icons/seller-icon-192.png" width="78" height="78" alt="우리동네 모아 사장님용 앱 아이콘">
           <h3>판매자(사장님)용 <small>사장님</small></h3>
           <ul class="checks">
