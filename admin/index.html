@@ -53,8 +53,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="우리동네 모아">
 <link rel="canonical" href="https://chanho0223-cmyk.github.io/wooridongne-moa/admin/">
-<link rel="icon" href="../og-preview.png">
-<link rel="apple-touch-icon" href="../og-preview.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/consumer-favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/consumer-favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/consumer-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/consumer-apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <style>
 /* 우리동네 모아 — 모바일 퍼스트 스타일 (동네 모든 가게 통합 포인트 · 주문 · 배달) */
 :root {
@@ -129,6 +132,7 @@ h1, h2, h3, h4, p { margin: 0; }
   font-weight: 800; font-size: 15px; letter-spacing: -1px;
   box-shadow: 0 3px 8px rgba(22, 163, 74, .3);
 }
+.brand-logo-img { display: block; padding: 0; background: transparent; object-fit: cover; overflow: hidden; }
 .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -.6px; line-height: 1.15; white-space: nowrap; }
 .brand-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 178px; }
 .role-tabs { display: flex; background: var(--bg); border-radius: 12px; padding: 3px; gap: 2px; flex: none; }
@@ -513,6 +517,7 @@ table.tbl tr.locked-row td { background: #FFF7F7; }
 .divider { height: 1px; background: var(--line-2); margin: 12px 0; }
 .login-hero { text-align: center; padding: 26px 8px 14px; }
 .login-hero .lh-logo { width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(160deg, #22C55E, #15803D); color: #fff; font-size: 26px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(22, 163, 74, .35); letter-spacing: -2px; margin-bottom: 12px; }
+.login-hero img.lh-logo { width: 76px; height: 76px; border-radius: 22px; background: transparent; padding: 0; object-fit: cover; letter-spacing: 0; display: inline-block; }
 .login-hero h1 { font-size: 25px; font-weight: 900; letter-spacing: -.8px; }
 .login-hero p { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
 .demo-accounts { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -1175,6 +1180,7 @@ html.moa-vp-fallback .modal.dpe-modal { max-height: calc(94vh / var(--moa-fb-zoo
 .entry-page { padding: 12px 14px 0; }
 .entry-hero { display: flex; align-items: center; gap: 10px; margin: 4px 2px 12px; }
 .entry-hero-emoji { font-size: 32px; line-height: 1; }
+.entry-hero-logo { width: 56px; height: 56px; border-radius: 16px; flex: none; display: block; object-fit: cover; box-shadow: 0 6px 14px rgba(22, 163, 74, .28); }
 .entry-hero h2 { font-size: 20px; font-weight: 900; letter-spacing: -.4px; }
 .entry-tabs { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
 @media (min-width: 760px) { .entry-tabs { grid-template-columns: 1fr 1fr; } }
@@ -1236,6 +1242,7 @@ window.MOA_SUB_TEXT = '통합 포인트 · 교차 정산 · 매장 승인';
 window.MOA_TOP_HOME_TEXT = '← 소개 홈페이지';
 window.MOA_FOOT_TEXT = '← 우리동네 모아 소개 홈페이지';
 window.MOA_DISCLAIMER = '📌 지금은 시범(데모) 버전이에요 — 실제 결제·문자 알림은 연결 전이에요.';
+window.MOA_BRAND_ICON = '../assets/icons/consumer-icon-192.png';
 </script>
 </head>
 <body>
@@ -4306,7 +4313,7 @@ function topbarHtml() {
   return '<header class="topbar">' +
     '<div class="topbar-row">' +
       '<a class="brand" href="' + brandHref + '">' +
-        '<div class="brand-logo">모아</div>' +
+        '<img class="brand-logo brand-logo-img" src="' + (window.MOA_BRAND_ICON || '../assets/icons/consumer-icon-192.png') + '" alt="우리동네 모아">' +
         '<div><div class="brand-name">우리동네 모아' + (window.MOA_PAGE_BADGE ? ' <span class="page-badge">' + window.MOA_PAGE_BADGE + '</span>' : '') + '</div>' +
         '<div class="brand-sub">' + (window.MOA_SUB_TEXT || '동네 모든 가게 통합 포인트 · 주문 · 배달 · 홍보') + '</div></div>' +
       '</a>' +
@@ -4639,7 +4646,7 @@ async function quickAdd(productId, storeId) {
 function screenConsumerLogin() {
   return '<div class="page">' +
     '<div class="login-hero">' +
-      '<div class="lh-logo">모아</div>' +
+      '<img class="lh-logo lh-logo-img" src="../assets/icons/consumer-icon-192.png" alt="우리동네 모아">' +
       '<h1>우리동네 모아</h1>' +
       '<p>동네 모든 가게(마트·식당·카페·정육·옷가게·미용실…)를<br>하나의 포인트와 주문으로 이어 주는 동네 앱</p>' +
     '</div>' +
@@ -11928,7 +11935,7 @@ async function moaSellerEntryScreen() {
   var st = moaSellerEntryState();
   var html = '<div class="page entry-page">' +
     '<div class="entry-hero">' +
-      '<div class="entry-hero-emoji">🏪</div>' +
+      '<img class="entry-hero-logo" src="../assets/icons/seller-icon-192.png" alt="우리동네 모아 사장님 로고">' +
       '<div><h2>사장님 페이지</h2><div class="small muted">업종을 고르면 <b>딱 맞는 등록 폼</b>이 자동으로 열려요</div></div>' +
     '</div>' +
     '<div class="entry-tabs">' +

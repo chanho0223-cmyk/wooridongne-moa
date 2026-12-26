@@ -39,8 +39,19 @@
 | `consumer/index.html` | 소비자 전용 페이지 |
 | `seller/index.html` | 판매자(사장님) 전용 페이지 (상세페이지 작성·미리보기 포함) |
 | `admin/index.html` | 본사 관리자 전용 페이지 |
-| `og-preview.png` | 카카오톡·모바일 공유 미리보기 이미지 (1200×630) 겸 아이콘 |
+| `assets/icons/` | 🎨 우리동네모아 앱 아이콘 (소비자용·사장님용 512/192/180/64·32 PNG + OG 카드 `og-consumer.png`·`og-seller.png`) |
+| `manifest.webmanifest` · `consumer/manifest.webmanifest` · `seller/manifest.webmanifest` | PWA 홈 화면 추가용 매니페스트 (루트·소비자용 `우리동네 모아` / 사장님용 `우리동네 모아 사장님`) |
+| `og-preview.png` | 카카오톡·모바일 공유 미리보기 이미지 (1200×630) 겸 기본 아이콘 |
 | `.nojekyll` | GitHub Pages Jekyll 처리 생략 |
+
+### 🎨 앱 아이콘 (2026-12-26)
+
+- 글자 오타(`유니동네모아`)를 바로잡은 새 아이콘 2종: **소비자용**(`consumer-icon-512.png` 등) · **사장님용**(`seller-icon-512.png` 등)
+- `/` · `/home/` · `/admin/` → 소비자용 아이콘을 기본 파비콘·홈 화면 아이콘으로 사용
+- `/consumer/` → 소비자용 아이콘 + `consumer/manifest.webmanifest`(앱 이름 `우리동네 모아`) + `og-consumer.png`
+- `/seller/` → 사장님용 아이콘 + `seller/manifest.webmanifest`(앱 이름 `우리동네 모아 사장님`) + `og-seller.png`, 상단 헤더·사장님 가입 화면 로고에 사장님용 아이콘
+- `/home/` 히어로와 「📥 앱 받기 · 바로 열기」 카드에 소비자용·사장님용 아이콘 표시
+- 아이콘 에셋 생성: `work/wooridongne-moa-build-icons.py` · 검증: `work/wooridongne-moa-verify-icons.py`
 
 ## 시연판 기능 요약 (v1.6.0)
 
