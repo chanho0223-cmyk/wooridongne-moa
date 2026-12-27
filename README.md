@@ -5,6 +5,13 @@
 > - `test/` 폴더는 직접 손으로 고치지 말고 항상 스크립트로 다시 만든 뒤 `main`·`gh-pages`에 함께 푸시합니다.
 > - 동기화 스크립트: `work/wooridongne-moa-sync-test.py` · 확인용 테스트 아이콘 3종: `work/wooridongne-moa-test-icons/`
 
+## 🆕 2026-12-28 — 🛍️ 소비자앱 개선본 v2 (`/test/consumer-v2/`)
+
+- 사용자가 보낸 단일 HTML(228KB · 인라인 WebP 2장)을 **`/test/consumer-v2/index.html`**로 추가 배포 — 기존 `/consumer/`·`/test/consumer/`·`/test/seller/`는 손대지 않음.
+- 이미지·CSS 전부 파일 안에 내장: 히어로 `--hero`(1400×467 WebP), 특가 3종 스프라이트 `--food`(1200×400 WebP 3패널, `background-position` left/center/right) — 외부 CSS/JS/img 요청 0건.
+- 내부 링크는 기존 테스트 미러로 연결: `.../test/consumer/#/consumer/qr` · `#/consumer/orders` · `#/consumer/me` · `#/consumer/family` · `#/consumer/deals` · `#/consumer/errand` · `#/consumer/errand/helper` · `#/consumer/request/cleaning` · `#/consumer/jobs` · `#/consumer/store/<id>` · `#/mall/<slug>`, `.../test/seller/`.
+- 라이브: https://chanho0223-cmyk.github.io/wooridongne-moa/test/consumer-v2/ (테스트용 `noindex, nofollow` 메타 추가 · `test/` 동기화 스크립트는 이 폴더를 건드리지 않음 — 수동 관리).
+
 ## 🆕 v1.9.0 추가 (2026-12-27) — 🎉 오픈 기념 무료 사용(0%) 기본 ON · 입금 완료 확인 → ⏳ 관리자 입금 확인 대기 → 관리자 ✅ 입금 확인 · 공고 공개 + 푸시
 
 - **🎉 오픈 기념 당분간 무료 사용 (플랫폼 수수료 0%) 기본 ON**
@@ -63,6 +70,7 @@
 | `/seller/` | **판매자(사장님) 전용** — 📱 폰 간편 상품 등록 · 💻 PC 전단·대량등록 / POS 일괄등록 · 📝 제품 상세페이지 작성·실시간 미리보기 · 주문·QR·정산 |
 | `/admin/` | **본사 관리자 전용** — 대시보드 · 교차 정산 · 매장 관리 · 구독·가상계좌 · 공용 상품 관리 · 9축 수입구조 · 전체 원장 (소개 홈에 버튼 없이 주소로 직접 접속) |
 | `/test/` · `/test/home/` · `/test/consumer/` · `/test/seller/` · `/test/admin/` | **🧪 테스트용 미러** — 본판과 데이터 완전 분리(`localStorage` 키 `moa_test_*`), `[테스트]` 타이틀·`noindex`·앰버 테스트 띠·`[데이터 초기화]` 버튼·테스트 아이콘(`모아(T)` / `모아 홈(T)` / `모아사장(T)` — 홈은 '테스트' 리본 커스텀 아이콘, 소비자·사장님은 `TEST` 배지) |
+| `/test/consumer-v2/` | **🛍️ 소비자앱 개선본 v2 (2026-12-28)** — 히어로·특가 3종·가게 찾기(검색·카테고리·지역 필터)·생활서비스·내 정보·포인트 안내를 담은 새 디자인 단일 HTML. 기존 `/test/consumer/#/...`·`/test/seller/` 화면으로 바로 연결 |
 
 - 세 페이지 모두 **같은 오리진의 `moa_local_db_v7` (localStorage)** 를 그대로 공유합니다 — 판매자에서 상세페이지를 저장하면 소비자 페이지의 가게·쇼핑몰 상품 상세에 바로 보입니다.
 - **🧪 `/test/` 페이지들은 완전히 분리된 `moa_test_local_db_v7`·`moa_test_role`·`moa_test_member_id`·`moa_test_owner_store_id`·`moa_test_rider_id`·`moa_test_cart` 를 사용**합니다 — 테스트에서 무엇을 바꿔도 본판 데이터에는 영향이 없고, 상단 `[데이터 초기화]` 버튼은 `moa_test_` 키만 지우고 새로 시작합니다.
