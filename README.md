@@ -11,6 +11,10 @@
 - 이미지·CSS 전부 파일 안에 내장: 히어로 `--hero`(1400×467 WebP), 특가 3종 스프라이트 `--food`(1200×400 WebP 3패널, `background-position` left/center/right) — 외부 CSS/JS/img 요청 0건.
 - 내부 링크는 기존 테스트 미러로 연결: `.../test/consumer/#/consumer/qr` · `#/consumer/orders` · `#/consumer/me` · `#/consumer/family` · `#/consumer/deals` · `#/consumer/errand` · `#/consumer/errand/helper` · `#/consumer/request/cleaning` · `#/consumer/jobs` · `#/consumer/store/<id>` · `#/mall/<slug>`, `.../test/seller/`.
 - 라이브: https://chanho0223-cmyk.github.io/wooridongne-moa/test/consumer-v2/ (테스트용 `noindex, nofollow` 메타 추가 · `test/` 동기화 스크립트는 이 폴더를 건드리지 않음 — 수동 관리).
+- **v2.1 위치·가까운 순·❤️ 단골 가게 (2026-12-28)**: 가게 9곳에 좌표(안산 단원구 고잔·중앙·초지·선부·원곡동, 서귀포, 통영, 전국 배송/출장) 부여 · 기본은 **안산시 단원구 중심 기준 직선거리(약 0.6km~)** 표시 + **가까운 순/기본순** 토글 · **`📍 내 위치로 가까운 순`**(`navigator.geolocation`, 권한 거부/실패 시 친절 안내 + 단원구 중심 거리 유지) · 홈 **`📍 내 주위 가까운 매장`** 미리보기. **`❤️ 단골 가게`**(`localStorage('moa_fav_shops_v1')`) — 가게 찾기 각 행·가게 상세 `🤍 단골 등록 ↔ ❤️ 단골 가게` 토글, `❤️ 단골만` 필터 칩, 홈 단골 섹션, `내 정보`의 `내 단골 가게 N곳 ›` → `#favorites` 전용 화면(주문·상세 이동·해제). 같은 가게가 홈의 가까운 매장/단골 카드에 중복 노출되지 않게 단골은 가까운 매장에서 제외.
+- **v2.2 실사 음식 사진 6장(WebP 600px) + 스프라이트 분리 썸네일**: 채소(프레시마트 신선 채소), 한우 등심(한우마을), 삼겹살(한우마을 대표 상품), 딸기(프레시마트·제주 농장 대표 상품), 고등어(통영 수산), 제주 감귤(특가 0번 사진 교체 + 제주 농장 대표) — `object-fit:cover` 둥근 썸네일(가게 찾기·홈·내 단골·가게 상세 히어로/대표 상품). 기존 `--hero`·`--food`(소금빵·국밥 패널)는 그대로 보존하고, 소금빵·국밥은 스프라이트 패널을 잘라 가게 사진으로 사용.
+- **v2.3 로그인 · 회원가입 버튼**: `내 정보` 맨 위 카드 + 상단 헤더 컴팩트 `로그인 · 가입`(로그인 상태면 `내 정보`) → 기존 테스트 앱 로그인/가입 화면 `/test/consumer/?from=v2#/consumer/home`으로 연결(로그인 상태면 기존 앱에서 관리 링크 `…#/consumer/me`만 안내).
+- **개선본 복귀 연결 (`from=v2`)**: consumer-v2의 모든 기존 앱 링크에 `?from=v2`를 붙였고(`cLink`), `/test/consumer/`·`/test/seller/`는 `?from=v2` 또는 `sessionStorage('moa_from_v2')`가 있을 때만 상단 컴팩트 **`← 개선본 홈`** 바 + 하단 `홈` 탭을 `../consumer-v2/`로 연결(셋업 코드는 본판 `consumer/`·`seller/`에도 동일 반영 후 sync — `/test/` 경로가 아니면 무동작).
 
 ## 🆕 v1.9.0 추가 (2026-12-27) — 🎉 오픈 기념 무료 사용(0%) 기본 ON · 입금 완료 확인 → ⏳ 관리자 입금 확인 대기 → 관리자 ✅ 입금 확인 · 공고 공개 + 푸시
 
@@ -70,7 +74,7 @@
 | `/seller/` | **판매자(사장님) 전용** — 📱 폰 간편 상품 등록 · 💻 PC 전단·대량등록 / POS 일괄등록 · 📝 제품 상세페이지 작성·실시간 미리보기 · 주문·QR·정산 |
 | `/admin/` | **본사 관리자 전용** — 대시보드 · 교차 정산 · 매장 관리 · 구독·가상계좌 · 공용 상품 관리 · 9축 수입구조 · 전체 원장 (소개 홈에 버튼 없이 주소로 직접 접속) |
 | `/test/` · `/test/home/` · `/test/consumer/` · `/test/seller/` · `/test/admin/` | **🧪 테스트용 미러** — 본판과 데이터 완전 분리(`localStorage` 키 `moa_test_*`), `[테스트]` 타이틀·`noindex`·앰버 테스트 띠·`[데이터 초기화]` 버튼·테스트 아이콘(`모아(T)` / `모아 홈(T)` / `모아사장(T)` — 홈은 '테스트' 리본 커스텀 아이콘, 소비자·사장님은 `TEST` 배지) |
-| `/test/consumer-v2/` | **🛍️ 소비자앱 개선본 v2 (2026-12-28)** — 히어로·특가 3종·가게 찾기(검색·카테고리·지역 필터)·생활서비스·내 정보·포인트 안내를 담은 새 디자인 단일 HTML. 기존 `/test/consumer/#/...`·`/test/seller/` 화면으로 바로 연결 |
+| `/test/consumer-v2/` | **🛍️ 소비자앱 개선본 v2 (2026-12-28)** — 히어로·특가 3종(감귤 새 실사 사진)·실사 음식 사진 썸네일·📍 위치 기반 가까운 순 정렬·❤️ 내 단골 가게(`#favorites`)·로그인 · 회원가입 버튼·가게 찾기(검색·카테고리·지역·단골만 필터)·생활서비스·내 정보·포인트 안내를 담은 단일 HTML. 모든 기존 앱 링크에 `?from=v2` → `/test/consumer/`·`/test/seller/` 상단 `← 개선본 홈`으로 복귀 |
 
 - 세 페이지 모두 **같은 오리진의 `moa_local_db_v7` (localStorage)** 를 그대로 공유합니다 — 판매자에서 상세페이지를 저장하면 소비자 페이지의 가게·쇼핑몰 상품 상세에 바로 보입니다.
 - **🧪 `/test/` 페이지들은 완전히 분리된 `moa_test_local_db_v7`·`moa_test_role`·`moa_test_member_id`·`moa_test_owner_store_id`·`moa_test_rider_id`·`moa_test_cart` 를 사용**합니다 — 테스트에서 무엇을 바꿔도 본판 데이터에는 영향이 없고, 상단 `[데이터 초기화]` 버튼은 `moa_test_` 키만 지우고 새로 시작합니다.

@@ -1115,6 +1115,10 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 /* ===== 우리동네 모아 v2 — 분리 페이지 확장 스타일 ===== */
 .role-tabs { display: none !important; }
 .top-home-link { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--green-dark); background: var(--green-tint); border: 1px solid var(--green-soft); padding: 7px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.moa-v2-backbar { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; margin: 0 0 8px; padding: 5px 8px 5px 8px; background: #E8F5EC; border: 1px solid #B7D9C4; border-radius: 12px; }
+.moa-v2-backbar .moa-v2-back { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 12px; border-radius: 999px; background: var(--green, #16A34A); color: #fff !important; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.moa-v2-backbar .moa-v2-hint { font-size: 11px; font-weight: 700; color: #166534; line-height: 1.3; }
+.bottom-nav a.nav-item { text-decoration: none; }
 .page-badge { display: inline-block; vertical-align: middle; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--green); border-radius: 999px; padding: 2px 7px; margin-left: 3px; letter-spacing: 0; }
 .moa-site-footer { padding: 18px 14px 24px; text-align: center; }
 .moa-site-footer a { display: inline-block; font-size: 12.5px; font-weight: 800; color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
@@ -5330,11 +5334,32 @@ function roleTab(role, label) {
   return '<button class="role-tab ' + (S.role === role ? 'active' : '') + '" onclick="switchRole(\'' + role + '\')">' + label + '</button>';
 }
 
+/* ---------- 개선본(consumer-v2)에서 넘어온 경우 복귀 연결 (test 경로에서만 동작) ---------- */
+var MOA_V2_HOME_URL = '../consumer-v2/';
+function moaFromV2() {
+  try {
+    if ((location.pathname || '').indexOf('/test/') < 0) return false;
+    if (/[?&]from=v2(?:&|$)/.test(location.search || '')) {
+      try { sessionStorage.setItem('moa_from_v2', '1'); } catch (e) {}
+      return true;
+    }
+    return sessionStorage.getItem('moa_from_v2') === '1';
+  } catch (e) { return false; }
+}
+function moaV2BackBarHtml() {
+  return '<div class="moa-v2-backbar" id="moa-v2-backbar">' +
+    '<a class="moa-v2-back" href="' + MOA_V2_HOME_URL + '">← 개선본 홈</a>' +
+    '<span class="moa-v2-hint">위치·단골 가게가 있는 새 화면으로 돌아가기</span>' +
+    '</div>';
+}
+
 function topbarHtml() {
   var locked = window.MOA_LOCKED_ROLE;
   var parsedNow = parseHash();
-  var brandHref = S.role === 'mall' ? ('#/mall/' + (parsedNow.parts[1] || '')) : ('#/' + S.role + '/' + (S.role === 'admin' ? 'dashboard' : (S.role === 'rider' ? 'jobs' : 'home')));
+  var fromV2 = moaFromV2();
+  var brandHref = (fromV2 && window.MOA_LOCKED_ROLE === 'consumer') ? MOA_V2_HOME_URL : (S.role === 'mall' ? ('#/mall/' + (parsedNow.parts[1] || '')) : ('#/' + S.role + '/' + (S.role === 'admin' ? 'dashboard' : (S.role === 'rider' ? 'jobs' : 'home'))));
   return '<header class="topbar">' +
+    (fromV2 ? moaV2BackBarHtml() : '') +
     '<div class="topbar-row">' +
       '<a class="brand" href="' + brandHref + '">' +
         '<img class="brand-logo brand-logo-img" src="' + (window.MOA_BRAND_ICON || '../assets/icons/consumer-icon-192.png') + '" alt="우리동네 모아">' +
@@ -5350,6 +5375,7 @@ function topbarHtml() {
 }
 
 function bottomNavConsumer(active) {
+  var fromV2 = moaFromV2() && window.MOA_LOCKED_ROLE === 'consumer';
   var items = [
     ['home', '🏠', '홈', '#/consumer/home'],
     ['orders', '🧾', '주문', '#/consumer/orders'],
@@ -5357,6 +5383,9 @@ function bottomNavConsumer(active) {
     ['me', '👤', '내정보', '#/consumer/me'],
   ];
   return '<nav class="bottom-nav">' + items.map(function (it) {
+    if (it[0] === 'home' && fromV2) {
+      return '<a class="nav-item" href="' + MOA_V2_HOME_URL + '"><span class="ni">' + it[1] + '</span>' + it[2] + '</a>';
+    }
     return '<button class="nav-item ' + (active === it[0] ? 'active' : '') + '" onclick="go(\'' + it[3] + '\')">' +
       '<span class="ni">' + it[1] + '</span>' + it[2] + '</button>';
   }).join('') + '</nav>';
