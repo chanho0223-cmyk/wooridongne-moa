@@ -4,6 +4,19 @@
 > - 본판(`index.html`·`home/`·`consumer/`·`seller/`·`admin/`·`assets/`)을 수정한 뒤 위 스크립트를 실행하면 `test/` 전체가 최신본으로 **자동 재생성**됩니다(테스트 띠·저장소 키 분리·링크 격리·테스트 아이콘 포함 — 홈은 '테스트' 리본 커스텀 아이콘 고정, 소비자·사장님은 `TEST` 배지).
 > - `test/` 폴더는 직접 손으로 고치지 말고 항상 스크립트로 다시 만든 뒤 `main`·`gh-pages`에 함께 푸시합니다.
 > - 동기화 스크립트: `work/wooridongne-moa-sync-test.py` · 확인용 테스트 아이콘 3종: `work/wooridongne-moa-test-icons/`
+> - ⚠️ **2026-12-28 소비자 실전본 교체 이후**: 실전 소비자 홈은 `consumer/index.html`(v2 단일 HTML), 기존 소비자 앱 전체는 `consumer/app.html`로 이동했습니다. 동기화 스크립트는 `consumer/index.html`을 `test/consumer/index.html`로 복사하도록 되어 있으니, 소비자 쪽은 스크립트를 그대로 돌리지 말고 `consumer/app.html` → `test/consumer/index.html` 등 대상 파일을 확인한 뒤 동기화하세요. `test/consumer-v2/`는 수동 관리(스크립트 대상 아님).
+
+## 🆕 2026-12-28 — 🚀 소비자앱 v2 실전본 반영 (`/consumer/`)
+
+- **실전 소비자 홈 = `consumer/index.html`** — 검증한 `test/consumer-v2/index.html`(커밋 `a337cb7`)을 기반으로 실전본을 만들었습니다.
+  - 삭제한 테스트 전용 요소: `소스 복사` 버튼·`#copy-source`/`#copy-status`/`#manual-source` UI·관련 CSS·`pageSource` 복사 스크립트, `<meta name="robots" content="noindex, nofollow">`, 푸터 `우리동네 모아 · 소비자용 테스트 화면` 문구, `moa_test_*` 저장소 참조·`테스트` 문구.
+  - 실전 메타 보강: `description` · OpenGraph(`og:title`/`og:description`/`og:url`) · `canonical` · 소비자 아이콘 3종 · `manifest.webmanifest` 연결(검색 허용).
+  - 링크: 기존 앱 기능은 전부 `./app.html?from=home#/consumer/...` · `./app.html?from=home#/mall/...`, `사장님 입구`는 `../seller/?from=home`.
+  - 로그인 상태는 실전 저장소 키 `moa_member_id` · `moa_local_db_v7`를 읽습니다(로그인 시 `내 정보` 카드에 `✅ ○○○ 님, 로그인됨` + `기존 앱에서 관리` 링크).
+- **기존 소비자 앱 보존 = `consumer/app.html`** — 기존 `consumer/index.html` 전체(주문·QR·가게 상세·로그인·회원가입·포인트·심부름·알바 등)를 그대로 옮겼고 기능·데이터(`moa_local_db_v7`)는 변경 없음.
+  - `?from=home`(및 기존 `?from=v2`)으로 들어오면 상단 컴팩트 **`← 홈`** 바(→ `./`)와 하단 `홈` 탭(→ `./`), 브랜드 링크(→ `./`)가 소비자 홈으로 연결됩니다. 직접 `app.html#/consumer/...`로 들어오면 바 없이 기존처럼 동작합니다.
+- **`seller/index.html`** — `?from=home`(또는 `?from=v2`)으로 들어오면 상단 **`← 홈`** 바(→ `../consumer/`)가 표시됩니다(문구 `← 개선본 홈` 삭제).
+- **`test/` 환경은 그대로 유지** — `test/consumer-v2/`(테스트본)·`test/consumer/`·`test/seller/`는 손대지 않았습니다.
 
 ## 🆕 2026-12-28 — 🛍️ 소비자앱 개선본 v2 (`/test/consumer-v2/`)
 
@@ -70,11 +83,12 @@
 |---|---|
 | `/` | 통합 시연판 v1.6.0 (손님·사장님·배달·본사 전환 탭 그대로) |
 | `/home/` | 소개 홈페이지 — **📥 앱 받기 · 바로 열기** (🛒 소비자용 / 🏪 판매자용 · 본사 관리자 버튼 없음) |
-| `/consumer/` | **소비자 전용** — 손님 화면만 보이고 역할 전환 탭 없음 (상품 상세페이지 · 전단 · 쇼핑몰 · 주문 · 쿠폰) |
+| `/consumer/` | **소비자 전용 실전 홈 (v2 · 2026-12-28~)** — 위치 기반 가까운 순 가게·❤️ 단골 가게·실사 음식 사진·특가·생활서비스·로그인/회원가입 진입. 기존 소비자 앱 기능은 `./app.html?from=home#/...`로 연결 |
+| `/consumer/app.html` | **기존 소비자 앱 전체 (보존본)** — 손님 화면만 보이고 역할 전환 탭 없음 (상품 상세페이지 · 전단 · 쇼핑몰 · 주문 · 쿠폰 · QR · 심부름 · 알바). `?from=home` 이면 상단 `← 홈`으로 v2 홈 복귀 |
 | `/seller/` | **판매자(사장님) 전용** — 📱 폰 간편 상품 등록 · 💻 PC 전단·대량등록 / POS 일괄등록 · 📝 제품 상세페이지 작성·실시간 미리보기 · 주문·QR·정산 |
 | `/admin/` | **본사 관리자 전용** — 대시보드 · 교차 정산 · 매장 관리 · 구독·가상계좌 · 공용 상품 관리 · 9축 수입구조 · 전체 원장 (소개 홈에 버튼 없이 주소로 직접 접속) |
 | `/test/` · `/test/home/` · `/test/consumer/` · `/test/seller/` · `/test/admin/` | **🧪 테스트용 미러** — 본판과 데이터 완전 분리(`localStorage` 키 `moa_test_*`), `[테스트]` 타이틀·`noindex`·앰버 테스트 띠·`[데이터 초기화]` 버튼·테스트 아이콘(`모아(T)` / `모아 홈(T)` / `모아사장(T)` — 홈은 '테스트' 리본 커스텀 아이콘, 소비자·사장님은 `TEST` 배지) |
-| `/test/consumer-v2/` | **🛍️ 소비자앱 개선본 v2 (2026-12-28)** — 히어로·특가 3종(감귤 새 실사 사진)·실사 음식 사진 썸네일·📍 위치 기반 가까운 순 정렬·❤️ 내 단골 가게(`#favorites`)·로그인 · 회원가입 버튼·가게 찾기(검색·카테고리·지역·단골만 필터)·생활서비스·내 정보·포인트 안내를 담은 단일 HTML. 모든 기존 앱 링크에 `?from=v2` → `/test/consumer/`·`/test/seller/` 상단 `← 개선본 홈`으로 복귀 |
+| `/test/consumer-v2/` | **🛍️ 소비자앱 개선본 v2 테스트본 (2026-12-28)** — 히어로·특가 3종(감귤 새 실사 사진)·실사 음식 사진 썸네일·📍 위치 기반 가까운 순 정렬·❤️ 내 단골 가게(`#favorites`)·로그인 · 회원가입 버튼·가게 찾기(검색·카테고리·지역·단골만 필터)·생활서비스·내 정보·포인트 안내를 담은 단일 HTML. 모든 기존 앱 링크에 `?from=v2` → `/test/consumer/`·`/test/seller/` 상단 `← 개선본 홈`으로 복귀 (실전본은 `/consumer/`) |
 
 - 세 페이지 모두 **같은 오리진의 `moa_local_db_v7` (localStorage)** 를 그대로 공유합니다 — 판매자에서 상세페이지를 저장하면 소비자 페이지의 가게·쇼핑몰 상품 상세에 바로 보입니다.
 - **🧪 `/test/` 페이지들은 완전히 분리된 `moa_test_local_db_v7`·`moa_test_role`·`moa_test_member_id`·`moa_test_owner_store_id`·`moa_test_rider_id`·`moa_test_cart` 를 사용**합니다 — 테스트에서 무엇을 바꿔도 본판 데이터에는 영향이 없고, 상단 `[데이터 초기화]` 버튼은 `moa_test_` 키만 지우고 새로 시작합니다.

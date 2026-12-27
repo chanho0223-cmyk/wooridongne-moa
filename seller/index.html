@@ -5288,22 +5288,22 @@ function roleTab(role, label) {
   return '<button class="role-tab ' + (S.role === role ? 'active' : '') + '" onclick="switchRole(\'' + role + '\')">' + label + '</button>';
 }
 
-/* ---------- 개선본(consumer-v2)에서 넘어온 경우 복귀 연결 (test 경로에서만 동작) ---------- */
-var MOA_V2_HOME_URL = '../consumer-v2/';
+/* ---------- 소비자 홈(consumer/index.html)에서 넘어온 경우 홈으로 복귀 연결 ---------- */
+var MOA_V2_HOME_URL = '../consumer/';
 function moaFromV2() {
   try {
-    if ((location.pathname || '').indexOf('/test/') < 0) return false;
-    if (/[?&]from=v2(?:&|$)/.test(location.search || '')) {
+    if (/[?&]from=(?:home|v2)(?:&|$)/.test(location.search || '')) {
       try { sessionStorage.setItem('moa_from_v2', '1'); } catch (e) {}
       return true;
     }
-    return sessionStorage.getItem('moa_from_v2') === '1';
+    if (sessionStorage.getItem('moa_from_v2') !== '1') return false;
+    return (location.pathname || '').indexOf('/seller/') >= 0;
   } catch (e) { return false; }
 }
 function moaV2BackBarHtml() {
   return '<div class="moa-v2-backbar" id="moa-v2-backbar">' +
-    '<a class="moa-v2-back" href="' + MOA_V2_HOME_URL + '">← 개선본 홈</a>' +
-    '<span class="moa-v2-hint">위치·단골 가게가 있는 새 화면으로 돌아가기</span>' +
+    '<a class="moa-v2-back" href="' + MOA_V2_HOME_URL + '">← 홈</a>' +
+    '<span class="moa-v2-hint">우리동네 모아 소비자 홈으로 돌아가기</span>' +
     '</div>';
 }
 
