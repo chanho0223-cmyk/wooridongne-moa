@@ -1506,6 +1506,12 @@ textarea.input { resize: vertical; min-height: 58px; line-height: 1.45; }
   .moa-csv-row .moa-csv-del { justify-self:end; }
 }
 
+
+/* ---------- v4.0 📥 소비자앱 주문 접수 · 🔍 카테고리 검색 · 🛵 상품별 배달비 ---------- */
+.cat-search-box { margin:10px 0 4px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+.cat-search-box .input { width:100%; }
+.cat-search-item { max-width:100%; text-align:left; white-space:normal; line-height:1.3; }
+
 </style>
 
 <script>
@@ -2015,6 +2021,8 @@ window.QRGen = (function () {
       if (!p.biz_meta || typeof p.biz_meta !== 'object' || Array.isArray(p.biz_meta)) p.biz_meta = {};
       if (!Array.isArray(p.option_groups)) p.option_groups = [];
       if (!p.allergy) p.allergy = '';
+      if (p.delivery_fee_type === undefined || p.delivery_fee_type === null) p.delivery_fee_type = '';
+      if (p.delivery_fee === undefined || p.delivery_fee === null) p.delivery_fee = 0;
     });
     d.master_catalog.forEach(function (c) {
       if (c.barcode === undefined || c.barcode === null) c.barcode = '';
@@ -2133,6 +2141,7 @@ window.QRGen = (function () {
       ai_photo_key: p.ai_photo_key || '', ai_original: !!(p.ai_photo_key || ''),
       option_groups: Array.isArray(p.option_groups) ? JSON.parse(JSON.stringify(p.option_groups)) : [], allergy: p.allergy || '',
       brand: p.brand || '', promo_badge: p.promo_badge || '', sold_out: !!p.sold_out,
+      delivery_fee_type: (p.delivery_fee_type === 'free' || p.delivery_fee_type === 'paid') ? p.delivery_fee_type : '', delivery_fee: Number(p.delivery_fee || 0),
       detail_images: Array.isArray(p.detail_images) ? p.detail_images.slice(0, 6) : [],
     };
   }
@@ -2412,6 +2421,15 @@ window.QRGen = (function () {
     }
     if ('allergy' in data && data.allergy !== undefined && data.allergy !== null) f.allergy = String(data.allergy).trim().slice(0, 200);
     ['ch_delivery', 'ch_pickup', 'ch_visit'].forEach(function (k) { if (k in data && data[k] !== undefined && data[k] !== null) f[k] = (data[k] === true || data[k] === 1 || data[k] === '1' || data[k] === 'true' || data[k] === 'on') ? 1 : 0; });
+    if ('delivery_fee_type' in data && data.delivery_fee_type !== undefined && data.delivery_fee_type !== null) {
+      var dft = String(data.delivery_fee_type).trim();
+      if (dft === 'free') { f.delivery_fee_type = 'free'; f.delivery_fee = 0; }
+      else if (dft === 'paid') {
+        var dff = Math.floor(Number(data.delivery_fee) || 0);
+        if (!(dff >= 0)) fail('INVALID_DELIVERY_FEE', '배달비 금액은 0 이상의 정수여야 합니다.');
+        f.delivery_fee_type = 'paid'; f.delivery_fee = dff;
+      } else { f.delivery_fee_type = ''; f.delivery_fee = 0; }
+    }
     if ('status' in data && data.status) { if (data.status !== 'on' && data.status !== 'soldout') fail('INVALID_STATUS', '판매 상태가 올바르지 않습니다.'); f.status = data.status; }
     return f;
   }
@@ -2430,6 +2448,7 @@ window.QRGen = (function () {
       catalog_id: f.catalog_id !== undefined ? f.catalog_id : null, spec: f.spec || '', origin: f.origin || '',
       storage: f.storage || '', detail_html: f.detail_html || '', detail_text: f.detail_text || '', shipping_note: f.shipping_note || '', biz_meta: f.biz_meta || {}, barcode: f.barcode || '', pos_match: f.pos_match || '', ai_photo_key: f.ai_photo_key || '', allergy: f.allergy || '', option_groups: f.option_groups || [], created_at: nowIso(),
       brand: f.brand || '', promo_badge: f.promo_badge || '', sold_out: f.sold_out ? 1 : 0, detail_images: f.detail_images || [],
+      delivery_fee_type: f.delivery_fee_type || '', delivery_fee: f.delivery_fee || 0,
     });
     if (!(p.ch_delivery || p.ch_pickup || p.ch_visit)) fail('NO_CHANNEL', '배달·픽업·매장 방문 중 하나 이상을 선택해 주세요.');
     db.products.push(p); save();
@@ -7885,6 +7904,7 @@ function defaultProductForm(bizType) {
     ai_photo_key: '', detail_text: '', origin: '', spec: '', storage: '', shipping_note: '', detail_html: '', detail_dirty: false,
     barcode: '', biz_meta: moaDefaultBizMeta(bizType), allergy: '', option_groups: [],
     brand: '', promo_badge: '', sold_out: false, detail_images: [], discount: '', mall_mode: null,
+    delivery_fee_type: 'paid', delivery_fee: '3000',
   };
 }
 async function openProductForm(id) {
@@ -7926,7 +7946,7 @@ async function screenOwnerProductForm() {
     detailCtaCardHtml(f) +
 
     '<div class="card">' +
-      moaBizSwitcherHtml(store) +
+      moaBizSwitcherHtml(store, true) +
       '<div class="field"><label class="label" for="pfName">' + esc(mallMode ? '상품명' : moaBizNameLabel(f.biz_type)) + ' <span class="req">*</span></label>' +
         '<input class="input" id="pfName" placeholder="' + esc(mallMode ? '예: 서울우유 1L · 제주 감귤 3kg · 코카콜라 500ml×6입' : moaBizNamePh(f.biz_type)) + '" value="' + esc(f.name) + '" oninput="S.productForm.name=this.value"></div>' +
       '<div class="field"><label class="label" for="pfCatSelect">카테고리</label>' +
@@ -7958,6 +7978,7 @@ async function screenOwnerProductForm() {
         '<div class="field"><label class="label">재고 수량</label><input class="input" type="number" inputmode="numeric" placeholder="50" value="' + esc(f.stock) + '" oninput="S.productForm.stock=this.value"></div>' +
         '<div class="field"><label class="label">적립률</label><div class="input-wrap"><input class="input" type="number" inputmode="decimal" step="0.5" placeholder="3" value="' + esc(f.earn_rate) + '" oninput="S.productForm.earn_rate=this.value"><span class="suffix">%</span></div></div>' +
       '</div>' +
+      productDeliveryFeeFieldHtml(f, store) +
       (mallMode ? '' : '<div class="field"><label class="label">옵션 입력칸 <span class="muted" style="font-weight:600">(선택)</span></label>' +
         '<input class="input" placeholder="' + esc(OWNER_BIZ_OPTION_HINT[f.biz_type] || '') + '" value="' + esc(f.option_hint) + '" oninput="S.productForm.option_hint=this.value">' +
         '<div class="hint">손님이 주문할 때 고르거나 적는 옵션이에요. 식당 <b>맵기/곱빼기</b>, 옷가게 <b>사이즈/색상</b>, 마트 <b>중량/묶음</b> 등.</div>' +
@@ -8077,6 +8098,10 @@ async function saveProduct(keepGoing) {
   if (!(f.ch_delivery || f.ch_pickup || f.ch_visit)) { toast('배달·픽업·매장 방문 중 하나 이상 골라 주세요.', 'err'); return; }
   var rate = Number(f.earn_rate);
   if (isNaN(rate) || rate < 0 || rate > 50) { toast('적립률은 0~50% 사이로 입력해 주세요.', 'err'); return; }
+  if (f.delivery_fee_type === 'paid') {
+    var dfee = Number(f.delivery_fee);
+    if (!isFinite(dfee) || dfee < 0 || Math.floor(dfee) !== dfee) { toast('배달비 금액은 0 이상의 정수로 입력해 주세요.', 'err'); return; }
+  }
   var payload = buildProductPayload(f, store);
   var btn = qs('#saveProductBtn'); if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
   try {
@@ -8198,6 +8223,383 @@ async function dispatchOrderOwner(orderId, mode) {
   } catch (e) { toast(e.message, 'err'); }
 }
 
+
+/* ==========================================================================
+   v4.0 📥 소비자앱 주문 접수 (moa_orders_v1 / 테스트 moa_test_orders_v1 공유)
+   - 소비자앱 #checkout → #order-done 이 저장한 주문을 사장님앱 주문관리에서 확인
+   - 접수 확인(received→preparing) → 준비 완료(preparing→done) / 취소(cancelled)
+   ========================================================================== */
+var MOA_APP_ORDERS_KEY = 'moa_test_orders_v1';
+var MOA_APP_ORDER_STATUS = { received: '접수 대기', preparing: '준비 중', done: '완료', cancelled: '취소' };
+var MOA_APP_ORDER_FUL = { delivery: '배달', pickup: '방문 수령' };
+
+function moaAppOrdersRead() {
+  try {
+    var raw = JSON.parse(localStorage.getItem(MOA_APP_ORDERS_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch (e) { return []; }
+}
+function moaAppOrdersWrite(list) {
+  try { localStorage.setItem(MOA_APP_ORDERS_KEY, JSON.stringify(list)); }
+  catch (e) { toast('소비자앱 주문을 저장하지 못했어요.', 'err'); }
+}
+function moaAppOrderGroups(o) {
+  if (Array.isArray(o.shops) && o.shops.length) return o.shops;
+  return [{ shopId: o.shopId || '', shopName: o.shopName || '', subtotal: o.subtotal || 0, deliveryFee: o.deliveryFee || 0, items: o.items || [] }];
+}
+function moaAppOrdersForStore(store) {
+  var slug = String((store && store.slug) || '').toLowerCase();
+  if (!slug) return [];
+  return moaAppOrdersRead().filter(function (o) {
+    if (String(o.shopId || '').toLowerCase() === slug) return true;
+    if (Array.isArray(o.shopIds) && o.shopIds.some(function (x) { return String(x || '').toLowerCase() === slug; })) return true;
+    return moaAppOrderGroups(o).some(function (g) { return String(g.shopId || '').toLowerCase() === slug; });
+  }).sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+}
+function moaAppOrderGroupsForStore(o, store) {
+  var slug = String((store && store.slug) || '').toLowerCase();
+  var gs = moaAppOrderGroups(o).filter(function (g) { return String(g.shopId || '').toLowerCase() === slug; });
+  return gs.length ? gs : moaAppOrderGroups(o);
+}
+function moaAppOrderBadge(o) {
+  var st = String(o.status || 'received');
+  var h = '<span class="status-chip st-' + st + '">' + esc(MOA_APP_ORDER_STATUS[st] || st) + '</span>';
+  if (st === 'received' && o.payment === 'bank') h += ' <span class="badge badge-amber">🏦 입금 확인 대기</span>';
+  return h;
+}
+function moaAppOrderCardHtml(o, store) {
+  var st = String(o.status || 'received');
+  var groups = moaAppOrderGroupsForStore(o, store);
+  var itemsHtml = groups.map(function (g) {
+    return (g.items || []).map(function (it) {
+      var opts = (Array.isArray(it.opts) ? it.opts : []).map(function (x) { return (x.group ? x.group + ': ' : '') + x.name + (x.price ? ' (+' + Number(x.price).toLocaleString('ko-KR') + '원)' : ''); }).join(' · ');
+      var line = it.lineTotal !== undefined ? it.lineTotal : ((Number(it.price) || 0) + (Number(it.optTotal) || 0)) * (Number(it.qty) || 0);
+      return '<div class="item-line"><span class="n">' + esc((it.emoji || '🍽️') + ' ' + it.name) + ' <b>×' + (it.qty || 0) + '</b>' +
+        (opts ? '<br><span class="option-tag">옵션: ' + esc(opts) + '</span>' : '') + '</span>' +
+        '<span class="bold">' + money(line) + '</span></div>';
+    }).join('');
+  }).join('');
+  var isPickup = o.fulfillment === 'pickup';
+  var where = isPickup
+    ? '🏪 <b>방문 수령</b> (직접 가져가기)' + (o.pickupTime ? ' · 방문 예정 <b>' + esc(o.pickupTime) + '</b>' : '')
+    : '🛵 <b>배달</b> · ' + esc([o.address || '', o.addressDetail || ''].filter(Boolean).join(' ') || '주소 없음');
+  var contactHtml = o.contact ? '<div class="deliv-info">📞 연락처 <b>' + esc(o.contact) + '</b></div>' : '';
+  var reqs = '';
+  if (o.storeRequest) reqs += '<div class="summary-line"><span>가게 요청사항</span><span class="v">' + esc(o.storeRequest) + '</span></div>';
+  if (!isPickup && o.deliveryRequest) reqs += '<div class="summary-line"><span>배달 요청사항</span><span class="v">' + esc(o.deliveryRequest) + '</span></div>';
+  var payLabel = o.payment === 'bank' ? '계좌이체 (입금 확인 후 접수)' : (o.paymentLabel || '만나서 결제 (카드/현금)');
+  var canCancel = st === 'received' || st === 'preparing';
+  var act = '';
+  if (st === 'received') act = '<button class="btn btn-orange btn-block" onclick="moaAppOrderAdvance(\'' + esc(o.id) + '\',\'preparing\')">📝 접수 확인 · 준비 시작</button>';
+  else if (st === 'preparing') act = '<button class="btn btn-primary btn-block" onclick="moaAppOrderAdvance(\'' + esc(o.id) + '\',\'done\')">✅ 준비 완료 · 주문 완료</button>';
+  var fee = Number(o.deliveryFee || 0);
+  return '<div class="order-card" data-app-order="' + esc(o.id) + '">' +
+    '<div class="order-head"><div><span class="order-no">' + esc(o.orderNo || o.id) + ' · ' + fmtDateTime(o.createdAt) + '</span>' +
+      '<div class="bold" style="font-size:14.5px">' + esc(o.shopName || (store && store.name) || '') + ' <span class="small muted" style="font-weight:600">' + esc(o.contact || '') + '</span></div></div>' +
+      moaAppOrderBadge(o) + '</div>' +
+    '<div>' + itemsHtml + '</div>' +
+    '<div class="addr-box">' + where + '</div>' +
+    contactHtml + reqs +
+    '<div class="summary-line" style="margin-top:8px"><span>상품 합계 ' + money(o.subtotal || 0) + ' + 배달비 ' + (fee > 0 ? money(fee) : '무료(0원)') + (Number(o.pointsUsed || 0) > 0 ? ' − 포인트 ' + pts(o.pointsUsed) : '') + '</span><span class="v">최종 결제 ' + money(o.finalAmount || 0) + '</span></div>' +
+    '<div class="summary-line"><span>결제 수단</span><span class="v">' + esc(payLabel) + '</span></div>' +
+    (Number(o.earnPoints || 0) > 0 ? '<div class="summary-line" style="color:var(--green);font-weight:800"><span>✨ 적립 예정 포인트</span><span>+' + pts(o.earnPoints) + '</span></div>' : '') +
+    (act || canCancel ? '<div class="flex" style="gap:6px;margin-top:10px">' +
+      (canCancel ? '<button class="btn btn-danger btn-sm" onclick="moaAppOrderCancel(\'' + esc(o.id) + '\')">취소</button>' : '') +
+      act + '</div>' : '') +
+  '</div>';
+}
+function moaAppOrderAdvance(id, target) {
+  var list = moaAppOrdersRead();
+  var o = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!o) { toast('주문을 찾을 수 없어요.', 'err'); return; }
+  var st = String(o.status || 'received');
+  var allowed = (st === 'received' && target === 'preparing') || (st === 'preparing' && target === 'done');
+  if (!allowed) { toast('지금 상태에서는 바꿀 수 없어요.', 'err'); return; }
+  var now = new Date().toISOString();
+  o.status = target; o.updatedAt = now;
+  if (!Array.isArray(o.timeline)) o.timeline = [];
+  o.timeline.push({ status: target, at: now });
+  moaAppOrdersWrite(list);
+  toast(target === 'preparing' ? '📝 접수 확인 — 준비 중으로 바꿨어요.' : '✅ 주문을 완료 처리했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaAppOrderCancel(id) {
+  var list = moaAppOrdersRead();
+  var o = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!o) { toast('주문을 찾을 수 없어요.', 'err'); return; }
+  var st = String(o.status || 'received');
+  if (st !== 'received' && st !== 'preparing') { toast('완료·취소된 주문은 취소할 수 없어요.', 'err'); return; }
+  var msg = '이 소비자앱 주문을 취소할까요? (' + (o.orderNo || o.id) + ')';
+  try { if (window.confirm && !window.confirm(msg)) return; } catch (e) {}
+  var now = new Date().toISOString();
+  o.status = 'cancelled'; o.updatedAt = now;
+  if (!Array.isArray(o.timeline)) o.timeline = [];
+  o.timeline.push({ status: 'cancelled', at: now });
+  moaAppOrdersWrite(list);
+  toast('주문을 취소했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaAppOrdersSectionHtml(store) {
+  var list = moaAppOrdersForStore(store);
+  var pending = list.filter(function (o) { return o.status === 'received'; }).length;
+  var preparing = list.filter(function (o) { return o.status === 'preparing'; }).length;
+  return '<div class="section-title" style="margin-top:12px"><h2>📥 소비자앱 주문 접수 <span class="badge badge-' + (pending ? 'orange' : 'gray') + '">' + list.length + '건' + (pending ? ' · 접수 대기 ' + pending : '') + (preparing ? ' · 준비 중 ' + preparing : '') + '</span></h2><span class="tiny muted">손님 앱 주문서 → 주문 완료</span></div>' +
+    (list.length ? list.slice(0, 30).map(function (o) { return moaAppOrderCardHtml(o, store); }).join('')
+      : '<div class="empty" style="padding:14px 10px"><div class="e-ico">📭</div>아직 소비자앱에서 들어온 주문이 없어요.</div>');
+}
+
+/* ==========================================================================
+   v4.0 🔍 카테고리 검색 (상품 등록/수정 폼 상단 · 상위 카테고리/세부 업종 위)
+   ========================================================================== */
+var MOA_CAT_TOP_KEYWORDS = {
+  mart: ['마트', '슈퍼', '편의점', '식료품', '장보기', '우유', '과자', '라면', '음료', '생필품'],
+  restaurant: ['식당', '음식', '밥', '외식', '메뉴', '점심', '저녁'],
+  delivery: ['배달', '배달음식', '시켜먹기', '포장', '테이크아웃'],
+  sports: ['스포츠', '레저', '운동', '취미'],
+  fashion: ['의류', '옷', '패션', '패션잡화'],
+  goods: ['용품', '생활용품', '잡화', '생활'],
+  farm: ['산지직송', '농산물', '수산물', '특산물', '직송', '산지'],
+  service: ['서비스', '뷰티', '생활서비스', '미용', '세탁', '수선'],
+  etc: ['기타', '판매점', '기타 판매점']
+};
+var MOA_CAT_SEARCH_ALIAS = {
+  '동네마트': ['마트', '슈퍼', '슈퍼마켓', '동네마트', '식료품'],
+  '식자재마트': ['식자재', '마트', '업소용'],
+  '슈퍼': ['슈퍼', '마트', '슈퍼마켓'],
+  '편의점': ['편의점', '24시', 'cvs'],
+  '정육점': ['정육', '고기', '한우', '돼지고기', '소고기', '삼겹살', '축산'],
+  '수산시장/생선가게': ['수산', '생선', '회', '해물', '어시장', '고등어'],
+  '청과/야채': ['청과', '야채', '과일', '채소', '감귤'],
+  '반찬가게': ['반찬', '반찬가게'],
+  '떡집': ['떡', '떡집', '떡방'],
+  '건강식품': ['건강', '건강식품', '영양제', '홍삼'],
+  '당구장': ['당구', '당구장', '당구클럽'],
+  '실내골프': ['골프', '실내골프', '스크린골프'],
+  '실내파크골프': ['골프', '파크골프', '실내파크골프'],
+  '스크린야구': ['야구', '스크린야구', '배팅'],
+  '헬스/PT': ['헬스', '헬스장', 'pt', '운동'],
+  '요가/필라테스': ['요가', '필라테스'],
+  '볼링장': ['볼링', '볼링장'],
+  '탁구장': ['탁구', '탁구장'],
+  '수영장': ['수영', '수영장'],
+  '스포츠용품': ['스포츠', '운동용품', '스포츠용품'],
+  '여성의류': ['여성', '옷', '의류', '원피스', '블라우스'],
+  '남성의류': ['남성', '옷', '의류', '셔츠'],
+  '아동복': ['아동', '아이옷', '키즈', '아동복'],
+  '캐주얼': ['캐주얼', '옷', '의류'],
+  '스포츠웨어': ['스포츠웨어', '운동복', '스포츠'],
+  '신발': ['신발', '스니커즈', '구두', '운동화'],
+  '가방/잡화': ['가방', '잡화', '지갑'],
+  '속옷': ['속옷', '내복', '양말'],
+  '수선/리폼': ['수선', '리폼', '수선/리폼'],
+  '생활용품': ['생활용품', '생활', '생필품'],
+  '주방용품': ['주방', '주방용품', '그릇', '냄비'],
+  '문구/사무': ['문구', '사무', '문방구', '복사'],
+  '철물/공구': ['철물', '공구', '철물점', '공구상'],
+  '인테리어/조명': ['인테리어', '조명', '도배', '장판'],
+  '가전/전자': ['가전', '전자', '전자제품', '가전제품'],
+  '휴대폰/PC': ['휴대폰', '핸드폰', 'pc', '컴퓨터'],
+  '자동차용품': ['자동차', '차용품', '카용품', '세차'],
+  '반려동물': ['반려동물', '강아지', '고양이', '펫', '사료'],
+  '꽃/화원': ['꽃', '화원', '꽃집', '꽃배달', '꽃다발'],
+  '의료/건강기기': ['의료', '건강기기', '안마기', '혈압계'],
+  '과일/채소': ['과일', '채소', '야채', '산지', '감귤'],
+  '쌀/잡곡': ['쌀', '잡곡', '곡물'],
+  '수산물': ['수산', '해산물', '생선', '회', '고등어'],
+  '축산물': ['축산', '고기', '정육', '한우', '돼지고기'],
+  '지역 특산물': ['특산물', '지역', '산지', '직송'],
+  '가공식품': ['가공식품', '가공', '반찬', '과자'],
+  '미용실': ['미용', '미용실', '헤어', '이발소', '커트', '헤어샵'],
+  '네일/속눈썹': ['네일', '속눈썹', '젤네일'],
+  '피부/마사지': ['피부', '마사지', '에스테틱', '스킨케어'],
+  '세탁·수선': ['세탁', '수선', '세탁소', '세탁·수선', '세탁수선', '리폼', '드라이'],
+  '집수리/설비': ['집수리', '설비', '수리', '보일러', '전기', '수도'],
+  '청소': ['청소', '청소업체', '입주청소', '가사도우미'],
+  '이사': ['이사', '이삿짐', '용달'],
+  '학원/교습': ['학원', '교습', '과외', '교육'],
+  '사진/인쇄': ['사진', '인쇄', '사진관', '출력', '복사'],
+  '대리운전': ['대리운전', '대리', '기사', '대리기사'],
+  '안경/보청기': ['안경', '보청기', '안경점'],
+  '금은방/시계': ['금은방', '시계', '귀금속', '금', '주얼리'],
+  '서점': ['서점', '책방', '책', '도서'],
+  '완구': ['완구', '장난감', '토이'],
+  '악기': ['악기', '피아노', '기타', '드럼'],
+  '중고/리사이클': ['중고', '리사이클', '중고거래', '중고매장'],
+  '캠핑/낚시': ['캠핑', '낚시', '낚시대', '캠핑용품'],
+  '떡/베이커리': ['떡', '베이커리', '빵', '빵집', '제과', '케이크'],
+  '기타 자유업종': ['기타', '자유업종', '기타업종'],
+  '치킨': ['치킨', '후라이드', '양념치킨', '닭', '닭강정'],
+  '한식': ['한식', '국밥', '백반', '찌개', '한정식'],
+  '분식': ['분식', '떡볶이', '김밥', '라면', '순대'],
+  '돈까스': ['돈까스', '돈가스', '카츠'],
+  '족발/보쌈': ['족발', '보쌈', '족발보쌈'],
+  '찜/탕': ['찜', '탕', '찜닭', '아구찜', '탕류'],
+  '구이': ['구이', '고기구이', '삼겹살', '갈비', '숯불'],
+  '피자': ['피자', '화덕피자'],
+  '중식': ['중식', '중국집', '짜장면', '짬뽕', '탕수육'],
+  '회/해물': ['회', '해물', '횟집', '초밥', '조개'],
+  '일식': ['일식', '초밥', '라멘', '돈부리', '사시미'],
+  '양식': ['양식', '파스타', '스테이크', '리조또'],
+  '아시안': ['아시안', '쌀국수', '커리', '베트남'],
+  '멕시칸': ['멕시칸', '타코', '부리토'],
+  '버거': ['버거', '햄버거', '수제버거'],
+  '샌드위치': ['샌드위치', '토스트'],
+  '샐러드': ['샐러드', '포케'],
+  '도시락': ['도시락', '벤또', '백반도시락'],
+  '죽': ['죽', '죽집', '전복죽'],
+  '1인분': ['1인분', '혼밥', '혼자'],
+  '커피/차': ['커피', '카페', '차', '아메리카노', '라떼', '음료'],
+  '디저트': ['디저트', '케이크', '빵', '마카롱', '쿠키'],
+  '간식': ['간식', '핫도그', '붕어빵', '호떡'],
+  '포장': ['포장', '테이크아웃', '가지고'],
+  '프랜차이즈': ['프랜차이즈', '체인', '가맹']
+};
+var MOA_CAT_INDEX = null;
+function moaCatNorm(v) { return String(v || '').toLowerCase().replace(/[\s·•\-\/,()]+/g, ''); }
+function moaCatSearchIndex() {
+  if (MOA_CAT_INDEX) return MOA_CAT_INDEX;
+  var out = [];
+  (MOA_TOP_CATS || []).forEach(function (t) {
+    var topWords = [t.label].concat(MOA_CAT_TOP_KEYWORDS[t.key] || []).concat(MOA_CAT_SEARCH_ALIAS[t.label] || []);
+    out.push({ topKey: t.key, sub: '', food: '', name: t.label, path: t.label, isTop: true, hay: moaCatNorm(topWords.join(' ')) });
+    if (moaTopIsFood(t.key)) {
+      (MOA_FOOD_CATS || []).forEach(function (f) {
+        out.push({ topKey: t.key, sub: f.name, food: f.name, name: f.name, path: t.label + ' > ' + f.name, isTop: false, hay: moaCatNorm([f.name].concat(MOA_CAT_SEARCH_ALIAS[f.name] || []).join(' ')) });
+      });
+    } else {
+      (t.subs || []).forEach(function (s) {
+        out.push({ topKey: t.key, sub: s, food: '', name: s, path: t.label + ' > ' + s, isTop: false, hay: moaCatNorm([s].concat(MOA_CAT_SEARCH_ALIAS[s] || []).join(' ')) });
+      });
+    }
+  });
+  MOA_CAT_INDEX = out;
+  return out;
+}
+function moaCategorySearch(q) {
+  var k = moaCatNorm(q);
+  if (!k) return [];
+  var scored = [];
+  moaCatSearchIndex().forEach(function (e) {
+    var i = e.hay.indexOf(k);
+    if (i < 0) return;
+    var nameNorm = moaCatNorm(e.name);
+    var score = (i === 0 ? 30 : 10) + (nameNorm === k ? 100 : (nameNorm.indexOf(k) === 0 ? 60 : 0)) + (e.isTop ? 0 : 1);
+    scored.push({ e: e, score: score });
+  });
+  scored.sort(function (a, b) { return b.score - a.score || String(a.e.path).localeCompare(String(b.e.path)); });
+  return scored.map(function (x) { return x.e; });
+}
+function moaCatSearchResultsHtml(q) {
+  q = String(q || '').trim();
+  if (!q) return '';
+  var res = moaCategorySearch(q);
+  if (!res.length) return '<div class="cat-search-empty" style="padding:8px 2px;font-size:12.5px;color:var(--muted);font-weight:700">일치하는 카테고리가 없어요</div>';
+  return '<div style="display:flex;flex-wrap:wrap;gap:6px">' + res.slice(0, 10).map(function (r) {
+    return '<button type="button" class="chip chip-sm cat-search-item" data-cs-top="' + esc(r.topKey) + '" data-cs-sub="' + esc(r.sub) + '" data-cs-food="' + esc(r.food) + '" data-cs-path="' + esc(r.path) + '" onclick="moaCatSearchPick(this)">' + esc(r.path) + '</button>';
+  }).join('') + '</div>';
+}
+function moaCatSearchInput(v) {
+  S.catSearch = v || '';
+  var box = document.getElementById('pfCatSearchResults');
+  if (box) box.innerHTML = moaCatSearchResultsHtml(S.catSearch);
+  var c = document.getElementById('pfCatSearchClear');
+  if (c) c.style.display = S.catSearch ? '' : 'none';
+}
+function moaCatSearchClear() {
+  S.catSearch = '';
+  var inp = document.getElementById('pfCatSearch'); if (inp) { inp.value = ''; inp.focus(); }
+  var box = document.getElementById('pfCatSearchResults'); if (box) box.innerHTML = '';
+  var c = document.getElementById('pfCatSearchClear'); if (c) c.style.display = 'none';
+}
+function moaCatSearchPick(el) {
+  if (!el || !el.getAttribute) return;
+  moaApplyCategoryPath(el.getAttribute('data-cs-top') || '', el.getAttribute('data-cs-sub') || '', el.getAttribute('data-cs-food') || '');
+}
+function moaCurrentCatPathText(store) {
+  var bm = (store && store.biz_meta) || {};
+  var cur = moaBizFormKey((store && store.biz_type) || '');
+  var topCur = bm.top_cat || moaDefaultTopForBiz(cur);
+  var td = moaTopDef(topCur); if (!td) return '';
+  var sub = moaTopIsFood(topCur) ? (bm.food_category || bm.sub_cat || '') : (bm.sub_cat || '');
+  return td.label + (sub ? ' > ' + sub : '');
+}
+function moaCategorySearchHtml(store) {
+  var q = S.catSearch || '';
+  var cur = moaCurrentCatPathText(store);
+  return '<div class="cat-search-box" id="pfCatSearchBox" style="margin:10px 0 4px">' +
+    '<label class="label" for="pfCatSearch">🔍 카테고리 검색</label>' +
+    '<div class="cat-search-row" style="display:flex;gap:6px;align-items:center">' +
+      '<input class="input" id="pfCatSearch" type="search" autocomplete="off" placeholder="예: 치킨, 세탁, 정육, 파크골프 검색" value="' + esc(q) + '" oninput="moaCatSearchInput(this.value)">' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="pfCatSearchClear" onclick="moaCatSearchClear()" aria-label="검색어 지우기"' + (q ? '' : ' style="display:none"') + '>×</button>' +
+    '</div>' +
+    '<div class="hint">상품이나 업종 이름을 입력하고 나온 결과를 누르면 맞는 상위·세부 카테고리에 자동으로 선택돼요.</div>' +
+    (cur ? '<div class="cat-search-selected" id="pfCatSelected" style="margin-top:6px;font-size:12.5px;font-weight:800;color:var(--green-dark)">✅ 선택됨: ' + esc(cur) + '</div>' : '') +
+    '<div id="pfCatSearchResults" class="cat-search-results" style="margin-top:6px">' + moaCatSearchResultsHtml(q) + '</div>' +
+  '</div>';
+}
+async function moaApplyCategoryPath(topKey, subName, foodName) {
+  try {
+    var store = await ensureOwnerStore();
+    if (!store) return;
+    var d = moaTopDef(topKey);
+    if (!d) return;
+    var bm = store.biz_meta || {};
+    var meta = { top_cat: topKey };
+    if (moaTopIsFood(topKey)) {
+      var fname = foodName || subName || '';
+      meta.food_category = fname;
+      meta.sub_cat = fname;
+    } else {
+      meta.sub_cat = subName || '';
+      if (bm.food_category) meta.food_category = '';
+    }
+    var prevStore = Object.assign({}, store, { biz_meta: Object.assign({}, bm) });
+    await MoaAPI.updateStore(store.id, { biz_meta: meta });
+    await syncStoreCatsWithBiz(prevStore);
+    S.ownerStore = null;
+    S.catSearch = '';
+    var pathText = d.label + ((moaTopIsFood(topKey) ? (foodName || subName) : subName) ? ' > ' + (moaTopIsFood(topKey) ? (foodName || subName) : subName) : '');
+    toast('🗂️ 카테고리 선택 완료 — ' + pathText, 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) {
+    toast((e && e.message) || '카테고리를 저장하지 못했어요.', 'err');
+  }
+}
+
+/* ---------- v4.0 🛵 상품별 배달비 설정 (무료 배달 / 유료 배달) ---------- */
+function productDeliveryFeeFieldHtml(f, store) {
+  var t = String(f.delivery_fee_type || '');
+  var fee = (f.delivery_fee === undefined || f.delivery_fee === null) ? '' : String(f.delivery_fee);
+  var storeFee = Number((store && store.delivery_fee) || 0) || 0;
+  var feeNum = Math.max(0, Math.floor(Number(fee) || 0));
+  return '<div class="field" id="pfDeliveryFeeField">' +
+    '<label class="label">🛵 배달비 설정</label>' +
+    '<div class="chips wrap" role="group" aria-label="배달비 설정" id="pfDlvChips">' +
+      '<button type="button" class="chip chip-sm' + (t === 'free' ? ' active' : '') + '" id="pfDlvFree" data-pf-dlv="free" aria-pressed="' + (t === 'free') + '" onclick="setProductFormDeliveryFee(\'free\')">무료 배달</button>' +
+      '<button type="button" class="chip chip-sm' + (t === 'paid' ? ' active' : '') + '" id="pfDlvPaid" data-pf-dlv="paid" aria-pressed="' + (t === 'paid') + '" onclick="setProductFormDeliveryFee(\'paid\')">유료 배달</button>' +
+    '</div>' +
+    (t === 'paid' ? '<div class="input-wrap" style="margin-top:8px"><input class="input" id="pfDeliveryFee" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 3000" value="' + esc(fee) + '" oninput="S.productForm.delivery_fee=this.value" aria-label="배달비 금액 (원)"><span class="suffix">원</span></div>' : '') +
+    '<div class="hint">' + (t === 'free' ? '이 상품은 <b>무료배달</b>로 손님 화면에 보여요.' : (t === 'paid' ? '손님 화면에 <b>배달비 ' + feeNum.toLocaleString('ko-KR') + '원</b>으로 보여요. 같은 가게 상품을 여러 개 담아도 <b>가장 높은 배달비 1회</b>만 받고, 방문 수령은 0원이에요.' : '아직 설정하지 않았어요 — 매장 기본 배달비(' + storeFee.toLocaleString('ko-KR') + '원)가 적용돼요.')) + '</div>' +
+  '</div>';
+}
+function setProductFormDeliveryFee(t) {
+  if (!S.productForm) return;
+  S.productForm.delivery_fee_type = (t === 'free' || t === 'paid') ? t : '';
+  if (t === 'free') S.productForm.delivery_fee = '0';
+  else if (t === 'paid') {
+    var curFee = Number(S.productForm.delivery_fee);
+    if (!(curFee > 0)) {
+      var sf = (S.ownerStore && Number(S.ownerStore.delivery_fee)) || 3000;
+      S.productForm.delivery_fee = String(sf);
+    }
+  }
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+
 async function screenOwnerOrders() {
   var store = await ensureOwnerStore();
   if (!store) return screenOwnerStores();
@@ -8220,6 +8622,7 @@ async function screenOwnerOrders() {
     }).length;
   }
   var html = '<div class="page">' + ownerTabsHtml('orders') +
+    moaAppOrdersSectionHtml(store) +
     '<div class="section-title"><h2>🧾 주문 · 배달 관리</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
     '<div class="tab-chips">' + filters.map(function (x) {
       return '<button class="chip chip-sm ' + (f === x[0] ? 'active' : '') + '" onclick="S.ownerOrderFilter=\'' + x[0] + '\';render()">' + x[1] + ' ' + cnt(x[0]) + '</button>';
@@ -13174,6 +13577,8 @@ function buildProductPayload(f, store) {
     barcode: String(f.barcode || '').replace(/[^0-9]/g, ''),
     allergy: (f.allergy || '').trim(), option_groups: cleanOptionGroups(f.option_groups),
     brand: (f.brand || '').trim(), promo_badge: f.promo_badge || '', sold_out: !!f.sold_out,
+    delivery_fee_type: (f.delivery_fee_type === 'free' || f.delivery_fee_type === 'paid') ? f.delivery_fee_type : '',
+    delivery_fee: (f.delivery_fee_type === 'free') ? 0 : Math.max(0, Math.floor(Number(f.delivery_fee) || 0)),
     detail_images: Array.isArray(f.detail_images) ? f.detail_images.slice(0, 6) : [],
     biz_meta: moaCleanBizMeta(f.biz_meta, f.biz_type || (store && store.biz_type) || ''),
   };
@@ -13278,6 +13683,8 @@ function productFormFrom(found, store) {
     biz_meta: (found.biz_meta && Object.keys(found.biz_meta).length) ? Object.assign({}, found.biz_meta) : moaDefaultBizMeta(found.biz_type || (store && store.biz_type) || 'mart'),
     allergy: found.allergy || '', option_groups: JSON.parse(JSON.stringify(Array.isArray(found.option_groups) ? found.option_groups : [])),
     brand: found.brand || '', promo_badge: found.promo_badge || '', sold_out: !!found.sold_out,
+    delivery_fee_type: (found.delivery_fee_type === 'free' || found.delivery_fee_type === 'paid') ? found.delivery_fee_type : '',
+    delivery_fee: String((found.delivery_fee_type === 'free' || found.delivery_fee_type === 'paid') ? (found.delivery_fee || 0) : ((store && store.delivery_fee) || 3000)),
     detail_images: Array.isArray(found.detail_images) ? found.detail_images.slice(0, 6) : [],
     discount: (found.sale_price && found.sale_price < found.price) ? String(Math.round((1 - found.sale_price / found.price) * 100)) : '',
     mall_mode: moaMallDefaultMode(store) || !!(found.brand || found.promo_badge || found.sold_out || (Array.isArray(found.detail_images) && found.detail_images.length)),
@@ -13487,7 +13894,7 @@ var MOA_TOP_CATS = [
   { key: 'fashion', emoji: '👕', label: '의류·패션', subs: ['여성의류', '남성의류', '아동복', '캐주얼', '스포츠웨어', '신발', '가방/잡화', '속옷', '수선/리폼'] },
   { key: 'goods', emoji: '🧴', label: '용품·생활판매', subs: ['생활용품', '주방용품', '문구/사무', '철물/공구', '인테리어/조명', '가전/전자', '휴대폰/PC', '자동차용품', '반려동물', '꽃/화원', '의료/건강기기'] },
   { key: 'farm', emoji: '🌱', label: '산지직송', subs: ['과일/채소', '쌀/잡곡', '수산물', '축산물', '지역 특산물', '가공식품'] },
-  { key: 'service', emoji: '✂️', label: '뷰티·생활서비스', subs: ['미용실', '네일/속눈썹', '피부/마사지', '세탁소', '집수리/설비', '청소', '이사', '학원/교습', '사진/인쇄', '대리운전'] },
+  { key: 'service', emoji: '✂️', label: '뷰티·생활서비스', subs: ['미용실', '네일/속눈썹', '피부/마사지', '세탁·수선', '집수리/설비', '청소', '이사', '학원/교습', '사진/인쇄', '대리운전'] },
   { key: 'etc', emoji: '🏪', label: '기타 판매점', subs: ['안경/보청기', '금은방/시계', '서점', '완구', '악기', '중고/리사이클', '캠핑/낚시', '떡/베이커리', '기타 자유업종'] }
 ];
 function moaTopDef(key) { for (var i = 0; i < MOA_TOP_CATS.length; i++) if (MOA_TOP_CATS[i].key === key) return MOA_TOP_CATS[i]; return null; }
@@ -13696,7 +14103,7 @@ function moaBizBadgeText(store) {
 function moaBizBadgeHtml(store) {
   return '<span class="badge badge-green biz-badge" id="ownerBizBadge">' + esc(moaBizBadgeText(store)) + '</span>';
 }
-function moaBizSwitcherHtml(store) {
+function moaBizSwitcherHtml(store, withSearch) {
   var cur = moaBizFormKey((store && store.biz_type) || '');
   var bm = (store && store.biz_meta) || {};
   var foodCur = bm.food_category || '';
@@ -13713,6 +14120,7 @@ function moaBizSwitcherHtml(store) {
     '</select>' +
     '<div class="tiny muted biz-switch-hint">업종을 바꾸면 <b>등록 폼·맞춤 입력칸</b>이 바로 그 업종에 맞게 바뀌어요.</div>' +
   '</div>';
+  if (withSearch) h += moaCategorySearchHtml(store);
   h += '<div class="foodcat-store-pick" id="storeTopCatPick" style="margin-top:8px">' +
     '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">🗂️ 상위 카테고리 <span style="font-weight:600">— 손님 홈 9대 카테고리에 표시돼요</span></div>' +
     moaTopChipsHtml(topCur, 'store') +

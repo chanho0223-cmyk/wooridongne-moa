@@ -661,6 +661,110 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .pd-detail-imgs img{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 10px;background:#f3f6f3}
 .pd-add:disabled{opacity:.55;cursor:not-allowed}
 
+
+/* ---------- v4.0 🧾 주문서 · 주문 완료 · 주문 내역 ---------- */
+.dlv-badge{display:inline-flex;align-items:center;margin-left:6px;padding:2px 7px;border-radius:20px;background:#eef3ef;color:#33514a;font-size:.74rem;font-weight:800;line-height:1.35;white-space:nowrap;vertical-align:middle}
+.dlv-badge.free{background:#e8f6ed;color:#157347}
+.sd-item-copy .dlv-badge{margin-left:4px}
+.pd-badges .dlv-badge{margin-left:0}
+.row .cnt-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;background:#155443;color:#fff;font-size:.76rem;font-weight:800;vertical-align:middle}
+.co-sec{margin:14px 0 0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.co-h{margin:0 0 8px;font-size:1.02rem;font-weight:850;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+.co-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:.82rem;font-weight:800}
+.co-shop{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin:0 0 10px}
+.co-shop-head{display:flex;flex-direction:column;gap:2px;padding:11px 14px;background:#f4f8f4;border-bottom:1px solid var(--line)}
+.co-shop-head strong{font-size:1rem;font-weight:850;letter-spacing:-.03em}
+.co-shop-meta{font-size:.8rem;color:var(--muted);font-weight:650}
+.co-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px dashed #e4ebe5}
+.co-item:last-child{border-bottom:0}
+.co-item-main{flex:1;min-width:0}
+.co-item-main strong{display:block;font-size:.95rem;font-weight:800;line-height:1.35}
+.co-opt{display:block;margin-top:2px;font-size:.8rem;color:var(--muted);line-height:1.4}
+.co-unit{display:block;margin-top:3px;font-size:.8rem;color:var(--muted)}
+.co-item-qty{flex:none;font-size:.86rem;font-weight:800;color:#33463b;white-space:nowrap;text-align:right}
+.co-item-qty b{display:block;text-align:right;font-size:.95rem;color:var(--ink)}
+.co-shop-sum{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#f8faf8;border-top:1px solid var(--line);font-size:.88rem;font-weight:750}
+.co-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.co-segbtn{min-height:56px;border:1.5px solid #cfdcd4;border-radius:14px;background:#fbfcfa;font-size:.98rem;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.25;letter-spacing:-.03em}
+.co-segbtn small{font-size:.74rem;font-weight:650;color:var(--muted)}
+.co-segbtn[aria-selected="true"]{border-color:var(--green);background:#e9f4ee;color:var(--green);box-shadow:0 2px 10px rgba(21,84,67,.16)}
+.co-segbtn[aria-selected="true"] small{color:#2e6a58}
+.co-field{margin:9px 0 0}
+.co-label{display:block;margin:0 0 4px;font-size:.85rem;font-weight:750;color:#3a4c42}
+.co-label .req{color:#c0392b}
+.co-input{width:100%;min-height:46px;padding:9px 12px;border:1px solid #cfdcd4;border-radius:12px;background:#fff;font-size:.96rem}
+.co-input:focus{outline:2px solid var(--green);outline-offset:1px}
+.co-hint{margin:6px 0 0;font-size:.8rem;color:var(--muted);line-height:1.5}
+.co-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.co-chip{min-height:40px;padding:7px 12px;border:1px solid #cfdcd4;border-radius:22px;background:#fbfcfa;font-size:.86rem;font-weight:750;color:#33463b}
+.co-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.co-points-row{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.co-points-row input{flex:1;min-width:0}
+.co-points-row button{flex:none;min-height:46px;padding:0 14px;border:1px solid #cfdcd4;border-radius:12px;background:#f4f8f4;font-size:.86rem;font-weight:750}
+.co-points-row input:disabled,.co-points-row button:disabled{background:#f2f4f2;color:#93a39a}
+.co-pay{display:flex;flex-direction:column;gap:8px}
+.co-payopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:11px 13px;border:1.5px solid #cfdcd4;border-radius:14px;background:#fbfcfa;font-size:.93rem;font-weight:800;text-align:left;line-height:1.35}
+.co-payopt small{font-size:.78rem;font-weight:650;color:var(--muted)}
+.co-payopt[aria-pressed="true"]{border-color:var(--green);background:#e9f4ee;color:var(--green)}
+.co-payopt[disabled],.co-payopt.is-disabled{opacity:.55;cursor:not-allowed;background:#f2f4f2}
+.co-bank{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff8e8;border:1px solid #f0dcae;font-size:.85rem;line-height:1.55;color:#5a4413}
+.co-bank b{font-weight:800}
+.co-sum{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:#f4f8f4;border:1px solid #dfe9e1}
+.co-sum-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;font-size:.94rem}
+.co-sum-row b{font-weight:800}
+.co-sum-row.minus b{color:#b3263a}
+.co-sum-row.total{margin-top:6px;padding-top:10px;border-top:1px solid #d5e2d7;font-size:1.14rem;font-weight:850}
+.co-sum-row.total b{color:var(--green)}
+.co-sum-row.earn{color:#157347;font-weight:750}
+.co-warn{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fff4e3;border:1px solid #f0d3a4;color:#7a4a16;font-size:.86rem;font-weight:700;line-height:1.5}
+.co-warn .co-chip{margin-top:6px}
+.co-submit{width:100%;min-height:56px;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--green);color:#fff;font-size:1.05rem;font-weight:850;letter-spacing:-.02em}
+.co-submit[disabled]{background:#b9c9c0;color:#fff;cursor:not-allowed}
+.co-submit-note{margin:8px 0 0;font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5}
+/* 주문 완료 */
+.od-hero{margin:6px 0 12px;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#eaf5ee,#f8fbf8);border:1px solid #c9dfcf;text-align:center}
+.od-hero .od-ico{font-size:2.1rem;line-height:1;display:block;margin-bottom:6px}
+.od-hero strong{display:block;font-size:1.25rem;font-weight:850;letter-spacing:-.04em}
+.od-hero small{display:block;margin-top:4px;color:var(--muted);font-size:.86rem;line-height:1.5}
+.od-no{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:10px;background:#fff;border:1px solid #cfdcd4;font-size:.85rem;font-weight:800;letter-spacing:.02em}
+.od-sec{margin:12px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.od-sec h2{margin:0 0 8px;font-size:.95rem;font-weight:850;letter-spacing:-.02em;color:#33463b}
+.od-kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:.9rem}
+.od-kv span:first-child{color:var(--muted);flex:none;font-weight:650}
+.od-kv span:last-child{text-align:right;font-weight:750}
+.od-actions{display:flex;gap:8px;margin-top:14px}
+.od-actions a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 10px;border-radius:14px;font-size:.95rem;font-weight:800;text-align:center}
+.od-actions .primary{background:var(--green);color:#fff}
+.od-actions .secondary{border:1px solid #cfdcd4;background:#fff;color:var(--ink)}
+.od-shop{margin-top:6px}
+.od-shop:first-child{margin-top:0}
+.od-shopname{display:block;font-size:.88rem;font-weight:800;padding:6px 0 2px;color:#33463b}
+/* 주문 내역 */
+.ord-card{margin:10px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.ord-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#f7faf7;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ord-head-main{min-width:0}
+.ord-no{display:block;font-size:.9rem;font-weight:850;letter-spacing:.01em}
+.ord-date{display:block;font-size:.78rem;color:var(--muted);font-weight:650}
+.ord-badges{display:flex;gap:4px;flex-wrap:wrap}
+.ord-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:.78rem;font-weight:800;background:#eef3ef;color:#33514a;white-space:nowrap}
+.ord-badge.st-received{background:#e8f1fb;color:#1f5fa8}
+.ord-badge.st-preparing{background:#fff1dd;color:#9a5a13}
+.ord-badge.st-done{background:#e8f6ed;color:#157347}
+.ord-badge.st-cancelled{background:#f3f4f4;color:#7a8580}
+.ord-badge.st-bank{background:#fff4e3;color:#8a5b15}
+.ord-body{padding:11px 14px 12px}
+.ord-line{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.9rem;padding:2px 0}
+.ord-line .ord-items{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord-line b{font-weight:850;white-space:nowrap}
+.ord-meta{margin-top:4px;font-size:.8rem;color:var(--muted);line-height:1.45}
+.ord-btns{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.ord-btn{flex:1 1 110px;min-height:42px;padding:7px 10px;border:1px solid #cfdcd4;border-radius:12px;background:#fbfcfa;font-size:.86rem;font-weight:800;text-align:center;color:#33463b}
+.ord-btn.danger{color:#b3263a;border-color:#f1c0c6;background:#fff7f8}
+.ord-detail{margin-top:10px;padding-top:10px;border-top:1px dashed #dbe5dd}
+.ord-detail .co-sum{margin:8px 0 0;padding:10px 12px}
+.ord-confirm{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff7f6;border:1px solid #f1c0c6;font-size:.86rem;font-weight:700;color:#7c2a1e}
+.ord-confirm .ord-btns{margin-top:7px}
+
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer>우리동네 모아 · 소비자용 테스트 화면
 <button class="source-copy" id="copy-source" type="button">소스 복사</button>
 <p id="copy-status" role="status" aria-live="polite"></p>
@@ -823,7 +927,7 @@ const MOA_TOP_CATS=[
  {key:'fashion',emoji:'👕',label:'의류·패션',subs:['여성의류','남성의류','아동복','캐주얼','스포츠웨어','신발','가방/잡화','속옷','수선/리폼']},
  {key:'goods',emoji:'🧴',label:'용품·생활판매',subs:['생활용품','주방용품','문구/사무','철물/공구','인테리어/조명','가전/전자','휴대폰/PC','자동차용품','반려동물','꽃/화원','의료/건강기기']},
  {key:'farm',emoji:'🌱',label:'산지직송',subs:['과일/채소','쌀/잡곡','수산물','축산물','지역 특산물','가공식품']},
- {key:'service',emoji:'✂️',label:'뷰티·생활서비스',subs:['미용실','네일/속눈썹','피부/마사지','세탁소','집수리/설비','청소','이사','학원/교습','사진/인쇄','대리운전']},
+ {key:'service',emoji:'✂️',label:'뷰티·생활서비스',subs:['미용실','네일/속눈썹','피부/마사지','세탁·수선','집수리/설비','청소','이사','학원/교습','사진/인쇄','대리운전']},
  {key:'etc',emoji:'🏪',label:'기타 판매점',subs:['안경/보청기','금은방/시계','서점','완구','악기','중고/리사이클','캠핑/낚시','떡/베이커리','기타 자유업종']}
 ];
 function topCatDef(key){for(let i=0;i<MOA_TOP_CATS.length;i++)if(MOA_TOP_CATS[i].key===key)return MOA_TOP_CATS[i];return null}
@@ -867,6 +971,8 @@ function resolveArea(raw){
 }
 function shopTop(s){return s[11]||''}
 function shopSub(s){return s[12]||''}
+const MOA_SUB_SEARCH_ALIAS={'세탁·수선':'세탁 세탁소 수선 수선점 세탁수선','세탁소':'세탁 세탁소 수선 수선점 세탁수선'};
+function subMatchesName(shopSubVal,wanted){if(shopSubVal===wanted)return true;const a=MOA_SUB_SEARCH_ALIAS[shopSubVal]||'';if(a&&(' '+a+' ').indexOf(' '+wanted+' ')>=0)return true;const b=MOA_SUB_SEARCH_ALIAS[wanted]||'';if(b&&(' '+b+' ').indexOf(' '+shopSubVal+' ')>=0)return true;return false}
 function shopCatText(s){
   const d=topCatDef(shopTop(s));
   const base=d?d.emoji+' '+d.label:(s[2]||'');
@@ -960,6 +1066,9 @@ const navItems=[['home','홈','home'],['stores','가게 찾기','store'],['servi
 const FAV_KEY='moa_fav_shops_v1';
 const GEO_KEY='moa_test_geo_loc';
 const CART_KEY='moa_test_cart_v1';
+const ORDER_KEY='moa_test_orders_v1';
+const CHECKOUT_KEY='moa_test_checkout_info_v1';
+const AREA_KEY='moa_test_area_pick_v1';
 const SELLER_DB_KEY='moa_test_local_db_v7';
 const JOBS_KEY='moa_test_jobs_board_v1';
 const MENU_IMG_BASE='../assets/products/';
@@ -1213,7 +1322,8 @@ function storeDetailData(s){
         id:'sp-'+p.id,name:nm,price:eff,was:off?price:0,off:off,desc:p.description||'',
         img:resolveMenuImg(p.image_url),emoji:p.emoji||'🍽️',cat:[catName],pop:isPop||undefined,
         origin:p.origin||'',allergy:p.allergy||((p.biz_meta&&p.biz_meta.allergy)||''),options:normOptionGroups(p.option_groups),
-        brand:mallBrand,spec:mallSpec,storage:mallStorage,promo_badge:mallPromo,sold_out:mallSold,detail_images:mallImgs
+        brand:mallBrand,spec:mallSpec,storage:mallStorage,promo_badge:mallPromo,sold_out:mallSold,detail_images:mallImgs,
+        delivery_fee_type:(p.delivery_fee_type==='free'||p.delivery_fee_type==='paid')?p.delivery_fee_type:'',delivery_fee:Number(p.delivery_fee)||0
       });
     });
   }
@@ -1230,6 +1340,15 @@ function storeDetailData(s){
   const deliveryFee=base?base.fee:3000;
   const freeFrom=base?base.freeFrom:30000;
   const minOrder=base?base.minOrder:(shopTop(s)==='delivery'?15000:0);
+  items.forEach(it=>{
+    let dt=String(it.delivery_fee_type||'');
+    let dfe=0;
+    if(dt==='free'){dfe=0}
+    else if(dt==='paid'){dfe=Math.max(0,Math.floor(Number(it.delivery_fee)||0))}
+    else{dt=deliveryFee>0?'paid':'free';dfe=deliveryFee}
+    it.dlvType=dt;it.dlvFee=dfe;
+    it.dlvLabel=(dt==='free'||dfe<=0)?'무료배달':('배달비 '+dfe.toLocaleString('ko-KR')+'원');
+  });
   const origin=(base&&base.origin)||(sellerSt&&sellerSt.description)||'매장·원산지 정보는 가게에서 등록한 내용을 기준으로 안내해요.';
   const allergy=(base&&base.allergy)||'알레르기 유발 성분이 있는 메뉴는 주문 전에 꼭 확인해 주세요.';
   const customerNote=(base&&base.customerNote)||'';
@@ -1277,12 +1396,13 @@ function mallBadgesHtml(it){
 function sdItemRow(it){
   const img=it.img?'<img src="'+it.img+'" alt="'+escapeText(it.name)+'" loading="lazy">':'<span class="sd-item-emoji" aria-hidden="true">'+(it.emoji||'🍽️')+'</span>';
   const price='<span class="sd-item-price">'+(it.off?'<span class="sd-off">'+it.off+'%</span>':'')+(it.was&&it.off?'<s>'+it.was.toLocaleString('ko-KR')+'원</s>':'')+'<b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b></span>';
+  const dlvBadge=dlvBadgeHtml(it);
   const hay=(it.name+' '+(it.desc||'')).toLowerCase();
   const badges=mallBadgesHtml(it);
   const chips=mallItemChipsHtml(it);
   return '<article class="sd-item'+(it.sold_out?' is-soldout':'')+'" data-sd-item="'+escapeText(it.id)+'" data-item-search="'+escapeText(hay)+'">'+
     '<button type="button" class="sd-item-main" data-open-item="'+escapeText(it.id)+'">'+
-      '<span class="sd-item-copy">'+(badges?'<span class="sd-item-badges">'+badges+'</span>':'')+'<strong>'+escapeText(it.name)+'</strong>'+price+'<small>'+escapeText(it.desc||'')+'</small>'+(chips.length?'<span class="sd-item-chips">'+chips.join('')+'</span>':'')+'</span>'+
+      '<span class="sd-item-copy">'+(badges?'<span class="sd-item-badges">'+badges+'</span>':'')+'<strong>'+escapeText(it.name)+'</strong>'+price+dlvBadge+'<small>'+escapeText(it.desc||'')+'</small>'+(chips.length?'<span class="sd-item-chips">'+chips.join('')+'</span>':'')+'</span>'+
     '</button>'+
     '<div class="sd-item-photo">'+img+'<button type="button" class="sd-quick" data-quick-add="'+escapeText(it.id)+'" aria-label="'+escapeText(it.name)+(it.sold_out?' 품절':' 빠른 담기')+'">'+(it.sold_out?'품절':'+🛒')+'</button></div>'+
   '</article>';
@@ -1399,7 +1519,7 @@ function pdSheetHtml(s,d){
   const priceLine='<div class="pd-price-line"><b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b>'+(it.was&&it.off?'<s>'+it.was.toLocaleString('ko-KR')+'원</s><span class="sd-off">'+it.off+'%</span>':'')+'</div>';
   const origin=it.origin||d.origin;
   const allergy=it.allergy||d.allergy;
-  const pdBadges=mallBadgesHtml(it);
+  const pdBadges=mallBadgesHtml(it)+dlvBadgeHtml(it);
   const pdChips=mallItemChipsHtml(it);
   const pdDetailImgs=Array.isArray(it.detail_images)?it.detail_images.filter(Boolean):[];
   return '<div class="pd-backdrop" data-pd-backdrop>'+
@@ -1459,7 +1579,8 @@ function addCartItem(s,it,chosen,qty){
   if(ex){ex.qty=(Number(ex.qty)||0)+qty;ex.optTotal=optTotal}
   else{
     list.push({key:key,shopId:s[0],shopName:s[1],itemId:it.id,name:it.name,price:Number(it.price)||0,optTotal:optTotal,qty:qty,
-      opts:(chosen||[]).map(o=>({group:o.group,name:o.name,price:o.price})),img:it.img||'',emoji:it.emoji||'🍽️'});
+      opts:(chosen||[]).map(o=>({group:o.group,name:o.name,price:o.price})),img:it.img||'',emoji:it.emoji||'🍽️',
+      delivery_fee_type:it.delivery_fee_type||'',delivery_fee:Number(it.delivery_fee)||0});
   }
   cartWrite(list);
   const line=((Number(it.price)||0)+optTotal)*qty;
@@ -1592,7 +1713,7 @@ document.addEventListener('click',e=>{
   const del=hit('[data-cart-del]');
   if(del){e.preventDefault();cartWrite(cartList().filter(x=>x.key!==del.getAttribute('data-cart-del')));showToast('장바구니에서 뺐어요');refreshInPlace();return}
   if(hit('[data-cart-clear]')){e.preventDefault();cartWrite([]);showToast('장바구니를 비웠어요');refreshInPlace();return}
-  if(hit('[data-cart-order]')){e.preventDefault();showToast('시연용 데모예요 — 실제 주문·결제는 기존 우리동네 모아 앱에서 이어져요');return}
+  if(hit('[data-cart-order]')){e.preventDefault();coState=null;location.hash='checkout';return}
 });
 document.addEventListener('input',e=>{
   const el=e.target;
@@ -1948,12 +2069,12 @@ function storeView(params){
   }
   function shopHay(s){
     const d=topCatDef(shopTop(s));
-    return [s[1],s[2],s[3],s[7],s[4],d?d.label:'',shopSub(s),shopFoodCats(s).join(' ')].join(' ');
+    return [s[1],s[2],s[3],s[7],s[4],d?d.label:'',shopSub(s),(MOA_SUB_SEARCH_ALIAS[shopSub(s)]||''),shopFoodCats(s).join(' ')].join(' ');
   }
   const matches=shops.filter(s=>
     (!favOnly||favs.indexOf(s[0])>=0)&&
     (!top||shopTop(s)===top)&&
-    (!sub||shopSub(s)===sub)&&
+    (!sub||subMatchesName(shopSub(s),sub))&&
     areaOk(s)&&
     (food==='전체'||(isFoodTop&&shopFoodCats(s).indexOf(food)>=0))&&
     matchQuery(shopHay(s),normKo(shopHay(s)),query)
@@ -1962,7 +2083,7 @@ function storeView(params){
     const s=shopById(p.shop); if(!s)return false;
     if(favOnly&&favs.indexOf(s[0])<0)return false;
     if(top&&shopTop(s)!==top)return false;
-    if(sub&&shopSub(s)!==sub&&p.cat!==sub)return false;
+    if(sub&&!subMatchesName(shopSub(s),sub)&&p.cat!==sub)return false;
     if(!areaOk(s))return false;
     if(food!=='전체'&&p.cat!==food&&!(isFoodTop&&shopFoodCats(s).indexOf(food)>=0))return false;
     const d=topCatDef(shopTop(s));
@@ -2072,10 +2193,10 @@ function render(){
     '</div>';
   const [path,qs='']=location.hash.slice(1).split('?');
   const [rawRoute='home',id]=(path||'home').split('/');
-  const known=['home','stores','services','me','points','shop','offer','favorites','cart','jobs'];
+  const known=['home','stores','services','me','points','shop','offer','favorites','cart','jobs','checkout','orders','order-done'];
   const route=known.indexOf(rawRoute)>=0?rawRoute:'home';
   const params=new URLSearchParams(qs);
-  const active=route==='shop'?'stores':route==='points'?'me':route==='offer'?'home':route==='favorites'?'me':route==='cart'?'cart':route==='jobs'?'services':route;
+  const active=route==='shop'?'stores':route==='points'?'me':route==='offer'?'home':route==='favorites'?'me':route==='cart'||route==='checkout'?'cart':route==='orders'||route==='order-done'?'me':route==='jobs'?'services':route;
   const cartN=cartCount();
   document.getElementById('nav').innerHTML=navItems.map(([k,t,i])=>'<a href="#'+k+'" '+(active===k?'aria-current="page"':'')+'>'+icon(i)+'<span class="nav-lbl">'+t+(k==='cart'&&cartN?'<i class="nav-badge">'+cartN+'</i>':'')+'</span></a>').join('');
   let html='';const favs=readFavs();
@@ -2083,7 +2204,7 @@ function render(){
   else if(route==='services')html=heading('생활서비스')+services.map(([t,s,i,url])=>row(t,s,i,url.charAt(0)==='#'?url:cLink(url))).join('');
   else if(route==='me')html=heading('내 정보')+authCard()+
     row('내 단골 가게 '+favs.length+'곳','자주 가는 가게 모아보기 · 바로 주문','heart','#favorites')+
-    row('내 주문','주문 내역과 진행 상태','list',cLink('consumer/orders'))+
+    meOrdersRowHtml()+
     row('내 계정','회원 정보와 적립 내역 확인','me',cLink('consumer/me'))+
     row('가족 배송지','받는 분과 주소 관리','gift',cLink('consumer/family'))+
     row('포인트 이용 방법','참여 가게 적립·사용 안내','qr','#points')+
@@ -2102,6 +2223,9 @@ function render(){
   else if(route==='offer')html=back('홈','#home')+heading('특가를 찾을 수 없어요')+'<div class="empty">요청하신 특가가 없어요.<a class="secondary" href="#home">홈으로 가기</a></div>';
   else if(route==='favorites')html=favoritesView();
   else if(route==='cart')html=cartView();
+  else if(route==='checkout')html=checkoutView();
+  else if(route==='orders')html=ordersView();
+  else if(route==='order-done')html=orderDoneView(id);
   else if(route==='jobs')html=jobsBoardView(params);
   else html=home();
   content.innerHTML=html;
@@ -2394,6 +2518,7 @@ document.addEventListener('input',e=>{
     const qs=location.hash.slice(1).split('?')[1]||'';
     const params=new URLSearchParams(qs);
     if(!val||val==='전체 지역')params.delete('area');else params.set('area',val);
+    try{const _a=resolveArea(val);if(_a.kind==='region')localStorage.setItem(AREA_KEY,_a.label.replace(' · ',' '));else localStorage.removeItem(AREA_KEY)}catch(e){}
     closeModal();
     goStores(params);
   }
@@ -2623,6 +2748,510 @@ document.addEventListener('click',e=>{
   if(sb){e.preventDefault();submitJobPost(sb.getAttribute('data-jobs-submit'));return}
   const dl=hit('[data-jobs-del]');
   if(dl){e.preventDefault();const id=dl.getAttribute('data-jobs-del');writeJobs(readJobs().filter(x=>x.id!==id));showToast('글을 삭제했어요');refreshInPlace();return}
+});
+
+
+/* ==========================================================================
+   v4.0 🧾 주문서(#checkout) · 주문 완료(#order-done/<orderId>) · 주문 내역(#orders)
+   - 주문 저장: ORDER_KEY (moa_orders_v1 / 테스트 moa_test_orders_v1)
+   - 주문서 입력값 자동 채움: CHECKOUT_KEY (moa_checkout_info_v1 / moa_test_checkout_info_v1)
+   - 실제 카드 PG 결제는 아직 미연동 — '온라인 카드 결제 (PG 연동 준비 중)' 비활성 안내
+   ========================================================================== */
+const ORD_STATUS_LABEL={received:'접수 대기',preparing:'준비 중',done:'완료',cancelled:'취소'};
+const ORD_FUL_LABEL={delivery:'배달',pickup:'방문 수령'};
+const ORD_PAY_LABEL={meet:'만나서 결제 (카드/현금)',bank:'계좌이체 (입금 확인 후 접수)'};
+const ORD_PICKUP_CHIPS=['바로','15분 뒤','30분 뒤','1시간 뒤','직접 입력'];
+
+function dlvBadgeHtml(it){
+  if(!it||!it.dlvLabel)return '';
+  return '<span class="dlv-badge'+(it.dlvType==='free'||Number(it.dlvFee||0)<=0?' free':'')+'">'+escapeText(it.dlvLabel)+'</span>';
+}
+
+function readOrders(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(ORDER_KEY)||'[]');
+    return Array.isArray(raw)?raw:[];
+  }catch(e){return []}
+}
+function writeOrders(list){
+  try{localStorage.setItem(ORDER_KEY,JSON.stringify(list))}
+  catch(e){showToast('주문 내역을 저장하지 못했어요. 저장 공간을 확인해 주세요.')}
+}
+function ordersNewestFirst(list){
+  return (list||readOrders()).slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+}
+function findOrder(id){
+  return readOrders().find(o=>String(o.id)===String(id))||null;
+}
+function orderStatusBadge(o){
+  const st=o.status||'received';
+  let h='<span class="ord-badge st-'+st+'">'+escapeText(ORD_STATUS_LABEL[st]||st)+'</span>';
+  if(st==='received'&&o.payment==='bank')h+=' <span class="ord-badge st-bank">입금 확인 대기</span>';
+  return h;
+}
+function fmtOrderTime(iso){
+  try{
+    const d=new Date(iso);
+    if(isNaN(d.getTime()))return String(iso||'');
+    const p=n=>String(n).padStart(2,'0');
+    return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }catch(e){return String(iso||'')}
+}
+function orderNextNo(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const day=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  const prefix='MOA-'+day+'-';
+  const list=readOrders();
+  let n=list.filter(o=>String(o.id||'').indexOf(prefix)===0).length+1;
+  let id=prefix+String(n).padStart(4,'0');
+  while(list.some(o=>o.id===id)){n++;id=prefix+String(n).padStart(4,'0')}
+  return id;
+}
+
+/* ---------- 주문서 저장값 ---------- */
+function readCheckoutInfo(){
+  try{const v=JSON.parse(localStorage.getItem(CHECKOUT_KEY)||'{}');return (v&&typeof v==='object'&&!Array.isArray(v))?v:{};}catch(e){return{}}
+}
+function writeCheckoutInfo(info){
+  try{localStorage.setItem(CHECKOUT_KEY,JSON.stringify(info))}catch(e){}
+}
+function checkoutDefaultArea(){
+  try{const saved=localStorage.getItem(AREA_KEY)||'';if(saved)return saved;}catch(e){}
+  try{
+    const qs=location.hash.slice(1).split('?')[1]||'';
+    const a=resolveArea(new URLSearchParams(qs).get('area')||'');
+    if(a.kind==='region')return a.label.replace(' · ',' ');
+  }catch(e){}
+  if(geoStatus.gps){const r=gpsNearestRegion();if(r)return r}
+  const first=cartList()[0];
+  if(first){
+    const s=shopById(first.shopId);
+    if(s){const r=shopRegion(s);if(r)return r[0]+' '+r[1];return s[3]||''}
+  }
+  return DEFAULT_POS.label.replace(/\s*중심$/,'');
+}
+/* 보유 포인트 — 로그인 회원의 shared point_ledger(읽기 전용). 로그인 전이면 0P */
+function memberPoints(){
+  const m=getTestMember();
+  if(!m)return 0;
+  try{
+    const db=JSON.parse(localStorage.getItem(SELLER_DB_KEY)||'{}');
+    let bal=0;
+    (db.point_ledger||[]).forEach(l=>{
+      if(String(l.member_id)===String(m.id)&&(l.type==='earn'||l.type==='redeem'||l.type==='refund'))bal+=Number(l.amount)||0;
+    });
+    return Math.max(0,Math.floor(bal));
+  }catch(e){return 0}
+}
+
+let coState=null;
+let ordersOpenId='';
+let ordersCancelId='';
+
+function checkoutInit(){
+  if(coState)return;
+  const saved=readCheckoutInfo();
+  coState={
+    fulfill:'delivery',
+    pay:'meet',
+    points:'',
+    contact:saved.contact||'',
+    address:saved.address||checkoutDefaultArea(),
+    addressDetail:saved.addressDetail||'',
+    storeReq:saved.storeReq||'',
+    deliveryReq:saved.deliveryReq||'',
+    pickupEta:saved.pickupEta||'15분 뒤',
+    pickupTimeCustom:saved.pickupTimeCustom||''
+  };
+}
+function coSyncFields(){
+  if(!coState)return;
+  document.querySelectorAll('[data-co-field]').forEach(el=>{
+    const f=el.getAttribute('data-co-field');
+    if(f&&Object.prototype.hasOwnProperty.call(coState,f))coState[f]=el.value||'';
+  });
+  const pt=document.getElementById('coPoints');
+  if(pt)coState.points=pt.value||'';
+}
+function coPickupTimeText(){
+  if(!coState)return '';
+  if(coState.pickupEta==='직접 입력')return String(coState.pickupTimeCustom||'').trim();
+  return coState.pickupEta||'';
+}
+/* 장바구니를 가게별로 묶는다 */
+function coGroups(list){
+  const map={};const out=[];
+  (list||[]).forEach(it=>{
+    const id=it.shopId||'';
+    if(!map[id]){map[id]={shopId:id,shopName:it.shopName||'',items:[]};out.push(map[id])}
+    map[id].items.push(it);
+  });
+  out.forEach(g=>{
+    const s=shopById(g.shopId);
+    const d=s?storeDetailData(s):null;
+    g.shop=s;g.detail=d;
+    g.subtotal=g.items.reduce((n,it)=>n+((Number(it.price)||0)+(Number(it.optTotal)||0))*(Number(it.qty)||0),0);
+    g.minOrder=d?Number(d.minOrder)||0:0;
+    g.storeFee=d?Number(d.fee)||0:0;
+    g.freeFrom=d?Number(d.freeFrom)||0:0;
+  });
+  return out;
+}
+/* 배달비 — 상품별 배달비 설정(무료/유료) 최대 1회 · 미설정 상품은 매장 기본 배달비(기존 무료 기준 반영) · 방문 수령 0원 */
+function coGroupDeliveryFee(g,fulfill){
+  if(fulfill!=='delivery')return 0;
+  let f=0;
+  g.items.forEach(it=>{
+    const t=String(it.delivery_fee_type||'');
+    const fv=Math.max(0,Math.floor(Number(it.delivery_fee)||0));
+    if(t==='free')return;
+    if(t==='paid'){f=Math.max(f,fv);return}
+    let df=g.storeFee;
+    if(g.freeFrom>0&&g.subtotal>=g.freeFrom)df=0;
+    f=Math.max(f,df);
+  });
+  return f;
+}
+function coCalc(){
+  const groups=coGroups(cartList());
+  const fulfill=(coState&&coState.fulfill)==='pickup'?'pickup':'delivery';
+  let subtotal=0,fee=0,blocked=false;const short=[];
+  groups.forEach(g=>{
+    subtotal+=g.subtotal;
+    g.deliveryFee=coGroupDeliveryFee(g,fulfill);
+    fee+=g.deliveryFee;
+    if(fulfill==='delivery'&&g.minOrder>0&&g.subtotal<g.minOrder){blocked=true;short.push({shopName:g.shopName,minOrder:g.minOrder,short:g.minOrder-g.subtotal})}
+  });
+  const balance=memberPoints();
+  const maxUse=Math.min(balance,subtotal);
+  let pts=Math.floor(Number(coState&&coState.points)||0);
+  if(!(pts>0))pts=0;
+  if(pts>maxUse)pts=maxUse;
+  const finalAmount=Math.max(0,subtotal+fee-pts);
+  const earn=Math.floor(finalAmount*0.03);
+  return {groups,fulfill,subtotal,fee,blocked,short,balance,maxUse,pointsUsed:pts,finalAmount,earn};
+}
+function coFieldHtml(key,label,ph,opts){
+  opts=opts||{};
+  return '<div class="co-field"><label class="co-label" for="'+(opts.id||('co_'+key))+'">'+label+'</label>'+
+    '<input id="'+(opts.id||('co_'+key))+'" class="co-input" data-co-field="'+key+'" type="'+(opts.type||'text')+'"'+
+    (opts.inputmode?' inputmode="'+opts.inputmode+'"':'')+
+    (opts.autocomplete?' autocomplete="'+opts.autocomplete+'"':'')+
+    (opts.maxlength?' maxlength="'+opts.maxlength+'"':'')+
+    ' value="'+escapeText(coState[key]||'')+'" placeholder="'+escapeText(ph||'')+'"></div>';
+}
+function coShopBankLine(shopId,shopName){
+  try{
+    const raw=JSON.parse(localStorage.getItem(SELLER_DB_KEY)||'{}');
+    const st=(raw&&Array.isArray(raw.stores))?raw.stores.find(x=>String(x.slug||'').toLowerCase()===String(shopId||'').toLowerCase()):null;
+    if(st&&st.virtual_account)return '<div><b>'+escapeText(shopName)+'</b> · '+escapeText(st.virtual_bank||'')+' '+escapeText(st.virtual_account)+(st.virtual_account_holder?' ('+escapeText(st.virtual_account_holder)+')':'')+'</div>';
+  }catch(e){}
+  return '';
+}
+function coBankHtml(groups){
+  let lines='';
+  (groups||[]).forEach(g=>{lines+=coShopBankLine(g.shopId,g.shopName)});
+  let platform='';
+  try{
+    const db=JSON.parse(localStorage.getItem(SELLER_DB_KEY)||'{}');
+    const ps=(db&&db.platform_settings)||null;
+    if(ps&&ps.fee_account)platform='<div>입금 확인 계좌: '+escapeText(ps.fee_bank||'')+' '+escapeText(ps.fee_account||'')+(ps.fee_holder?' ('+escapeText(ps.fee_holder)+')':'')+'</div>';
+  }catch(e){}
+  return '<div class="co-bank"><b>🏦 계좌이체 입금 안내</b><br>'+
+    (lines||'가게에서 안내한 계좌로 입금해 주세요.')+platform+
+    '<div>입금자명은 주문자 성함이나 주문번호로 남겨 주세요. 입금이 확인되면 주문이 접수돼요.</div></div>';
+}
+function coSummaryHtml(ctx){
+  let h='';
+  if(ctx.blocked){
+    h+='<div class="co-warn">⚠️ 배달 최소주문금액을 채워야 주문할 수 있어요.'+
+      ctx.short.map(s=>'<div>'+escapeText(s.shopName)+' · '+s.short.toLocaleString('ko-KR')+'원 부족 (최소주문 '+s.minOrder.toLocaleString('ko-KR')+'원)</div>').join('')+
+      '<button type="button" class="co-chip" data-co-ful="pickup">🏪 방문 수령으로 바꾸기</button>'+
+    '</div>';
+  }
+  h+='<div class="co-sum">'+
+    '<div class="co-sum-row"><span>상품 합계</span><b>'+ctx.subtotal.toLocaleString('ko-KR')+'원</b></div>'+
+    '<div class="co-sum-row"><span>배달비</span><b>'+(ctx.fee>0?ctx.fee.toLocaleString('ko-KR')+'원':'무료(0원)')+'</b></div>'+
+    '<div class="co-sum-row minus"><span>포인트 사용</span><b>'+(ctx.pointsUsed>0?'-'+ctx.pointsUsed.toLocaleString('ko-KR')+'P':'0P')+'</b></div>'+
+    '<div class="co-sum-row total"><span>최종 결제 금액</span><b>'+ctx.finalAmount.toLocaleString('ko-KR')+'원</b></div>'+
+    '<div class="co-sum-row earn"><span>적립 예정 포인트 (3%)</span><b>+'+ctx.earn.toLocaleString('ko-KR')+'P</b></div>'+
+  '</div>'+
+  '<button type="button" class="co-submit" id="coSubmit" data-co-submit'+(ctx.blocked?' disabled':'')+'>주문 접수하기 · '+ctx.finalAmount.toLocaleString('ko-KR')+'원</button>'+
+  '<p class="co-submit-note">'+(ctx.fulfill==='pickup'?'🏪 방문 수령 · 배달비 0원':'🛵 배달 · 배달비 '+(ctx.fee>0?ctx.fee.toLocaleString('ko-KR')+'원':'무료(0원)'))+' · '+escapeText(ORD_PAY_LABEL[coState.pay]||'')+'</p>';
+  return h;
+}
+function refreshCheckoutDerived(){
+  const box=document.getElementById('coSummary');
+  if(!box||!coState)return;
+  box.innerHTML=coSummaryHtml(coCalc());
+}
+function checkoutView(){
+  const list=cartList();
+  const head=back('장바구니','#cart')+heading('주문서');
+  if(!list.length){
+    return head+'<div class="empty"><div class="empty-ico" aria-hidden="true">🧺</div><strong>장바구니가 비어 있어요.</strong><p>주문할 상품을 먼저 담아 주세요.</p><a class="secondary" href="#cart">장바구니로 돌아가기</a></div>';
+  }
+  checkoutInit();
+  const ctx=coCalc();
+  const fulfill=ctx.fulfill;
+  const shopHtml=ctx.groups.map(g=>{
+    const rows=g.items.map(it=>{
+      const unit=(Number(it.price)||0)+(Number(it.optTotal)||0);
+      const line=unit*(Number(it.qty)||0);
+      const optHtml=(it.opts||[]).length?'<span class="co-opt">'+it.opts.map(o=>escapeText((o.group?o.group+': ':'')+o.name+(o.price?' (+'+Number(o.price).toLocaleString('ko-KR')+'원)':''))).join(' · ')+'</span>':'';
+      return '<div class="co-item">'+
+        '<span class="co-item-main"><strong>'+escapeText(it.name)+'</strong>'+optHtml+'<span class="co-unit">단가 '+unit.toLocaleString('ko-KR')+'원</span></span>'+
+        '<span class="co-item-qty">×'+it.qty+'<b>'+line.toLocaleString('ko-KR')+'원</b></span>'+
+      '</div>';
+    }).join('');
+    return '<section class="co-shop" data-co-shop="'+escapeText(g.shopId)+'">'+
+      '<div class="co-shop-head"><strong>'+escapeText(g.shopName)+'</strong>'+
+      '<span class="co-shop-meta">최소주문 '+(g.minOrder?g.minOrder.toLocaleString('ko-KR')+'원':'제한 없음')+' · '+(g.storeFee>0?'기본 배달비 '+g.storeFee.toLocaleString('ko-KR')+'원':'기본 배달비 무료')+'</span></div>'+
+      rows+
+      '<div class="co-shop-sum"><span>가게 상품 합계</span><b>'+g.subtotal.toLocaleString('ko-KR')+'원</b></div>'+
+    '</section>';
+  }).join('');
+  const fulHtml='<section class="co-sec"><h2 class="co-h"><span class="co-no">1</span>수령 방법</h2>'+
+    '<div class="co-seg" role="tablist" aria-label="수령 방법">'+
+      '<button type="button" role="tab" class="co-segbtn" data-co-ful="delivery" aria-selected="'+(fulfill==='delivery')+'">🛵 배달<small>가게에서 배달해 드려요</small></button>'+
+      '<button type="button" role="tab" class="co-segbtn" data-co-ful="pickup" aria-selected="'+(fulfill==='pickup')+'">🏪 방문 수령<small>직접 가져가기 · 배달비 0원</small></button>'+
+    '</div>'+
+    '<p class="co-hint">'+(fulfill==='delivery'?'배달비는 상품별 배달비 설정(무료 배달 / 유료 배달)과 가게 기본 배달비를 반영해요.':'방문 수령을 선택하면 배달비가 0원이에요.')+'</p>'+
+  '</section>';
+  let infoHtml='';
+  if(fulfill==='delivery'){
+    infoHtml='<section class="co-sec"><h2 class="co-h"><span class="co-no">2</span>배송 정보</h2>'+
+      coFieldHtml('address','주소 <span class="req">*</span>','예: 경기도 안산시 단원구 고잔동 123-4',{id:'coAddress',autocomplete:'street-address'})+
+      coFieldHtml('addressDetail','상세주소','예: 101동 502호',{id:'coAddressDetail'})+
+      coFieldHtml('contact','연락처 <span class="req">*</span>','010-0000-0000',{id:'coContact',type:'tel',inputmode:'tel',autocomplete:'tel',maxlength:'20'})+
+      coFieldHtml('storeReq','가게 요청사항','예: 소스는 따로 주세요',{id:'coStoreReq'})+
+      coFieldHtml('deliveryReq','배달 요청사항','예: 문 앞에 놓고 벨 눌러 주세요',{id:'coDeliveryReq'})+
+    '</section>';
+  }else{
+    infoHtml='<section class="co-sec"><h2 class="co-h"><span class="co-no">2</span>수령 정보</h2>'+
+      coFieldHtml('contact','연락처 <span class="req">*</span>','010-0000-0000',{id:'coContact',type:'tel',inputmode:'tel',autocomplete:'tel',maxlength:'20'})+
+      '<div class="co-field"><span class="co-label">픽업 예상 시간</span>'+
+        '<div class="co-chips" role="group" aria-label="방문 수령 예정 시간">'+
+          ORD_PICKUP_CHIPS.map(t=>'<button type="button" class="co-chip" data-co-eta="'+escapeText(t)+'" aria-pressed="'+(coState.pickupEta===t)+'">'+escapeText(t)+'</button>').join('')+
+        '</div>'+
+        (coState.pickupEta==='직접 입력'?
+          '<div class="co-field" style="margin-top:8px"><label class="co-label" for="coPickupTime">방문 시각 (직접 입력)</label><input class="co-input" id="coPickupTime" data-co-field="pickupTimeCustom" type="time" value="'+escapeText(coState.pickupTimeCustom||'')+'"></div>':'')+
+        '<p class="co-hint">'+(coState.pickupEta==='직접 입력'?(coState.pickupTimeCustom?'선택한 방문 시각: '+escapeText(coState.pickupTimeCustom):'원하는 방문 시각을 시:분으로 골라 주세요.'):'선택한 시간에 맞춰 준비해 드려요.')+'</p>'+
+      '</div>'+
+      coFieldHtml('storeReq','가게 요청사항','예: 소스는 따로 주세요',{id:'coStoreReq'})+
+    '</section>';
+  }
+  const ptsHtml='<section class="co-sec"><h2 class="co-h"><span class="co-no">3</span>포인트 사용</h2>'+
+    '<p class="co-hint" style="margin-top:0">보유 포인트 <b style="color:var(--ink)">'+ctx.balance.toLocaleString('ko-KR')+'P</b>'+(ctx.balance?' · 상품 합계 안에서 최대 '+ctx.maxUse.toLocaleString('ko-KR')+'원까지 사용할 수 있어요.':' · 사용할 수 있는 포인트가 없어요. (0P)')+'</p>'+
+    '<div class="co-points-row">'+
+      '<input class="co-input" id="coPoints" type="number" inputmode="numeric" min="0" max="'+ctx.maxUse+'" placeholder="0" value="'+escapeText(coState.points||'')+'"'+(ctx.maxUse?'':' disabled')+' aria-label="사용할 포인트">'+
+      '<button type="button" data-co-points-all'+(ctx.maxUse?'':' disabled')+'>전액 사용</button>'+
+    '</div>'+
+  '</section>';
+  const pay=coState.pay==='bank'?'bank':'meet';
+  const payHtml='<section class="co-sec"><h2 class="co-h"><span class="co-no">4</span>결제 수단</h2>'+
+    '<div class="co-pay">'+
+      '<button type="button" class="co-payopt" data-co-pay="meet" aria-pressed="'+(pay==='meet')+'">💵 만나서 결제 (카드/현금)<small>수령할 때 가게에서 직접 결제해요</small></button>'+
+      '<button type="button" class="co-payopt" data-co-pay="bank" aria-pressed="'+(pay==='bank')+'">🏦 계좌이체 (입금 확인 후 접수)<small>가게 계좌로 입금하면 확인 후 접수돼요</small></button>'+
+      '<button type="button" class="co-payopt is-disabled" disabled aria-disabled="true">💳 온라인 카드 결제 (PG 연동 준비 중)<small>카드·간편결제 PG는 준비 중이라 아직 쓸 수 없어요</small></button>'+
+    '</div>'+
+    (pay==='bank'?coBankHtml(ctx.groups):'')+
+  '</section>';
+  return head+shopHtml+fulHtml+infoHtml+ptsHtml+payHtml+
+    '<div id="coSummary">'+coSummaryHtml(ctx)+'</div>'+
+    '<p class="co-hint" style="text-align:center;margin-top:10px">카드·간편결제는 PG 연동 준비 중이며, 지금은 만나서 결제와 계좌이체만 접수돼요.</p>';
+}
+function submitCheckoutOrder(){
+  if(!coState)return;
+  coSyncFields();
+  const ctx=coCalc();
+  if(!ctx.groups.length){showToast('장바구니가 비어 있어요');location.hash='cart';return}
+  if(ctx.blocked){showToast('배달 최소주문금액을 채워 주세요');return}
+  const contact=String(coState.contact||'').trim();
+  if(!contact){const el=document.getElementById('coContact');if(el)el.focus();showToast('연락처를 입력해 주세요.');return}
+  if(!/^[0-9+\-\s()]{9,20}$/.test(contact)){const el=document.getElementById('coContact');if(el)el.focus();showToast('연락처를 010-0000-0000 형식으로 입력해 주세요.');return}
+  const address=String(coState.address||'').trim();
+  if(ctx.fulfill==='delivery'&&!address){const el=document.getElementById('coAddress');if(el)el.focus();showToast('배달 받으실 주소를 입력해 주세요.');return}
+  if(ctx.fulfill==='pickup'&&coState.pickupEta==='직접 입력'&&!String(coState.pickupTimeCustom||'').trim()){const el=document.getElementById('coPickupTime');if(el)el.focus();showToast('방문 시각을 입력해 주세요.');return}
+  const nowIso=new Date().toISOString();
+  const id=orderNextNo();
+  const member=getTestMember();
+  const order={
+    id:id,orderNo:id,createdAt:nowIso,updatedAt:nowIso,
+    status:'received',
+    fulfillment:ctx.fulfill,fulfillmentLabel:ORD_FUL_LABEL[ctx.fulfill],
+    payment:ctx.pay||coState.pay,paymentLabel:ORD_PAY_LABEL[coState.pay]||'',
+    contact:contact,
+    address:ctx.fulfill==='delivery'?address:'',
+    addressDetail:ctx.fulfill==='delivery'?String(coState.addressDetail||'').trim():'',
+    storeRequest:String(coState.storeReq||'').trim(),
+    deliveryRequest:ctx.fulfill==='delivery'?String(coState.deliveryReq||'').trim():'',
+    pickupEta:ctx.fulfill==='pickup'?coState.pickupEta:'',
+    pickupTime:ctx.fulfill==='pickup'?coPickupTimeText():'',
+    shops:ctx.groups.map(g=>({
+      shopId:g.shopId,shopName:g.shopName,subtotal:g.subtotal,deliveryFee:g.deliveryFee,minOrder:g.minOrder,
+      items:g.items.map(it=>({
+        itemId:it.itemId,name:it.name,price:Number(it.price)||0,optTotal:Number(it.optTotal)||0,qty:Number(it.qty)||0,
+        lineTotal:((Number(it.price)||0)+(Number(it.optTotal)||0))*(Number(it.qty)||0),
+        opts:(it.opts||[]).slice(),img:it.img||'',emoji:it.emoji||'🍽️'
+      }))
+    })),
+    shopId:ctx.groups.length===1?ctx.groups[0].shopId:ctx.groups.map(g=>g.shopId).join(','),
+    shopIds:ctx.groups.map(g=>g.shopId),
+    shopName:ctx.groups.length===1?ctx.groups[0].shopName:ctx.groups.map(g=>g.shopName).join(', '),
+    subtotal:ctx.subtotal,deliveryFee:ctx.fee,pointsUsed:ctx.pointsUsed,
+    finalAmount:ctx.finalAmount,total:ctx.finalAmount,
+    earnPoints:ctx.earn,
+    timeline:[{status:'received',at:nowIso}],
+    memberId:member?member.id:'',memberName:member?member.name:''
+  };
+  const list=readOrders();
+  list.unshift(order);
+  writeOrders(list);
+  writeCheckoutInfo({
+    contact:coState.contact,address:coState.address,addressDetail:coState.addressDetail,
+    storeReq:coState.storeReq,deliveryReq:coState.deliveryReq,pickupEta:coState.pickupEta,pickupTimeCustom:coState.pickupTimeCustom
+  });
+  cartWrite([]);
+  coState=null;
+  const target='order-done/'+encodeURIComponent(id);
+  if(location.hash==='#'+target)render();else location.hash=target;
+}
+
+/* ---------- 주문 공통 표시 ---------- */
+function orderShopGroups(o){
+  if(Array.isArray(o.shops)&&o.shops.length)return o.shops;
+  return [{shopId:o.shopId||'',shopName:o.shopName||'',subtotal:o.subtotal||0,deliveryFee:o.deliveryFee||0,items:o.items||[]}];
+}
+function orderItemsHtml(o){
+  return orderShopGroups(o).map(g=>'<div class="ord-shop"><strong class="od-shopname">'+escapeText(g.shopName||'')+'</strong>'+
+    (g.items||[]).map(it=>{
+      const opt=(it.opts||[]).length?'<span class="co-opt">'+it.opts.map(x=>escapeText((x.group?x.group+': ':'')+x.name+(x.price?' (+'+Number(x.price).toLocaleString('ko-KR')+'원)':''))).join(' · ')+'</span>':'';
+      const line=Number(it.lineTotal!==undefined?it.lineTotal:((Number(it.price)||0)+(Number(it.optTotal)||0))*(Number(it.qty)||0));
+      return '<div class="co-item"><span class="co-item-main"><strong>'+escapeText(it.name)+'</strong>'+opt+'<span class="co-unit">단가 '+((Number(it.price)||0)+(Number(it.optTotal)||0)).toLocaleString('ko-KR')+'원</span></span><span class="co-item-qty">×'+(it.qty||0)+'<b>'+line.toLocaleString('ko-KR')+'원</b></span></div>';
+    }).join('')+
+  '</div>').join('');
+}
+function orderAmountRowsHtml(o){
+  const pts=Number(o.pointsUsed||0);
+  const fee=Number(o.deliveryFee||0);
+  const finalAmt=Number(o.finalAmount!==undefined?o.finalAmount:(o.total!==undefined?o.total:0));
+  return '<div class="co-sum">'+
+    '<div class="co-sum-row"><span>상품 합계</span><b>'+Number(o.subtotal||0).toLocaleString('ko-KR')+'원</b></div>'+
+    '<div class="co-sum-row"><span>배달비</span><b>'+(fee>0?fee.toLocaleString('ko-KR')+'원':'무료(0원)')+'</b></div>'+
+    '<div class="co-sum-row minus"><span>포인트 사용</span><b>'+(pts>0?'-'+pts.toLocaleString('ko-KR')+'P':'0P')+'</b></div>'+
+    '<div class="co-sum-row total"><span>최종 결제 금액</span><b>'+finalAmt.toLocaleString('ko-KR')+'원</b></div>'+
+    '<div class="co-sum-row earn"><span>적립 예정 포인트 (3%)</span><b>+'+Number(o.earnPoints||0).toLocaleString('ko-KR')+'P</b></div>'+
+  '</div>';
+}
+function orderFulHtml(o){
+  const isPickup=o.fulfillment==='pickup';
+  let h='<div class="od-kv"><span>수령 방법</span><span>'+escapeText((ORD_FUL_LABEL[o.fulfillment]||'배달')+(isPickup?' · 직접 가져가기':''))+'</span></div>';
+  if(isPickup){
+    h+='<div class="od-kv"><span>방문 예정 시간</span><span>'+escapeText(o.pickupTime||o.pickupEta||'-')+'</span></div>';
+  }else{
+    h+='<div class="od-kv"><span>주소</span><span>'+escapeText([o.address,o.addressDetail].filter(Boolean).join(' ')||'-')+'</span></div>';
+    if(o.deliveryRequest)h+='<div class="od-kv"><span>배달 요청사항</span><span>'+escapeText(o.deliveryRequest)+'</span></div>';
+  }
+  h+='<div class="od-kv"><span>연락처</span><span>'+escapeText(o.contact||'-')+'</span></div>';
+  h+='<div class="od-kv"><span>가게 요청사항</span><span>'+escapeText(o.storeRequest||'-')+'</span></div>';
+  if(o.paymentLabel)h+='<div class="od-kv"><span>결제 수단</span><span>'+escapeText(o.paymentLabel)+'</span></div>';
+  return h;
+}
+function orderDoneView(id){
+  const head=back('주문 내역','#orders')+heading('주문 완료');
+  let o=null;
+  try{o=findOrder(id?decodeURIComponent(id):'')}catch(e){o=null}
+  if(!o){
+    return head+'<div class="empty"><div class="empty-ico" aria-hidden="true">🧾</div><strong>주문을 찾을 수 없어요.</strong><p>주문 내역에서 다시 확인해 주세요.</p><a class="secondary" href="#orders">주문 내역 보기</a></div>';
+  }
+  const st=o.status||'received';
+  const bank=o.payment==='bank';
+  const title=st==='cancelled'?'주문이 취소됐어요':(bank?'입금 확인 대기':'주문 접수됨');
+  const sub=st==='cancelled'?'이 주문은 취소 처리됐어요.':(bank?'가게에서 입금을 확인하면 주문이 접수돼요.':'가게에서 주문을 확인하면 준비를 시작해요.');
+  let h=head;
+  h+='<div class="od-hero"><span class="od-ico" aria-hidden="true">'+(st==='cancelled'?'🚫':(bank?'🏦':'✅'))+'</span><strong>'+escapeText(title)+'</strong><small>'+escapeText(sub)+'</small><span class="od-no">주문번호 '+escapeText(o.orderNo||o.id)+'</span><small>'+escapeText(fmtOrderTime(o.createdAt))+'</small></div>';
+  h+='<section class="od-sec"><h2>수령 정보</h2>'+orderFulHtml(o)+'</section>';
+  h+='<section class="od-sec"><h2>주문 상품</h2>'+orderItemsHtml(o)+'</section>';
+  h+='<section class="od-sec"><h2>결제 금액</h2>'+orderAmountRowsHtml(o)+'</section>';
+  if(bank)h+='<section class="od-sec"><h2>🏦 입금 안내</h2>'+coBankHtml(orderShopGroups(o))+'</section>';
+  h+='<div class="od-actions"><a class="primary" href="#orders">📋 주문 내역 보기</a><a class="secondary" href="#home">🏠 홈으로</a></div>';
+  return h;
+}
+function ordersView(){
+  const all=ordersNewestFirst();
+  const head=back('내 정보','#me')+heading('주문 내역');
+  if(!all.length){
+    return head+'<div class="empty"><div class="empty-ico" aria-hidden="true">🧾</div><strong>아직 주문 내역이 없어요.</strong><p>가게에서 상품을 담고 주문해 보세요.</p><a class="secondary" href="#stores">가게 둘러보기</a></div>';
+  }
+  let h=head+'<p class="count" role="status">전체 '+all.length+'건</p>';
+  all.forEach(o=>{
+    const st=o.status||'received';
+    const open=ordersOpenId===o.id;
+    const groups=orderShopGroups(o);
+    const firstNames=groups.map(g=>(g.items||[]).slice(0,1).map(it=>it.name).join('')).filter(Boolean).join(', ');
+    const totalQty=groups.reduce((n,g)=>n+(g.items||[]).reduce((m,it)=>m+(Number(it.qty)||0),0),0);
+    h+='<article class="ord-card" data-order-id="'+escapeText(o.id)+'">'+
+      '<div class="ord-head"><div class="ord-head-main"><span class="ord-no">'+escapeText(o.orderNo||o.id)+'</span><span class="ord-date">'+escapeText(fmtOrderTime(o.createdAt))+'</span></div><span class="ord-badges">'+orderStatusBadge(o)+'</span></div>'+
+      '<div class="ord-body">'+
+        '<div class="ord-line"><span class="ord-items">'+escapeText((firstNames||'주문 상품')+(totalQty?' 외 '+totalQty+'개':''))+'</span><b>'+Number(o.finalAmount||0).toLocaleString('ko-KR')+'원</b></div>'+
+        '<div class="ord-meta">'+escapeText((o.shopName||'')+' · '+(ORD_FUL_LABEL[o.fulfillment]||'배달')+(o.fulfillment==='pickup'&&o.pickupTime?' · 방문 '+o.pickupTime:'')+' · '+(o.payment==='bank'?'계좌이체':'만나서 결제'))+'</div>'+
+        '<div class="ord-btns">'+
+          '<button type="button" class="ord-btn" data-order-toggle="'+escapeText(o.id)+'">'+(open?'상세 닫기 ▴':'상세 보기 ▾')+'</button>'+
+          (st==='received'?'<button type="button" class="ord-btn danger" data-order-cancel="'+escapeText(o.id)+'">주문 취소</button>':'')+
+        '</div>'+
+        (ordersCancelId===o.id?'<div class="ord-confirm">주문을 취소할까요? 접수 대기 상태인 주문만 취소할 수 있어요.<div class="ord-btns"><button type="button" class="ord-btn" data-order-cancel-close>닫기</button><button type="button" class="ord-btn danger" data-order-cancel-confirm="'+escapeText(o.id)+'">취소 확인</button></div></div>':'')+
+        (open?'<div class="ord-detail">'+orderItemsHtml(o)+orderAmountRowsHtml(o)+orderFulHtml(o)+'</div>':'')+
+      '</div>'+
+    '</article>';
+  });
+  return h;
+}
+function cancelOrderById(id){
+  const list=readOrders();
+  const o=list.find(x=>String(x.id)===String(id));
+  if(!o)return;
+  if((o.status||'received')!=='received'){showToast('접수 대기 상태인 주문만 취소할 수 있어요');ordersCancelId='';refreshInPlace();return}
+  const now=new Date().toISOString();
+  o.status='cancelled';o.updatedAt=now;
+  if(!Array.isArray(o.timeline))o.timeline=[];
+  o.timeline.push({status:'cancelled',at:now});
+  writeOrders(list);
+  ordersCancelId='';
+  refreshInPlace();
+  showToast('주문을 취소했어요');
+}
+function meOrdersRowHtml(){
+  const n=readOrders().length;
+  return row('주문 내역'+(n?' <span class="cnt-badge">'+n+'</span>':''),'주문 현황 · 취소 · 상세 보기','list','#orders');
+}
+document.addEventListener('click',e=>{
+  const el=e.target;if(!el||!el.closest)return;
+  const hit=sel=>el.closest(sel);
+  const ful=hit('[data-co-ful]');
+  if(ful){e.preventDefault();coSyncFields();if(coState){coState.fulfill=ful.getAttribute('data-co-ful')==='pickup'?'pickup':'delivery'}refreshInPlace();return}
+  const eta=hit('[data-co-eta]');
+  if(eta){e.preventDefault();coSyncFields();if(coState)coState.pickupEta=eta.getAttribute('data-co-eta');refreshInPlace();return}
+  const pay=hit('[data-co-pay]');
+  if(pay){e.preventDefault();coSyncFields();if(coState)coState.pay=pay.getAttribute('data-co-pay')==='bank'?'bank':'meet';refreshInPlace();return}
+  if(hit('[data-co-points-all]')){e.preventDefault();coSyncFields();const c=coCalc();if(coState)coState.points=String(c.maxUse||0);const pt=document.getElementById('coPoints');if(pt)pt.value=coState?coState.points:'';refreshCheckoutDerived();return}
+  if(hit('[data-co-submit]')){e.preventDefault();submitCheckoutOrder();return}
+  const tg=hit('[data-order-toggle]');
+  if(tg){e.preventDefault();const id=tg.getAttribute('data-order-toggle');ordersOpenId=(ordersOpenId===id?'':id);ordersCancelId='';refreshInPlace();return}
+  const cj=hit('[data-order-cancel]');
+  if(cj){e.preventDefault();ordersCancelId=cj.getAttribute('data-order-cancel');refreshInPlace();return}
+  if(hit('[data-order-cancel-close]')){e.preventDefault();ordersCancelId='';refreshInPlace();return}
+  const cf=hit('[data-order-cancel-confirm]');
+  if(cf){e.preventDefault();cancelOrderById(cf.getAttribute('data-order-cancel-confirm'));return}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;if(!el||!el.getAttribute)return;
+  if(el.hasAttribute&&el.hasAttribute('data-co-field')){
+    const f=el.getAttribute('data-co-field');
+    if(coState&&Object.prototype.hasOwnProperty.call(coState,f))coState[f]=el.value||'';
+    return;
+  }
+  if(el.id==='coPoints'){if(coState)coState.points=el.value||'';refreshCheckoutDerived();return}
 });
 
 let previous=location.hash.split('?')[0];
