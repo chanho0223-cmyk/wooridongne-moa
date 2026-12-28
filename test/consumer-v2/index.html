@@ -630,6 +630,16 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .jobs-actions{display:flex;gap:8px;margin-top:14px}
 .jobs-actions button{flex:1;margin-top:0}
 .jobs-note{margin:10px 2px 0;font-size:.78rem;line-height:1.45;color:var(--muted);text-align:center}
+.jobs-policy{margin:0 0 8px;padding:9px 11px;border:1.5px solid #cde7db;border-radius:12px;background:#f2fbf6;color:#1c4b36;font-size:.84rem;line-height:1.5;font-weight:650}
+.jobs-fee-notice{margin:8px 0 0;font-size:.86rem;line-height:1.55}
+.jobs-fee-notice .jfn-free{background:#eef7ff;border:1.5px solid #bcd9f5;color:#12406e;border-radius:12px;padding:9px 11px;overflow-wrap:anywhere}
+.jobs-fee-notice .jfn-paid{background:#fff7e6;border:1.5px solid #f1c268;color:#6b3c04;border-radius:12px;padding:9px 11px;overflow-wrap:anywhere}
+.jobs-fee-notice .jfn-acct{margin-top:6px;padding-top:6px;border-top:1px dashed #c98b1e;font-size:.84rem;color:#5a3303;overflow-wrap:anywhere}
+.job-fee-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.job-fee-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:.76rem;font-weight:850;line-height:1.4;background:#fff3d6;color:#7a4700;border:1px solid #e4a62d;white-space:normal;overflow-wrap:anywhere}
+.job-fee-badge.paid{background:#e3f7ea;color:#145c38;border-color:#79c79c}
+.job-fee-badge.free{background:#e9f2ff;color:#1a4c8a;border-color:#a3c3ea}
+.job-fee-acct{margin-top:5px;padding:6px 8px;border:1px dashed #e4a62d;border-radius:9px;background:#fffaf0;font-size:.8rem;font-weight:700;color:#6b3c04;overflow-wrap:anywhere}
 
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer>우리동네 모아 · 소비자용 테스트 화면
 <button class="source-copy" id="copy-source" type="button">소스 복사</button>
@@ -2398,6 +2408,42 @@ const JOBS_SEED=[
   {id:'seed-4',kind:'seek',title:'마트 계산대·미용실 보조 일자리 찾아요',name:'이구직',region:'안산시 단원구 초지동',pay:'평일 오전 희망',contact:'보드에서 문의',memo:'동네 일자리 처음이지만 오래 일하고 싶어요',createdAt:'2026-12-26T11:05:00+09:00',demo:true}
 ];
 let jobsModal=null;
+/* ---------- 💸 구인·구직 등록 요금 정책: 동일 연락처/작성자 기준 1건 무료 · 2건째부터 건당 5,000원 (입금 확인 후 노출) ---------- */
+const JOBS_FEE_FREE_COUNT=1;
+const JOBS_FEE_AMOUNT=5000;
+function jobAuthorKey(name,contact){
+  const c=String(contact||'').trim().replace(/\s+/g,'').toLowerCase();
+  const n=String(name||'').trim().replace(/\s+/g,'').toLowerCase();
+  if(c&&!/^(매장방문문의|보드에서문의|문의)$/.test(c))return 'c:'+(c.replace(/[^0-9a-z가-힣]/g,'')||c);
+  return 'n:'+(n||'익명');
+}
+function jobFeeForNewPost(name,contact){
+  const key=jobAuthorKey(name,contact);
+  const prev=readJobs().filter(j=>!j.demo&&jobAuthorKey(j.name,j.contact)===key).length;
+  return {key:key,prev:prev,fee:prev>=JOBS_FEE_FREE_COUNT?JOBS_FEE_AMOUNT:0};
+}
+function readPlatformFeeAccount(){
+  try{
+    const raw=localStorage.getItem(SELLER_DB_KEY);
+    if(raw){const db=JSON.parse(raw);const ps=(db&&db.platform_settings)||{};return {bank:String(ps.fee_bank||'토스뱅크'),account:String(ps.fee_account||'901-0001-0001'),holder:String(ps.fee_holder||'우리동네 모아(오리온시스템즈)'),note:String(ps.note||'')};}
+  }catch(e){}
+  return {bank:'토스뱅크',account:'901-0001-0001',holder:'우리동네 모아(오리온시스템즈)',note:''};
+}
+function jobsFeeNoticeHtml(name,contact){
+  if(name===undefined){const n=document.getElementById('jobsName');const c=document.getElementById('jobsContact');name=n?n.value:'';contact=c?c.value:'';}
+  const calc=jobFeeForNewPost(name,contact);
+  const acct=readPlatformFeeAccount();
+  const feeTxt=JOBS_FEE_AMOUNT.toLocaleString('ko-KR');
+  const acctTxt='🏦 입금 계좌: <b>'+escapeText(acct.bank+' '+acct.account)+'</b> · 예금주 '+escapeText(acct.holder);
+  if(calc.fee<=0){
+    return '<div class="jfn-free">🎉 <b>1건 무료 등록</b> — 이 '+(String(contact||'').trim()?'연락처':'작성자')+' 기준 첫 글은 무료예요.<br>2건째부터 건당 <b>'+feeTxt+'원</b> (사이트 관리비 · 입금 확인 후 노출) · '+acctTxt+'</div>';
+  }
+  return '<div class="jfn-paid">💸 <b>2건째 등록 — 관리비 '+feeTxt+'원 (입금 확인 후 노출)</b><br>이미 같은 연락처/작성자로 '+calc.prev+'건을 등록했어요. (동일 연락처/작성자 기준 1건 무료 · 2건째부터 건당 '+feeTxt+'원)'+
+    '<div class="jfn-acct">'+acctTxt+'<br>입금자명에 작성자 이름을 적어 주세요. 입금 확인 후 목록에 노출돼요.</div></div>';
+}
+function updateJobsFeeNotice(){
+  const el=document.getElementById('jobsFeeNotice'); if(!el)return; el.innerHTML=jobsFeeNoticeHtml();
+}
 function readJobs(){
   try{
     const raw=JSON.parse(localStorage.getItem(JOBS_KEY)||'[]');
@@ -2425,10 +2471,16 @@ function jobsTimeLabel(iso){
   return (d.getMonth()+1)+'.'+p(d.getDate());
 }
 function jobCardHtml(j){
+  const fee=Number(j.fee||0);
+  const feeBadge=j.demo?'':(j.feeStatus==='paid'?'<span class="job-fee-badge paid">✅ 입금 확인 · 공개됨</span>':(j.feeStatus==='pending'||fee>0?'<span class="job-fee-badge">⏳ 입금 대기 · 관리비 '+Number(fee||JOBS_FEE_AMOUNT).toLocaleString('ko-KR')+'원 (입금 확인 후 노출)</span>':'<span class="job-fee-badge free">🎉 1건 무료 등록</span>'));
+  let acct='';
+  if(j.feeStatus==='pending'){const a=readPlatformFeeAccount();acct='<div class="job-fee-acct">🏦 입금 계좌: <b>'+escapeText(a.bank+' '+a.account)+'</b> · 예금주 '+escapeText(a.holder)+' — 입금 확인 후 노출</div>';}
   return '<article class="job-card '+(j.kind==='offer'?'offer':'seek')+'" data-job-id="'+escapeText(j.id)+'">'+
     '<div class="job-head"><span class="job-kind '+(j.kind==='offer'?'offer':'seek')+'">'+(j.kind==='offer'?'구인':'구직')+'</span><strong class="job-title">'+escapeText(j.title)+'</strong></div>'+
     '<div class="job-meta">'+(j.pay?'<span>💰 '+escapeText(j.pay)+'</span>':'')+(j.region?'<span>📍 '+escapeText(j.region)+'</span>':'')+'</div>'+
+    (feeBadge?'<div class="job-fee-row">'+feeBadge+'</div>':'')+
     (j.memo?'<p class="job-memo">'+escapeText(j.memo)+'</p>':'')+
+    acct+
     '<div class="job-foot"><span class="job-writer">'+escapeText(j.name||'익명')+(j.contact?' · ☎ '+escapeText(j.contact):'')+' · '+escapeText(jobsTimeLabel(j.createdAt))+'</span>'+
       (!j.demo?'<button type="button" class="job-del" data-jobs-del="'+escapeText(j.id)+'">삭제</button>':'')+
     '</div>'+
@@ -2444,14 +2496,15 @@ function jobsModalHtml(){
       '<p class="jobs-lead">'+(isOffer?'사장님·소비자가 일할 사람을 찾는 <b>구인 글</b>을 올려요.':'일할 곳을 찾는 <b>구직 글</b>을 올려요.')+' 등록하면 바로 목록에 보여요.</p>'+
       '<div class="jobs-field"><label for="jobsTitle">제목 <b>*</b></label><input id="jobsTitle" maxlength="60" placeholder="'+(isOffer?'예: 주말 홀 서빙 구해요 (시급 12,000원)':'예: 주말 저녁 홀·배달 일자리 찾아요')+'"></div>'+
       '<div class="jobs-field2">'+
-        '<div class="jobs-field"><label for="jobsName">작성자</label><input id="jobsName" maxlength="20" placeholder="예: '+(isOffer?'치킨집 사장':'김구직')+'"></div>'+
+        '<div class="jobs-field"><label for="jobsName">작성자</label><input id="jobsName" maxlength="20" placeholder="예: '+(isOffer?'치킨집 사장':'김구직')+'" oninput="updateJobsFeeNotice()"></div>'+
         '<div class="jobs-field"><label for="jobsPay">급여·시간</label><input id="jobsPay" maxlength="40" placeholder="예: '+(isOffer?'시급 12,000원':'평일 오전 희망')+'"></div>'+
       '</div>'+
       '<div class="jobs-field2">'+
         '<div class="jobs-field"><label for="jobsRegion">지역</label><input id="jobsRegion" maxlength="40" placeholder="예: 안산시 단원구 고잔동"></div>'+
-        '<div class="jobs-field"><label for="jobsContact">연락처·문의</label><input id="jobsContact" maxlength="40" placeholder="예: 매장 방문 문의"></div>'+
+        '<div class="jobs-field"><label for="jobsContact">연락처·문의</label><input id="jobsContact" maxlength="40" placeholder="예: 매장 방문 문의" oninput="updateJobsFeeNotice()"></div>'+
       '</div>'+
       '<div class="jobs-field"><label for="jobsMemo">내용</label><textarea id="jobsMemo" rows="3" maxlength="300" placeholder="근무 시간·자격·내용을 자유롭게 적어 주세요"></textarea></div>'+
+      '<div id="jobsFeeNotice" class="jobs-fee-notice" aria-live="polite">'+jobsFeeNoticeHtml()+'</div>'+
       '<div class="jobs-actions"><button type="button" class="secondary" data-jobs-close>취소</button><button type="button" class="primary" id="jobsSubmitBtn" data-jobs-submit="'+kind+'">'+(isOffer?'구인 글 등록하기':'구직 글 등록하기')+'</button></div>'+
       '<p class="jobs-note">※ 이 기기에만 저장되는 시연용 게시판이에요. 실제 연락·계약 전 상대방과 안전하게 확인하세요.</p>'+
     '</div></div>';
@@ -2465,6 +2518,7 @@ function jobsBoardView(params){
   const tabs=[['all','전체','#jobs'],['offer','구인 · 일할 사람 찾기','#jobs?tab=offer'],['seek','구직 · 일할 곳 찾기','#jobs?tab=seek']];
   return back('생활서비스','#services')+heading('구인 · 구직')+
     '<div class="jobs-tabs" role="tablist" aria-label="구인·구직 구분">'+tabs.map(t=>'<a role="tab" class="jobs-tab'+(tab===t[0]?' on':'')+'" href="'+t[2]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+' <b>'+cnt[t[0]]+'</b></a>').join('')+'</div>'+
+    '<div class="jobs-policy">💸 <b>등록 요금:</b> 동일 연락처/작성자 기준 <b>1건 무료</b> · <b>2건째부터 건당 5,000원</b> (사이트 관리비 · 입금 확인 후 노출)</div>'+
     '<div class="jobs-cta">'+
       '<button type="button" class="primary" data-jobs-new="offer">＋ 구인 글 등록 <small>일할 사람 찾기</small></button>'+
       '<button type="button" class="secondary" data-jobs-new="seek">＋ 구직 글 등록 <small>일할 곳 찾기</small></button>'+
@@ -2482,14 +2536,18 @@ function submitJobPost(kind){
   const g=id=>{const el=document.getElementById(id);return el?String(el.value||'').trim():''};
   const title=g('jobsTitle');
   if(title.length<2){showToast('제목을 2자 이상 입력해 주세요.');const el=document.getElementById('jobsTitle');if(el)el.focus();return}
+  const name=g('jobsName')||'익명';
+  const contact=g('jobsContact');
+  const calc=jobFeeForNewPost(name,contact);
   const list=readJobs();
-  const post={id:'j'+Date.now()+Math.floor(Math.random()*900+100),kind:kind==='offer'?'offer':'seek',title:title,name:g('jobsName')||'익명',region:g('jobsRegion'),pay:g('jobsPay'),contact:g('jobsContact'),memo:g('jobsMemo'),createdAt:new Date().toISOString()};
+  const post={id:'j'+Date.now()+Math.floor(Math.random()*900+100),kind:kind==='offer'?'offer':'seek',title:title,name:name,region:g('jobsRegion'),pay:g('jobsPay'),contact:contact,memo:g('jobsMemo'),createdAt:new Date().toISOString(),
+    authorKey:calc.key,fee:calc.fee,feeStatus:calc.fee>0?'pending':'free',status:calc.fee>0?'입금 대기':'공개',paidAt:null};
   list.unshift(post);
   writeJobs(list);
   jobsModal=null;
   const target='#jobs?tab='+post.kind;
   if(location.hash===target){refreshInPlace()}else{location.hash=target}
-  showToast((post.kind==='offer'?'구인':'구직')+' 글을 등록했어요 · 목록에 바로 보여요');
+  showToast(post.fee>0?((post.kind==='offer'?'구인':'구직')+' 글을 등록했어요 · 관리비 '+JOBS_FEE_AMOUNT.toLocaleString('ko-KR')+'원 (입금 확인 후 노출)'):((post.kind==='offer'?'구인':'구직')+' 글을 무료로 등록했어요 · 목록에 바로 보여요'));
 }
 document.addEventListener('click',e=>{
   const el=e.target; if(!el||!el.closest)return;
