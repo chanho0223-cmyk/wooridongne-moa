@@ -641,6 +641,26 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .job-fee-badge.free{background:#e9f2ff;color:#1a4c8a;border-color:#a3c3ea}
 .job-fee-acct{margin-top:5px;padding:6px 8px;border:1px dashed #e4a62d;border-radius:9px;background:#fffaf0;font-size:.8rem;font-weight:700;color:#6b3c04;overflow-wrap:anywhere}
 
+
+/* ===== v3.5 🛒 마트·슈퍼 쇼핑몰형 상품 표시 (배지 · 칩 · 상세 이미지) ===== */
+.mall-promo{display:inline-flex;align-items:center;justify-content:center;background:#dc2626;color:#fff;font-weight:900;font-size:.76rem;line-height:1;padding:4px 8px;border-radius:8px;letter-spacing:-.02em;white-space:nowrap}
+.mall-soldout{display:inline-flex;align-items:center;justify-content:center;background:#374151;color:#fff;font-weight:800;font-size:.74rem;line-height:1;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.sd-item-badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.sd-item-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.mall-chip{display:inline-flex;align-items:center;gap:3px;background:#eff5ee;color:#16543f;border:1px solid #d3e3d6;font-weight:700;font-size:.78rem;line-height:1.2;padding:4px 7px;border-radius:8px;white-space:nowrap}
+.sd-item.is-soldout .sd-item-photo img{filter:grayscale(.75);opacity:.55}
+.sd-item.is-soldout .sd-item-copy strong{color:#6b7280}
+.sd-item.is-soldout .sd-quick{background:#6b7280;font-size:.78rem}
+.pd-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.pd-badges .mall-promo{font-size:.92rem;padding:6px 12px;border-radius:10px}
+.pd-badges .mall-soldout{font-size:.88rem;padding:6px 12px;border-radius:10px}
+.pd-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.pd-chips .mall-chip{font-size:.86rem;padding:6px 10px;border-radius:10px}
+.pd-detail-imgs{margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.pd-detail-title{font-size:1.02rem;font-weight:800;margin:0 0 10px;letter-spacing:-.03em}
+.pd-detail-imgs img{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 10px;background:#f3f6f3}
+.pd-add:disabled{opacity:.55;cursor:not-allowed}
+
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer>우리동네 모아 · 소비자용 테스트 화면
 <button class="source-copy" id="copy-source" type="button">소스 복사</button>
 <p id="copy-status" role="status" aria-live="polite"></p>
@@ -1167,7 +1187,22 @@ function storeDetailData(s){
   if(sellerSt&&seller.products.length){
     seller.products.slice().sort((a,b)=>(a.id||0)-(b.id||0)).forEach(p=>{
       const nm=String(p.name||'').trim();
-      if(!nm||haveNames[nm])return;
+      if(!nm)return;
+      const mallBrand=String(p.brand||'').trim(),mallSpec=String(p.spec||'').trim(),mallStorage=String(p.storage||'').trim();
+      const mallPromo=String(p.promo_badge||'').trim(),mallSold=!!(p.sold_out||Number(p.stock)<=0);
+      const mallImgs=Array.isArray(p.detail_images)?p.detail_images.map(resolveMenuImg).filter(Boolean):[];
+      if(haveNames[nm]){
+        const ex=items.find(x=>String(x.name||'').trim()===nm);
+        if(ex){
+          if(mallBrand)ex.brand=mallBrand;
+          if(mallSpec)ex.spec=mallSpec;
+          if(mallStorage)ex.storage=mallStorage;
+          if(mallPromo)ex.promo_badge=mallPromo;
+          if(mallSold)ex.sold_out=true;
+          if(mallImgs.length&&!(Array.isArray(ex.detail_images)&&ex.detail_images.length))ex.detail_images=mallImgs;
+        }
+        return;
+      }
       haveNames[nm]=1;
       const price=Number(p.price||0);
       const eff=(p.sale_price!==null&&p.sale_price!==undefined&&Number(p.sale_price)>0&&Number(p.sale_price)<price)?Number(p.sale_price):price;
@@ -1177,7 +1212,8 @@ function storeDetailData(s){
       items.push({
         id:'sp-'+p.id,name:nm,price:eff,was:off?price:0,off:off,desc:p.description||'',
         img:resolveMenuImg(p.image_url),emoji:p.emoji||'🍽️',cat:[catName],pop:isPop||undefined,
-        origin:p.origin||'',allergy:p.allergy||((p.biz_meta&&p.biz_meta.allergy)||''),options:normOptionGroups(p.option_groups)
+        origin:p.origin||'',allergy:p.allergy||((p.biz_meta&&p.biz_meta.allergy)||''),options:normOptionGroups(p.option_groups),
+        brand:mallBrand,spec:mallSpec,storage:mallStorage,promo_badge:mallPromo,sold_out:mallSold,detail_images:mallImgs
       });
     });
   }
@@ -1222,17 +1258,36 @@ function sdInfoModalHtml(s,d){
       (d.customerNote?'<p><b>포장·배달 안내</b>'+escapeText(d.customerNote)+'</p>':'')+
     '</div></div>';
 }
+
+/* ===== v3.5 🛒 마트·슈퍼 쇼핑몰형 상품 표시 헬퍼 ===== */
+function mallStorageIcon(s){s=String(s||'');if(/냉동/.test(s))return '❄️';if(/냉장/.test(s))return '🧊';if(/실온|상온/.test(s))return '🏠';return '📦'}
+function mallItemChipsHtml(it){
+  const chips=[];
+  if(it.brand)chips.push('<span class="mall-chip">🏷️ '+escapeText(it.brand)+'</span>');
+  if(it.spec)chips.push('<span class="mall-chip">📦 '+escapeText(it.spec)+'</span>');
+  if(it.storage)chips.push('<span class="mall-chip">'+mallStorageIcon(it.storage)+' '+escapeText(it.storage)+'</span>');
+  return chips;
+}
+function mallBadgesHtml(it){
+  let h='';
+  if(it.promo_badge)h+='<span class="mall-promo">'+escapeText(it.promo_badge)+'</span>';
+  if(it.sold_out)h+='<span class="mall-soldout">품절</span>';
+  return h;
+}
 function sdItemRow(it){
   const img=it.img?'<img src="'+it.img+'" alt="'+escapeText(it.name)+'" loading="lazy">':'<span class="sd-item-emoji" aria-hidden="true">'+(it.emoji||'🍽️')+'</span>';
   const price='<span class="sd-item-price">'+(it.off?'<span class="sd-off">'+it.off+'%</span>':'')+(it.was&&it.off?'<s>'+it.was.toLocaleString('ko-KR')+'원</s>':'')+'<b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b></span>';
   const hay=(it.name+' '+(it.desc||'')).toLowerCase();
-  return '<article class="sd-item" data-sd-item="'+escapeText(it.id)+'" data-item-search="'+escapeText(hay)+'">'+
+  const badges=mallBadgesHtml(it);
+  const chips=mallItemChipsHtml(it);
+  return '<article class="sd-item'+(it.sold_out?' is-soldout':'')+'" data-sd-item="'+escapeText(it.id)+'" data-item-search="'+escapeText(hay)+'">'+
     '<button type="button" class="sd-item-main" data-open-item="'+escapeText(it.id)+'">'+
-      '<span class="sd-item-copy"><strong>'+escapeText(it.name)+'</strong>'+price+'<small>'+escapeText(it.desc||'')+'</small></span>'+
+      '<span class="sd-item-copy">'+(badges?'<span class="sd-item-badges">'+badges+'</span>':'')+'<strong>'+escapeText(it.name)+'</strong>'+price+'<small>'+escapeText(it.desc||'')+'</small>'+(chips.length?'<span class="sd-item-chips">'+chips.join('')+'</span>':'')+'</span>'+
     '</button>'+
-    '<div class="sd-item-photo">'+img+'<button type="button" class="sd-quick" data-quick-add="'+escapeText(it.id)+'" aria-label="'+escapeText(it.name)+' 빠른 담기">+🛒</button></div>'+
+    '<div class="sd-item-photo">'+img+'<button type="button" class="sd-quick" data-quick-add="'+escapeText(it.id)+'" aria-label="'+escapeText(it.name)+(it.sold_out?' 품절':' 빠른 담기')+'">'+(it.sold_out?'품절':'+🛒')+'</button></div>'+
   '</article>';
 }
+
 function shopView(s){
   const id=s[0];
   if(sdState.shop!==id){sdState={shop:id,cat:'',hero:0,fulfill:'delivery',q:'',infoOpen:false};pdState=null}
@@ -1344,6 +1399,9 @@ function pdSheetHtml(s,d){
   const priceLine='<div class="pd-price-line"><b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b>'+(it.was&&it.off?'<s>'+it.was.toLocaleString('ko-KR')+'원</s><span class="sd-off">'+it.off+'%</span>':'')+'</div>';
   const origin=it.origin||d.origin;
   const allergy=it.allergy||d.allergy;
+  const pdBadges=mallBadgesHtml(it);
+  const pdChips=mallItemChipsHtml(it);
+  const pdDetailImgs=Array.isArray(it.detail_images)?it.detail_images.filter(Boolean):[];
   return '<div class="pd-backdrop" data-pd-backdrop>'+
     '<div class="pd-sheet" role="dialog" aria-modal="true" aria-labelledby="pdName">'+
       '<div class="pd-head">'+
@@ -1354,6 +1412,8 @@ function pdSheetHtml(s,d){
       '<div class="pd-scroll">'+
         '<div class="pd-photo">'+photo+'</div>'+
         '<h2 class="pd-name" id="pdName">'+escapeText(it.name)+'</h2>'+
+        (pdBadges?'<div class="pd-badges">'+pdBadges+'</div>':'')+
+        (pdChips.length?'<div class="pd-chips">'+pdChips.join('')+'</div>':'')+
         '<p class="pd-desc">'+escapeText(it.desc||'')+'</p>'+
         priceLine+
         '<button type="button" class="pd-infobtn" data-pd-info aria-expanded="'+(pdState.info?'true':'false')+'">원산지 · 알레르기/정보 보기 '+(pdState.info?'▴':'▾')+'</button>'+
@@ -1361,10 +1421,11 @@ function pdSheetHtml(s,d){
         '<div class="pd-row"><span>가격</span><b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b></div>'+
         '<div class="pd-row"><span>수량</span><span class="pd-qty"><button type="button" data-pd-qty="-1" aria-label="수량 줄이기"'+(pdState.qty<=1?' disabled':'')+'>−</button><b id="pdQty">'+calc.qty+'</b><button type="button" data-pd-qty="1" aria-label="수량 늘리기"'+(pdState.qty>=20?' disabled':'')+'>+</button></span></div>'+
         optHtml+
+        (pdDetailImgs.length?'<section class="pd-detail-imgs" aria-label="상품 상세 이미지"><h3 class="pd-detail-title">📷 상품 상세</h3>'+pdDetailImgs.map((src,di)=>'<img src="'+escapeText(src)+'" alt="'+escapeText(it.name)+' 상세 이미지 '+(di+1)+'" loading="lazy">').join('')+'</section>':'')+
       '</div>'+
       '<div class="pd-foot">'+
         '<div class="pd-missing" id="pdMissing"'+(miss.length?'':' hidden')+'>'+(miss.length?'필수 옵션을 선택해 주세요 · '+escapeText(miss[0]):'')+'</div>'+
-        '<button type="button" class="pd-add" id="pdAdd" data-pd-add'+(miss.length?' disabled':'')+'>장바구니에 담기 · '+calc.total.toLocaleString('ko-KR')+'원</button>'+
+        '<button type="button" class="pd-add" id="pdAdd" data-pd-add'+((miss.length||it.sold_out)?' disabled':'')+'>'+(it.sold_out?'품절된 상품이에요':'장바구니에 담기 · '+calc.total.toLocaleString('ko-KR')+'원')+'</button>'+
       '</div>'+
     '</div>'+
   '</div>';
@@ -1485,6 +1546,7 @@ document.addEventListener('click',e=>{
     const s=shopById(shopId); if(!s)return;
     const d=storeDetailData(s);
     const it=d.items.find(x=>x.id===quick.getAttribute('data-quick-add')); if(!it)return;
+    if(it.sold_out){showToast('품절된 상품이에요');return}
     if((it.options||[]).some(g=>g.required)){showToast('필수 옵션을 선택해 주세요');pdOpen(shopId,it.id);return}
     addCartItem(s,it,[],1);
     refreshInPlace();return;
@@ -1514,6 +1576,7 @@ document.addEventListener('click',e=>{
       e.preventDefault();
       const s=shopById(pdState.shop); if(!s)return;
       const d=storeDetailData(s); const it=pdFindItem(d); if(!it)return;
+      if(it.sold_out){showToast('품절된 상품이에요');return}
       const miss=pdMissing(it);
       if(miss.length){showToast('필수 옵션을 선택해 주세요 · '+miss[0]);return}
       const calc=pdCalc(it);
