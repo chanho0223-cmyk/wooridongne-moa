@@ -1541,6 +1541,59 @@ textarea.input { resize: vertical; min-height: 58px; line-height: 1.45; }
 .moa-safe-badge{background:linear-gradient(135deg,#e8f6ef,#f6fbf8);border:1.5px solid #9ed2b8;border-radius:16px;padding:12px 14px;margin:10px 0 4px}
 .moa-safe-badge .msb-title{font-size:15px;font-weight:900;color:#124235;margin-bottom:6px;letter-spacing:-.2px}
 .moa-safe-badge p{margin:3px 0;font-size:12.8px;font-weight:700;color:#28453a;line-height:1.55}
+/* v4.2 📱 테이블 듀얼 QR · A4 스티커 인쇄 · 테이블 호출 접수 */
+.tq-tools{display:grid;gap:10px}
+.tq-tool-row{display:flex;flex-direction:column;gap:6px}
+.tq-tool-label{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.tq-tool-inline{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tq-tool-inline .input{flex:1 1 110px;min-width:0}
+.tq-num{max-width:84px;flex:0 0 84px;text-align:center}
+.tq-tool-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;border-top:1px dashed var(--line);padding-top:8px}
+.tq-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.tq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.tq-card{background:#fff;border:1.5px dashed #9ca3af;border-radius:14px;padding:10px 10px 8px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-width:0}
+.tq-head{text-align:center;display:grid;gap:2px}
+.tq-shop{font-size:12px;font-weight:800;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tq-table{font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+.tq-qrs{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end}
+.tq-qr-col{min-width:0;text-align:center;display:grid;gap:4px}
+.tq-qr{width:100%;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px;display:flex;align-items:center;justify-content:center}
+.tq-qr svg{width:100%;height:100%;display:block}
+.tq-lbl{font-size:10.5px;font-weight:800;line-height:1.25;color:var(--green-dark);word-break:keep-all}
+.tq-actions{display:flex;gap:6px}
+.tq-actions .btn{flex:1;padding:7px 4px;font-size:11.5px}
+.moa-table-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;font-size:12px;font-weight:900;white-space:nowrap}
+.tcall-box{display:grid;gap:6px}
+.tcall-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid #FDBA74;border-radius:12px;padding:9px 10px;box-shadow:var(--shadow)}
+.tcall-row.tcall-order{border-color:#93C5FD;background:#F8FBFF}
+.tcall-row.is-done{border-color:var(--line);background:#F9FAFB;opacity:.82}
+.tcall-main{display:flex;align-items:center;gap:8px;min-width:0}
+.tcall-emoji{font-size:19px;flex:0 0 auto}
+.tcall-text{display:grid;gap:1px;min-width:0}
+.tcall-text b{font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.3}
+.tcall-text small{font-size:11px;color:var(--muted);font-weight:600}
+.tcall-done-chip{flex:0 0 auto;padding:4px 9px;border-radius:999px;background:#DCFCE7;color:#166534;font-size:11.5px;font-weight:900;white-space:nowrap}
+.tcall-note{margin-top:2px;padding:8px 10px;border-radius:10px;background:var(--bg);color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.5}
+/* 인쇄용 A4 스티커 시트 (화면에서는 숨김 · 인쇄에서만 표시) */
+#moaPrintSheet{display:none}
+.tq-print-page{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:88mm;gap:2mm}
+.tq-sticker{border:1.2px dashed #6b7280;border-radius:4mm;padding:4mm 3mm 3mm;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:5mm;overflow:hidden;page-break-inside:avoid;break-inside:avoid}
+.tq-st-head{text-align:center;display:grid;gap:1mm}
+.tq-st-shop{font-size:10pt;font-weight:800;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tq-st-table{font-size:16pt;font-weight:900;color:#111827;letter-spacing:-.5pt}
+.tq-st-qrs{display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-items:end}
+.tq-st-qr{text-align:center;display:grid;gap:1.5mm}
+.tq-st-code{width:100%;aspect-ratio:1/1;border:0.3mm solid #d1d5db;border-radius:2mm;padding:1mm;display:flex;align-items:center;justify-content:center}
+.tq-st-code svg{width:100%;height:100%;display:block}
+.tq-st-lbl{font-size:8pt;font-weight:800;color:#14532D;line-height:1.2}
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body > *{display:none!important}
+  #moaPrintSheet{display:block!important}
+  .tq-print-page{width:194mm}
+  .tq-print-page + .tq-print-page{break-before:page;page-break-before:always}
+}
 </style>
 
 <script>
@@ -1557,6 +1610,7 @@ window.MOA_BRAND_ICON = '../assets/icons/seller-icon-192.png';
 <div id="app"><div class="boot">우리동네 모아 불러오는 중…</div></div>
 <div id="modal-root"></div>
 <div id="toast-root"></div>
+<div id="moaPrintSheet" aria-hidden="true"></div>
 <script>
 window.MOA_STANDALONE = true;
 window.MOA_PRODUCT_PHOTOS = {"products":{"1":"banana.webp","2":"farm_citrus.webp","3":"lettuce.webp","4":"eggs.webp","5":"milk.webp","6":"fresh_beef.webp","7":"water_pack.webp","8":"instant_rice.webp","9":"fresh_beef.webp","10":"fresh_pork.webp","11":"pork_neck.webp","12":"whole_chicken.webp","13":"tteokgalbi.webp","14":"beef_soup_chunks.webp","15":"hairtail.webp","16":"pork_gukbap.webp","17":"beef_gukbap.webp","18":"kimchi_jjigae.webp","19":"jeyuk_bokkeum.webp","20":"haemul_pajeon.webp","21":"rice_bowl.webp","22":"sweatshirt.webp","23":"denim_pants.webp","24":"tshirt.webp","25":"knit_sweater.webp","26":"canvas_tote.webp","27":"field_jacket.webp","28":"salt_bread.webp","29":"croissant.webp","30":"strawberry_cake.webp","31":"milk_bread.webp","32":"baguette.webp","33":"americano.webp","34":"cafe_latte.webp","35":"haircut_scissors.webp","36":"hair_clinic.webp","37":"hair_dye.webp","38":"daeri_car.webp","39":"daeri_car.webp","40":"daeri_car.webp","41":"daeri_key.webp","42":"wreath_congrats.webp","43":"wreath_condolence.webp","44":"rose_bouquet.webp","45":"orchid_pot.webp","46":"money_tree_pot.webp","47":"condolence_basket.webp","48":"farm_citrus.webp","49":"fresh_veggies.webp","50":"farm_strawberry.webp","51":"fish_mackerel.webp","52":"oysters.webp","53":"dried_fish_set.webp"},"catalog":{"1":"ramen_spicy.webp","2":"water_pack.webp","3":"instant_rice.webp","4":"toilet_paper.webp","5":"detergent.webp","6":"cola.webp","7":"milk.webp","8":"ramen_mild.webp","9":"gochujang.webp","10":"cooking_oil.webp","11":"tuna_can.webp","12":"rice_sack.webp","13":"chili_pepper.webp","14":"green_onion.webp","15":"potato.webp","16":"farm_citrus.webp","17":"apple.webp","18":"banana.webp","19":"hairtail.webp","20":"fish_mackerel.webp","21":"squid.webp","22":"fresh_beef.webp","23":"fresh_pork.webp","24":"chicken_pieces.webp","25":"fried_chicken.webp","26":"yangnyeom_chicken.webp","27":"combination_pizza.webp","28":"jajangmyeon.webp","29":"jjamppong.webp","30":"tangsuyuk.webp","31":"tteokbokki.webp","32":"jokbal_bossam.webp","33":"pork_gukbap.webp","34":"americano.webp","35":"daeri_car.webp","36":"daeri_car.webp","37":"daeri_car.webp","38":"daeri_key.webp","39":"wreath_congrats.webp","40":"wreath_condolence.webp","41":"rose_bouquet.webp","42":"orchid_pot.webp","43":"money_tree_pot.webp","44":"condolence_basket.webp"}};
@@ -1707,6 +1761,565 @@ window.QRGen = (function () {
 
   return { matrix: makeMatrix, svg: svg };
 })();
+
+/* QRGen2 — 우리동네 모아 테이블 듀얼 QR용 로컬 QR 인코더 (버전 1~10 · 오류정정 L/M · 바이트 모드 · 8마스크 자동 선택)
+   외부 라이브러리/CDN 없이 오프라인에서도 긴 주소(테이블 주문 URL·Play 스토어 URL) QR을 브라우저 안에서 직접 그린다. */
+window.QRGen2 = (function () {
+  // [totalDataCodewords, ecPerBlock, blocksG1, dataPerBlockG1, blocksG2, dataPerBlockG2]
+  var TABLE = {
+    L: { 1: [19, 7, 1, 19, 0, 0], 2: [34, 10, 1, 34, 0, 0], 3: [55, 15, 1, 55, 0, 0], 4: [80, 20, 1, 80, 0, 0], 5: [108, 26, 1, 108, 0, 0],
+         6: [136, 18, 2, 68, 0, 0], 7: [156, 20, 2, 78, 0, 0], 8: [194, 24, 2, 97, 0, 0], 9: [232, 30, 2, 116, 0, 0], 10: [274, 18, 2, 68, 2, 69] },
+    M: { 1: [16, 10, 1, 16, 0, 0], 2: [28, 16, 1, 28, 0, 0], 3: [44, 26, 1, 44, 0, 0], 4: [64, 18, 2, 32, 0, 0], 5: [86, 24, 2, 43, 0, 0],
+         6: [108, 16, 4, 27, 0, 0], 7: [124, 18, 4, 31, 0, 0], 8: [154, 22, 2, 38, 2, 39], 9: [182, 22, 3, 36, 2, 37], 10: [216, 26, 4, 43, 1, 44] }
+  };
+  var ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50] };
+  var REMAINDER = { 1: 0, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 0, 8: 0, 9: 0, 10: 0 };
+  var ECL_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+
+  var EXP = new Array(512), LOG = new Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+  function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+  function rsDivisor(degree) {
+    var result = new Array(degree).fill(0);
+    result[degree - 1] = 1;
+    var root = 1;
+    for (var i = 0; i < degree; i++) {
+      for (var j = 0; j < degree; j++) {
+        result[j] = gmul(result[j], root);
+        if (j + 1 < degree) result[j] ^= result[j + 1];
+      }
+      root = gmul(root, 0x02);
+    }
+    return result;
+  }
+  function rsRemainder(data, divisor) {
+    var result = new Array(divisor.length).fill(0);
+    for (var k = 0; k < data.length; k++) {
+      var factor = data[k] ^ result[0];
+      result.shift(); result.push(0);
+      for (var i = 0; i < result.length; i++) result[i] ^= gmul(divisor[i], factor);
+    }
+    return result;
+  }
+
+  function utf8Bytes(text) {
+    var s = String(text == null ? '' : text), bytes = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) { bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        var c2 = s.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else { bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    }
+    return bytes;
+  }
+
+  function pickVersion(byteLen, ecl) {
+    for (var v = 1; v <= 10; v++) {
+      var t = TABLE[ecl][v];
+      var cap = (t[0] - (v <= 9 ? 2 : 3)); // 모드4비트 + 문자수(8/16비트) → 바이트
+      if (byteLen <= cap) return v;
+    }
+    throw new Error('QR data too long (' + byteLen + ' bytes)');
+  }
+
+  function encodeData(bytes, version, ecl) {
+    var t = TABLE[ecl][version];
+    var dataCW = t[0], ecPerBlock = t[1];
+    var bits = [];
+    function push(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1); }
+    push(0x4, 4);
+    push(bytes.length, version <= 9 ? 8 : 16);
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var cap = dataCW * 8;
+    for (var z = 0; z < 4 && bits.length < cap; z++) bits.push(0);
+    // 기존 QRGen·segno와 동일: 종료자 뒤 8 - (길이 % 8) 개의 0비트 패딩
+    var padBits = 8 - (bits.length % 8);
+    for (var pb = 0; pb < padBits && bits.length < cap; pb++) bits.push(0);
+    var data = [];
+    for (var p = 0; p < bits.length; p += 8) {
+      var v = 0;
+      for (var q = 0; q < 8; q++) v = (v << 1) | bits[p + q];
+      data.push(v);
+    }
+    var pad = [0xEC, 0x11], pi = 0;
+    while (data.length < dataCW) { data.push(pad[pi % 2]); pi++; }
+    // 블록 분할 → 오류정정 → 인터리브
+    var blocks = [], off = 0;
+    var g1n = t[2], g1d = t[3], g2n = t[4], g2d = t[5];
+    var k;
+    for (k = 0; k < g1n; k++) blocks.push(data.slice(off, off += g1d));
+    for (k = 0; k < g2n; k++) blocks.push(data.slice(off, off += g2d));
+    var div = rsDivisor(ecPerBlock);
+    var ecs = blocks.map(function (b) { return rsRemainder(b, div); });
+    var out = [];
+    var maxLen = Math.max(g1d, g2d || 0);
+    for (var j = 0; j < maxLen; j++) for (k = 0; k < blocks.length; k++) if (j < blocks[k].length) out.push(blocks[k][j]);
+    for (var e = 0; e < ecPerBlock; e++) for (k = 0; k < ecs.length; k++) out.push(ecs[k][e]);
+    return out;
+  }
+
+  function buildBase(version, ecl, mask) {
+    var size = 17 + 4 * version;
+    var mod = [], isFn = [];
+    for (var y = 0; y < size; y++) { mod.push(new Array(size).fill(0)); isFn.push(new Array(size).fill(false)); }
+    function setFn(x, y, dark) {
+      if (x < 0 || x >= size || y < 0 || y >= size) return;
+      mod[y][x] = dark ? 1 : 0; isFn[y][x] = true;
+    }
+    for (var i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (pos) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var dist = Math.max(Math.abs(dx), Math.abs(dy));
+        setFn(pos[0] + dx, pos[1] + dy, dist !== 2 && dist !== 4);
+      }
+    });
+    var al = ALIGN[version];
+    for (var ay = 0; ay < al.length; ay++) for (var ax = 0; ax < al.length; ax++) {
+      var cy = al[ay], cx = al[ax];
+      if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) continue;
+      for (var ddy = -2; ddy <= 2; ddy++) for (var ddx = -2; ddx <= 2; ddx++) {
+        setFn(cx + ddx, cy + ddy, Math.max(Math.abs(ddx), Math.abs(ddy)) !== 1);
+      }
+    }
+    // 버전 정보 (버전 7 이상)
+    if (version >= 7) {
+      var vval = version, vrem = vval;
+      for (var vk = 0; vk < 12; vk++) vrem = (vrem << 1) ^ ((vrem >>> 11) * 0x1F25);
+      var vbits = (vval << 12) | vrem;
+      for (var vi = 0; vi < 18; vi++) {
+        var vb = (vbits >>> vi) & 1;
+        var va = size - 11 + (vi % 3), vbb = Math.floor(vi / 3);
+        setFn(va, vbb, vb); setFn(vbb, va, vb);
+      }
+    }
+    // 포맷 정보
+    var data = ((ECL_BITS[ecl] & 3) << 3) | (mask & 7);
+    var rem = data;
+    for (var k = 0; k < 10; k++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    var fmt = ((data << 10) | rem) ^ 0x5412;
+    function bit(v, n) { return (v >>> n) & 1; }
+    for (var a = 0; a <= 5; a++) setFn(8, a, bit(fmt, a));
+    setFn(8, 7, bit(fmt, 6)); setFn(8, 8, bit(fmt, 7)); setFn(7, 8, bit(fmt, 8));
+    for (var b = 9; b < 15; b++) setFn(14 - b, 8, bit(fmt, b));
+    for (var c = 0; c < 8; c++) setFn(size - 1 - c, 8, bit(fmt, c));
+    for (var d = 8; d < 15; d++) setFn(8, size - 15 + d, bit(fmt, d));
+    setFn(8, size - 8, 1);
+    return { size: size, mod: mod, isFn: isFn };
+  }
+
+  function maskBit(mask, y, x) {
+    switch (mask) {
+      case 0: return (y + x) % 2 === 0;
+      case 1: return y % 2 === 0;
+      case 2: return x % 3 === 0;
+      case 3: return (y + x) % 3 === 0;
+      case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+      case 5: return ((y * x) % 2) + ((y * x) % 3) === 0;
+      case 6: return (((y * x) % 2) + ((y * x) % 3)) % 2 === 0;
+      case 7: return (((y + x) % 2) + ((y * x) % 3)) % 2 === 0;
+    }
+    return false;
+  }
+
+  function placeData(base, codewords, mask) {
+    var size = base.size, mod = base.mod, isFn = base.isFn;
+    var bitIndex = 0, totalBits = codewords.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var j = 0; j < 2; j++) {
+          var x = right - j;
+          var upward = ((right + 1) & 2) === 0;
+          var yy = upward ? size - 1 - vert : vert;
+          if (!isFn[yy][x]) {
+            var bitv = 0;
+            if (bitIndex < totalBits) { bitv = (codewords[bitIndex >>> 3] >>> (7 - (bitIndex & 7))) & 1; bitIndex++; }
+            if (maskBit(mask, yy, x)) bitv ^= 1;
+            mod[yy][x] = bitv;
+          }
+        }
+      }
+    }
+  }
+
+  function penalty(mod) {
+    var n = mod.length, score = 0, y, x, run, prev, i;
+    // 1) 행·열 연속 같은 색
+    for (y = 0; y < n; y++) {
+      run = 1; prev = mod[y][0];
+      for (x = 1; x < n; x++) {
+        if (mod[y][x] === prev) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; }
+        else { prev = mod[y][x]; run = 1; }
+      }
+    }
+    for (x = 0; x < n; x++) {
+      run = 1; prev = mod[0][x];
+      for (y = 1; y < n; y++) {
+        if (mod[y][x] === prev) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; }
+        else { prev = mod[y][x]; run = 1; }
+      }
+    }
+    // 2) 2×2 같은 색 블록
+    for (y = 0; y < n - 1; y++) for (x = 0; x < n - 1; x++) {
+      var c = mod[y][x];
+      if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) score += 3;
+    }
+    // 3) 파인더 유사 패턴
+    var patA = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], patB = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    function hasPat(get, pos, pat) {
+      for (var k = 0; k < 11; k++) if (get(pos + k) !== pat[k]) return false;
+      return true;
+    }
+    for (y = 0; y < n; y++) {
+      for (x = 0; x <= n - 11; x++) {
+        if (hasPat(function (p) { return mod[y][p]; }, x, patA)) score += 40;
+        if (hasPat(function (p) { return mod[y][p]; }, x, patB)) score += 40;
+      }
+    }
+    for (x = 0; x < n; x++) {
+      for (y = 0; y <= n - 11; y++) {
+        if (hasPat(function (p) { return mod[p][x]; }, y, patA)) score += 40;
+        if (hasPat(function (p) { return mod[p][x]; }, y, patB)) score += 40;
+      }
+    }
+    // 4) 어두운 모듈 비율
+    var dark = 0;
+    for (y = 0; y < n; y++) for (x = 0; x < n; x++) dark += mod[y][x];
+    var pct = dark * 100 / (n * n);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  }
+
+  function matrix(text, ecl, maskForce) {
+    ecl = (ecl === 'L' || ecl === 'M') ? ecl : 'M';
+    var bytes = utf8Bytes(text);
+    var version = pickVersion(bytes.length, ecl);
+    var cw = encodeData(bytes, version, ecl);
+    var bestMask = 0, bestScore = Infinity, best = null;
+    if (maskForce !== undefined && maskForce !== null && maskForce >= 0 && maskForce <= 7) {
+      bestMask = maskForce | 0;
+      best = buildBase(version, ecl, bestMask);
+      placeData(best, cw, bestMask);
+    } else {
+      for (var m = 0; m < 8; m++) {
+        var b = buildBase(version, ecl, m);
+        placeData(b, cw, m);
+        var sc = penalty(b.mod);
+        if (sc < bestScore) { bestScore = sc; bestMask = m; best = b; }
+      }
+    }
+    return { version: version, size: best.size, mask: bestMask, modules: best.mod };
+  }
+
+  function svg(text, px, opts) {
+    opts = opts || {};
+    var m = matrix(text, opts.ecl || 'M', opts.mask);
+    var border = (opts.border !== undefined && opts.border !== null) ? opts.border : 4;
+    var dim = m.size + border * 2;
+    var d = '';
+    for (var y = 0; y < m.size; y++) {
+      var x = 0;
+      while (x < m.size) {
+        if (m.modules[y][x]) {
+          var run = 1;
+          while (x + run < m.size && m.modules[y][x + run]) run++;
+          d += 'M' + (x + border) + ' ' + (y + border) + 'h' + run + 'v1h-' + run + 'z';
+          x += run;
+        } else x++;
+      }
+    }
+    var size = px || 160;
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + dim + ' ' + dim + '" shape-rendering="crispEdges" role="img" aria-label="QR 코드">' +
+      '<rect width="' + dim + '" height="' + dim + '" fill="#ffffff"/><path d="' + d + '" fill="#111827"/></svg>';
+  }
+
+  return { matrix: matrix, svg: svg, version: function (text, ecl) { return matrix(text, ecl).version; } };
+})();
+
+/* ==========================================================================
+   v4.2 📱 테이블 듀얼 QR (왼쪽: 메뉴 주문·직원 호출 / 오른쪽: 우리동네 모아 앱·Play 스토어 설치)
+   + A4 스티커 인쇄(@media print · 점선 재단선 · 6장/페이지) + PNG 저장 + 테이블 호출·주문 접수
+   - 앱 설치 QR 주소: 관리자(/admin/ 매장 관리)에서 저장하는 moa_app_install_qr_url_v1 (없으면 기본 https://chanho0223-cmyk.github.io/wooridongne-moa/home/)
+   - 테이블 목록: moa_table_list_v1 / 테이블 호출: moa_table_calls_v1
+   ========================================================================== */
+var MOA_APP_INSTALL_QR_KEY = 'moa_app_install_qr_url_v1';
+var MOA_TABLE_LIST_KEY = 'moa_table_list_v1';
+var MOA_TABLE_CALLS_KEY = 'moa_table_calls_v1';
+var MOA_TABLE_QR_CONSUMER_BASE = 'https://chanho0223-cmyk.github.io/wooridongne-moa/consumer/';
+var MOA_TABLE_QR_DEFAULT_APP_URL = 'https://chanho0223-cmyk.github.io/wooridongne-moa/home/';
+var MOA_TABLE_CALL_TYPES = { water: '물 주세요', utensils: '수저·냅킨', staff: '직원 불러주세요', bill: '계산 요청' };
+
+function moaTableDisplay(label) {
+  var t = String(label == null ? '' : label).trim();
+  if (!t) return '';
+  if (/^\d+$/.test(t)) return t + '번 테이블';
+  return /테이블$/.test(t) ? t : t + ' 테이블';
+}
+function moaJsStr(s) { return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+function moaAppInstallQrUrl() {
+  var v = '';
+  try { v = String(localStorage.getItem(MOA_APP_INSTALL_QR_KEY) || '').trim(); } catch (e) {}
+  return v || MOA_TABLE_QR_DEFAULT_APP_URL;
+}
+function moaIsPlayStoreUrl(u) { return /^https?:\/\/(play\.google\.com|apps\.apple\.com|itunes\.apple\.com)/i.test(String(u || '')); }
+function moaAppInstallQrLabel() { return moaIsPlayStoreUrl(moaAppInstallQrUrl()) ? 'Play 스토어 설치' : '우리동네 모아 · 앱 설치'; }
+function moaTableQrLeftUrl(store, label) {
+  var slug = String((store && store.slug) || '').trim();
+  return MOA_TABLE_QR_CONSUMER_BASE + '#shop/' + encodeURIComponent(slug) + '?table=' + encodeURIComponent(String(label));
+}
+function moaTableListAll() {
+  try { var v = JSON.parse(localStorage.getItem(MOA_TABLE_LIST_KEY) || '{}'); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; } catch (e) { return {}; }
+}
+function moaTableListFor(store) {
+  var slug = String((store && store.slug) || '').toLowerCase();
+  if (!slug) return [];
+  var all = moaTableListAll();
+  var arr = all[slug];
+  return Array.isArray(arr) ? arr.map(function (x) { return String(x); }) : [];
+}
+function moaTableListSave(store, arr) {
+  var slug = String((store && store.slug) || '').toLowerCase();
+  if (!slug) return;
+  var all = moaTableListAll();
+  all[slug] = (arr || []).slice();
+  try { localStorage.setItem(MOA_TABLE_LIST_KEY, JSON.stringify(all)); } catch (e) { toast('테이블 목록을 저장하지 못했어요.', 'err'); }
+}
+function moaTableSortCompare(a, b) {
+  var na = /^\d+$/.test(a), nb = /^\d+$/.test(b);
+  if (na && nb) return Number(a) - Number(b);
+  if (na) return -1;
+  if (nb) return 1;
+  return String(a).localeCompare(String(b), 'ko');
+}
+function moaTableQrBatchAdd() {
+  var store = S.ownerStore || null;
+  if (!store) { toast('매장을 먼저 선택해 주세요.', 'err'); return; }
+  var fromEl = document.getElementById('tqFrom'), toEl = document.getElementById('tqTo');
+  var from = Math.floor(Number(fromEl && fromEl.value)), to = Math.floor(Number(toEl && toEl.value));
+  if (!(from >= 1) || !(to >= 1) || from > to) { toast('시작 번호와 끝 번호를 1 이상, 시작 ≤ 끝으로 입력해 주세요.', 'err'); return; }
+  if (to - from + 1 > 60) { toast('한 번에 최대 60개 테이블까지 만들 수 있어요.', 'err'); return; }
+  var list = moaTableListFor(store).slice();
+  var added = 0;
+  for (var n = from; n <= to; n++) { var lab = String(n); if (list.indexOf(lab) < 0) { list.push(lab); added++; } }
+  if (list.length > 80) { toast('테이블은 최대 80개까지 만들 수 있어요.', 'err'); return; }
+  list.sort(moaTableSortCompare);
+  moaTableListSave(store, list);
+  S.tableQrState = { from: String(from), to: String(to), name: (S.tableQrState && S.tableQrState.name) || '' };
+  toast(added ? '🪑 ' + from + '번 ~ ' + to + '번 테이블 ' + added + '개를 만들었어요.' : '이미 만들어져 있는 테이블이에요.', added ? 'ok' : 'err');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaTableQrAddName() {
+  var store = S.ownerStore || null;
+  if (!store) { toast('매장을 먼저 선택해 주세요.', 'err'); return; }
+  var el = document.getElementById('tqName');
+  var name = String(el ? el.value : '').trim().replace(/\s+/g, ' ').slice(0, 12);
+  if (!name) { toast('추가할 테이블 이름을 입력해 주세요. (예: 룸1, 야외2, 바1)', 'err'); return; }
+  var list = moaTableListFor(store).slice();
+  if (list.indexOf(name) >= 0) { toast('이미 같은 이름의 테이블이 있어요.', 'err'); return; }
+  if (list.length >= 80) { toast('테이블은 최대 80개까지 만들 수 있어요.', 'err'); return; }
+  list.push(name);
+  moaTableListSave(store, list);
+  if (S.tableQrState) S.tableQrState.name = '';
+  toast('🪑 ' + moaTableDisplay(name) + '를 추가했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaTableQrDelete(label) {
+  var store = S.ownerStore || null;
+  if (!store) return;
+  var list = moaTableListFor(store).filter(function (x) { return x !== String(label); });
+  moaTableListSave(store, list);
+  toast('🪑 ' + moaTableDisplay(label) + '를 삭제했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaTableQrPrint() {
+  if (!S._tableQrPrintHtml) { toast('인쇄할 테이블이 없어요.', 'err'); return; }
+  try { window.print(); } catch (e) {}
+}
+function moaTableQrDownloadPng(label) {
+  var store = S.ownerStore || null;
+  if (!store) return;
+  try {
+    var leftUrl = moaTableQrLeftUrl(store, label);
+    var appUrl = moaAppInstallQrUrl();
+    var appLabel = moaAppInstallQrLabel();
+    var mL = window.QRGen2.matrix(leftUrl, 'M');
+    var mR = window.QRGen2.matrix(appUrl, 'M');
+    var W = 900, H = 1020;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 2; ctx.setLineDash([10, 8]);
+    ctx.strokeRect(14, 14, W - 28, H - 28); ctx.setLineDash([]);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#111827';
+    ctx.font = 'bold 32px "Noto Sans KR","Malgun Gothic",sans-serif';
+    ctx.fillText(String(store.emoji || '🏪') + ' ' + String(store.name || '') + ' QR', W / 2, 78);
+    ctx.font = 'bold 52px "Noto Sans KR","Malgun Gothic",sans-serif';
+    ctx.fillText('🪑 ' + moaTableDisplay(label), W / 2, 150);
+    var qs = 330, gap = 28, x1 = W / 2 - qs - gap / 2, x2 = W / 2 + gap / 2, y = 200;
+    function drawQr(m, x0, y0, size) {
+      var n = m.size, border = 4, cell = size / (n + border * 2);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(x0, y0, size, size);
+      ctx.fillStyle = '#111827';
+      for (var yy = 0; yy < n; yy++) for (var xx = 0; xx < n; xx++) if (m.modules[yy][xx]) {
+        ctx.fillRect(Math.floor(x0 + (xx + border) * cell), Math.floor(y0 + (yy + border) * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+    drawQr(mL, x1, y, qs); drawQr(mR, x2, y, qs);
+    ctx.font = 'bold 26px "Noto Sans KR","Malgun Gothic",sans-serif'; ctx.fillStyle = '#14532D';
+    ctx.fillText('메뉴 주문 · 직원 호출', x1 + qs / 2, y + qs + 50);
+    ctx.fillText(appLabel, x2 + qs / 2, y + qs + 50);
+    ctx.font = '20px "Noto Sans KR","Malgun Gothic",sans-serif'; ctx.fillStyle = '#6b7280';
+    ctx.fillText('📱 휴대폰 카메라로 QR을 비춰 주세요', W / 2, y + qs + 112);
+    ctx.fillText('왼쪽: 이 테이블에서 메뉴 주문 · 직원 호출   /   오른쪽: 우리동네 모아 앱 설치', W / 2, y + qs + 144);
+    var fname = '테이블QR_' + String(store.slug || 'store') + '_' + String(label).replace(/[\\/:*?"<>|\s]+/g, '_') + '.png';
+    cv.toBlob(function (blob) {
+      if (!blob) { toast('이미지를 만들지 못했어요.', 'err'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 800);
+      toast('🖼️ ' + moaTableDisplay(label) + ' 듀얼 QR 이미지를 저장했어요.', 'ok');
+    }, 'image/png');
+  } catch (e) { toast('이미지를 만들지 못했어요.', 'err'); }
+}
+
+/* ---------- 테이블 호출 접수 (소비자앱 moa_table_calls_v1) ---------- */
+function moaTableCallsRead() {
+  try { var raw = JSON.parse(localStorage.getItem(MOA_TABLE_CALLS_KEY) || '[]'); return Array.isArray(raw) ? raw : []; } catch (e) { return []; }
+}
+function moaTableCallsWrite(list) {
+  try { localStorage.setItem(MOA_TABLE_CALLS_KEY, JSON.stringify((list || []).slice(0, 200))); } catch (e) {}
+}
+function moaTableCallsFor(store) {
+  var slug = String((store && store.slug) || '').toLowerCase();
+  if (!slug) return [];
+  return moaTableCallsRead().filter(function (c) { return String(c.shopId || '').toLowerCase() === slug; })
+    .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+}
+function moaTableCallDone(id) {
+  var list = moaTableCallsRead();
+  var c = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!c) { toast('호출을 찾을 수 없어요.', 'err'); return; }
+  if (c.status === 'done') return;
+  c.status = 'done'; c.doneAt = new Date().toISOString();
+  moaTableCallsWrite(list);
+  toast('✅ 🪑 ' + moaTableDisplay(c.tableNo) + ' · ' + (c.label || '직원 호출') + ' 호출을 확인 완료했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaTableInboxSectionHtml(store) {
+  var calls = moaTableCallsFor(store);
+  var orders = moaAppOrdersForStore(store).filter(function (o) { return o.tableNo && o.status !== 'cancelled'; });
+  var activeCalls = calls.filter(function (c) { return c.status !== 'done'; });
+  var activeTableOrders = orders.filter(function (o) { return o.status === 'received'; });
+  var totalActive = activeCalls.length + activeTableOrders.length;
+  var rows = '';
+  calls.slice(0, 12).forEach(function (c) {
+    var done = c.status === 'done';
+    rows += '<div class="tcall-row' + (done ? ' is-done' : '') + '" data-table-call-id="' + esc(c.id) + '">' +
+      '<div class="tcall-main"><span class="tcall-emoji" aria-hidden="true">' + (done ? '✅' : '🔔') + '</span>' +
+        '<span class="tcall-text"><b>🪑 ' + esc(moaTableDisplay(c.tableNo)) + ' · 🔔 ' + esc(c.label || '직원 호출') + '</b>' +
+        '<small>' + fmtDateTime(c.createdAt) + (done ? ' · 확인 완료' : ' · 호출 접수') + '</small></span></div>' +
+      (done ? '<span class="tcall-done-chip">확인 완료</span>' : '<button class="btn btn-orange btn-sm" onclick="moaTableCallDone(\'' + esc(c.id) + '\')">확인 완료</button>') +
+    '</div>';
+  });
+  orders.slice(0, 12).forEach(function (o) {
+    var needConfirm = String(o.status || 'received') === 'received';
+    rows += '<div class="tcall-row tcall-order' + (needConfirm ? '' : ' is-done') + '" data-table-order-id="' + esc(o.id) + '">' +
+      '<div class="tcall-main"><span class="tcall-emoji" aria-hidden="true">🧾</span>' +
+        '<span class="tcall-text"><b>🪑 ' + esc(moaTableDisplay(o.tableNo)) + ' · 주문 ' + money(o.finalAmount || o.total || 0) + '</b>' +
+        '<small>' + esc(o.orderNo || o.id) + ' · ' + fmtDateTime(o.createdAt) + (needConfirm ? ' · 주문 접수 대기' : (o.status === 'preparing' ? ' · 확인 완료 · 준비 중' : ' · ' + esc(MOA_APP_ORDER_STATUS[o.status] || o.status))) + '</small></span></div>' +
+      (needConfirm ? '<button class="btn btn-orange btn-sm" onclick="moaAppOrderAdvance(\'' + esc(o.id) + '\',\'preparing\')">확인 완료</button>' : '<span class="tcall-done-chip">확인 완료</span>') +
+    '</div>';
+  });
+  return '<div class="section-title" style="margin-top:12px"><h2>🪑 테이블 호출 · 주문 접수 <span class="badge badge-' + (totalActive ? 'orange' : 'gray') + '">' + (totalActive ? '새 접수 ' + totalActive : '대기 없음') + '</span></h2><span class="tiny muted">손님 테이블 QR → 직원 호출 · 주문</span></div>' +
+    '<div class="tcall-box" id="moaTableInbox">' + (rows || '<div class="empty" style="padding:14px 10px"><div class="e-ico">🪑</div>아직 테이블에서 들어온 호출·주문이 없어요.</div>') +
+      '<div class="tcall-note">ℹ️ 현재 시연판은 같은 기기/브라우저 기준 연동이며, 실제 손님 폰→사장님 폰 실시간 알림은 서버 DB 연결 후 지원됩니다.</div></div>';
+}
+
+/* ---------- 사장님: 📱 테이블 QR 만들기 · 인쇄 ---------- */
+async function screenOwnerTableQr() {
+  var store = await ensureOwnerStore();
+  if (!store) return screenOwnerStores();
+  var tables = moaTableListFor(store);
+  var appUrl = moaAppInstallQrUrl();
+  var appLabel = moaAppInstallQrLabel();
+  var st = S.tableQrState || (S.tableQrState = { from: '1', to: '12', name: '' });
+  var cardsHtml = tables.map(function (t) {
+    var leftUrl = moaTableQrLeftUrl(store, t);
+    return '<article class="tq-card" data-table-card="' + esc(t) + '">' +
+      '<div class="tq-head"><div class="tq-shop">' + esc((store.emoji || '🏪') + ' ' + store.name) + '</div>' +
+        '<div class="tq-table">🪑 ' + esc(moaTableDisplay(t)) + '</div></div>' +
+      '<div class="tq-qrs">' +
+        '<div class="tq-qr-col"><div class="tq-qr" data-tq-qr="left" data-tq-url="' + esc(leftUrl) + '">' + window.QRGen2.svg(leftUrl, 148) + '</div>' +
+          '<div class="tq-lbl">메뉴 주문 · 직원 호출</div></div>' +
+        '<div class="tq-qr-col"><div class="tq-qr" data-tq-qr="right" data-tq-url="' + esc(appUrl) + '">' + window.QRGen2.svg(appUrl, 148) + '</div>' +
+          '<div class="tq-lbl">' + esc(appLabel) + '</div></div>' +
+      '</div>' +
+      '<div class="tq-actions">' +
+        '<button type="button" class="btn btn-outline btn-sm" onclick="moaTableQrDownloadPng(\'' + moaJsStr(t) + '\')">🖼️ 이미지 저장 (PNG)</button>' +
+        '<button type="button" class="btn btn-danger btn-sm" onclick="moaTableQrDelete(\'' + moaJsStr(t) + '\')">🗑️ 삭제</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+  var html = '<div class="page">' + ownerTabsHtml('table-qr') +
+    '<div class="section-title" style="margin-top:12px"><h2>📱 테이블 QR 만들기 · 인쇄</h2><span class="tiny muted">' + esc((store.emoji || '') + ' ' + store.name) + '</span></div>' +
+    '<div class="banner banner-info">📱 <b>듀얼 QR 스티커</b> — 왼쪽 QR은 <b>메뉴 주문 · 직원 호출</b>(테이블마다 다른 주소), 오른쪽 QR은 <b>' + esc(appLabel) + '</b> 링크예요. <b>A4 한 장에 6장</b>씩 점선 재단선과 함께 인쇄돼요.</div>' +
+    '<div class="card tq-tools">' +
+      '<div class="tq-tool-row"><label class="tq-tool-label" for="tqFrom">테이블 번호 빠른 일괄 생성</label>' +
+        '<div class="tq-tool-inline">' +
+          '<input class="input tq-num" id="tqFrom" type="number" inputmode="numeric" min="1" max="99" value="' + esc(st.from) + '" aria-label="시작 번호"><span>번 ~</span>' +
+          '<input class="input tq-num" id="tqTo" type="number" inputmode="numeric" min="1" max="99" value="' + esc(st.to) + '" aria-label="끝 번호"><span>번</span>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="tqBatchBtn" onclick="moaTableQrBatchAdd()">➕ 한 번에 만들기</button>' +
+        '</div></div>' +
+      '<div class="tq-tool-row"><label class="tq-tool-label" for="tqName">개별 테이블 이름 추가</label>' +
+        '<div class="tq-tool-inline">' +
+          '<input class="input tq-name" id="tqName" type="text" maxlength="12" placeholder="예: 룸1, 야외2, 바1" value="' + esc(st.name) + '" aria-label="추가할 테이블 이름">' +
+          '<button type="button" class="btn btn-outline btn-sm" id="tqAddBtn" onclick="moaTableQrAddName()">➕ 추가</button>' +
+        '</div></div>' +
+      '<div class="tq-tool-foot">' +
+        '<span class="tiny muted">오른쪽 QR 주소: <b>' + esc(appUrl) + '</b>' + (moaIsPlayStoreUrl(appUrl) ? ' (Play 스토어)' : ' (기본: 소개 홈)') + '</span>' +
+        '<a class="btn btn-outline btn-sm" href="../admin/#/admin/stores" target="_blank" rel="noopener">⚙️ 관리자에서 QR 주소 바꾸기</a>' +
+      '</div>' +
+    '</div>' +
+    (tables.length
+      ? '<div class="tq-bar"><span class="tiny muted">테이블 <b>' + tables.length + '개</b> · 스티커 1장에 QR 2개 (왼쪽 주문·호출 / 오른쪽 앱 설치)</span>' +
+        '<button type="button" class="btn btn-primary" id="tqPrintBtn" onclick="moaTableQrPrint()">🖨️ A4 인쇄 / PDF 저장</button></div>' +
+        '<div class="tq-grid" id="tqGrid">' + cardsHtml + '</div>'
+      : '<div class="empty" style="padding:22px 12px"><div class="e-ico">🪑</div><strong>아직 테이블이 없어요.</strong><br>위에서 <b>1번 ~ 12번</b>을 한 번에 만들거나 <b>룸1·야외2·바1</b> 같은 이름을 추가해 보세요.</div>') +
+    '<div class="mt16"></div></div>';
+  var printHtml = '';
+  for (var i = 0; i < tables.length; i += 6) {
+    printHtml += '<div class="tq-print-page">';
+    tables.slice(i, i + 6).forEach(function (t) {
+      var lUrl = moaTableQrLeftUrl(store, t);
+      printHtml += '<div class="tq-sticker">' +
+        '<div class="tq-st-head"><span class="tq-st-shop">' + esc((store.emoji || '🏪') + ' ' + store.name) + '</span><b class="tq-st-table">🪑 ' + esc(moaTableDisplay(t)) + '</b></div>' +
+        '<div class="tq-st-qrs">' +
+          '<div class="tq-st-qr"><div class="tq-st-code">' + window.QRGen2.svg(lUrl, 150) + '</div><div class="tq-st-lbl">메뉴 주문 · 직원 호출</div></div>' +
+          '<div class="tq-st-qr"><div class="tq-st-code">' + window.QRGen2.svg(appUrl, 150) + '</div><div class="tq-st-lbl">' + esc(appLabel) + '</div></div>' +
+        '</div></div>';
+    });
+    printHtml += '</div>';
+  }
+  S._tableQrPrintHtml = printHtml;
+  defer(function () {
+    var ps = document.getElementById('moaPrintSheet');
+    if (ps) ps.innerHTML = S._tableQrPrintHtml || '';
+  });
+  return { html: html, nav: 'home' };
+}
 
 /* ==========================================================================
    우리동네 모아 — 단일 파일 시연판용 로컬 API (localStorage)
@@ -7058,6 +7671,7 @@ async function render() {
   clearTimers();
   DEFERRED = [];
   var app = document.getElementById('app');
+  var _moaPs = document.getElementById('moaPrintSheet'); if (_moaPs) _moaPs.innerHTML = '';
   var parsed = parseHash();
   if (window.MOA_LOCKED_ROLE) parsed = moaLockRoute(parsed);
   var role = ['consumer', 'owner', 'rider', 'admin', 'mall'].indexOf(parsed.role) >= 0 ? parsed.role : 'consumer';
@@ -7193,6 +7807,7 @@ function ownerTabsHtml(active) {
     ['home', '🏠 홈', '#/owner/home'], ['storemgr', '🏪 매장·상품', '#/owner/store-manager'], ['products', '📦 상품관리', '#/owner/products'],
     ['quick', '📱 간편등록', '#/owner/quick'], ['detail', '📝 상세페이지', '#/owner/detail'],
     ['orders', '🧾 주문관리', '#/owner/orders'], ['qr', '📷 QR 적립/사용', '#/owner/qr'],
+    ['table-qr', '📱 테이블 QR', '#/owner/table-qr'],
     ['deposit', '💰 선불 예치금', '#/owner/deposit'], ['marketing', '📣 홍보·쿠폰', '#/owner/marketing'],
     ['flyers', '📰 전단·대량등록', '#/owner/flyers'], ['pos-import', '⚡ POS 일괄등록', '#/owner/pos-import'], ['pos-csv', '📥 POS CSV 업로드', '#/owner/pos-csv'],
     ['mall', '🛍️ 쇼핑몰 연동', '#/owner/mall'],
@@ -7307,6 +7922,7 @@ async function screenOwnerHome() {
       '<button class="quick-btn" onclick="go(\'#/owner/marketing\')"><span class="qi">📣</span>홍보·쿠폰</button>' +
       '<button class="quick-btn" onclick="go(\'#/owner/jobs\')"><span class="qi">🧑‍💼</span>구인·구직·심부름</button>' +
       '<button class="quick-btn" onclick="go(\'#/owner/pos-import\')"><span class="qi">⚡</span>POS 일괄등록</button>' +
+      '<button class="quick-btn" onclick="go(\'#/owner/table-qr\')"><span class="qi">📱</span>테이블 QR</button>' +
     '</div>' +
 
     '<div class="section-title"><h2>최근 주문</h2><button class="more" onclick="go(\'#/owner/orders\')">전체보기</button></div>' +
@@ -8297,9 +8913,12 @@ function moaAppOrderCardHtml(o, store) {
     }).join('');
   }).join('');
   var isPickup = o.fulfillment === 'pickup';
-  var where = isPickup
+  var isTable = !!o.tableNo;
+  var where = isTable
+    ? '🪑 <b>' + esc(moaTableDisplay(o.tableNo)) + '</b> · 매장 테이블 주문 (배달비 0원)'
+    : (isPickup
     ? '🏪 <b>방문 수령</b> (직접 가져가기)' + (o.pickupTime ? ' · 방문 예정 <b>' + esc(o.pickupTime) + '</b>' : '')
-    : '🛵 <b>배달</b> · ' + esc([o.address || '', o.addressDetail || ''].filter(Boolean).join(' ') || '주소 없음');
+    : '🛵 <b>배달</b> · ' + esc([o.address || '', o.addressDetail || ''].filter(Boolean).join(' ') || '주소 없음'));
   var contactHtml = o.contact ? '<div class="deliv-info">📞 연락처 <b>' + esc(o.contact) + '</b></div>' : '';
   var reqs = '';
   if (o.storeRequest) reqs += '<div class="summary-line"><span>가게 요청사항</span><span class="v">' + esc(o.storeRequest) + '</span></div>';
@@ -8312,7 +8931,7 @@ function moaAppOrderCardHtml(o, store) {
   var fee = Number(o.deliveryFee || 0);
   return '<div class="order-card" data-app-order="' + esc(o.id) + '">' +
     '<div class="order-head"><div><span class="order-no">' + esc(o.orderNo || o.id) + ' · ' + fmtDateTime(o.createdAt) + '</span>' +
-      '<div class="bold" style="font-size:14.5px">' + esc(o.shopName || (store && store.name) || '') + ' <span class="small muted" style="font-weight:600">' + esc(o.contact || '') + '</span></div></div>' +
+      '<div class="bold" style="font-size:14.5px">' + esc(o.shopName || (store && store.name) || '') + ' <span class="small muted" style="font-weight:600">' + esc(o.contact || '') + '</span>' + (o.tableNo ? ' <span class="moa-table-chip">🪑 ' + esc(moaTableDisplay(o.tableNo)) + '</span>' : '') + '</div></div>' +
       moaAppOrderBadge(o) + '</div>' +
     '<div>' + itemsHtml + '</div>' +
     '<div class="addr-box">' + where + '</div>' +
@@ -8639,6 +9258,7 @@ async function screenOwnerOrders() {
     }).length;
   }
   var html = '<div class="page">' + ownerTabsHtml('orders') +
+    moaTableInboxSectionHtml(store) +
     moaAppOrdersSectionHtml(store) +
     '<div class="section-title"><h2>🧾 주문 · 배달 관리</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
     '<div class="tab-chips">' + filters.map(function (x) {
@@ -9815,6 +10435,7 @@ async function screenOwner(page, param) {
     case 'product-form': return screenOwnerProductForm();
     case 'products': return screenOwnerProducts();
     case 'orders': return screenOwnerOrders();
+    case 'table-qr': return screenOwnerTableQr();
     case 'qr': return screenOwnerQr();
     case 'deposit': return screenOwnerDeposit();
     case 'marketing': return screenOwnerMarketing();
