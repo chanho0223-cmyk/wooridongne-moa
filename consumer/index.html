@@ -421,7 +421,7 @@ let toastTimer=null;
 const content=document.querySelector('main');
 function row(title,sub,key,href){return '<a class="row" href="'+href+'"><span class="tileicon">'+icon(key)+'</span><span class="copy"><strong>'+title+'</strong><small>'+sub+'</small></span>'+icon('next','end')+'</a>'}
 function heading(title){return '<div class="page-title"><h1>'+title+'</h1></div>'}
-function searchForm(query=''){return '<form class="finder" role="search" id="search-form">'+icon('search')+'<input name="q" aria-label="가게나 상품 검색" placeholder="어떤 가게나 상품을 찾으세요?" type="search" value="'+escapeText(query)+'"><button>검색</button></form>'}
+function searchForm(query=''){return '<form class="finder" role="search" id="search-form">'+icon('search')+'<input name="q" aria-label="가게나 상품 검색" placeholder="가게나 상품 검색" type="search" value="'+escapeText(query)+'"><button>검색</button></form>'}
 function quick(title,key,href){return '<a href="'+href+'"><i>'+icon(key)+'</i>'+title+'</a>'}
 function shopById(id){return shops.find(s=>s[0]===id)}
 function shopArea(s){return s[7]||s[3]}
