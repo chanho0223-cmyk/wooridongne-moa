@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <script>
+    (function () {
+      var de = document.documentElement;
+      function moaVpGuard() {
+        try {
+          var iw = window.innerWidth || de.clientWidth || 0;
+          var sw = (window.screen && screen.width) || 0;
+          var sh = (window.screen && screen.height) || 0;
+          var sMin = Math.min(sw || 9999, sh || 9999);
+          var ua = '';
+          try { ua = navigator.userAgent || ''; } catch (e) {}
+          var uaPhone = /iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua));
+          var uaMobile = uaPhone || /iPad/i.test(ua) || /Mobile/i.test(ua);
+          var coarse = false;
+          try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+          var screenSmall = sMin <= 767;
+          var isMobile = iw <= 767 || uaMobile || coarse || screenSmall;
+
+          var targetW = 0;
+          var portrait = sh >= sw;
+          var dpr = window.devicePixelRatio || 1;
+          if (sw > 0 && sw <= 767) {
+            targetW = sw;
+          } else if (uaPhone && sw > 767 && dpr > 1 && (portrait || iw < sw * 0.9)) {
+            targetW = Math.round(sw / dpr);
+          }
+          if (!targetW) {
+            var vv = window.visualViewport;
+            var vs = (vv && vv.scale) || 0;
+            if (vs > 0 && vs < 0.95) targetW = Math.round(iw * vs);
+          }
+          // 인앱 WebView 가 화면 정보를 못 주거나(screen 0), viewport 메타를 무시해 980px 등
+          // 넓은 레이아웃(iw>=700)으로 열린 휴대폰이면 기준 폭을 390px 로 잡는다.
+          if (!targetW && uaPhone && (iw >= 700 || (!sw && !sh))) {
+            targetW = 390;
+          }
+
+          var wide = false, z = 1;
+          if (isMobile && iw >= 700 && targetW > 0 && iw > targetW * 1.15) {
+            wide = true;
+            z = Math.round((iw / targetW) * 1000) / 1000;
+            if (z < 1.15) z = 1.15;
+            if (z > 3.8) z = 3.8;
+          }
+
+          de.classList.toggle('moa-is-mobile', isMobile);
+          if (wide) {
+            de.classList.add('moa-wide-mobile');
+            de.style.setProperty('--moa-wm-z', String(z));
+            de.style.setProperty('--moa-wm-w', (iw / z).toFixed(1) + 'px');
+          } else {
+            de.classList.remove('moa-wide-mobile');
+            de.style.removeProperty('--moa-wm-z');
+            de.style.removeProperty('--moa-wm-w');
+          }
+          de.setAttribute('data-moa-iw', String(iw));
+          de.setAttribute('data-moa-sw', String(sw));
+          de.setAttribute('data-moa-z', String(z));
+        } catch (e) {}
+      }
+      moaVpGuard();
+      window.addEventListener('resize', moaVpGuard);
+      window.addEventListener('orientationchange', function () { setTimeout(moaVpGuard, 120); });
+      window.addEventListener('load', moaVpGuard);
+      document.addEventListener('DOMContentLoaded', moaVpGuard);
+      window.moaVpGuard = moaVpGuard;
+    })();
+  </script>
+<meta name="theme-color" content="#19493c">
+<title>계정 삭제 · 회원탈퇴 안내 · 우리동네 모아</title>
+<meta name="description" content="우리동네 모아 계정 삭제·회원탈퇴 안내 — 앱 내 회원탈퇴 경로, 이메일 요청 방법, 삭제되는 정보와 법령상 보관 기간">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://chanho0223-cmyk.github.io/wooridongne-moa/delete-account.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우리동네 모아">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="계정 삭제 · 회원탈퇴 안내 · 우리동네 모아">
+<meta property="og:description" content="우리동네 모아 계정 삭제·회원탈퇴 방법과 삭제되는 정보, 법령상 보관 기간 안내">
+<meta property="og:url" content="https://chanho0223-cmyk.github.io/wooridongne-moa/delete-account.html">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/home-favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/home-favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/home-apple-touch-icon.png">
+<style>
+  :root{--green:#19493c;--green-d:#124235;--green-soft:#e7f3ec;--green-line:#b9d8c6;--ink:#1a2a22;--muted:#5b6a61;--line:#d9e2da;--bg:#f1f4f0;--wash:#f6f9f5;--red:#b3261e;--red-soft:#fff7f6;--red-line:#f1b8b0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+  .top{background:linear-gradient(140deg,#124235 0%,#19493c 55%,#226a4f 100%);color:#fff;padding:20px 18px 18px}
+  .top .wrap{max-width:860px;margin:0 auto}
+  .top .home-link{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;margin-bottom:10px}
+  .kicker{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800}
+  h1{margin:10px 0 4px;font-size:24px;line-height:1.3;letter-spacing:-.5px}
+  .top p{margin:0;font-size:13px;font-weight:700;color:#cfe6d9}
+  .top .meta{margin-top:6px;font-size:12px;font-weight:800;color:#b9d6c5}
+  main{max-width:860px;margin:0 auto;padding:14px 14px 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 3px 12px rgba(20,60,44,.06);margin-top:12px}
+  .card h2{font-size:17px;margin:0 0 8px;color:var(--green);letter-spacing:-.3px;line-height:1.35}
+  .card p,.card li{font-size:14px;font-weight:600}
+  .card p{margin:6px 0}
+  ul,ol{margin:6px 0;padding-left:20px}
+  li{margin:4px 0}
+  b{font-weight:900;color:var(--green-d)}
+  a{color:var(--green-d);font-weight:800}
+  .note{background:#fff7e6;border:1.5px solid #ebcb86;border-radius:12px;padding:9px 11px;font-size:12.8px;font-weight:800;color:#7a5210;line-height:1.55;margin-top:8px}
+  .ok{background:var(--green-soft);border:1.5px solid #9ed2b8;border-radius:12px;padding:9px 11px;font-size:12.8px;font-weight:800;color:var(--green-d);line-height:1.55;margin-top:8px}
+  .steps{counter-reset:s;list-style:none;padding-left:0;margin:8px 0 0}
+  .steps li{counter-increment:s;position:relative;background:var(--wash);border:1.5px solid #d3e3d8;border-radius:13px;padding:9px 11px 9px 44px;margin-top:7px;font-size:13.8px;font-weight:800;line-height:1.5}
+  .steps li:before{content:counter(s);position:absolute;left:11px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;line-height:1}
+  .keep{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+  .keep li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--wash);margin:0;font-size:13.2px;font-weight:700}
+  .keep li b{display:block;font-size:13.6px}
+  .keep li small{display:block;font-size:11.8px;color:var(--muted);font-weight:700}
+  .keep .dur{font-size:13.5px;font-weight:900;color:var(--green);white-space:nowrap}
+  .mail-box{background:var(--green);color:#fff;border-radius:14px;padding:12px 13px;margin-top:8px;font-size:13.6px;font-weight:800;line-height:1.65}
+  .mail-box b{color:#a8ecd0}
+  .mail-box a{color:#b8e6ff;text-decoration:underline;text-underline-offset:2px}
+  .nav-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--green-line);background:#fff;color:var(--green);font-size:13px;font-weight:900;text-decoration:none}
+  .nav-links a.primary{background:var(--green);border-color:var(--green);color:#fff;width:100%;max-width:340px}
+  .biz{margin-top:18px;padding:16px 14px 10px;border-top:1.5px solid var(--line);background:#fff;border-radius:18px;border:1px solid var(--line);font-size:11.8px;font-weight:700;color:#5c6b61;line-height:1.65;text-align:center}
+  .biz p{margin:2px 0}
+  .biz .biz-note{margin-top:8px;font-size:11.4px;font-weight:700;color:#6b756f}
+  .foot{font-size:11.6px;font-weight:800;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6}
+  .callout{background:var(--red-soft);border:1.5px solid var(--red-line);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;color:#8e2a1e;line-height:1.55;margin-top:10px}
+  html.moa-wide-mobile{zoom:var(--moa-wm-z,2.5);width:var(--moa-wm-w,390px);min-width:0;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+  html.moa-wide-mobile body{width:var(--moa-wm-w,390px);max-width:none;margin:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home-link" href="./home/">← 우리동네 모아 홈으로</a>
+    <div><span class="kicker">🗑️ 계정 삭제 안내</span></div>
+    <h1>계정 삭제 · 회원탈퇴 안내</h1>
+    <p>우리동네 모아 계정과 데이터를 삭제하는 방법을 안내합니다. 앱에서 바로 탈퇴하거나 이메일로 요청할 수 있어요.</p>
+    <div class="meta">시행일: 2026-12-28</div>
+  </div>
+</header>
+<main>
+  <section class="card" id="withdraw">
+    <h2>✅ 방법 1 — 앱에서 회원탈퇴 (바로 삭제)</h2>
+    <ul class="steps">
+      <li><b>🛒 소비자앱</b>: 앱 하단 <b>「👤 내 정보」</b> → 화면 맨 아래 <b>「회원탈퇴」</b> 버튼을 누릅니다.</li>
+      <li><b>🏪 사장님앱</b>: 화면 <b>하단</b>의 <b>「회원탈퇴 (매장 해지)」</b> 버튼을 누릅니다.</li>
+      <li>확인 창의 안내(보유 포인트, 단골 목록, 주문·선물 기록, 저장된 기기 정보 삭제 / 사장님은 정산 대기 금액·선불 예치금 확인)를 읽고 <b>「안내 내용을 확인했으며 탈퇴에 동의합니다」</b>에 체크한 뒤 <b>「회원탈퇴 완료」</b>를 누릅니다.</li>
+    </ul>
+    <div class="ok">⚡ 별도 대기 없이 그 자리에서 이 기기의 계정과 데이터가 즉시 삭제됩니다. 삭제 후에는 되돌릴 수 없어요.</div>
+    <div class="callout">🏪 사장님 계정은 탈퇴 전에 💳 정산·출금 화면에서 <b>정산 대기 금액</b>과 <b>선불 예치금</b>을 먼저 확인해 주세요. 탈퇴하면 찾을 수 없어요.</div>
+  </section>
+
+  <section class="card">
+    <h2>🗂️ 삭제되는 정보</h2>
+    <ul>
+      <li><b>회원 계정 정보</b>: 이름, 휴대폰 번호, 비밀번호, 회원 구분(소비자·사장님)</li>
+      <li><b>보유 포인트</b>와 포인트 적립·사용 내역</li>
+      <li><b>❤️ 단골 가게 목록</b></li>
+      <li><b>주문·선물 배달 기록</b>, 장바구니, 쿠폰</li>
+      <li><b>저장된 기기 정보</b>(위치, 단말 정보)와 로그인 상태</li>
+      <li><b>사장님 계정</b>: 매장 정보, 상품·상세페이지, 전단·쿠폰, 정산 지갑 정보</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🛡️ 삭제 후 법령상 보관하는 정보</h2>
+    <p>아래 정보는 관련 법령에 따라 정해진 기간 동안만 보관한 뒤 지체 없이 파기하며, 그 밖의 목적으로는 이용하지 않아요.</p>
+    <ul class="keep">
+      <li><span><b>대금결제 및 재화 등의 공급에 관한 기록</b><small>전자상거래 등에서의 소비자보호에 관한 법률</small></span><span class="dur">5년</span></li>
+      <li><span><b>계약 또는 청약철회 등에 관한 기록</b><small>전자상거래 등에서의 소비자보호에 관한 법률</small></span><span class="dur">5년</span></li>
+      <li><span><b>소비자 불만 또는 분쟁처리에 관한 기록</b><small>전자상거래 등에서의 소비자보호에 관한 법률</small></span><span class="dur">3년</span></li>
+      <li><span><b>표시·광고에 관한 기록</b><small>전자상거래 등에서의 소비자보호에 관한 법률</small></span><span class="dur">6개월</span></li>
+      <li><span><b>전자금융거래 기록</b><small>전자금융거래법</small></span><span class="dur">5년</span></li>
+    </ul>
+    <div class="note">📌 우리동네 모아는 현재 시범(데모) 버전이에요. 실제 결제·PG·문자 연동 전에는 결제 기록이 생성되지 않아 보관되는 정보가 없을 수 있어요. 보관 기간이 끝난 정보는 전자 파일 삭제 등 복구할 수 없는 방법으로 파기합니다.</div>
+  </section>
+
+  <section class="card">
+    <h2>⏱️ 삭제 절차와 기간</h2>
+    <ul>
+      <li><b>앱 내 즉시 탈퇴</b>: 「회원탈퇴 완료」를 누른 순간 이 기기의 계정·데이터가 즉시 삭제됩니다.</li>
+      <li><b>이메일 요청</b>: 접수 후 <b>영업일 기준 3일 이내</b> 처리하고 결과를 회신합니다.</li>
+      <li>백업·로그가 있는 경우에도 <b>최대 30일 이내</b> 완전히 삭제합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>📧 방법 2 — 이메일로 삭제 요청하기</h2>
+    <p>앱을 사용할 수 없거나 기기 없이 삭제를 요청하시려면 아래 주소로 보내 주세요.</p>
+    <div class="mail-box">
+      받는 사람: <a href="mailto:moa25730260@gmail.com"><b>moa25730260@gmail.com</b></a><br>
+      제목: <b>[우리동네 모아] 계정 삭제 요청</b><br>
+      본문: 가입한 이름, 휴대폰 번호(본인 확인용), 소비자·사장님 구분
+    </div>
+    <ul style="margin-top:8px">
+      <li>본인 확인을 위해 가입한 휴대폰 번호를 함께 적어 주세요.</li>
+      <li>요청 접수 후 <b>영업일 기준 3일 이내</b> 처리 결과를 이메일로 회신합니다.</li>
+      <li>처리 완료 시 위에 안내한 계정·데이터가 삭제됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>❓ 문의처</h2>
+    <ul>
+      <li><b>서비스명</b>: 우리동네 모아 (운영: 오리온글로벌)</li>
+      <li><b>이메일</b>: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></li>
+      <li><b>고객센터</b>: <a href="tel:01025730260">010-2573-0260</a></li>
+      <li><b>이 페이지 주소</b>: https://chanho0223-cmyk.github.io/wooridongne-moa/delete-account.html</li>
+    </ul>
+  </section>
+
+  <nav class="nav-links" aria-label="바로 가기">
+    <a class="primary" href="./home/">← 우리동네 모아 홈으로</a>
+    <a href="./consumer/">🛒 소비자앱</a>
+    <a href="./seller/">🏪 사장님앱</a>
+  </nav>
+
+  <footer class="biz" aria-label="오리온글로벌 사업자 정보">
+    <p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p>
+    <p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p>
+    <p class="biz-note">※ 우리동네 모아는 시범(데모) 버전으로 운영되고 있으며, 정식 출시 전까지 결제·문자 알림은 실제 연동 전입니다.</p>
+  </footer>
+  <p class="foot">우리동네 모아 · 계정 삭제 · 회원탈퇴 안내 · 시행일 2026-12-28</p>
+</main>
+</body>
+</html>

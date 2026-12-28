@@ -1122,6 +1122,16 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .page-badge { display: inline-block; vertical-align: middle; font-size: 10.5px; font-weight: 800; color: #fff; background: var(--green); border-radius: 999px; padding: 2px 7px; margin-left: 3px; letter-spacing: 0; }
 .moa-site-footer { padding: 18px 14px 24px; text-align: center; }
 .moa-site-footer a { display: inline-block; font-size: 12.5px; font-weight: 800; color: var(--muted); text-decoration: none; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.moa-site-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.moa-site-footer .moa-withdraw-btn { display: inline-block; font-size: 12.5px; font-weight: 800; color: #B3261E; padding: 8px 14px; border-radius: 999px; background: #FFF7F6; border: 1px solid #F1B8B0; cursor: pointer; }
+.moa-wd-list { list-style: none; margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; background: #F7F8F6; border: 1px solid var(--line); display: grid; gap: 6px; }
+.moa-wd-list li { font-size: 12.5px; font-weight: 700; color: #37473D; }
+.moa-wd-note { font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+.moa-wd-note a { color: var(--green); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.moa-wd-check { display: flex; align-items: flex-start; gap: 8px; padding: 10px 11px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.45; cursor: pointer; }
+.moa-wd-check input { width: 19px; height: 19px; margin: 1px 0 0; flex: none; accent-color: #B91C1C; }
+.moa-wd-danger { background: #B91C1C !important; color: #fff !important; }
+.moa-wd-danger:disabled { background: #E5C1C1 !important; color: #fff !important; opacity: 1; cursor: not-allowed; }
 .owner-flow-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 4px 0 12px; }
 @media (min-width: 768px) { .owner-flow-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
 .flow-card.flow-detail { grid-column: 1 / -1; }
@@ -12087,8 +12097,93 @@ function moaAppendFooter() {
   a.href = '../home/';
   a.textContent = window.MOA_FOOT_TEXT || '🌱 우리동네 모아 소개 보기';
   d.appendChild(a);
+  var a2 = document.createElement('a');
+  a2.href = '../delete-account.html';
+  a2.textContent = '계정 삭제 안내';
+  d.appendChild(a2);
+  var wb = document.createElement('button');
+  wb.type = 'button';
+  wb.className = 'moa-withdraw-btn';
+  wb.id = 'moaWithdrawBtn';
+  wb.textContent = '회원탈퇴 (매장 해지)';
+  wb.addEventListener('click', function () { moaOpenWithdrawModal(); });
+  d.appendChild(wb);
   shell.appendChild(d);
 }
+
+/* ---------- v2.6 🗑️ 회원탈퇴 (매장 해지) · 계정 삭제 ---------- */
+var MOA_WITHDRAW_IS_TEST = false;
+function moaClearWithdrawStorage() {
+  try {
+    [window.localStorage, window.sessionStorage].forEach(function (st) {
+      if (!st) return;
+      for (var i = st.length - 1; i >= 0; i--) {
+        var k = st.key(i) || '';
+        var hit = MOA_WITHDRAW_IS_TEST
+          ? (k.indexOf('moa_test_') === 0)
+          : (k.indexOf('moa_') === 0 && k.indexOf('moa_test_') !== 0);
+        if (hit) st.removeItem(k);
+      }
+    });
+  } catch (e) { /* ignore */ }
+}
+function moaCloseWithdrawModal() {
+  var root = document.getElementById('modal-root');
+  if (root && document.getElementById('moaWithdrawBackdrop')) root.innerHTML = '';
+  document.body.style.overflow = '';
+}
+function moaDoWithdraw() {
+  var agree = document.getElementById('moaWdAgree');
+  if (!agree || !agree.checked) { toast('안내 내용을 확인하고 동의해 주세요.', 'err'); return; }
+  moaClearWithdrawStorage();
+  try { S.ownerStore = null; S.ownerStoreId = null; S.member = null; S.memberId = null; S.riderId = null; } catch (e) {}
+  moaCloseWithdrawModal();
+  try { location.hash = '#/owner/stores'; } catch (e) {}
+  try { location.reload(); } catch (e) {}
+}
+async function moaOpenWithdrawModal() {
+  var store = null, wallet = null;
+  try { store = await ensureOwnerStore(); } catch (e) {}
+  if (store) { try { wallet = await MoaAPI.settlementWallet(store.id); } catch (e) {} }
+  var sp = wallet ? Number(wallet.settlement_points || 0) : 0;
+  var dep = wallet ? Number(wallet.deposit_balance || 0) : 0;
+  var pending = '';
+  if (sp > 0 || dep > 0) {
+    pending = '<div class="banner banner-warn" id="moaWdPending" style="margin-bottom:10px">⚠️ <b>잠깐! 먼저 확인해 주세요.</b><br>' +
+      (sp > 0 ? '아직 출금하지 않은 <b>정산 대기 금액 ' + money(sp) + '</b>' : '') +
+      (sp > 0 && dep > 0 ? ' · ' : '') +
+      (dep > 0 ? '<b>선불 예치금 ' + money(dep) + '</b>' : '') +
+      '이 남아 있어요. 탈퇴하면 되돌릴 수 없으니 <b>💳 정산·출금</b>에서 먼저 확인해 주세요.' +
+      '<div style="margin-top:8px"><button type="button" class="btn btn-sm" style="border:1px solid var(--line);background:#fff" onclick="moaCloseWithdrawModal();go(\'#/owner/settlement\')">💳 정산·출금 확인하기</button></div></div>';
+  }
+  var name = store && store.name ? esc(store.name) : '내 매장';
+  var html = '<div class="modal-backdrop" id="moaWithdrawBackdrop" onclick="if(event.target===this)moaCloseWithdrawModal()">' +
+    '<div class="modal center-modal moa-wd-modal" role="dialog" aria-modal="true" aria-labelledby="moaWdTitle">' +
+      '<div class="modal-head"><h3 id="moaWdTitle">회원탈퇴 (매장 해지)</h3><button type="button" class="modal-close" aria-label="닫기" onclick="moaCloseWithdrawModal()">✕</button></div>' +
+      '<p class="small muted" style="margin-bottom:10px">탈퇴하면 <b>' + name + '</b>의 사장님 계정과 이 기기에 저장된 매장·상품·주문 정보가 <b>모두 삭제</b>돼요. 삭제한 정보는 되돌릴 수 없어요.</p>' +
+      pending +
+      '<ul class="moa-wd-list">' +
+        '<li>🏪 매장 정보 · 상품 · 쿠폰 · 전단</li>' +
+        '<li>🧾 주문 · 선물 배달 · 정산 내역</li>' +
+        '<li>💰 선불 예치금 · 정산 포인트</li>' +
+        '<li>📱 저장된 기기 정보 · 로그인 상태</li>' +
+      '</ul>' +
+      '<p class="moa-wd-note">법령상 보관이 필요한 결제·분쟁 기록은 <a href="../delete-account.html">계정 삭제 안내</a>에 적힌 기간 동안만 보관돼요.</p>' +
+      '<label class="moa-wd-check"><input type="checkbox" id="moaWdAgree" onchange="document.getElementById(\'moaWdDone\').disabled=!this.checked"><span>안내 내용을 확인했으며 탈퇴에 동의합니다.</span></label>' +
+      '<div class="flex" style="gap:8px;margin-top:12px">' +
+        '<button type="button" class="btn btn-block" onclick="moaCloseWithdrawModal()">취소</button>' +
+        '<button type="button" class="btn btn-block moa-wd-danger" id="moaWdDone" disabled onclick="moaDoWithdraw()">회원탈퇴 완료</button>' +
+      '</div>' +
+    '</div></div>';
+  var root = document.getElementById('modal-root');
+  if (root) root.innerHTML = html;
+  document.body.style.overflow = 'hidden';
+  var closeBtn = document.querySelector('#moaWithdrawBackdrop .modal-close');
+  if (closeBtn && closeBtn.focus) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && document.getElementById('moaWithdrawBackdrop')) { e.preventDefault(); moaCloseWithdrawModal(); }
+});
 
 /* ---------- 상품 상세페이지(소비자 화면과 같은 HTML을 만드는 단일 함수) ---------- */
 function buildDetailHtml(p, store) {

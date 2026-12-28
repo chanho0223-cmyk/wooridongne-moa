@@ -204,6 +204,32 @@ body.auth-open{overflow:hidden}
 .foodcat-toggle{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;margin-top:7px;border:1px dashed #b9cdbf;border-radius:12px;background:#f7faf7;color:var(--green);font-size:.85rem;font-weight:750}
 @media(max-width:370px){.foodcat{font-size:.67rem;min-height:58px;letter-spacing:-.05em}.foodcat .fc-emoji{font-size:1.02rem}.foodcat-grid{gap:5px}}
 
+/* ---------- v2.6 🗑️ 회원탈퇴 · 계정 삭제 안내 ---------- */
+.acct-foot{margin-top:22px;padding:16px 14px;border-radius:16px;background:#f7f8f6;border:1px solid var(--line);text-align:center}
+.acct-foot p{margin:0 0 10px;font-size:.86rem;line-height:1.55;color:var(--muted)}
+.acct-foot-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.acct-foot a.acct-link,.acct-foot button.acct-withdraw{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:12px;font-size:.9rem;font-weight:750;text-align:center}
+.acct-foot a.acct-link{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.acct-foot button.acct-withdraw{border:1px solid #f1b8b0;background:#fff7f6;color:#b3261e}
+.wd-lead{margin:0 0 10px;font-size:.94rem;line-height:1.6;color:var(--muted)}
+.wd-lead b{color:var(--ink)}
+.wd-list{list-style:none;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#f7f8f6;border:1px solid var(--line);display:grid;gap:6px}
+.wd-list li{font-size:.92rem;font-weight:650;color:#37473d}
+.wd-note{margin:0 0 12px;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.wd-note a{color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.wd-check{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:.9rem;font-weight:650;line-height:1.45;cursor:pointer}
+.wd-check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#c62828}
+.wd-actions{display:flex;gap:8px;margin-top:12px}
+.wd-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 12px;border-radius:12px;font-weight:750;font-size:.95rem;margin-top:0;border:1px solid transparent}
+.wd-btn.wd-cancel{background:#fff;border-color:var(--line);color:var(--ink)}
+.wd-danger{background:#c62828;color:#fff}
+.wd-danger:disabled{background:#e7c4c4;color:#fff;cursor:not-allowed}
+.wd-complete{text-align:center;padding:8px 2px 4px}
+.wd-complete-ico{font-size:2.2rem;line-height:1}
+.wd-complete h3{margin:10px 0 6px;font-size:1.12rem}
+.wd-complete p{margin:0 0 14px;font-size:.9rem;line-height:1.55;color:var(--muted)}
+.wd-complete .wd-btn{width:100%;background:var(--green);color:#fff}
+
 /* ---------- 인앱 WebView 980px 축소 방어 (home/index.html moaVpGuard와 동일) ---------- */
 html.moa-wide-mobile{
   zoom:var(--moa-wm-z,2.5);
@@ -284,6 +310,38 @@ html.moa-wide-mobile.moa-wide-narrow .auth-big-btn{font-size:.95rem}
       <a class="auth-big-btn seller" id="authSellerLink" href="../seller/">🏪 사장님 로그인 · 매장 가입하기 →</a>
       <a class="auth-sub-link" href="../seller/">사장님 앱으로 바로 이동</a>
       <p class="auth-panel-note">가게 등록·상품 관리·주문 접수·정산을 사장님 앱에서 한 번에 할 수 있어요.</p>
+    </div>
+  </div>
+</div>
+<!-- v2.6 회원탈퇴 확인 모달 -->
+<div class="auth-backdrop" id="withdrawModal" hidden>
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="withdrawTitle">
+    <div class="auth-modal-head">
+      <h2 id="withdrawTitle">회원탈퇴</h2>
+      <button type="button" class="auth-close" data-withdraw-close aria-label="닫기">✕</button>
+    </div>
+    <div id="withdrawStep1">
+      <p class="wd-lead">탈퇴하면 이 기기의 우리동네 모아 계정과 아래 정보가 <b>모두 삭제</b>돼요. 삭제한 정보는 되돌릴 수 없어요.</p>
+      <ul class="wd-list">
+        <li>💰 보유 포인트</li>
+        <li>❤️ 단골 목록</li>
+        <li>🧾 주문 · 선물 기록</li>
+        <li>📱 저장된 기기 정보</li>
+      </ul>
+      <p class="wd-note">매장 결제 · 정산 등 법령상 보관이 필요한 기록은 <a href="../delete-account.html">계정 삭제 안내</a>에 적힌 기간 동안만 보관돼요.</p>
+      <label class="wd-check"><input type="checkbox" id="withdrawAgree"><span>안내 내용을 확인했으며 탈퇴에 동의합니다.</span></label>
+      <div class="wd-actions">
+        <button type="button" class="wd-btn wd-cancel" data-withdraw-close>취소</button>
+        <button type="button" class="wd-btn wd-danger" id="withdrawDone" disabled>회원탈퇴 완료</button>
+      </div>
+    </div>
+    <div id="withdrawStep2" hidden>
+      <div class="wd-complete">
+        <div class="wd-complete-ico" aria-hidden="true">✅</div>
+        <h3>회원탈퇴가 완료되었어요</h3>
+        <p>이 기기에 저장된 우리동네 모아 계정과 정보를 모두 삭제했어요.<br>그동안 함께해 주셔서 감사합니다.</p>
+        <button type="button" class="wd-btn" data-withdraw-close>확인</button>
+      </div>
     </div>
   </div>
 </div><nav class="bar" id="nav" aria-label="주 메뉴"></nav></div>
@@ -638,7 +696,10 @@ function render(){
     row('내 계정','회원 정보와 적립 내역 확인','me',cLink('consumer/me'))+
     row('가족 배송지','받는 분과 주소 관리','gift',cLink('consumer/family'))+
     row('포인트 이용 방법','참여 가게 적립·사용 안내','qr','#points')+
-    row('사장님 입구','가게 등록·주문 접수·정산','store','../seller/?from=home');
+    row('사장님 입구','가게 등록·주문 접수·정산','store','../seller/?from=home')
+    +'<div class="acct-foot"><p>더 이상 우리동네 모아를 쓰지 않으시나요?<br>탈퇴 전 삭제되는 정보를 꼭 확인해 주세요.</p>'+
+      '<div class="acct-foot-btns"><a class="acct-link" href="../delete-account.html">계정 삭제 안내</a>'+
+      '<button type="button" class="acct-withdraw" data-withdraw-open>회원탈퇴</button></div></div>';
   else if(route==='points')html=heading('포인트 이용 방법')+
     '<div class="note"><h2>1포인트는 1원이에요.</h2><p>참여 가게에서 모은 포인트를 다른 참여 가게에서도 그대로 쓸 수 있어요.</p></div>'+
     '<details open><summary>매장에서 어떻게 적립하나요?</summary><p>계산할 때 내 포인트 QR을 보여 주세요. 포인트를 사용하면 나머지 실결제 금액에만 적립돼요.</p></details>'+
@@ -740,6 +801,62 @@ document.addEventListener('click',e=>{
       const t=document.getElementById(toSeller?'authTabSeller':'authTabConsumer');
       if(t&&t.focus)t.focus();
     }
+  });
+})();
+/* ---------- v2.6 🗑️ 회원탈퇴 · 계정 삭제 ---------- */
+(function(){
+  const modal=document.getElementById('withdrawModal');
+  if(!modal)return;
+  const IS_TEST=false;
+  const AGREE=document.getElementById('withdrawAgree');
+  const DONE=document.getElementById('withdrawDone');
+  const STEP1=document.getElementById('withdrawStep1');
+  const STEP2=document.getElementById('withdrawStep2');
+  function syncDone(){if(DONE)DONE.disabled=!(AGREE&&AGREE.checked);}
+  function openWd(){
+    if(AGREE)AGREE.checked=false;
+    syncDone();
+    if(STEP1)STEP1.hidden=false;
+    if(STEP2)STEP2.hidden=true;
+    modal.hidden=false;
+    document.body.classList.add('auth-open');
+    const c=modal.querySelector('.auth-close');
+    if(c&&c.focus)c.focus({preventScroll:true});
+  }
+  function closeWd(){
+    if(modal.hidden)return;
+    modal.hidden=true;
+    document.body.classList.remove('auth-open');
+  }
+  function clearUserKeys(){
+    try{
+      for(let i=localStorage.length-1;i>=0;i--){
+        const k=localStorage.key(i)||'';
+        const hit=IS_TEST?k.indexOf('moa_test_')===0:(k.indexOf('moa_')===0&&k.indexOf('moa_test_')!==0);
+        if(hit)localStorage.removeItem(k);
+      }
+    }catch(e){}
+  }
+  if(AGREE)AGREE.addEventListener('change',syncDone);
+  document.addEventListener('click',e=>{
+    const t=e.target;
+    if(!t||!t.closest)return;
+    if(t.closest('[data-withdraw-open]')){e.preventDefault();openWd();return;}
+    if(t.closest('[data-withdraw-close]')){e.preventDefault();closeWd();return;}
+    if(t===modal){closeWd();return;}
+  });
+  document.addEventListener('keydown',e=>{
+    if(modal.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();closeWd();}
+  });
+  if(DONE)DONE.addEventListener('click',()=>{
+    if(!AGREE||!AGREE.checked)return;
+    clearUserKeys();
+    if(STEP1)STEP1.hidden=true;
+    if(STEP2)STEP2.hidden=false;
+    refreshInPlace();
+    const ok=STEP2&&STEP2.querySelector('.wd-btn');
+    if(ok&&ok.focus)ok.focus({preventScroll:true});
   });
 })();
 let previous=location.hash.split('?')[0];
