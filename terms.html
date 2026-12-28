@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <script>
+    (function () {
+      var de = document.documentElement;
+      function moaVpGuard() {
+        try {
+          var iw = window.innerWidth || de.clientWidth || 0;
+          var sw = (window.screen && screen.width) || 0;
+          var sh = (window.screen && screen.height) || 0;
+          var sMin = Math.min(sw || 9999, sh || 9999);
+          var ua = '';
+          try { ua = navigator.userAgent || ''; } catch (e) {}
+          var uaPhone = /iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua));
+          var uaMobile = uaPhone || /iPad/i.test(ua) || /Mobile/i.test(ua);
+          var coarse = false;
+          try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+          var screenSmall = sMin <= 767;
+          var isMobile = iw <= 767 || uaMobile || coarse || screenSmall;
+
+          var targetW = 0;
+          var portrait = sh >= sw;
+          var dpr = window.devicePixelRatio || 1;
+          if (sw > 0 && sw <= 767) {
+            targetW = sw;
+          } else if (uaPhone && sw > 767 && dpr > 1 && (portrait || iw < sw * 0.9)) {
+            targetW = Math.round(sw / dpr);
+          }
+          if (!targetW) {
+            var vv = window.visualViewport;
+            var vs = (vv && vv.scale) || 0;
+            if (vs > 0 && vs < 0.95) targetW = Math.round(iw * vs);
+          }
+          // 인앱 WebView 가 화면 정보를 못 주거나(screen 0), viewport 메타를 무시해 980px 등
+          // 넓은 레이아웃(iw>=700)으로 열린 휴대폰이면 기준 폭을 390px 로 잡는다.
+          if (!targetW && uaPhone && (iw >= 700 || (!sw && !sh))) {
+            targetW = 390;
+          }
+
+          var wide = false, z = 1;
+          if (isMobile && iw >= 700 && targetW > 0 && iw > targetW * 1.15) {
+            wide = true;
+            z = Math.round((iw / targetW) * 1000) / 1000;
+            if (z < 1.15) z = 1.15;
+            if (z > 3.8) z = 3.8;
+          }
+
+          de.classList.toggle('moa-is-mobile', isMobile);
+          if (wide) {
+            de.classList.add('moa-wide-mobile');
+            de.style.setProperty('--moa-wm-z', String(z));
+            de.style.setProperty('--moa-wm-w', (iw / z).toFixed(1) + 'px');
+          } else {
+            de.classList.remove('moa-wide-mobile');
+            de.style.removeProperty('--moa-wm-z');
+            de.style.removeProperty('--moa-wm-w');
+          }
+          de.setAttribute('data-moa-iw', String(iw));
+          de.setAttribute('data-moa-sw', String(sw));
+          de.setAttribute('data-moa-z', String(z));
+        } catch (e) {}
+      }
+      moaVpGuard();
+      window.addEventListener('resize', moaVpGuard);
+      window.addEventListener('orientationchange', function () { setTimeout(moaVpGuard, 120); });
+      window.addEventListener('load', moaVpGuard);
+      document.addEventListener('DOMContentLoaded', moaVpGuard);
+      window.moaVpGuard = moaVpGuard;
+    })();
+  </script>
+<meta name="theme-color" content="#19493c">
+<title>이용약관 · 우리동네 모아</title>
+<meta name="description" content="우리동네 모아 이용약관 — 통신판매중개자 지위, 주문·결제·배달/방문 수령·취소·환불, 출금 수수료 200원, 구인·구직 등록 요금, 상품 등록 대행 요금, 계정 해지 및 분쟁 해결">
+<link rel="canonical" href="https://chanho0223-cmyk.github.io/wooridongne-moa/terms.html">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/home-favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/home-favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/home-apple-touch-icon.png">
+<style>
+  :root{--green:#19493c;--green-d:#124235;--green-soft:#e7f3ec;--green-line:#b9d8c6;--ink:#1a2a22;--muted:#5b6a61;--line:#d9e2da;--bg:#f1f4f0;--wash:#f6f9f5;--red:#b3261e;--red-soft:#fff7f6;--red-line:#f1b8b0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.62;word-break:keep-all;overflow-wrap:anywhere}
+  .top{background:linear-gradient(140deg,#124235 0%,#19493c 55%,#226a4f 100%);color:#fff;padding:20px 18px 18px}
+  .top .wrap{max-width:860px;margin:0 auto}
+  .top .home-link{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;margin-bottom:10px}
+  .kicker{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800}
+  h1{margin:10px 0 4px;font-size:24px;line-height:1.3;letter-spacing:-.5px}
+  .top p{margin:0;font-size:13px;font-weight:700;color:#cfe6d9}
+  .top .meta{margin-top:6px;font-size:12px;font-weight:800;color:#b9d6c5}
+  main{max-width:860px;margin:0 auto;padding:14px 14px 34px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 3px 12px rgba(20,60,44,.06);margin-top:12px}
+  .card h2{font-size:17px;margin:0 0 8px;color:var(--green);letter-spacing:-.3px;line-height:1.35}
+  .card p,.card li{font-size:14px;font-weight:600}
+  .card p{margin:6px 0}
+  ul,ol{margin:6px 0;padding-left:20px}
+  li{margin:4px 0}
+  b{font-weight:900;color:var(--green-d)}
+  a{color:var(--green-d);font-weight:800}
+  .note{background:#fff7e6;border:1.5px solid #ebcb86;border-radius:12px;padding:9px 11px;font-size:12.8px;font-weight:800;color:#7a5210;line-height:1.55;margin-top:8px}
+  .ok{background:var(--green-soft);border:1.5px solid #9ed2b8;border-radius:12px;padding:9px 11px;font-size:12.8px;font-weight:800;color:var(--green-d);line-height:1.55;margin-top:8px}
+  .steps{counter-reset:s;list-style:none;padding-left:0;margin:8px 0 0}
+  .steps li{counter-increment:s;position:relative;background:var(--wash);border:1.5px solid #d3e3d8;border-radius:13px;padding:9px 11px 9px 44px;margin-top:7px;font-size:13.8px;font-weight:800;line-height:1.5}
+  .steps li:before{content:counter(s);position:absolute;left:11px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;line-height:1}
+  .keep{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+  .keep li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--wash);margin:0;font-size:13.2px;font-weight:700}
+  .keep li b{display:block;font-size:13.6px}
+  .keep li small{display:block;font-size:11.8px;color:var(--muted);font-weight:700}
+  .keep .dur{font-size:13.5px;font-weight:900;color:var(--green);white-space:nowrap}
+  .mail-box{background:var(--green);color:#fff;border-radius:14px;padding:12px 13px;margin-top:8px;font-size:13.6px;font-weight:800;line-height:1.65}
+  .mail-box b{color:#a8ecd0}
+  .mail-box a{color:#b8e6ff;text-decoration:underline;text-underline-offset:2px}
+  .nav-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--green-line);background:#fff;color:var(--green);font-size:13px;font-weight:900;text-decoration:none}
+  .nav-links a.primary{background:var(--green);border-color:var(--green);color:#fff;width:100%;max-width:340px}
+  .biz{margin-top:18px;padding:16px 14px 10px;border-top:1.5px solid var(--line);background:#fff;border-radius:18px;border:1px solid var(--line);font-size:11.8px;font-weight:700;color:#5c6b61;line-height:1.65;text-align:center}
+  .biz p{margin:2px 0}
+  .biz .biz-note{margin-top:8px;font-size:11.4px;font-weight:700;color:#6b756f}
+  .biz .biz-links{margin:6px 0 2px;font-size:12px;font-weight:800}
+  .biz .biz-links a{color:var(--green-d)}
+  .foot{font-size:11.6px;font-weight:800;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6}
+  .callout{background:var(--red-soft);border:1.5px solid var(--red-line);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;color:#8e2a1e;line-height:1.55;margin-top:10px}
+  html.moa-wide-mobile{zoom:var(--moa-wm-z,2.5);width:var(--moa-wm-w,390px);min-width:0;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+  html.moa-wide-mobile body{width:var(--moa-wm-w,390px);max-width:none;margin:0}
+
+  .biz-links{margin:6px 0 2px;font-size:12px;font-weight:800}
+  .biz .biz-links a{color:var(--green-d)}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:8px 0 2px;font-size:13.2px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;font-weight:700}
+  th{background:var(--green-soft);color:var(--green-d);font-weight:900;white-space:nowrap}
+  .card h3{font-size:14.5px;margin:12px 0 4px;color:var(--green);letter-spacing:-.2px}
+  .card h3:first-child{margin-top:0}
+  .fee-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+  .fee-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--wash);margin:0;font-size:13.2px;font-weight:700}
+  .fee-list li b{display:block;font-size:13.6px}
+  .fee-list li small{display:block;font-size:11.8px;color:var(--muted);font-weight:700}
+  .fee-list .price{font-size:13.5px;font-weight:900;color:var(--green);white-space:nowrap}
+  .safe-box{background:linear-gradient(135deg,#e8f6ef,#f6fbf8);border:1.5px solid #9ed2b8;border-radius:14px;padding:12px 13px;margin-top:8px;font-size:13.4px;font-weight:800;color:#124235;line-height:1.6}
+  .safe-box b{color:#0f3a2c}
+  .safe-box p{margin:3px 0}
+  .top .home-link + .home-link{}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home-link" href="./home/">← 우리동네 모아 홈으로</a>
+    <div><span class="kicker">📜 이용약관</span></div>
+    <h1>이용약관</h1>
+    <p>우리동네 모아 서비스의 이용 조건, 주문·결제·환불, 수수료, 계정 해지와 분쟁 해결 기준을 안내합니다.</p>
+    <div class="meta">시행일: 2026-12-29 · 운영: 오리온글로벌</div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>1. 목적 및 용어 정의</h2>
+    <p>이 약관은 오리온글로벌(이하 “회사”)이 운영하는 우리동네 모아(이하 “서비스”)의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정합니다.</p>
+    <ul>
+      <li><b>이용자</b>: 서비스를 이용하는 소비자 회원과 사장님(판매자) 회원</li>
+      <li><b>판매자(사장님)</b>: 매장·상품·서비스를 등록하여 주문을 받는 회원</li>
+      <li><b>포인트</b>: 1포인트=1원으로, 참여 매장에서 적립·사용하는 통합 포인트</li>
+      <li><b>예치금</b>: 사장님이 고객에게 적립할 포인트의 재원으로 미리 충전해 둔 선불 금액</li>
+      <li><b>정산 포인트</b>: 다른 매장에서 사용된 포인트 중 내 매장 몫으로 쌓여 현금 출금 또는 재충전할 수 있는 금액</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. 사업자 정보 및 약관의 게시·변경</h2>
+    <ul>
+      <li><b>상호</b>: 오리온글로벌 · <b>대표</b>: 김찬호</li>
+      <li><b>사업자등록번호</b>: 251-08-00943 · <b>통신판매업신고번호</b>: 제2019-경기안산-1183호</li>
+      <li><b>주소</b>: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크)</li>
+      <li><b>고객센터</b>: <a href="tel:01025730260">010-2573-0260</a> · <b>이메일</b>: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></li>
+    </ul>
+    <p>회사는 이 약관을 서비스 화면에 게시합니다. 약관을 변경할 때에는 시행일 7일 전부터 공지하며, 이용자에게 불리한 변경은 30일 전에 공지합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. 통신판매중개자의 지위 및 고지</h2>
+    <ul>
+      <li>회사는 <b>통신판매중개자</b>로서 통신판매의 당사자가 아닙니다. 상품·서비스의 가격, 품질, 원산지, 배달·수령 조건 등 거래 정보는 <b>판매자(사장님)가 직접 등록·관리</b>하며 그 책임을 부담합니다.</li>
+      <li>회사는 주문 접수·포인트 적립·교차 정산 등 <b>시스템 운영 업무</b>를 담당합니다.</li>
+      <li>상품·배달·방문 수령에 관한 분쟁은 판매자와 이용자 사이에서 우선 해결을 원칙으로 하며, 회사는 필요한 범위에서 협조합니다.</li>
+      <li>구인·구직 게시판은 이용자 간 정보 제공의 장으로, 회사는 고용계약의 당사자가 아닙니다. 게시글 내용과 연락·계약의 책임은 작성자에게 있습니다.</li>
+      <li>현재 서비스는 <b>시범(데모) 버전</b>으로, 실제 PG 결제·문자 알림·배달대행 연동 전에는 일부 기능이 시뮬레이션으로 동작합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>4. 회원 가입 · 계정 관리</h2>
+    <ul>
+      <li>회원 가입 시 <b>[필수] 이용약관 및 개인정보처리방침 동의</b>가 필요합니다.</li>
+      <li>이용자는 본인의 정확한 정보를 제공해야 하며, 계정 정보(휴대폰 번호·비밀번호)를 안전하게 관리할 책임이 있습니다.</li>
+      <li>타인 명의 도용, 허위 정보 등록, 타사 상표·저작권 침해 상품 등록은 금지됩니다.</li>
+      <li>이용자는 언제든지 계정을 해지(회원탈퇴)할 수 있습니다(제13조).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5. 주문 · 결제 · 배달 / 방문 수령</h2>
+    <ol>
+      <li><b>주문 절차</b>: 상품 선택 → 주문서 작성(배달/방문 수령 선택, 주소·연락처, 요청사항, 포인트 사용) → 주문 완료 → 판매자 접수 → 준비 → 배달 또는 방문 수령</li>
+      <li><b>결제 수단</b>: 만나서 결제(카드/현금), 계좌이체(입금 확인 후 접수), 온라인 카드 결제(PG 연동 준비 중)</li>
+      <li><b>포인트</b>: 1포인트=1원으로 사용할 수 있으며, 사용 포인트를 뺀 실제 결제 금액에만 적립됩니다.</li>
+      <li><b>배달비</b>: 상품별·주문별 배달비 및 무료배달 기준에 따라 주문서에 표시된 금액을 부담합니다. 외부 배달대행은 실비 기준입니다.</li>
+      <li><b>방문 수령(픽업)</b>: 주문서에 선택한 수령 가능 시간 내에 매장에서 받아갑니다. 수령 시간을 지나면 판매자와 협의하세요.</li>
+      <li>주문 내용 변경·취소는 판매자 접수 전까지 앱에서 가능합니다.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>6. 취소 · 환불 · 교환</h2>
+    <ul>
+      <li><b>단순 변심</b>: 상품 수령 후 7일 이내 미개봉 상품에 한해 판매자와 협의하여 교환·환불할 수 있습니다(전자상거래법 기준). 신선식품·조리식품 등은 특성상 별도 안내를 따릅니다.</li>
+      <li><b>표시·광고와 다른 상품, 오배송·누락</b>: 판매자 부담으로 교환·환불합니다.</li>
+      <li><b>주문 취소</b>: 판매자 접수 전에는 앱에서 즉시 취소할 수 있으며, 준비·배달·완료 후에는 매장에 문의해 주세요.</li>
+      <li><b>환불 방법</b>: 결제 수단 또는 포인트로 처리합니다. 개인 사정으로 인한 취소 시 일부 배달비·재료비가 발생할 수 있습니다.</li>
+      <li>시범 버전에서는 실제 결제가 연동되지 않아 결제 취소·환불 처리에도 실제 금전 이동이 없는 경우가 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>7. 🔒 충전금·정산금 안심 보관 및 출금(이체) 수수료</h2>
+    <div class="safe-box">
+      <p><b>🔒 충전금·정산금 안심 보관 안내</b></p>
+      <p>우리동네 모아는 사장님의 충전금·정산금을 직접 보관하지 않습니다.</p>
+      <p>토스페이먼츠 지급대행(서브몰 정산) 시스템을 통해 안전하게 분리 관리됩니다 (정식 연동 예정).</p>
+      <p>원하실 때 언제든 출금 신청할 수 있으며, 실비 송금 수수료 200원을 제외한 금액이 입금됩니다.</p>
+    </div>
+    <h3>출금(이체) 수수료 200원</h3>
+    <ul>
+      <li>현금 출금 신청 시 1회당 <b>출금(이체) 수수료 200원</b>이 발생하며, <b>출금자(사장님) 부담</b>입니다. (실비 · 출금자 부담 · 토스페이먼츠 지급대행 기준)</li>
+      <li><b>실제 입금액 = 출금 신청액 − 200원</b>이며, <b>최소 출금 금액은 1,000원</b>입니다.</li>
+      <li>신청액이 200원 이하이면 수수료를 제외한 입금액이 없어 출금할 수 없습니다.</li>
+      <li>정산 포인트를 고객 적립용 <b>예치금으로 재충전</b>하는 것은 수수료 0원입니다.</li>
+      <li>출금은 영업일 기준 1~2일 내 지급되며, 정식 연동 전에는 시뮬레이션으로 처리됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>8. 구인·구직 등록 요금</h2>
+    <ul>
+      <li>동일 연락처/작성자 기준 <b>1건 무료</b>입니다.</li>
+      <li><b>2건째부터 건당 5,000원</b>(사이트 관리비)이며, <b>입금 확인 후</b> 게시판에 노출됩니다.</li>
+      <li>입금 대기 중인 글은 작성자 확인용으로만 표시되며, 입금 계좌는 등록 화면에 안내됩니다.</li>
+      <li>입금 후 노출된 글은 환불되지 않으며, 게시글 내용의 정확성·적법성 책임은 작성자에게 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>9. 상품 등록 대행 서비스 요금</h2>
+    <p>바쁜 사장님을 위해 <b>상품 등록을 대신해 드리는 유료 대행 서비스</b>를 운영합니다. 사장님이 직접 등록하시는 것은 <b>평생 무료</b>입니다.</p>
+    <ul class="fee-list">
+      <li><span><b>🍽️ 식당·배달 메뉴판 대행</b><small>메뉴 30개까지 · 이후 1개당 300원</small></span><span class="price">1회 10,000원</span></li>
+      <li><span><b>🛒 마트·일반 상점 대행</b><small>최소 10,000원부터</small></span><span class="price">1품목당 300원</span></li>
+      <li><span><b>📊 POS 엑셀(CSV) 일괄 등록</b><small>POS 엑셀·CSV 파일 일괄 등록</small></span><span class="price">1회 10,000원</span></li>
+      <li><span><b>🙋 사장님 직접 등록</b><small>사장님이 직접 상품·메뉴를 등록</small></span><span class="price">평생 무료</span></li>
+    </ul>
+    <p>대행은 사장님이 보내 주신 사진·자료를 바탕으로 하며, 최종 등록 내용은 사장님이 확인·수정할 수 있습니다.</p>
+    <p>📞 문의 · 접수: <a href="tel:01025730260">010-2573-0260</a> · <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p>
+  </section>
+
+  <section class="card">
+    <h2>10. 지적재산권 및 금지행위</h2>
+    <ul>
+      <li>서비스의 화면·디자인·문구·이미지에 대한 권리는 회사 또는 정당한 권리자에게 있습니다.</li>
+      <li>타사의 상표·로고·저작물을 무단으로 사용한 상품·홍보물 등록은 금지합니다.</li>
+      <li>허위 정보 등록, 타인 계정 도용, 서비스 운영 방해, 불법·유해 정보 게시는 금지하며 위반 시 이용을 제한할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>11. 서비스의 변경 · 중단 및 책임 제한</h2>
+    <ul>
+      <li>회사는 서비스의 내용·기능을 변경하거나 일시 중단할 수 있으며, 변경 시 사전에 공지합니다.</li>
+      <li>천재지변, 통신 장애, 시스템 점검 등 회사의 통제를 벗어난 사유로 발생한 손해에 대해 회사는 책임을 지지 않습니다.</li>
+      <li>회사는 통신판매중개자로서 판매자가 등록한 상품 정보·거래 조건의 정확성에 대한 책임을 지지 않으며, 고의·중과실이 없는 한 책임이 제한됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>12. 계정 해지(회원탈퇴)</h2>
+    <ul>
+      <li>소비자 회원: 앱 「내 정보」 → 「회원탈퇴」</li>
+      <li>사장님 회원: 앱 하단 「회원탈퇴 (매장 해지)」 — 탈퇴 전 정산 대기 금액·선불 예치금을 확인해 주세요.</li>
+      <li>자세한 삭제 절차·보관 기간: <a href="./delete-account.html">계정 삭제 · 회원탈퇴 안내</a></li>
+      <li>이메일 요청: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a> (영업일 기준 3일 이내 처리)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>13. 분쟁 해결 및 준거법</h2>
+    <ul>
+      <li>이 약관은 대한민국 법률에 따라 해석·적용됩니다.</li>
+      <li>이용자는 「소비자기본법」 등에 따른 소비자분쟁해결기준에 따라 피해 구제를 신청할 수 있습니다.</li>
+      <li>분쟁이 발생한 경우 회사와 이용자는 성실히 협의하며, 협의가 되지 않으면 민사소송법에 따른 관할 법원에 제소합니다.</li>
+    </ul>
+    <p><b>시행일: 2026-12-29</b></p>
+  </section>
+
+  <nav class="nav-links" aria-label="바로 가기">
+    <a class="primary" href="./home/">← 우리동네 모아 홈으로</a>
+    <a href="./privacy.html">🔐 개인정보처리방침</a>
+    <a href="./terms.html">📜 이용약관</a>
+    <a href="./delete-account.html">🗑️ 계정 삭제 안내</a>
+  </nav>
+  <footer class="biz" aria-label="오리온글로벌 사업자 정보">
+    <p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p>
+    <p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p>
+    <p class="biz-links"><a href="./privacy.html">개인정보처리방침</a> · <a href="./terms.html">이용약관</a> · <a href="./delete-account.html">계정 삭제 안내</a> · <a href="./home/">소개 홈</a></p>
+  </footer>
+  <p class="foot">우리동네 모아 · 이용약관 · 시행일 2026-12-29</p>
+</main>
+</body>
+</html>

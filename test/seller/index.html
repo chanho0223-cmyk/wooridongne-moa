@@ -1512,6 +1512,35 @@ textarea.input { resize: vertical; min-height: 58px; line-height: 1.45; }
 .cat-search-box .input { width:100%; }
 .cat-search-item { max-width:100%; text-align:left; white-space:normal; line-height:1.3; }
 
+
+/* ---------- v4.1 📌 상단 고정 공지 · 사업자 푸터 · 출금 수수료 200원 3줄 · 🔒 안심 보관 배지 ---------- */
+.seller-pin-notice{background:linear-gradient(135deg,#fff8e6,#fffdf5);border:1.5px solid #ecc97a;border-radius:14px;padding:10px 12px;margin:8px 0 2px;text-align:left}
+.seller-pin-head{display:flex;align-items:flex-start;gap:8px}
+.seller-pin-title{flex:1;min-width:0}
+.seller-pin-title b{display:block;font-size:14px;font-weight:900;color:#7a4a08;line-height:1.35;letter-spacing:-.2px}
+.seller-pin-title small{display:block;margin-top:2px;font-size:11.5px;font-weight:800;color:#8b5a17}
+.seller-pin-toggle{flex:none;min-height:34px;padding:5px 10px;border-radius:999px;border:1.5px solid #d9b25e;background:#fff;color:#7a4a08;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.seller-pin-body{margin-top:7px;border-top:1px dashed #e3c37b;padding-top:7px}
+.seller-pin-body ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.seller-pin-body li{font-size:12.8px;font-weight:700;color:#4a3a1a;line-height:1.48}
+.seller-pin-body li b{color:#7a4a08;font-weight:900}
+.seller-pin-body .sp-contact{display:block;margin-top:6px;font-size:12.5px;font-weight:800;color:#7a4a08;text-decoration:none}
+.seller-pin-notice[data-collapsed="1"] .seller-pin-body{display:none}
+.moa-site-footer{flex-direction:column;align-items:center}
+.moa-site-footer .moa-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.moa-site-footer .moa-foot-biz{flex:1 0 100%;font-size:11.8px;line-height:1.65;color:var(--muted);font-weight:700;text-align:center}
+.moa-site-footer .moa-foot-biz p{margin:2px 0}
+.moa-site-footer .moa-foot-biz a{display:inline;padding:0;border:0;background:none;border-radius:0;font-size:inherit;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.moa-site-footer .moa-foot-biz .moa-foot-note{font-size:11px;color:#6b756f}
+.withdraw-calc{display:grid;gap:4px}
+.wc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.wc-row b{font-weight:900}
+.wc-row .wc-fee{color:#b3261e}
+.wc-net{border-top:1px dashed var(--line);padding-top:5px;font-size:15px}
+.wc-net b{color:var(--green);font-size:17px}
+.moa-safe-badge{background:linear-gradient(135deg,#e8f6ef,#f6fbf8);border:1.5px solid #9ed2b8;border-radius:16px;padding:12px 14px;margin:10px 0 4px}
+.moa-safe-badge .msb-title{font-size:15px;font-weight:900;color:#124235;margin-bottom:6px;letter-spacing:-.2px}
+.moa-safe-badge p{margin:3px 0;font-size:12.8px;font-weight:700;color:#28453a;line-height:1.55}
 </style>
 
 <script>
@@ -1771,7 +1800,9 @@ window.QRGen = (function () {
   ];
   var SUBSCRIPTION_WEBHOOK_MEMO = '가상계좌 입금 자동확인 (토스 가상계좌 웹훅 시뮬)';
   // v1.6.0 — 🛡️ 토스페이먼츠 지급대행(분리보관) 정산 지갑
-  var SETTLEMENT_WITHDRAW_FEE = 500;
+  var SETTLEMENT_WITHDRAW_FEE = 200;
+  var SETTLEMENT_MIN_WITHDRAW = 1000;
+  var SETTLEMENT_DAILY_WITHDRAW_LIMIT = 5000000;
   var SETTLEMENT_WITHDRAW_DAYS = '영업일 1~2일';
   var SETTLEMENT_TRUST_TITLE = '🛡️ 토스페이먼츠 지급대행 · 분리보관 안전계좌';
   var SETTLEMENT_TRUST_TEXT = '본사 통장을 거치지 않고 PG 안전계좌에 분리 보관 → 타 매장 사용분은 토스페이먼츠가 업소 계좌로 직접 지급 (실연동은 PG사 지급대행/서브몰 정산 심사 후 활성화)';
@@ -1962,7 +1993,7 @@ window.QRGen = (function () {
       d.settle_notices = d.settle_notices || [];
       d.worker_payouts = d.worker_payouts || [];
       if (!d.platform_settings || typeof d.platform_settings !== 'object' || Array.isArray(d.platform_settings)) {
-        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)', fee_mode: 'free' };
+        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온글로벌)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)', fee_mode: 'free' };
       }
       if (d.platform_settings.fee_mode !== 'paid') d.platform_settings.fee_mode = 'free'; // v1.9.0 — 기본: 🎉 오픈 기념 당분간 무료 사용 (0%)
       d.errand_chats.forEach(function (c) { if (c.poster_member_id === undefined) c.poster_member_id = null; if (c.helper_member_id === undefined) c.helper_member_id = null; });
@@ -4275,7 +4306,7 @@ window.QRGen = (function () {
       deposit_balance: st.deposit_balance, settlement_points: st.settlement_points,
       virtual_bank: st.virtual_bank, virtual_account: st.virtual_account, virtual_account_holder: st.virtual_account_holder,
       payout_bank: st.payout_bank, payout_account: st.payout_account, payout_holder: st.payout_holder,
-      withdraw_fee: SETTLEMENT_WITHDRAW_FEE, withdraw_days: SETTLEMENT_WITHDRAW_DAYS,
+      withdraw_fee: SETTLEMENT_WITHDRAW_FEE, withdraw_days: SETTLEMENT_WITHDRAW_DAYS, min_withdraw: SETTLEMENT_MIN_WITHDRAW, daily_withdraw_limit: SETTLEMENT_DAILY_WITHDRAW_LIMIT,
       convert_fee: 0, convert_note: '수수료 0원 · 1초 즉시 반영!',
       trust_title: SETTLEMENT_TRUST_TITLE, trust_text: SETTLEMENT_TRUST_TEXT, actions: actions,
       notice: '시제품(PoC): 토스페이먼츠 지급대행(분리보관)·가상계좌 입금은 시뮬레이션이며 실제 PG 심사·연동 후 활성화됩니다.',
@@ -4285,15 +4316,19 @@ window.QRGen = (function () {
     load(); data = data || {};
     var s = findStore(Number(storeId));
     var amount = parseInt(data.amount || 0, 10); if (isNaN(amount) || amount <= 0) fail('INVALID_AMOUNT', '출금 금액을 1원 이상 입력해 주세요.', 400);
+    if (amount < SETTLEMENT_MIN_WITHDRAW) fail('MIN_WITHDRAW', '최소 출금 금액은 ' + SETTLEMENT_MIN_WITHDRAW.toLocaleString('ko-KR') + '원입니다. (출금(이체) 수수료 ' + SETTLEMENT_WITHDRAW_FEE.toLocaleString('ko-KR') + '원은 출금자 부담)', 400);
     var points = Number(s.settlement_points || 0);
     if (amount > points) fail('INSUFFICIENT_SETTLEMENT_POINTS', '출금 가능한 정산 포인트가 부족합니다. (보유 ' + points.toLocaleString() + 'P)', 409);
-    var fee = Math.min(SETTLEMENT_WITHDRAW_FEE, Math.max(0, amount - 1)), net = amount - fee;
+    var _todayKey = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    var _todayOut = (db.settlement_actions || []).filter(function (a) { return a.store_id === s.id && a.kind === 'withdraw' && new Date(new Date(a.created_at).getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10) === _todayKey; }).reduce(function (sum, a) { return sum + Number(a.amount || 0); }, 0);
+    if (_todayOut + amount > SETTLEMENT_DAILY_WITHDRAW_LIMIT) fail('DAILY_WITHDRAW_LIMIT', '1일 출금 한도(' + SETTLEMENT_DAILY_WITHDRAW_LIMIT.toLocaleString('ko-KR') + '원)를 넘을 수 없어요. 오늘 이미 ' + _todayOut.toLocaleString('ko-KR') + '원 출금했어요.', 400);
+    var fee = SETTLEMENT_WITHDRAW_FEE, net = amount - fee;
     var bank = String(data.bank || s.payout_bank || '').trim(), account = String(data.account || s.payout_account || '').trim(), holder = String(data.holder || s.payout_holder || s.owner_name || '').trim();
     if (!bank || !account) fail('PAYOUT_ACCOUNT_REQUIRED', '출금 받을 은행과 계좌번호를 확인해 주세요.', 400);
     s.settlement_points = points - amount;
-    var action = { id: nextId('settlement_actions'), store_id: s.id, kind: 'withdraw', amount: amount, fee: fee, payout_amount: net, status: '지급 완료(시뮬)', bank: bank, account: account, holder: holder, memo: '토스페이먼츠 지급대행 현금 출금 요청 → 지급 완료(시뮬) · 수수료 ' + fee.toLocaleString() + '원 · ' + SETTLEMENT_WITHDRAW_DAYS, created_at: nowIso() };
+    var action = { id: nextId('settlement_actions'), store_id: s.id, kind: 'withdraw', amount: amount, fee: fee, payout_amount: net, status: '지급 완료(시뮬)', bank: bank, account: account, holder: holder, memo: '토스페이먼츠 지급대행 현금 출금 요청 → 지급 완료(시뮬) · 출금(이체) 수수료 ' + fee.toLocaleString() + '원(출금자 부담) · ' + SETTLEMENT_WITHDRAW_DAYS, created_at: nowIso() };
     db.settlement_actions.push(action); save();
-    return { wallet: settlementWallet(s.id), action: serSettlementAction(action), amount: amount, fee: fee, payout_amount: net, status_timeline: ['요청', '지급 완료(시뮬)'], message: '🏦 ' + amount.toLocaleString() + '원 현금 출금 요청 완료 — 수수료 ' + fee.toLocaleString() + '원 · 실지급 ' + net.toLocaleString() + '원 (' + SETTLEMENT_WITHDRAW_DAYS + ' · 토스 지급대행 시뮬)' };
+    return { wallet: settlementWallet(s.id), action: serSettlementAction(action), amount: amount, fee: fee, payout_amount: net, status_timeline: ['요청', '지급 완료(시뮬)'], message: '🏦 ' + amount.toLocaleString() + '원 현금 출금 요청 완료 — 출금(이체) 수수료 ' + fee.toLocaleString() + '원 · 실제 입금 ' + net.toLocaleString() + '원 (' + SETTLEMENT_WITHDRAW_DAYS + ' · 토스 지급대행 시뮬)' };
   }
   function settlementConvert(storeId, data) {
     load(); data = data || {};
@@ -4996,7 +5031,7 @@ window.QRGen = (function () {
     return {
       bank: ps.fee_bank || '토스뱅크',
       account: ps.fee_account || '901-0001-0001',
-      holder: ps.fee_holder || '우리동네 모아(오리온시스템즈)',
+      holder: ps.fee_holder || '우리동네 모아(오리온글로벌)',
       note: ps.note || '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)',
       mode: mode,
       free_mode: mode === 'free',
@@ -5539,6 +5574,33 @@ function moaV2BackBarHtml() {
     '</div>';
 }
 
+
+/* ---------- v4.1 📌 상품 등록 대행 상단 고정 공지 (접기/펼치기) ---------- */
+var sellerPinCollapsed = false;
+function toggleSellerPin() { sellerPinCollapsed = !sellerPinCollapsed; S._keepScroll = window.scrollY || 0; render(); }
+function sellerPinNoticeHtml() {
+  var c = sellerPinCollapsed;
+  return '<div class="seller-pin-notice" id="sellerPinNotice" data-collapsed="' + (c ? '1' : '0') + '" role="note" aria-label="상품 등록 대행 안내">' +
+    '<div class="seller-pin-head"><div class="seller-pin-title"><b>📌 바쁘신 사장님! 상품 등록 대신 해 드려요</b><small>직접 등록은 평생 무료 · 사진 한 장만 보내 주세요</small></div>' +
+    '<button type="button" class="seller-pin-toggle" id="sellerPinToggle" onclick="toggleSellerPin()" aria-expanded="' + (!c) + '">' + (c ? '펼치기 ▾' : '접기 ▴') + '</button></div>' +
+    '<div class="seller-pin-body"><ul>' +
+    '<li>🍽️ <b>식당·배달 메뉴판 대행</b> — 1회 <b>10,000원</b> <span class="tiny">(메뉴 30개까지 · 이후 1개당 300원)</span></li>' +
+    '<li>🛒 <b>마트·일반 상점 대행</b> — 1품목당 <b>300원</b> <span class="tiny">(최소 10,000원부터)</span></li>' +
+    '<li>📊 <b>POS 엑셀(CSV) 일괄 등록</b> — 1회 <b>10,000원</b></li>' +
+    '<li>🙋 <b>사장님 직접 등록</b> — <b>평생 무료</b></li>' +
+    '</ul><a class="sp-contact" href="tel:01025730260">📞 문의 · 접수: 010-2573-0260 · moa25730260@gmail.com</a></div></div>';
+}
+
+/* ---------- v4.1 🔒 충전금·정산금 안심 보관 안내 (토스페이먼츠 지급대행 · 정식 연동 예정) ---------- */
+function moaSafeCustodyHtml() {
+  return '<div class="moa-safe-badge" role="note" aria-label="충전금·정산금 안심 보관 안내">' +
+    '<div class="msb-title">🔒 충전금·정산금 안심 보관 안내</div>' +
+    '<p>우리동네 모아는 사장님의 충전금·정산금을 직접 보관하지 않습니다.</p>' +
+    '<p>토스페이먼츠 지급대행(서브몰 정산) 시스템을 통해 안전하게 분리 관리됩니다 (정식 연동 예정).</p>' +
+    '<p>원하실 때 언제든 출금 신청할 수 있으며, 실비 송금 수수료 200원을 제외한 금액이 입금됩니다.</p>' +
+    '</div>';
+}
+
 function topbarHtml() {
   var locked = window.MOA_LOCKED_ROLE;
   var parsedNow = parseHash();
@@ -5557,6 +5619,7 @@ function topbarHtml() {
         : '<div class="role-tabs">' + roleTab('consumer', '손님') + roleTab('owner', '사장님') + roleTab('rider', '배달') + roleTab('admin', '본사') + '</div>') +
     '</div>' +
     '<div class="disclaimer">' + (window.MOA_DISCLAIMER || '📌 시제품(PoC): 선불 충전·결제·알림은 실제 PG/은행/문자 연동 없는 시뮬레이션입니다.') + '</div>' +
+    sellerPinNoticeHtml() +
   '</header>';
 }
 
@@ -8982,6 +9045,7 @@ async function screenOwnerDeposit() {
   var ledger = await MoaAPI.storeLedger(store.id);
   var locked = store.deposit_balance <= 0;
   var html = '<div class="page">' + ownerTabsHtml('deposit') +
+    moaSafeCustodyHtml() +
     '<div class="section-title"><h2>💰 선불 예치금</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
     '<div class="deposit-card ' + (locked ? 'locked' : '') + '">' +
       '<div class="flex-between"><div class="deposit-label">현재 예치금 잔액</div>' +
@@ -12590,6 +12654,7 @@ async function screenOwnerSettlement() {
   }).join('') : '<tr><td colspan="5" class="center muted" style="padding:18px">아직 정산 기록이 없어요.</td></tr>';
 
   var html = '<div class="page owner-settlement-page">' + ownerTabsHtml('settlement') +
+    moaSafeCustodyHtml() +
     '<div class="section-title" style="margin-top:12px"><h2>💳 정산 · 출금</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
 
     '<div class="toss-trust-badge">' +
@@ -12616,7 +12681,7 @@ async function screenOwnerSettlement() {
           '<button class="btn btn-primary wallet-btn" id="withdrawBtn" onclick="openWithdrawModal()">🏦 현금 출금 요청</button>' +
           '<button class="btn btn-success wallet-btn btn-convert" id="convertBtn" onclick="openConvertModal()">🔄 내 적립금으로 바로 재충전<div class="tiny">수수료 0원 · 1초 즉시 반영!</div></button>' +
         '</div>' +
-        '<div class="tiny muted">현금 출금: 수수료 ' + money(w.withdraw_fee) + ' · ' + esc(w.withdraw_days) + ' · 토스 지급대행 상태 <b>요청 → 지급 완료(시뮬)</b></div>' +
+        '<div class="tiny muted">현금 출금: 출금(이체) 수수료 ' + money(w.withdraw_fee) + ' (실비 · 출금자 부담) · 최소 출금 ' + money(w.min_withdraw || 1000) + ' · ' + esc(w.withdraw_days) + ' · 토스 지급대행 상태 <b>요청 → 지급 완료(시뮬)</b></div>' +
       '</div>' +
     '</div>' +
 
@@ -12640,17 +12705,27 @@ function openWithdrawModal() {
       '<div class="field"><label class="label">계좌번호</label><input class="input" id="withdrawAccount" placeholder="계좌번호" value="' + esc(w.payout_account || '') + '" oninput="S.withdrawForm.account=this.value"></div>' +
     '</div>' +
     '<div class="field"><label class="label">예금주</label><input class="input" id="withdrawHolder" value="' + esc(w.payout_holder || '') + '" oninput="S.withdrawForm.holder=this.value"></div>' +
-    '<div class="card flat tight" id="withdrawPreview" style="margin-bottom:10px">수수료 ' + money(w.withdraw_fee || 0) + ' · ' + esc(w.withdraw_days || '영업일 1~2일') + ' · 토스 지급대행 <b>요청 → 지급 완료(시뮬)</b></div>' +
+    '<div class="card flat tight" id="withdrawPreview" style="margin-bottom:10px"><div class="withdraw-calc" id="withdrawCalc"><div class="wc-row"><span>출금 신청액</span><b id="wcAmount">0원</b></div><div class="wc-row"><span>출금(이체) 수수료</span><b class="wc-fee" id="wcFee">-' + money(w.withdraw_fee || 200) + '</b></div><div class="wc-row wc-net"><span>실제 입금액</span><b id="wcNet">0원</b></div></div><div class="tiny muted" id="wcNote">실비 · 출금자 부담 · 토스페이먼츠 지급대행 기준 · 최소 출금 ' + money(w.min_withdraw || 1000) + ' · 1일 한도 ' + money(w.daily_withdraw_limit || 5000000) + ' · ' + esc(w.withdraw_days || '영업일 1~2일') + ' · 토스 지급대행 <b>요청 → 지급 완료(시뮬)</b></div></div>' +
     '<div class="flex" style="gap:8px"><button class="btn btn-block" onclick="closeModal()">취소</button><button class="btn btn-primary btn-block" id="withdrawConfirmBtn" onclick="submitWithdraw()">🏦 출금 요청하기</button></div>';
   openModal(html, { center: true });
 }
 function updateWithdrawPreview() {
   var el = qs('#withdrawAmount'); var amt = Math.max(0, Math.floor(Number(el ? el.value : 0) || 0));
   var w = S.settlementWallet || {};
-  var fee = Math.min(Number(w.withdraw_fee || 0), Math.max(0, amt - 1));
+  var fee = Number(w.withdraw_fee || 200);
+  var minW = Number(w.min_withdraw || 1000);
   var net = Math.max(0, amt - fee);
-  var box = qs('#withdrawPreview');
-  if (box) box.innerHTML = '출금 ' + money(amt) + ' − 수수료 ' + money(fee) + ' = <b>실지급 ' + money(net) + '</b><br><span class="tiny muted">' + esc(w.withdraw_days || '영업일 1~2일') + ' · 토스 지급대행 <b>요청 → 지급 완료(시뮬)</b></span>';
+  var a = qs('#wcAmount'), f = qs('#wcFee'), n = qs('#wcNet'), note = qs('#wcNote');
+  if (a) a.textContent = money(amt);
+  if (f) f.textContent = '-' + money(fee);
+  if (n) n.textContent = money(amt > 0 ? net : 0);
+  if (note) {
+    if (amt > 0 && amt < minW) {
+      note.innerHTML = '<b style="color:#b3261e">최소 출금 금액은 ' + money(minW) + '이에요.</b> ' + (amt <= fee ? '신청액이 수수료(' + money(fee) + ') 이하라 실제 입금액이 없어요. ' : '') + '실비 · 출금자 부담 · 토스페이먼츠 지급대행 기준';
+    } else {
+      note.innerHTML = '실비 · 출금자 부담 · 토스페이먼츠 지급대행 기준 · 최소 출금 ' + money(minW) + ' · 1일 한도 ' + money(Number(w.daily_withdraw_limit || 5000000)) + ' · ' + esc(w.withdraw_days || '영업일 1~2일') + ' · 토스 지급대행 <b>요청 → 지급 완료(시뮬)</b>';
+    }
+  }
 }
 async function submitWithdraw() {
   var f = S.withdrawForm || {};
@@ -13260,14 +13335,14 @@ function moaAppendFooter() {
   if (!shell || shell.querySelector('.moa-site-footer')) return;
   var d = document.createElement('div');
   d.className = 'moa-site-footer';
-  var a = document.createElement('a');
-  a.href = '../home/';
-  a.textContent = window.MOA_FOOT_TEXT || '🌱 우리동네 모아 소개 보기';
-  d.appendChild(a);
-  var a2 = document.createElement('a');
-  a2.href = '../delete-account.html';
-  a2.textContent = '계정 삭제 안내';
-  d.appendChild(a2);
+  var links = document.createElement('div');
+  links.className = 'moa-foot-links';
+  [['../privacy.html', '개인정보처리방침'], ['../terms.html', '이용약관'], ['../delete-account.html', '계정 삭제 안내'], ['../home/', window.MOA_FOOT_TEXT || '🌱 우리동네 모아 소개 보기']].forEach(function (it) {
+    var a = document.createElement('a');
+    a.href = it[0]; a.textContent = it[1];
+    links.appendChild(a);
+  });
+  d.appendChild(links);
   var wb = document.createElement('button');
   wb.type = 'button';
   wb.className = 'moa-withdraw-btn';
@@ -13275,6 +13350,12 @@ function moaAppendFooter() {
   wb.textContent = '회원탈퇴 (매장 해지)';
   wb.addEventListener('click', function () { moaOpenWithdrawModal(); });
   d.appendChild(wb);
+  var biz = document.createElement('div');
+  biz.className = 'moa-foot-biz';
+  biz.innerHTML = '<p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p>' +
+    '<p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p>' +
+    '<p class="moa-foot-note">© 오리온글로벌 · 우리동네 모아</p>';
+  d.appendChild(biz);
   shell.appendChild(d);
 }
 
@@ -14422,7 +14503,8 @@ function moaBizChipsHtml(p, store) {
    🆕 사장님 간편 가입 첫 화면 (/seller/) — 업종 선택 → 기본 정보 → 가입 완료
    ========================================================================== */
 function moaSellerEntryState() {
-  if (!S.sellerEntry) S.sellerEntry = { tab: 'signup', step: 1, biz: '', sub: '', foodCat: '', topCat: '', subCat: '', name: '', owner: '', phone: '', pw: '', addr: '', sido: '', sigungu: '', road: '', detail: '', rate: '3', bizno: '' };
+  if (!S.sellerEntry) S.sellerEntry = { tab: 'signup', step: 1, biz: '', sub: '', foodCat: '', topCat: '', subCat: '', name: '', owner: '', phone: '', pw: '', addr: '', sido: '', sigungu: '', road: '', detail: '', rate: '3', bizno: '', agreeTerms: false };
+  if (S.sellerEntry.agreeTerms === undefined) S.sellerEntry.agreeTerms = false;
   if (S.sellerEntry.sido === undefined) S.sellerEntry.sido = '';
   if (S.sellerEntry.sigungu === undefined) S.sellerEntry.sigungu = '';
   if (S.sellerEntry.road === undefined) S.sellerEntry.road = '';
@@ -14431,6 +14513,7 @@ function moaSellerEntryState() {
   return S.sellerEntry;
 }
 function moaEntrySet(k, v) { var st = moaSellerEntryState(); st[k] = v; S._keepScroll = window.scrollY || 0; render(); }
+function moaEntrySetAgreeTerms(v) { var st = moaSellerEntryState(); st.agreeTerms = !!v; }
 function moaEntryPickBiz(key) {
   var st = moaSellerEntryState();
   st.biz = key;
@@ -14510,6 +14593,7 @@ function moaEntryStep2Html(st) {
       '<div class="hint">손님이 살 때 자동으로 적립되는 비율이에요 (우리동네 모아 통합 포인트).</div></div>' +
     '<div class="field"><label class="label" for="suBizno">사업자등록번호 <span class="muted" style="font-weight:600">(선택)</span></label><input class="input" id="suBizno" inputmode="numeric" placeholder="예: 123-45-67890" value="' + esc(st.bizno) + '" oninput="S.sellerEntry.bizno=this.value"></div>' +
   '</div>' +
+  '<div class="card tight" id="entryConsentCard" style="margin-bottom:10px"><div class="flex" style="gap:8px;align-items:flex-start"><input type="checkbox" id="suAgreeTerms" style="width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green)"' + (st.agreeTerms ? ' checked' : '') + ' onchange="moaEntrySetAgreeTerms(this.checked)"><div class="small" style="font-weight:800;line-height:1.55"><label for="suAgreeTerms" style="cursor:pointer"><b>[필수]</b> 이용약관 및 개인정보처리방침에 동의합니다</label><br><span class="tiny muted">가입 전 꼭 확인해 주세요 —</span> <a href="../terms.html" target="_blank" rel="noopener">이용약관 보기</a> · <a href="../privacy.html" target="_blank" rel="noopener">개인정보처리방침 보기</a></div></div></div>' +
   '<div class="flex" style="gap:8px">' +
     '<button type="button" class="btn btn-block" onclick="moaEntryStep(1)">← 이전</button>' +
     '<button type="button" class="btn btn-primary btn-lg btn-block" id="entrySubmitBtn" style="flex:2" onclick="moaEntrySubmit()">✅ 가입하고 내 가게 등록 시작</button>' +
@@ -14561,6 +14645,7 @@ async function moaEntrySubmit() {
   if ((st.owner || '').trim().length < 1) { toast('사장님 이름을 입력해 주세요.', 'err'); return; }
   if (String(st.phone || '').replace(/[^0-9]/g, '').length < 9) { toast('휴대폰 번호를 정확히 입력해 주세요.', 'err'); return; }
   if (String(st.pw || '').length < 4) { toast('비밀번호를 4자 이상 입력해 주세요.', 'err'); return; }
+  if (!st.agreeTerms) { toast('[필수] 이용약관 및 개인정보처리방침에 동의해 주세요.', 'err'); return; }
   var addrPack = moaBuildAddr({ sido: st.sido, sigungu: st.sigungu, road: st.road, detail: st.detail });
   if (!addrPack.sido || !addrPack.sigungu) { toast('매장 주소의 시·도와 시·군·구를 입력해 주세요. (예: 경기도 · 안산시 단원구)', 'err'); return; }
   if ((addrPack.address || '').length < 4) { toast('도로명·지번 주소를 번지까지 입력해 주세요. (예: 광덕대로 123 · 고잔동 543-1)', 'err'); return; }
@@ -15407,7 +15492,7 @@ async function openJobFeePayModal(jobId) {
   if (!job) { toast('공고를 찾을 수 없어요.', 'err'); return; }
   S.feeModalJob = job;
   var info;
-  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정', mode: 'free', free_mode: true }; }
+  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온글로벌)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정', mode: 'free', free_mode: true }; }
   S.feeAccountInfo = info;
   var free = info.mode === 'free';
   var fee = Number(job.platform_fee_amount || 0);

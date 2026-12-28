@@ -765,7 +765,32 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .ord-confirm{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff7f6;border:1px solid #f1c0c6;font-size:.86rem;font-weight:700;color:#7c2a1e}
 .ord-confirm .ord-btns{margin-top:7px}
 
-</style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer>우리동네 모아 · 소비자용 테스트 화면
+
+/* ---------- v4.1 📌 상단 고정 공지 · 오리온글로벌 사업자 푸터 · 구인 입금대기 ---------- */
+.pin-notice{background:linear-gradient(135deg,#fff8e6,#fffdf5);border:1.5px solid #ecc97a;border-radius:16px;padding:12px 14px;margin:10px 0 4px;box-shadow:0 2px 8px rgba(120,80,10,.06)}
+.pin-notice-head{display:flex;align-items:flex-start;gap:8px}
+.pin-notice-title{flex:1;min-width:0}
+.pin-notice-title b{display:block;font-size:1rem;font-weight:900;color:#7a4a08;line-height:1.35;letter-spacing:-.2px}
+.pin-notice-title small{display:block;margin-top:3px;font-size:.8rem;font-weight:800;color:#8b5a17}
+.pin-toggle{flex:none;min-height:34px;padding:5px 10px;border-radius:999px;border:1.5px solid #d9b25e;background:#fff;color:#7a4a08;font-size:.78rem;font-weight:900;cursor:pointer;white-space:nowrap}
+.pin-notice-body{margin-top:8px;border-top:1px dashed #e3c37b;padding-top:8px}
+.pin-notice-body ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pin-notice-body li{display:flex;align-items:flex-start;gap:6px;font-size:.84rem;font-weight:700;color:#4a3a1a;line-height:1.45}
+.pin-notice-body li b{color:#7a4a08;font-weight:900}
+.pin-notice-body li small{display:inline;font-size:.76rem;font-weight:700;color:#8b5a17}
+.pin-notice-body .pin-contact{margin-top:8px;font-size:.82rem;font-weight:800;color:#7a4a08;text-decoration:none;display:block;line-height:1.45}
+.pin-notice[data-collapsed="1"] .pin-notice-body{display:none}
+.site-footer{margin:18px 0 6px;padding:16px 12px 14px;border-top:1.5px solid var(--line);text-align:center;font-size:.78rem;line-height:1.65;color:var(--muted);font-weight:700}
+.site-footer .sf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+.site-footer .sf-links a{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--green);font-size:.8rem;font-weight:800;text-decoration:none}
+.site-footer .sf-biz p{margin:2px 0}
+.site-footer .sf-biz a{color:var(--green);font-weight:800}
+.site-footer .sf-note{margin-top:6px;color:#6b756f;font-size:.74rem}
+.jobs-pending-mine{margin:10px 0 6px;padding:10px 10px 4px;border:1.5px dashed #e0b85a;border-radius:14px;background:#fffaf0}
+.jobs-pending-head{font-size:.86rem;font-weight:900;color:#7a4a08;margin-bottom:6px;line-height:1.4}
+.jobs-pending-head small{display:block;font-size:.76rem;font-weight:700;color:#8b5a17}
+@media (max-width:420px){.site-footer{padding:14px 6px 12px;font-size:.74rem}}
+</style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer class="site-footer" aria-label="오리온글로벌 사업자 정보"><div class="sf-links"><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="../delete-account.html">계정 삭제 안내</a></div><div class="sf-biz"><p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p><p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p></div><p class="sf-note">© 오리온글로벌 · 우리동네 모아 · 테스트 화면</p>
 <button class="source-copy" id="copy-source" type="button">소스 복사</button>
 <p id="copy-status" role="status" aria-live="polite"></p>
 <textarea id="manual-source" aria-label="복사할 전체 HTML 소스" readonly spellcheck="false" wrap="off" hidden></textarea></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -847,6 +872,7 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
     </div>
   </div>
 </div><nav class="bar" id="nav" aria-label="주 메뉴"></nav></div>
+<script src="../assets/data/test_stores_seed.js"></script>
 <script>
 // Capture the complete page before navigation or search changes its contents.
 const pageSource = '<!doctype html>\n' + document.documentElement.outerHTML + '\n';
@@ -955,7 +981,7 @@ const MOA_KR_REGIONS=[
  {name:'경상남도',cities:['창원시','진주시','통영시','사천시','김해시','밀양시','거제시','양산시','의령군','함안군','창녕군','고성군','남해군','하동군','산청군','함양군','거창군','합천군']},
  {name:'제주특별자치도',cities:['제주시','서귀포시']}
 ];
-const MOA_SHOP_AREA={'안산시 단원구':['경기도','안산시 단원구'],'통영시':['경상남도','통영시'],'서귀포시':['제주특별자치도','서귀포시']};
+const MOA_SHOP_AREA={'안산시 단원구':['경기도','안산시 단원구'],'안산시 상록구':['경기도','안산시 상록구'],'수원시':['경기도','수원시'],'강남구':['서울특별시','강남구'],'통영시':['경상남도','통영시'],'서귀포시':['제주특별자치도','서귀포시']};
 function shopRegion(s){return MOA_SHOP_AREA[s[3]]||null}
 function resolveArea(raw){
   const v=String(raw||'').trim();
@@ -1061,9 +1087,44 @@ const products=[
  {name:'기본 시내 대리 5km',shop:'daeri',cat:'대리운전',desc:'24시간 연중무휴',emoji:'🚗',href:'#shop/daeri',price:12000,badge:'포인트 3% 적립'},
  {name:'통영 생물 고등어',shop:'fish-tongyeong',cat:'수산물',desc:'통영 앞바다 당일 손질',emoji:'🐟',href:'#shop/fish-tongyeong',photo:'mackerel',price:14400,was:18000,off:20,badge:'당일 산지직송'}
 ];
+
+/* ---------- v4.1 🧪 하위 카테고리별 [테스트] 업소 (assets/data/test_stores_seed.js · 관리자에서 일괄 숨기기/삭제) ---------- */
+const TEST_HIDE_KEY='moa_test_hide_test_stores_v1';
+function readTestHide(){
+  try{const v=JSON.parse(localStorage.getItem(TEST_HIDE_KEY)||'null');if(v&&typeof v==='object')return {allHidden:!!v.allHidden,deletedAll:!!v.deletedAll,hidden:Array.isArray(v.hidden)?v.hidden:[],deleted:Array.isArray(v.deleted)?v.deleted:[]};}catch(e){}
+  return {allHidden:false,deletedAll:false,hidden:[],deleted:[]};
+}
+function moaTestStoreVisible(st,h){
+  h=h||readTestHide();
+  if(h.deletedAll||h.allHidden)return false;
+  if((h.deleted||[]).indexOf(st.id)>=0)return false;
+  if((h.hidden||[]).indexOf(st.id)>=0)return false;
+  return true;
+}
+function moaTestShopRow(st){
+  const def=topCatDef(st.top_cat)||{label:st.top_cat};
+  return [st.id,st.name,def.label,st.area,
+    [st.name,st.sub_cat,(st.food_category||[]).join(' '),st.area,st.dong||''].join(' '),
+    st.icon||'store',null,st.dong||st.area,st.lat,st.lng,st.food_category||[],st.top_cat,st.sub_cat||'',st.rating||4.7];
+}
+function moaTestProductRows(st){
+  return (st.products||[]).map(p=>({name:p.name,shop:st.id,cat:(st.food_category&&st.food_category[0])||st.sub_cat||'',desc:p.desc||'',emoji:p.emoji||'🛍️',href:'#shop/'+st.id,price:p.price||0,was:p.was||0,off:p.off||0,badge:'포인트 3% 적립',is_test:true}));
+}
+(function(){
+  const seed=window.MOA_TEST_STORES_SEED;
+  if(!seed||!Array.isArray(seed.stores))return;
+  const h=readTestHide();
+  seed.stores.forEach(st=>{
+    if(!moaTestStoreVisible(st,h))return;
+    if(shops.some(x=>x[0]===st.id))return;
+    shops.push(moaTestShopRow(st));
+    moaTestProductRows(st).forEach(p=>{if(!products.some(x=>x.shop===p.shop&&x.name===p.name))products.push(p)});
+  });
+})();
+
 const services=[['구직 · 일할 곳 찾기','구인·구직 글 목록 · 구직 글 등록','list','#jobs?tab=seek'],['구인 · 일할 사람 찾기','사장님·소비자 구인 등록 · 구인 글 목록','store','#jobs?tab=offer'],['대리운전','출발지와 도착지 입력','car','mall/daeri'],['꽃배달','꽃다발·화환 주문','gift','mall/flower'],['동네 심부름','이웃에게 도움 요청','bag','consumer/errand'],['청소 요청','가정·사무실 청소 신청','home','consumer/request/cleaning']];
 const navItems=[['home','홈','home'],['stores','가게 찾기','store'],['services','생활서비스','services'],['cart','장바구니','bag'],['me','내 정보','me']];
-const FAV_KEY='moa_fav_shops_v1';
+const FAV_KEY='moa_test_fav_shops_v1';
 const GEO_KEY='moa_test_geo_loc';
 const CART_KEY='moa_test_cart_v1';
 const ORDER_KEY='moa_test_orders_v1';
@@ -1955,7 +2016,7 @@ function productCard(p){
 const SHOP_RATING={freshmart:4.8,hanwoo:4.9,gukbap:4.7,modernwear:4.6,bakery:4.9,chicken:4.8,daeri:4.5,flower:4.7,'farm-jeju':4.9,'fish-tongyeong':4.8,parkgolf:4.9};
 const SHOP_BENEFIT={freshmart:'포인트 3% 적립',hanwoo:'포인트 3% 적립',gukbap:'배달·포장 가능',modernwear:'포인트 3% 적립',bakery:'배달·포장 가능',chicken:'배달·포장 가능',daeri:'포인트 3% 적립',flower:'포인트 3% 적립','farm-jeju':'당일 산지직송','fish-tongyeong':'당일 산지직송',parkgolf:'우리동네 특가'};
 const SHOP_EMOJI={chicken:'🍗',parkgolf:'⛳',modernwear:'👕',daeri:'🚗',flower:'💐'};
-function shopRating(id){return SHOP_RATING[id]||4.7}
+function shopRating(id){const s=shopById(id);return (s&&s[13])||SHOP_RATING[id]||4.7}
 function shopBenefit(s){return SHOP_BENEFIT[s[0]]||(shopTop(s)==='farm'?'당일 산지직송':(shopTop(s)==='delivery'?'배달·포장 가능':'포인트 3% 적립'))}
 function shopBestOff(s){let best=0;products.forEach(p=>{if(p.shop===s[0]&&p.off&&p.off>best)best=p.off});return best}
 function shopEmoji(s){return SHOP_EMOJI[s[0]]||((topCatDef(shopTop(s))||{}).emoji)||'🏪'}
@@ -2033,12 +2094,29 @@ function topCatGridHtml(){
     return '<button type="button" class="topcat" data-topcat="'+c.key+'" aria-pressed="'+on+'">'+(img?'<img class="tc-img" src="'+img+'" alt="" width="56" height="56">':'<span class="tc-emoji" aria-hidden="true">'+c.emoji+'</span>')+'<span class="tc-name">'+escapeText(c.label)+'</span></button>';
   }).join('')+'</div>';
 }
+
+/* ---------- v4.1 📌 상품 등록 대행 상단 고정 공지 (접기/펼치기) ---------- */
+let pinNoticeCollapsed=false;
+function pinNoticeHtml(){
+  const c=pinNoticeCollapsed;
+  return '<section class="pin-notice" id="pinNotice" data-collapsed="'+(c?'1':'0')+'" aria-label="상품 등록 대행 안내">'+
+    '<div class="pin-notice-head"><div class="pin-notice-title"><b>📌 바쁘신 사장님! 상품 등록 대신 해 드려요</b><small>직접 등록은 평생 무료 · 사진 한 장만 보내 주세요</small></div>'+
+    '<button type="button" class="pin-toggle" data-pin-toggle aria-expanded="'+(!c)+'">'+(c?'펼치기 ▾':'접기 ▴')+'</button></div>'+
+    '<div class="pin-notice-body"><ul>'+
+    '<li>🍽️ <span><b>식당·배달 메뉴판 대행</b> — 1회 <b>10,000원</b> <small>(메뉴 30개까지 · 이후 1개당 300원)</small></span></li>'+
+    '<li>🛒 <span><b>마트·일반 상점 대행</b> — 1품목당 <b>300원</b> <small>(최소 10,000원부터)</small></span></li>'+
+    '<li>📊 <span><b>POS 엑셀(CSV) 일괄 등록</b> — 1회 <b>10,000원</b></span></li>'+
+    '<li>🙋 <span><b>사장님 직접 등록</b> — <b>평생 무료</b></span></li>'+
+    '</ul><a class="pin-contact" href="tel:01025730260">📞 문의 · 접수: 010-2573-0260 · moa25730260@gmail.com</a></div></section>';
+}
+
 function home(){
   const favs=readFavs();
   const hd=moaIsFoodTop(homeFoodOpen)?topCatDef(homeFoodOpen):null;
   const foodHome=hd?foodCatSection('전체',homeFoodOpen,{alwaysOpen:true,id:'homeFoodSec',title:hd.emoji+' '+hd.label+' · 25종 음식 카테고리'}):'';
   return searchForm()+
     searchSuggestHtml()+
+    pinNoticeHtml()+
     '<section class="hero"><h1>동네에서 모으고,<br>옆 가게에서 써요.</h1><button type="button" onclick="location.hash=\'points\'">포인트 이용 방법</button></section>'+
     '<section aria-label="카테고리로 찾기"><div class="section-title"><h2>🗂️ 카테고리로 찾기</h2><a class="more" href="#stores">전체 가게 ›</a></div>'+
     topCatGridHtml()+foodHome+'</section>'+
@@ -2244,8 +2322,9 @@ function render(){
 }
 /* 한 번만 등록하는 클릭 위임 — 단골·위치·정렬·단골만 필터 */
 document.addEventListener('click',e=>{
-  const t=e.target&&e.target.closest?e.target.closest('[data-fav],[data-geo],[data-sort],[data-favonly],[data-viewmode],[data-foodcat],[data-foodtoggle],[data-topcat],[data-sub],[data-search-suggest],[data-search-clear]'):null;
+  const t=e.target&&e.target.closest?e.target.closest('[data-fav],[data-geo],[data-sort],[data-favonly],[data-viewmode],[data-foodcat],[data-foodtoggle],[data-topcat],[data-sub],[data-search-suggest],[data-search-clear],[data-pin-toggle]'):null;
   if(!t)return;
+  if(t.hasAttribute('data-pin-toggle')){e.preventDefault();pinNoticeCollapsed=!pinNoticeCollapsed;refreshInPlace();return;}
   if(t.hasAttribute('data-fav')){e.preventDefault();toggleFav(t.getAttribute('data-fav'));return;}
   if(t.hasAttribute('data-geo')){e.preventDefault();requestGeo();return;}
   if(t.hasAttribute('data-sort')){
@@ -2613,9 +2692,9 @@ function jobFeeForNewPost(name,contact){
 function readPlatformFeeAccount(){
   try{
     const raw=localStorage.getItem(SELLER_DB_KEY);
-    if(raw){const db=JSON.parse(raw);const ps=(db&&db.platform_settings)||{};return {bank:String(ps.fee_bank||'토스뱅크'),account:String(ps.fee_account||'901-0001-0001'),holder:String(ps.fee_holder||'우리동네 모아(오리온시스템즈)'),note:String(ps.note||'')};}
+    if(raw){const db=JSON.parse(raw);const ps=(db&&db.platform_settings)||{};return {bank:String(ps.fee_bank||'토스뱅크'),account:String(ps.fee_account||'901-0001-0001'),holder:String(ps.fee_holder||'우리동네 모아(오리온글로벌)'),note:String(ps.note||'')};}
   }catch(e){}
-  return {bank:'토스뱅크',account:'901-0001-0001',holder:'우리동네 모아(오리온시스템즈)',note:''};
+  return {bank:'토스뱅크',account:'901-0001-0001',holder:'우리동네 모아(오리온글로벌)',note:''};
 }
 function jobsFeeNoticeHtml(name,contact){
   if(name===undefined){const n=document.getElementById('jobsName');const c=document.getElementById('jobsContact');name=n?n.value:'';contact=c?c.value:'';}
@@ -2645,7 +2724,12 @@ function writeJobs(list){
 function allJobs(kind){
   const mine=readJobs();
   const all=mine.concat(JOBS_SEED.filter(s=>!mine.some(x=>x.id===s.id)));
-  return (kind?all.filter(j=>j.kind===kind):all).slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  const pub=all.filter(j=>j.demo||j.feeStatus!=='pending');
+  return (kind?pub.filter(j=>j.kind===kind):pub).slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+}
+function myPendingJobs(kind){
+  const mine=readJobs().filter(j=>j.feeStatus==='pending');
+  return (kind?mine.filter(j=>j.kind===kind):mine).slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
 }
 function jobsTimeLabel(iso){
   const t=Date.parse(iso);
@@ -2702,6 +2786,8 @@ function jobsBoardView(params){
   const tab=tp==='offer'?'offer':(tp==='seek'?'seek':'all');
   const all=allJobs();
   const list=tab==='all'?all:all.filter(j=>j.kind===tab);
+  const pendingAll=myPendingJobs();
+  const pending=tab==='all'?pendingAll:pendingAll.filter(j=>j.kind===tab);
   const cnt={all:all.length,offer:all.filter(j=>j.kind==='offer').length,seek:all.filter(j=>j.kind==='seek').length};
   const tabs=[['all','전체','#jobs'],['offer','구인 · 일할 사람 찾기','#jobs?tab=offer'],['seek','구직 · 일할 곳 찾기','#jobs?tab=seek']];
   return back('생활서비스','#services')+heading('구인 · 구직')+
@@ -2711,6 +2797,7 @@ function jobsBoardView(params){
       '<button type="button" class="primary" data-jobs-new="offer">＋ 구인 글 등록 <small>일할 사람 찾기</small></button>'+
       '<button type="button" class="secondary" data-jobs-new="seek">＋ 구직 글 등록 <small>일할 곳 찾기</small></button>'+
     '</div>'+
+    (pending.length?'<section class="jobs-pending-mine" aria-label="내 입금 대기 글"><div class="jobs-pending-head">⏳ 입금 대기 중인 내 글 <b>'+pending.length+'건</b> — 입금 확인 후 아래 목록에 노출돼요<small>(아래 「⏳ 입금 대기 · 관리비 5,000원 (입금 확인 후 노출)」 배지가 붙은 글이 본인 확인용으로만 표시돼요)</small></div>'+pending.map(jobCardHtml).join('')+'</section>':'')+
     (list.length?'<div class="job-list" id="jobList">'+list.map(jobCardHtml).join('')+'</div>'
       :'<div class="empty"><div class="empty-ico" aria-hidden="true">💼</div><strong>아직 등록된 '+(tab==='offer'?'구인':(tab==='seek'?'구직':'구인·구직'))+' 글이 없어요.</strong><p>첫 글을 등록하면 여기에 바로 보여요.</p></div>')+
     (jobsModal?jobsModalHtml():'');

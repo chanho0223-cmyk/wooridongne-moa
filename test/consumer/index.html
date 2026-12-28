@@ -1411,6 +1411,17 @@ html.moa-vp-fallback .modal.dpe-modal { max-height: calc(94vh / var(--moa-fb-zoo
 .mode-toggle-btn { flex: 1 1 140px; border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 10px 8px; font-weight: 800; font-size: 13px; color: var(--muted); }
 .mode-toggle-btn.active.free { border-color: #F59E0B; background: #FEF3C7; color: #92400E; }
 .mode-toggle-btn.active.paid { border-color: #3B82F6; background: #DBEAFE; color: #1E40AF; }
+
+/* ---------- v4.1 사업자 푸터 · 가입 동의 체크박스 ---------- */
+.moa-site-footer{flex-direction:column;align-items:center}
+.moa-site-footer .moa-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.moa-site-footer .moa-foot-biz{flex:1 0 100%;font-size:11.8px;line-height:1.65;color:var(--muted);font-weight:700;text-align:center}
+.moa-site-footer .moa-foot-biz p{margin:2px 0}
+.moa-site-footer .moa-foot-biz a{display:inline;padding:0;border:0;background:none;border-radius:0;font-size:inherit;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.moa-site-footer .moa-foot-biz .moa-foot-note{font-size:11px;color:#6b756f}
+.login-consent{background:#f7faf7;border:1.5px solid #cfe0d4;border-radius:12px;padding:10px 12px;margin-top:8px;text-align:left}
+.login-consent label{cursor:pointer}
+.login-consent a{color:var(--green);font-weight:800;text-decoration:underline}
 </style>
 
 <script>
@@ -1861,7 +1872,7 @@ window.QRGen = (function () {
       d.settle_notices = d.settle_notices || [];
       d.worker_payouts = d.worker_payouts || [];
       if (!d.platform_settings || typeof d.platform_settings !== 'object' || Array.isArray(d.platform_settings)) {
-        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)', fee_mode: 'free' };
+        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온글로벌)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)', fee_mode: 'free' };
       }
       if (d.platform_settings.fee_mode !== 'paid') d.platform_settings.fee_mode = 'free'; // v1.9.0 — 기본: 🎉 오픈 기념 당분간 무료 사용 (0%)
       d.errand_chats.forEach(function (c) { if (c.poster_member_id === undefined) c.poster_member_id = null; if (c.helper_member_id === undefined) c.helper_member_id = null; });
@@ -4810,7 +4821,7 @@ window.QRGen = (function () {
     return {
       bank: ps.fee_bank || '토스뱅크',
       account: ps.fee_account || '901-0001-0001',
-      holder: ps.fee_holder || '우리동네 모아(오리온시스템즈)',
+      holder: ps.fee_holder || '우리동네 모아(오리온글로벌)',
       note: ps.note || '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)',
       mode: mode,
       free_mode: mode === 'free',
@@ -5436,6 +5447,8 @@ function rememberMember(m) {
 async function doLogin() {
   var name = (qs('#loginName') || {}).value || '';
   var phone = (qs('#loginPhone') || {}).value || '';
+  var agree = qs('#loginAgreeTerms');
+  if (!agree || !agree.checked) { toast('[필수] 이용약관 및 개인정보처리방침에 동의해 주세요.', 'err'); return; }
   try {
     var m = await MoaAPI.signup(name.trim(), phone.trim());
     rememberMember(m);
@@ -5707,6 +5720,11 @@ function screenConsumerLogin() {
       '<div class="card-title">📱 휴대폰 번호로 시작하기</div>' +
       '<div class="field"><label class="label">이름</label><input class="input" id="loginName" placeholder="예: 김손님" autocomplete="name"></div>' +
       '<div class="field"><label class="label">휴대폰 번호</label><input class="input" id="loginPhone" type="tel" inputmode="numeric" placeholder="010-1234-5678" autocomplete="tel"></div>' +
+      '<div class="login-consent" id="loginConsentBox"><div class="flex" style="gap:8px;align-items:flex-start">' +
+        '<input type="checkbox" id="loginAgreeTerms" style="width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green)">' +
+        '<div class="small" style="font-weight:800;line-height:1.55"><label for="loginAgreeTerms"><b>[필수]</b> 이용약관 및 개인정보처리방침에 동의합니다</label><br>' +
+        '<span class="tiny muted">가입 전 꼭 확인해 주세요 —</span> <a href="../terms.html" target="_blank" rel="noopener">이용약관 보기</a> · <a href="../privacy.html" target="_blank" rel="noopener">개인정보처리방침 보기</a></div>' +
+      '</div></div>' +
       '<button class="btn btn-primary btn-lg btn-block" onclick="doLogin()">시작하기 · 내 60초 동적 QR 받기</button>' +
       '<p class="hint center mt8">가입 즉시 <b>전 매장 공용 통합 포인트</b>와 <b>60초마다 바뀌는 동적 QR</b>이 만들어져요.</p>' +
     '</div>' +
@@ -6829,6 +6847,10 @@ async function screenConsumerMe() {
     '<div class="card">' +
       '<div class="card-title">📜 통합 포인트 내역 <span class="tiny muted" style="font-weight:600">온라인몰 · 매장QR · 배달/픽업 구분</span></div>' +
       (ledger.length ? ledger.map(ledgerRowHtml).join('') : '<div class="empty">아직 포인트 내역이 없어요.</div>') +
+    '</div>' +
+    '<div class="card"><div class="card-title">🗑️ 회원탈퇴 · 계정 삭제</div>' +
+      '<p class="small muted" style="line-height:1.55">더 이상 우리동네 모아를 쓰지 않으시나요? 탈퇴 전 삭제되는 정보를 꼭 확인해 주세요.</p>' +
+      '<a class="btn btn-outline btn-block mt8" id="consumerWithdrawLink" href="../delete-account.html">회원탈퇴 · 계정 삭제 안내 보기 →</a>' +
     '</div>' +
     '<div class="mt16"></div>' +
   '</div>';
@@ -12118,10 +12140,20 @@ function moaAppendFooter() {
   if (!shell || shell.querySelector('.moa-site-footer')) return;
   var d = document.createElement('div');
   d.className = 'moa-site-footer';
-  var a = document.createElement('a');
-  a.href = '../home/';
-  a.textContent = window.MOA_FOOT_TEXT || '🌱 우리동네 모아 소개 보기';
-  d.appendChild(a);
+  var links = document.createElement('div');
+  links.className = 'moa-foot-links';
+  [['../privacy.html', '개인정보처리방침'], ['../terms.html', '이용약관'], ['../delete-account.html', '계정 삭제 안내'], ['../home/', window.MOA_FOOT_TEXT || '🌱 우리동네 모아 소개 보기']].forEach(function (it) {
+    var a = document.createElement('a');
+    a.href = it[0]; a.textContent = it[1];
+    links.appendChild(a);
+  });
+  d.appendChild(links);
+  var biz = document.createElement('div');
+  biz.className = 'moa-foot-biz';
+  biz.innerHTML = '<p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p>' +
+    '<p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p>' +
+    '<p class="moa-foot-note">© 오리온글로벌 · 우리동네 모아</p>';
+  d.appendChild(biz);
   shell.appendChild(d);
 }
 
@@ -14004,7 +14036,7 @@ async function openJobFeePayModal(jobId) {
   if (!job) { toast('공고를 찾을 수 없어요.', 'err'); return; }
   S.feeModalJob = job;
   var info;
-  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정', mode: 'free', free_mode: true }; }
+  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온글로벌)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정', mode: 'free', free_mode: true }; }
   S.feeAccountInfo = info;
   var free = info.mode === 'free';
   var fee = Number(job.platform_fee_amount || 0);

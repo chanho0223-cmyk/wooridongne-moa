@@ -1,6 +1,7 @@
 {
-  "name": "우리동네 모아",
-  "short_name": "우리동네 모아",
+  "id": "/wooridongne-moa/home/",
+  "name": "우리동네 모아 소개",
+  "short_name": "모아 소개",
   "description": "동네 가게에서 적립, 옆 가게에서 그대로 사용 — 우리동네 모아 소개 홈페이지",
   "lang": "ko",
   "start_url": "./",

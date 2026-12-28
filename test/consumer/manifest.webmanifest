@@ -1,4 +1,5 @@
 {
+  "id": "/wooridongne-moa/test/consumer/",
   "name": "우리동네 모아 [테스트]",
   "short_name": "모아(T)",
   "description": "[테스트] 동네 가게에서 적립, 옆 가게에서 그대로 사용 — 우리동네 모아 소비자용",
@@ -6,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#16a34a",
-  "theme_color": "#16a34a",
+  "background_color": "#19493c",
+  "theme_color": "#19493c",
   "icons": [
     {
       "src": "../assets/icons/consumer-icon-192.png",

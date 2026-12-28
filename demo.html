@@ -1573,7 +1573,7 @@ window.QRGen = (function () {
       d.settle_notices = d.settle_notices || [];
       d.worker_payouts = d.worker_payouts || [];
       if (!d.platform_settings || typeof d.platform_settings !== 'object' || Array.isArray(d.platform_settings)) {
-        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)', fee_mode: 'free' };
+        d.platform_settings = { fee_bank: '토스뱅크', fee_account: '901-0001-0001', fee_holder: '우리동네 모아(오리온글로벌)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)', fee_mode: 'free' };
       }
       if (d.platform_settings.fee_mode !== 'paid') d.platform_settings.fee_mode = 'free'; // v1.9.0 — 기본: 🎉 오픈 기념 당분간 무료 사용 (0%)
       d.errand_chats.forEach(function (c) { if (c.poster_member_id === undefined) c.poster_member_id = null; if (c.helper_member_id === undefined) c.helper_member_id = null; });
@@ -4489,7 +4489,7 @@ window.QRGen = (function () {
     return {
       bank: ps.fee_bank || '토스뱅크',
       account: ps.fee_account || '901-0001-0001',
-      holder: ps.fee_holder || '우리동네 모아(오리온시스템즈)',
+      holder: ps.fee_holder || '우리동네 모아(오리온글로벌)',
       note: ps.note || '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정 (실제 은행 입금 자동확인은 가상계좌·PG 계약 후)',
       mode: mode,
       free_mode: mode === 'free',
@@ -12586,7 +12586,7 @@ async function openJobFeePayModal(jobId) {
   if (!job) { toast('공고를 찾을 수 없어요.', 'err'); return; }
   S.feeModalJob = job;
   var info;
-  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온시스템즈)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정', mode: 'free', free_mode: true }; }
+  try { info = await MoaAPI.platformFeeInfo(); } catch (e) { info = { bank: '토스뱅크', account: '901-0001-0001', holder: '우리동네 모아(오리온글로벌)', note: '시범 가상계좌 · 관리자에서 실제 계좌 연결 예정', mode: 'free', free_mode: true }; }
   S.feeAccountInfo = info;
   var free = info.mode === 'free';
   var fee = Number(job.platform_fee_amount || 0);

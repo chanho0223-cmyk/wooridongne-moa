@@ -280,6 +280,17 @@
     .foot-legal{margin:10px 0 0}
     .foot-legal a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:none}
 
+    /* ---------- v4.1 사업자 정보 푸터 · 🔒 충전금·정산금 안심 보관 안내 신뢰 카드 ---------- */
+    .foot-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    .foot-biz{margin:14px auto 0;padding-top:12px;border-top:1px dashed var(--line);max-width:760px;font-size:12px;line-height:1.65;color:#6b756f;font-weight:700}
+    .foot-biz p{margin:2px 0}
+    .foot-biz a{color:var(--green-700);font-weight:800}
+    .trust-card{max-width:860px;margin:0 auto;background:linear-gradient(135deg,#ecfdf3,#ffffff);border:1.5px solid #9ed2b8;border-radius:22px;box-shadow:var(--shadow);padding:22px 20px;display:flex;gap:14px;align-items:flex-start}
+    .trust-ico{flex:none;width:52px;height:52px;border-radius:16px;background:#fff;border:1.5px solid #b7dfc7;display:flex;align-items:center;justify-content:center;font-size:26px}
+    .trust-card h2{margin:0 0 8px;font-size:clamp(19px,2.1vw,24px);font-weight:900;color:var(--green-800);letter-spacing:-.03em}
+    .trust-card p{margin:5px 0;font-size:15px;font-weight:700;color:#2f4a3e;line-height:1.6}
+    @media (max-width:640px){.trust-card{padding:16px 14px;gap:10px}.trust-ico{width:42px;height:42px;font-size:21px;border-radius:13px}.trust-card p{font-size:14px}}
+
     /* 모바일 하단 고정 CTA */
     .sticky-cta{
       position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;
@@ -631,6 +642,21 @@
     </div>
   </section>
 
+  <!-- ================= TRUST (🔒 충전금·정산금 안심 보관 안내) ================= -->
+  <section class="section" id="trust">
+    <div class="wrap">
+      <div class="trust-card" role="note" aria-label="충전금·정산금 안심 보관 안내">
+        <div class="trust-ico" aria-hidden="true">🔒</div>
+        <div>
+          <h2>🔒 충전금·정산금 안심 보관 안내</h2>
+          <p>우리동네 모아는 사장님의 충전금·정산금을 직접 보관하지 않습니다.</p>
+          <p>토스페이먼츠 지급대행(서브몰 정산) 시스템을 통해 안전하게 분리 관리됩니다 (정식 연동 예정).</p>
+          <p>원하실 때 언제든 출금 신청할 수 있으며, 실비 송금 수수료 200원을 제외한 금액이 입금됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PHILOSOPHY ================= -->
   <section class="section" id="philosophy">
     <div class="wrap">
@@ -668,8 +694,12 @@
   <div class="wrap">
     <div class="brand"><img class="brand-mark brand-mark-img" src="../assets/icons/home-icon-192.png" width="38" height="38" alt=""><span class="brand-name">우리동네모아</span></div>
     <p class="foot-note">현재 시범 테스트 준비 중 · 정식 출시 시 Google Play Store에서 「우리동네모아」로 만나요!</p>
-    <p class="foot-small">© 우리동네모아 · 착한 동네 플랫폼</p>
-    <p class="foot-legal"><a href="../delete-account.html">계정 삭제 · 회원탈퇴</a></p>
+    <p class="foot-small">© 오리온글로벌 · 우리동네모아 · 착한 동네 플랫폼</p>
+    <p class="foot-legal"><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="../delete-account.html">계정 삭제 · 회원탈퇴</a></p>
+    <div class="foot-biz" aria-label="오리온글로벌 사업자 정보">
+      <p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p>
+      <p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p>
+    </div>
   </div>
 </footer>
 
