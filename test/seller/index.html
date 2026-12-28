@@ -12751,6 +12751,42 @@ var MOA_FOOD_CATS = [
 ];
 var MOA_FOOD_CAT_NAMES = MOA_FOOD_CATS.map(function (c) { return c.name; });
 function moaIsFoodBiz(db) { return db === 'restaurant' || db === 'delivery'; }
+
+/* v2.7 — 🗂️ 상위 9대 카테고리 · 2단계 세부 업종 (소비자앱 MOA_TOP_CATS와 동일) */
+var MOA_TOP_CATS = [
+  { key: 'mart', emoji: '🛒', label: '마트·슈퍼', subs: ['동네마트', '식자재마트', '슈퍼', '편의점', '정육점', '수산시장/생선가게', '청과/야채', '반찬가게', '떡집', '건강식품'] },
+  { key: 'restaurant', emoji: '🍽️', label: '식당', food: true, subs: [] },
+  { key: 'delivery', emoji: '🛵', label: '배달', food: true, subs: [] },
+  { key: 'sports', emoji: '⛳', label: '스포츠·레저', subs: ['당구장', '실내골프', '실내파크골프', '스크린야구', '헬스/PT', '요가/필라테스', '볼링장', '탁구장', '수영장', '스포츠용품'] },
+  { key: 'fashion', emoji: '👕', label: '의류·패션', subs: ['여성의류', '남성의류', '아동복', '캐주얼', '스포츠웨어', '신발', '가방/잡화', '속옷', '수선/리폼'] },
+  { key: 'goods', emoji: '🧴', label: '용품·생활판매', subs: ['생활용품', '주방용품', '문구/사무', '철물/공구', '인테리어/조명', '가전/전자', '휴대폰/PC', '자동차용품', '반려동물', '꽃/화원', '의료/건강기기'] },
+  { key: 'farm', emoji: '🌱', label: '산지직송', subs: ['과일/채소', '쌀/잡곡', '수산물', '축산물', '지역 특산물', '가공식품'] },
+  { key: 'service', emoji: '✂️', label: '뷰티·생활서비스', subs: ['미용실', '네일/속눈썹', '피부/마사지', '세탁소', '집수리/설비', '청소', '이사', '학원/교습', '사진/인쇄', '대리운전'] },
+  { key: 'etc', emoji: '🏪', label: '기타 판매점', subs: ['안경/보청기', '금은방/시계', '서점', '완구', '악기', '중고/리사이클', '캠핑/낚시', '떡/베이커리', '기타 자유업종'] }
+];
+function moaTopDef(key) { for (var i = 0; i < MOA_TOP_CATS.length; i++) if (MOA_TOP_CATS[i].key === key) return MOA_TOP_CATS[i]; return null; }
+function moaTopIsFood(key) { return key === 'restaurant' || key === 'delivery'; }
+function moaTopSubs(key) { var d = moaTopDef(key); if (!d) return []; return moaTopIsFood(key) ? MOA_FOOD_CAT_NAMES : (d.subs || []); }
+var MOA_BIZ_TOP_MAP = { mart: 'mart', restaurant: 'restaurant', delivery: 'delivery', cafe: 'restaurant', sports: 'sports', butcher: 'mart', fashion: 'fashion', beauty: 'service', service: 'service', producer: 'farm', etc: 'etc' };
+function moaDefaultTopForBiz(key) { return MOA_BIZ_TOP_MAP[key] || 'etc'; }
+function moaTopChipsHtml(cur, mode) {
+  var fn = mode === 'entry' ? 'moaEntryPickTopCat' : 'moaChangeStoreTopCat';
+  return '<div class="bf-chips topcat-chips">' + MOA_TOP_CATS.map(function (t) {
+    var on = cur === t.key;
+    return '<button type="button" class="bf-chip' + (on ? ' on' : '') + '" data-top-cat="' + t.key + '" aria-pressed="' + on + '" onclick="' + fn + '(\'' + t.key + '\')">' + t.emoji + ' ' + esc(t.label) + '</button>';
+  }).join('') + '</div>';
+}
+function moaSubChipsHtml(topKey, cur, mode) {
+  var subs = moaTopSubs(topKey);
+  if (!subs.length) return '';
+  var fn;
+  if (moaTopIsFood(topKey)) fn = mode === 'entry' ? 'moaEntryPickFoodCat' : 'moaChangeStoreFoodCat';
+  else fn = mode === 'entry' ? 'moaEntryPickSubCat' : 'moaChangeStoreSubCat';
+  return '<div class="bf-chips subcat-chips">' + subs.map(function (s) {
+    var on = cur === s;
+    return '<button type="button" class="bf-chip' + (on ? ' on' : '') + '" data-sub-cat="' + esc(s) + '" aria-pressed="' + on + '" onclick="' + fn + '(\'' + esc(s).replace(/'/g, '\\\'') + '\')">' + esc(s) + '</button>';
+  }).join('') + '</div>';
+}
 function moaFoodCatChipsHtml(cur, mode) {
   var fn = mode === 'entry' ? 'moaEntryPickFoodCat' : 'moaChangeStoreFoodCat';
   return '<div class="bf-chips foodcat-chips">' + MOA_FOOD_CATS.map(function (c) {
@@ -12936,8 +12972,11 @@ function moaBizBadgeHtml(store) {
 }
 function moaBizSwitcherHtml(store) {
   var cur = moaBizFormKey((store && store.biz_type) || '');
-  var isFood = moaIsFoodBiz(cur);
-  var foodCur = (store && store.biz_meta && store.biz_meta.food_category) || '';
+  var bm = (store && store.biz_meta) || {};
+  var foodCur = bm.food_category || '';
+  var topCur = bm.top_cat || moaDefaultTopForBiz(cur);
+  var topDef = moaTopDef(topCur);
+  var subCur = bm.sub_cat || (moaTopIsFood(topCur) ? foodCur : '');
   var h = '<div class="biz-switch" id="ownerBizSwitch">' +
     moaBizBadgeHtml(store) +
     '<label class="biz-switch-label" for="ownerBizSelect">업종 변경</label>' +
@@ -12948,10 +12987,19 @@ function moaBizSwitcherHtml(store) {
     '</select>' +
     '<div class="tiny muted biz-switch-hint">업종을 바꾸면 <b>등록 폼·맞춤 입력칸</b>이 바로 그 업종에 맞게 바뀌어요.</div>' +
   '</div>';
-  if (isFood) {
+  h += '<div class="foodcat-store-pick" id="storeTopCatPick" style="margin-top:8px">' +
+    '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">🗂️ 상위 카테고리 <span style="font-weight:600">— 손님 홈 9대 카테고리에 표시돼요</span></div>' +
+    moaTopChipsHtml(topCur, 'store') +
+  '</div>';
+  if (moaTopIsFood(topCur)) {
     h += '<div class="foodcat-store-pick" id="storeFoodCatPick" style="margin-top:8px">' +
       '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">🍽️ 세부 음식 카테고리 <span style="font-weight:600">— 손님 「배달 · 식당 카테고리」에 표시돼요</span></div>' +
-      moaFoodCatChipsHtml(foodCur, 'store') +
+      moaFoodCatChipsHtml(subCur, 'store') +
+    '</div>';
+  } else if (topDef) {
+    h += '<div class="foodcat-store-pick" id="storeSubCatPick" style="margin-top:8px">' +
+      '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">' + topDef.emoji + ' 세부 업종 <span style="font-weight:600">— 손님 「세부 업종」 칩에 표시돼요</span></div>' +
+      moaSubChipsHtml(topCur, subCur, 'store') +
     '</div>';
   }
   return h;
@@ -12960,14 +13008,48 @@ async function moaChangeStoreFoodCat(name) {
   try {
     var store = await ensureOwnerStore();
     if (!store) return;
-    var cur = (store.biz_meta && store.biz_meta.food_category) || '';
+    var bm = store.biz_meta || {};
+    var cur = bm.food_category || '';
     var next = cur === name ? '' : name;
-    await MoaAPI.updateStore(store.id, { biz_meta: { food_category: next } });
+    var meta = { food_category: next };
+    if (moaTopIsFood(bm.top_cat || moaDefaultTopForBiz(moaBizFormKey(store.biz_type || '')))) meta.sub_cat = next;
+    await MoaAPI.updateStore(store.id, { biz_meta: meta });
     S.ownerStore = null;
     toast(next ? '🍽️ 세부 음식 카테고리를 「' + next + '」로 저장했어요.' : '세부 음식 카테고리를 해제했어요.', 'ok');
     S._keepScroll = window.scrollY || 0;
     render();
   } catch (e) { toast((e && e.message) || '세부 음식 카테고리를 저장하지 못했어요.', 'err'); }
+}
+async function moaChangeStoreTopCat(key) {
+  try {
+    var store = await ensureOwnerStore();
+    if (!store) return;
+    var bm = store.biz_meta || {};
+    var cur = bm.top_cat || moaDefaultTopForBiz(moaBizFormKey(store.biz_type || ''));
+    var next = cur === key ? '' : key;
+    var meta = { top_cat: next };
+    if (next && moaTopIsFood(next)) meta.sub_cat = bm.food_category || bm.sub_cat || '';
+    else meta.sub_cat = '';
+    await MoaAPI.updateStore(store.id, { biz_meta: meta });
+    S.ownerStore = null;
+    var td = moaTopDef(next);
+    toast(next && td ? '🗂️ 상위 카테고리를 「' + td.emoji + ' ' + td.label + '」로 저장했어요.' : '상위 카테고리를 해제했어요.', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast((e && e.message) || '상위 카테고리를 저장하지 못했어요.', 'err'); }
+}
+async function moaChangeStoreSubCat(name) {
+  try {
+    var store = await ensureOwnerStore();
+    if (!store) return;
+    var cur = (store.biz_meta && store.biz_meta.sub_cat) || '';
+    var next = cur === name ? '' : name;
+    await MoaAPI.updateStore(store.id, { biz_meta: { sub_cat: next } });
+    S.ownerStore = null;
+    toast(next ? '🏷️ 세부 업종을 「' + next + '」로 저장했어요.' : '세부 업종을 해제했어요.', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast((e && e.message) || '세부 업종을 저장하지 못했어요.', 'err'); }
 }
 function moaBizHomeBarHtml(store) { return moaBizSwitcherHtml(store); }
 async function moaChangeStoreBiz(uiKey) {
@@ -13198,19 +13280,24 @@ function moaBizChipsHtml(p, store) {
    🆕 사장님 간편 가입 첫 화면 (/seller/) — 업종 선택 → 기본 정보 → 가입 완료
    ========================================================================== */
 function moaSellerEntryState() {
-  if (!S.sellerEntry) S.sellerEntry = { tab: 'signup', step: 1, biz: '', sub: '', foodCat: '', name: '', owner: '', phone: '', pw: '', addr: '', rate: '3', bizno: '' };
+  if (!S.sellerEntry) S.sellerEntry = { tab: 'signup', step: 1, biz: '', sub: '', foodCat: '', topCat: '', subCat: '', name: '', owner: '', phone: '', pw: '', addr: '', rate: '3', bizno: '' };
   return S.sellerEntry;
 }
 function moaEntrySet(k, v) { var st = moaSellerEntryState(); st[k] = v; S._keepScroll = window.scrollY || 0; render(); }
 function moaEntryPickBiz(key) {
   var st = moaSellerEntryState();
   st.biz = key;
+  st.topCat = moaDefaultTopForBiz(key);
+  st.subCat = '';
+  if (!moaTopIsFood(st.topCat)) st.foodCat = '';
   if (key !== 'sports') st.sub = '';
   S._keepScroll = window.scrollY || 0;
   render();
 }
 function moaEntryPickSub(s) { var st = moaSellerEntryState(); st.sub = (st.sub === s ? '' : s); S._keepScroll = window.scrollY || 0; render(); }
-function moaEntryPickFoodCat(name) { var st = moaSellerEntryState(); st.foodCat = (st.foodCat === name ? '' : name); S._keepScroll = window.scrollY || 0; render(); }
+function moaEntryPickFoodCat(name) { var st = moaSellerEntryState(); st.foodCat = (st.foodCat === name ? '' : name); if (moaTopIsFood(st.topCat)) st.subCat = st.foodCat; S._keepScroll = window.scrollY || 0; render(); }
+function moaEntryPickTopCat(key) { var st = moaSellerEntryState(); st.topCat = (st.topCat === key ? '' : key); st.subCat = ''; S._keepScroll = window.scrollY || 0; render(); }
+function moaEntryPickSubCat(s) { var st = moaSellerEntryState(); st.subCat = (st.subCat === s ? '' : s); S._keepScroll = window.scrollY || 0; render(); }
 function moaEntryStep(step) {
   var st = moaSellerEntryState();
   if (step === 2 && !st.biz) { toast('먼저 업소 유형을 골라 주세요.', 'err'); return; }
@@ -13260,7 +13347,9 @@ function moaEntryStep2Html(st) {
       '<div class="bf-chips" style="margin-top:6px">' + ['경기 안산시 단원구', '서울 강남구', '제주 서귀포시', '경남 통영시'].map(function (r) {
         return '<button type="button" class="bf-chip ' + (st.addr === r ? 'on' : '') + '" onclick="moaEntrySet(\'addr\',\'' + r + '\')">' + r + '</button>';
       }).join('') + '</div></div>' +
-    (moaIsFoodBiz(def.db) ? '<div class="field" id="entryFoodCatField"><label class="label">🍽️ 세부 음식 카테고리 <span class="muted" style="font-weight:600">(선택 · 하나만)</span></label>' + moaFoodCatChipsHtml(st.foodCat || '', 'entry') + '<div class="hint">손님이 「배달 · 식당 카테고리」에서 내 가게를 찾을 수 있어요.</div></div>' : '') +
+    '<div class="field" id="entryTopCatField"><label class="label">🗂️ 상위 카테고리 <span class="muted" style="font-weight:600">(손님 홈 9대 카테고리 · 선택)</span></label>' + moaTopChipsHtml(st.topCat || '', 'entry') + '<div class="hint">손님이 홈 화면 9대 카테고리에서 내 가게를 찾아요.</div></div>' +
+    (moaTopIsFood(st.topCat) ? '<div class="field" id="entryFoodCatField"><label class="label">🍽️ 세부 음식 카테고리 <span class="muted" style="font-weight:600">(선택 · 하나만)</span></label>' + moaFoodCatChipsHtml(st.foodCat || '', 'entry') + '<div class="hint">손님이 「배달 · 식당 카테고리」에서 내 가게를 찾을 수 있어요.</div></div>'
+      : (st.topCat ? '<div class="field" id="entrySubCatField"><label class="label">🏷️ 세부 업종 <span class="muted" style="font-weight:600">(선택 · 하나만)</span></label>' + moaSubChipsHtml(st.topCat, st.subCat || '', 'entry') + '<div class="hint">손님이 세부 업종 칩으로 내 가게를 찾을 수 있어요.</div></div>' : '')) +
     '<div class="field"><label class="label" for="suRate">대표 적립률 <span class="muted" style="font-weight:600">— 기본 2~3%</span></label><div class="input-wrap"><input class="input" id="suRate" type="number" inputmode="decimal" step="0.5" placeholder="3" value="' + esc(st.rate) + '" oninput="S.sellerEntry.rate=this.value"><span class="suffix">%</span></div>' +
       '<div class="bf-chips" style="margin-top:6px">' + ['2', '3'].map(function (r) {
         return '<button type="button" class="bf-chip ' + (String(st.rate) === r ? 'on' : '') + '" onclick="moaEntrySet(\'rate\',\'' + r + '\')">' + r + '%</button>';
@@ -13329,7 +13418,14 @@ async function moaEntrySubmit() {
       name: st.name.trim(), owner_name: st.owner.trim(), phone: st.phone, password: st.pw,
       address: st.addr.trim(), earn_rate: rate / 100, business_no: st.bizno,
       biz_type: def.db, biz_subtype: (st.biz === 'sports' ? st.sub : ''), emoji: def.emoji, color: def.color,
-      biz_meta: { food_category: (moaIsFoodBiz(def.db) ? (st.foodCat || '') : '') },
+      biz_meta: (function () {
+        var bm = {};
+        if (st.topCat) bm.top_cat = st.topCat;
+        var sub = st.subCat || (moaTopIsFood(st.topCat) ? (st.foodCat || '') : '');
+        if (sub) bm.sub_cat = sub;
+        if (moaIsFoodBiz(def.db) || moaTopIsFood(st.topCat)) { if (st.foodCat) bm.food_category = st.foodCat; }
+        return bm;
+      })(),
     });
     S.ownerStoreId = res.store.id;
     S.ownerStore = res.store;
