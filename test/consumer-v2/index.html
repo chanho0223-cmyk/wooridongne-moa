@@ -332,6 +332,71 @@ html.moa-wide-mobile.moa-wide-narrow .auth-big-btn{font-size:.95rem}
 @media(max-width:370px){.topcat{font-size:.75rem;min-height:82px;padding:8px 3px}.topcat .tc-emoji{font-size:1.45rem}.topcat-grid{gap:6px}}
 html.moa-wide-mobile.moa-wide-narrow .topcat{font-size:.75rem;min-height:82px;padding:8px 3px}
 html.moa-wide-mobile.moa-wide-narrow .topcat .tc-emoji{font-size:1.45rem}
+/* ---------- v2.8 ⊞ 카드 / ☰ 목록 보기 전환 ---------- */
+.view-toggle{display:inline-flex;align-items:center;flex:none;margin-left:auto;padding:3px;gap:2px;border:1px solid var(--line);border-radius:24px;background:#f3f7f3}
+.view-toggle .vt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 11px;border-radius:20px;color:var(--muted);font-size:.82rem;font-weight:750;line-height:1;white-space:nowrap}
+.view-toggle .vt-btn[aria-pressed="true"]{background:var(--green);color:#fff;box-shadow:0 2px 7px rgba(21,84,67,.22)}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:2px 0 10px}
+.card-item{position:relative;display:flex;flex-direction:column;min-width:0}
+.card-link{display:flex;flex-direction:column;min-width:0;color:inherit}
+.card-photo{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#eef4ee,#dce8dd)}
+.card-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.card-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:3.1rem;line-height:1}
+.card-off{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:4px 8px;border-radius:14px;background:#e5392d;color:#fff;font-size:.86rem;font-weight:850;letter-spacing:-.02em;line-height:1.15;box-shadow:0 2px 8px rgba(180,30,20,.28)}
+.card-benefit{position:absolute;left:0;right:0;bottom:0;display:block;padding:6px 8px 7px;border-top:1px solid rgba(244,214,160,.7);background:linear-gradient(180deg,rgba(255,250,238,.96),#fff5e1);color:#a2501a;font-size:.77rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-fav{position:absolute;right:7px;top:7px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(20,40,30,.2);font-size:1.04rem;line-height:1;color:#8a9a91}
+.card-fav[aria-pressed="true"]{background:#fff0f1;color:#b3263a}
+.card-copy{display:flex;flex-direction:column;gap:3px;padding:9px 2px 0;min-width:0}
+.card-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.98rem;font-weight:800;line-height:1.34;letter-spacing:-.045em}
+.prod-card-item .card-title{min-height:2.68em}
+.card-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;line-height:1.25}
+.card-price b{color:#e02318;font-size:1.04rem;font-weight:850;letter-spacing:-.03em}
+.card-price s{color:#98a39d;font-size:.82rem;font-weight:650}
+.card-price.plain b{color:var(--ink)}
+.card-shop{display:block;font-size:.84rem;line-height:1.3;color:#42544b;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta{display:block;font-size:.8rem;line-height:1.3;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:370px){.view-toggle .vt-btn{padding:0 9px;font-size:.78rem}.card-fallback{font-size:2.7rem}}
+html.moa-wide-mobile.moa-wide-narrow .view-toggle .vt-btn{padding:0 9px;font-size:.78rem}
+/* ---------- v2.9 전국 지역 선택(시·도 → 시·군·구) + GPS 현재 위치 ---------- */
+.region-label{flex:none}
+.region-btn{flex:1 1 150px;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:.93rem;text-align:left}
+.region-btn .rb-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.region-btn .rb-caret{flex:none;color:var(--muted);font-size:.85rem}
+.region-btn.on{border-color:#b9cfc0;background:#f6faf6;font-weight:750}
+.region-backdrop{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,28,22,.56);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:authFade .18s ease}
+.region-backdrop[hidden]{display:none}
+.region-sheet{width:min(520px,100%);max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -12px 44px rgba(0,0,0,.28);animation:authUp .2s ease;overflow:hidden}
+.region-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 8px}
+.region-head h2{font-size:1.18rem;font-weight:850;letter-spacing:-.045em}
+.region-close{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f1f5f2;color:#33463b;font-size:1.04rem;font-weight:800}
+.region-gps{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 32px);margin:0 16px 4px;min-height:50px;padding:10px 12px;border-radius:14px;background:#eaf5ee;border:1px solid #bcd9c5;color:var(--green);font-size:.94rem;font-weight:800;letter-spacing:-.03em}
+.region-gps:active{background:#dcefe2}
+.region-gps[disabled]{opacity:.65}
+.region-gps-note{flex:none;margin:0 16px;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.region-gps-note:not(:empty){margin-top:5px}
+.region-search{flex:none;display:flex;align-items:center;gap:7px;margin:10px 16px 8px;padding:0 12px;min-height:46px;border:1px solid #bfcfc2;border-radius:13px;background:#fbfcfa}
+.region-search input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;font-size:1rem}
+.region-search input:focus-visible{outline:none}
+.region-search:focus-within{border-color:#7fa58f;box-shadow:0 0 0 2px rgba(21,84,67,.12)}
+.region-search-clear{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef2ee;color:#51645a;font-size:1rem;font-weight:800;line-height:1}
+.region-search-clear[hidden]{display:none}
+.region-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 16px calc(16px + env(safe-area-inset-bottom))}
+.region-group-label{margin:10px 2px 6px;font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.region-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+.region-row .rr-main{min-width:0;flex:1}
+.region-row strong{display:block;font-size:.98rem;font-weight:750;letter-spacing:-.035em}
+.region-row small{display:block;margin-top:1px;font-size:.8rem;color:var(--muted);font-weight:650}
+.region-row .rr-side{flex:none;color:#7b8b82;font-size:1rem;font-weight:800}
+.region-row.on strong,.region-row.on .rr-side{color:var(--green)}
+.region-crumb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px}
+.region-crumb strong{font-size:1rem;letter-spacing:-.04em}
+.region-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 2px;color:var(--green);font-size:.92rem;font-weight:800}
+.region-empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:.92rem}
+.region-empty strong{display:block;font-size:1rem;color:var(--ink);margin:4px 0}
+.region-empty p{margin:4px 0 0}
+.region-empty .secondary{width:100%;margin-top:12px}
+html.moa-wide-mobile .region-backdrop{left:0;right:auto;width:var(--moa-wm-w,390px);justify-content:flex-end}
+html.moa-wide-mobile .region-sheet{width:var(--moa-wm-w,390px);max-width:100%;max-height:calc(var(--moa-wm-w,390px) * 1.9)}
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer>우리동네 모아 · 소비자용 테스트 화면
 <button class="source-copy" id="copy-source" type="button">소스 복사</button>
 <p id="copy-status" role="status" aria-live="polite"></p>
@@ -389,6 +454,28 @@ html.moa-wide-mobile.moa-wide-narrow .topcat .tc-emoji{font-size:1.45rem}
         <p>이 기기에 저장된 우리동네 모아 계정과 정보를 모두 삭제했어요.<br>그동안 함께해 주셔서 감사합니다.</p>
         <button type="button" class="wd-btn" data-withdraw-close>확인</button>
       </div>
+    </div>
+  </div>
+</div>
+<!-- v2.9 전국 지역 선택(시·도 → 시·군·구) + GPS 현재 위치 -->
+<div class="region-backdrop" id="regionModal" hidden>
+  <div class="region-sheet" role="dialog" aria-modal="true" aria-labelledby="regionTitle">
+    <div class="region-head">
+      <h2 id="regionTitle">지역 선택</h2>
+      <button type="button" class="region-close" data-region-close aria-label="지역 선택 닫기">✕</button>
+    </div>
+    <button type="button" class="region-gps" id="regionGps" data-region-gps>📍 현재 내 위치(GPS)로 자동 설정</button>
+    <p class="region-gps-note" id="regionGpsNote" role="status" aria-live="polite"></p>
+    <div class="region-search">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="regionSearch" placeholder="시·도, 시·군·구 검색 (예: 안산, 통영, 강남)" aria-label="지역 검색" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="region-search-clear" id="regionSearchClear" hidden aria-label="검색어 지우기">×</button>
+    </div>
+    <div class="region-body" id="regionBody">
+      <div id="regionStep1"></div>
+      <div id="regionStep2" hidden></div>
+      <div id="regionSearchResults" hidden></div>
+      <div id="regionEmpty" hidden></div>
     </div>
   </div>
 </div><nav class="bar" id="nav" aria-label="주 메뉴"></nav></div>
@@ -477,6 +564,40 @@ const MOA_TOP_CATS=[
 ];
 function topCatDef(key){for(let i=0;i<MOA_TOP_CATS.length;i++)if(MOA_TOP_CATS[i].key===key)return MOA_TOP_CATS[i];return null}
 function moaIsFoodTop(key){return key==='restaurant'||key==='delivery'}
+/* ---------- v2.9 전국 17개 시·도 → 시·군·구 2단계 지역 선택 ---------- */
+const MOA_KR_REGIONS=[
+ {name:'서울특별시',cities:['종로구','중구','용산구','성동구','광진구','동대문구','중랑구','성북구','강북구','도봉구','노원구','은평구','서대문구','마포구','양천구','강서구','구로구','금천구','영등포구','동작구','관악구','서초구','강남구','송파구','강동구']},
+ {name:'부산광역시',cities:['중구','서구','동구','영도구','부산진구','동래구','남구','북구','해운대구','사하구','금정구','강서구','연제구','수영구','사상구','기장군']},
+ {name:'대구광역시',cities:['중구','동구','서구','남구','북구','수성구','달서구','달성군','군위군']},
+ {name:'인천광역시',cities:['중구','동구','미추홀구','연수구','남동구','부평구','계양구','서구','강화군','옹진군']},
+ {name:'광주광역시',cities:['동구','서구','남구','북구','광산구']},
+ {name:'대전광역시',cities:['동구','중구','서구','유성구','대덕구']},
+ {name:'울산광역시',cities:['중구','남구','동구','북구','울주군']},
+ {name:'세종특별자치시',cities:['세종시']},
+ {name:'경기도',cities:['수원시','성남시','고양시','용인시','부천시','안산시 단원구','안산시 상록구','안양시','남양주시','화성시','평택시','의정부시','시흥시','파주시','광명시','김포시','군포시','광주시','이천시','양주시','오산시','구리시','안성시','포천시','의왕시','하남시','여주시','양평군','동두천시','과천시','가평군','연천군']},
+ {name:'강원특별자치도',cities:['춘천시','원주시','강릉시','동해시','태백시','속초시','삼척시','홍천군','횡성군','영월군','평창군','정선군','철원군','화천군','양구군','인제군','고성군','양양군']},
+ {name:'충청북도',cities:['청주시','충주시','제천시','보은군','옥천군','영동군','증평군','진천군','괴산군','음성군','단양군']},
+ {name:'충청남도',cities:['천안시','공주시','보령시','아산시','서산시','논산시','계룡시','당진시','금산군','부여군','서천군','청양군','홍성군','예산군','태안군']},
+ {name:'전북특별자치도',cities:['전주시','군산시','익산시','정읍시','남원시','김제시','완주군','진안군','무주군','장수군','임실군','순창군','고창군','부안군']},
+ {name:'전라남도',cities:['목포시','여수시','순천시','나주시','광양시','담양군','곡성군','구례군','고흥군','보성군','화순군','장흥군','강진군','해남군','영암군','무안군','함평군','영광군','장성군','완도군','진도군','신안군']},
+ {name:'경상북도',cities:['포항시','경주시','김천시','안동시','구미시','영주시','영천시','상주시','문경시','경산시','의성군','청송군','영양군','영덕군','청도군','고령군','성주군','칠곡군','예천군','봉화군','울진군','울릉군']},
+ {name:'경상남도',cities:['창원시','진주시','통영시','사천시','김해시','밀양시','거제시','양산시','의령군','함안군','창녕군','고성군','남해군','하동군','산청군','함양군','거창군','합천군']},
+ {name:'제주특별자치도',cities:['제주시','서귀포시']}
+];
+const MOA_SHOP_AREA={'안산시 단원구':['경기도','안산시 단원구'],'통영시':['경상남도','통영시'],'서귀포시':['제주특별자치도','서귀포시']};
+function shopRegion(s){return MOA_SHOP_AREA[s[3]]||null}
+function resolveArea(raw){
+  const v=String(raw||'').trim();
+  if(!v||v==='전체 지역')return {kind:'all',sido:'',city:'',label:'전체 지역'};
+  if(v==='전국 배송')return {kind:'delivery',sido:'',city:'',label:'전국 배송'};
+  let sido=v,city='';
+  if(v.indexOf('>')>=0){const p=v.split('>');sido=p[0]||'';city=p[1]||'';}
+  let reg=MOA_KR_REGIONS.find(r=>r.name===sido);
+  if(!reg){for(let i=0;i<MOA_KR_REGIONS.length;i++){const r=MOA_KR_REGIONS[i];if(r.cities.indexOf(sido)>=0){city=sido;sido=r.name;reg=r;break;}}}
+  if(!reg)return {kind:'all',sido:'',city:'',label:'전체 지역'};
+  if(city&&reg.cities.indexOf(city)<0)city='';
+  return {kind:'region',sido:reg.name,city:city,label:city?reg.name+' · '+city:reg.name};
+}
 function shopTop(s){return s[11]||''}
 function shopSub(s){return s[12]||''}
 function shopCatText(s){
@@ -551,27 +672,38 @@ const shopMedia={
 };
 const offers=[['제주 감귤 3kg','19% 할인','당일 입고분 소진 시까지예요.','freshmart'],['갓 구운 소금빵','오후 5시부터 30% 할인','남은 수량에 한해 적용해요.','bakery'],['점심특선 돼지국밥','곱빼기 무료','오전 11시부터 오후 2시까지, 주문 옵션에 ‘곱빼기’를 적어 주세요.','gukbap']];
 const products=[
- {name:'제주 감귤 3kg',shop:'freshmart',cat:'과일/채소',desc:'19% 할인 · 당일 입고분 소진 시까지',emoji:'🍊',href:'#offer/0'},
- {name:'갓 구운 소금빵',shop:'bakery',cat:'디저트',desc:'오후 5시부터 30% 할인',emoji:'🥐',href:'#offer/1'},
- {name:'점심특선 돼지국밥',shop:'gukbap',cat:'한식',desc:'곱빼기 무료 · 오전 11시~오후 2시',emoji:'🍲',href:'#offer/2'},
- {name:'싱싱한 딸기',shop:'freshmart',cat:'과일/채소',desc:'신선 채소·과일 매장',emoji:'🍓',href:'#shop/freshmart'},
- {name:'한우 등심 500g',shop:'hanwoo',cat:'정육점',desc:'마블링 좋은 한우 등심',emoji:'🥩',href:'#shop/hanwoo'},
- {name:'생삼겹살 1kg',shop:'hanwoo',cat:'정육점',desc:'국내산 생삼겹살',emoji:'🥓',href:'#shop/hanwoo'},
- {name:'제주 딸기',shop:'farm-jeju',cat:'과일/채소',desc:'제주 산지직송',emoji:'🍓',href:'#shop/farm-jeju'},
- {name:'아메리카노',shop:'bakery',cat:'커피/차',desc:'직접 내린 커피',emoji:'☕',href:'#shop/bakery'},
- {name:'딸기 생크림 케이크',shop:'bakery',cat:'디저트',desc:'제철 딸기 생크림',emoji:'🎂',href:'#shop/bakery'},
- {name:'후라이드 치킨',shop:'chicken',cat:'치킨',desc:'바삭한 후라이드 · 배달 전용',emoji:'🍗',href:'#shop/chicken'},
- {name:'양념 치킨',shop:'chicken',cat:'치킨',desc:'매콤달콤 양념 · 배달 전용',emoji:'🍗',href:'#shop/chicken'},
- {name:'실내파크골프 2시간',shop:'parkgolf',cat:'실내파크골프',desc:'예약 가능 · 장비 대여',emoji:'⛳',href:'#shop/parkgolf'},
- {name:'3단 축하 화환',shop:'flower',cat:'꽃/화원',desc:'전국 당일 배송',emoji:'💐',href:'#shop/flower'},
- {name:'기본 시내 대리 5km',shop:'daeri',cat:'대리운전',desc:'24시간 연중무휴',emoji:'🚗',href:'#shop/daeri'},
- {name:'통영 생물 고등어',shop:'fish-tongyeong',cat:'수산물',desc:'통영 앞바다 당일 손질',emoji:'🐟',href:'#shop/fish-tongyeong'}
+ {name:'제주 감귤 3kg',shop:'freshmart',cat:'과일/채소',desc:'19% 할인 · 당일 입고분 소진 시까지',emoji:'🍊',href:'#offer/0',photo:'mandarin',price:12900,was:15900,off:19,badge:'당일 산지직송'},
+ {name:'갓 구운 소금빵',shop:'bakery',cat:'디저트',desc:'오후 5시부터 30% 할인',emoji:'🥐',href:'#offer/1',photo:'bread',price:2800,was:4000,off:30,badge:'배달·포장 가능'},
+ {name:'점심특선 돼지국밥',shop:'gukbap',cat:'한식',desc:'곱빼기 무료 · 오전 11시~오후 2시',emoji:'🍲',href:'#offer/2',photo:'soup',price:9000,badge:'배달·포장 가능'},
+ {name:'싱싱한 딸기',shop:'freshmart',cat:'과일/채소',desc:'신선 채소·과일 매장',emoji:'🍓',href:'#shop/freshmart',photo:'strawberry',price:8700,was:10900,off:20,badge:'포인트 3% 적립'},
+ {name:'한우 등심 500g',shop:'hanwoo',cat:'정육점',desc:'마블링 좋은 한우 등심',emoji:'🥩',href:'#shop/hanwoo',photo:'beef',price:50000,was:59000,off:15,badge:'포인트 3% 적립'},
+ {name:'생삼겹살 1kg',shop:'hanwoo',cat:'정육점',desc:'국내산 생삼겹살',emoji:'🥓',href:'#shop/hanwoo',photo:'pork',price:16900,badge:'포인트 3% 적립'},
+ {name:'제주 딸기',shop:'farm-jeju',cat:'과일/채소',desc:'제주 산지직송',emoji:'🍓',href:'#shop/farm-jeju',photo:'strawberry',price:12000,was:15000,off:20,badge:'당일 산지직송'},
+ {name:'아메리카노',shop:'bakery',cat:'커피/차',desc:'직접 내린 커피',emoji:'☕',href:'#shop/bakery',price:2500,badge:'포인트 3% 적립'},
+ {name:'딸기 생크림 케이크',shop:'bakery',cat:'디저트',desc:'제철 딸기 생크림',emoji:'🎂',href:'#shop/bakery',photo:'strawberry',price:24000,was:32000,off:25,badge:'우리동네 특가'},
+ {name:'후라이드 치킨',shop:'chicken',cat:'치킨',desc:'바삭한 후라이드 · 배달 전용',emoji:'🍗',href:'#shop/chicken',price:18000,was:22000,off:18,badge:'배달·포장 가능'},
+ {name:'양념 치킨',shop:'chicken',cat:'치킨',desc:'매콤달콤 양념 · 배달 전용',emoji:'🍗',href:'#shop/chicken',price:21000,badge:'배달·포장 가능'},
+ {name:'실내파크골프 2시간',shop:'parkgolf',cat:'실내파크골프',desc:'예약 가능 · 장비 대여',emoji:'⛳',href:'#shop/parkgolf',price:25000,was:30000,off:17,badge:'우리동네 특가'},
+ {name:'3단 축하 화환',shop:'flower',cat:'꽃/화원',desc:'전국 당일 배송',emoji:'💐',href:'#shop/flower',price:55000,badge:'포인트 3% 적립'},
+ {name:'기본 시내 대리 5km',shop:'daeri',cat:'대리운전',desc:'24시간 연중무휴',emoji:'🚗',href:'#shop/daeri',price:12000,badge:'포인트 3% 적립'},
+ {name:'통영 생물 고등어',shop:'fish-tongyeong',cat:'수산물',desc:'통영 앞바다 당일 손질',emoji:'🐟',href:'#shop/fish-tongyeong',photo:'mackerel',price:14400,was:18000,off:20,badge:'당일 산지직송'}
 ];
 const services=[['대리운전','출발지와 도착지 입력','car','mall/daeri'],['꽃배달','꽃다발·화환 주문','gift','mall/flower'],['동네 심부름','이웃에게 도움 요청','bag','consumer/errand'],['청소 요청','가정·사무실 청소 신청','home','consumer/request/cleaning'],['동네 일자리','일일·장기 알바 찾기','list','consumer/jobs'],['알바 등록·알림','일할 지역과 알림 설정','pin','consumer/errand/helper']];
 const navItems=[['home','홈','home'],['stores','가게 찾기','store'],['services','생활서비스','services'],['me','내 정보','me']];
 const FAV_KEY='moa_fav_shops_v1';
-const geoStatus={lat:DEFAULT_POS.lat,lng:DEFAULT_POS.lng,gps:false,notice:'',busy:false};
+const GEO_KEY='moa_test_geo_loc';
+function readGeoLoc(){
+  try{
+    const g=JSON.parse(localStorage.getItem(GEO_KEY)||'null');
+    if(g&&typeof g.lat==='number'&&typeof g.lng==='number'&&isFinite(g.lat)&&isFinite(g.lng)&&Math.abs(g.lat)<=90&&Math.abs(g.lng)<=180)return g;
+  }catch(e){}
+  return null;
+}
+function saveGeoLoc(lat,lng){try{localStorage.setItem(GEO_KEY,JSON.stringify({lat:lat,lng:lng,at:Date.now()}))}catch(e){}}
+const geoStatus=(function(){const g=readGeoLoc();return g?{lat:g.lat,lng:g.lng,gps:true,notice:'',busy:false}:{lat:DEFAULT_POS.lat,lng:DEFAULT_POS.lng,gps:false,notice:'',busy:false}})();
 let sortMode='near';
+const VIEW_KEY='moa_test_view_mode';
+let viewMode=(function(){try{return localStorage.getItem(VIEW_KEY)==='card'?'card':'list'}catch(e){return 'list'}})();
 let toastTimer=null;
 const content=document.querySelector('main');
 function row(title,sub,key,href){return '<a class="row" href="'+href+'"><span class="tileicon">'+icon(key)+'</span><span class="copy"><strong>'+title+'</strong><small>'+sub+'</small></span>'+icon('next','end')+'</a>'}
@@ -657,6 +789,17 @@ function distLine(s){
   if(d==null)return (s[0]==='daeri'||s[0]==='flower')?'🚚 전국 배송·출장':'📦 전국 택배';
   return '📍 '+fmtDist(d)+' · '+shopArea(s);
 }
+function nearestShopByGps(){
+  let best=null,bd=Infinity;
+  shops.forEach(s=>{const d=shopDist(s);if(d!=null&&d<bd){bd=d;best=s}});
+  return best?{shop:best,km:bd}:null;
+}
+function gpsNearestRegion(){
+  const n=nearestShopByGps();
+  if(!n)return '';
+  const r=shopRegion(n.shop);
+  return r?r[0]+' '+r[1]:n.shop[3];
+}
 function byDistance(list){
   return list.slice().sort((a,b)=>{
     const da=shopDist(a),db=shopDist(b);
@@ -677,11 +820,13 @@ function sortedShops(list){
 }
 function geoNoticeHtml(){return geoStatus.notice?'<p class="geo-note" role="status">'+escapeText(geoStatus.notice)+'</p>':''}
 function geoBox(){
-  const basis=geoStatus.gps?'현재 위치':DEFAULT_POS.label;
+  const near=gpsNearestRegion();
+  const basis=geoStatus.gps?'현재 내 위치':DEFAULT_POS.label;
+  const sub=(geoStatus.gps&&near)?'가까운 지역 '+near+' · 가게까지의 직선거리로 계산했어요.':'가게까지의 직선거리로 계산했어요.';
   return '<div class="nearbox">'+
     '<div class="near-head">'+
       '<span class="near-pin" aria-hidden="true">📍</span>'+
-      '<div class="near-copy"><strong>'+basis+' 기준 가까운 순</strong><small>가게까지의 직선거리로 계산했어요.</small></div>'+
+      '<div class="near-copy"><strong>'+basis+' 기준 가까운 순</strong><small>'+escapeText(sub)+'</small></div>'+
       '<button type="button" class="geo-btn" data-geo="1">📍 내 위치로 가까운 순</button>'+
     '</div>'+
     '<div class="sort-toggle" role="group" aria-label="가게 정렬">'+
@@ -691,12 +836,14 @@ function geoBox(){
     geoNoticeHtml()+
   '</div>';
 }
-function requestGeo(){
-  if(geoStatus.busy)return;
+function locateUser(onDone){
+  if(geoStatus.busy){if(onDone)onDone(false);return;}
   if(!('geolocation' in navigator)){
     geoStatus.gps=false;geoStatus.lat=DEFAULT_POS.lat;geoStatus.lng=DEFAULT_POS.lng;
     geoStatus.notice='이 브라우저는 위치 기능을 지원하지 않아 안산시 단원구 중심 기준 거리로 보여드려요.';
-    sortMode='near';refreshInPlace();return;
+    sortMode='near';refreshInPlace();
+    if(onDone)onDone(false);
+    return;
   }
   geoStatus.busy=true;
   geoStatus.notice='위치를 확인하고 있어요…';
@@ -705,8 +852,12 @@ function requestGeo(){
     pos=>{
       geoStatus.busy=false;
       geoStatus.lat=pos.coords.latitude;geoStatus.lng=pos.coords.longitude;geoStatus.gps=true;
-      geoStatus.notice='현재 위치 기준으로 가까운 순을 보여드려요.';
-      sortMode='near';refreshInPlace();
+      saveGeoLoc(geoStatus.lat,geoStatus.lng);
+      const near=gpsNearestRegion();
+      geoStatus.notice='현재 위치'+(near?'('+near+' 부근)':'')+' 기준으로 가까운 순을 보여드려요.';
+      sortMode='near';
+      if(onDone)onDone(true);
+      refreshInPlace();
     },
     err=>{
       geoStatus.busy=false;
@@ -714,11 +865,14 @@ function requestGeo(){
       geoStatus.notice=(err&&err.code===1)
         ?'위치 권한이 꺼져 있어요. 브라우저에서 위치를 허용하시면 내 위치 기준으로 보여드려요. 지금은 안산시 단원구 중심 기준 거리예요.'
         :'지금은 위치를 확인할 수 없어 안산시 단원구 중심 기준 거리로 보여드려요.';
-      sortMode='near';refreshInPlace();
+      sortMode='near';
+      if(onDone)onDone(false);
+      refreshInPlace();
     },
     {enableHighAccuracy:false,timeout:5000,maximumAge:60000}
   );
 }
+function requestGeo(){locateUser();}
 
 /* ---------- 가게 행 · 단골 카드 · 화면 ---------- */
 function shopThumb(s){
@@ -744,6 +898,58 @@ function productCard(p){
   return '<a class="prod-result" href="'+p.href+'"><span class="pr-ico" aria-hidden="true">'+p.emoji+'</span>'+
     '<span class="pr-info"><strong>'+escapeText(p.name)+'</strong><small>'+escapeText(s?s[1]:'')+' · '+escapeText(p.desc||'')+'</small></span>'+icon('next','end')+'</a>';
 }
+/* ---------- v2.8 ⊞ 카드(2열 큰 사진 카드) / ☰ 목록 전환 ---------- */
+const SHOP_RATING={freshmart:4.8,hanwoo:4.9,gukbap:4.7,modernwear:4.6,bakery:4.9,chicken:4.8,daeri:4.5,flower:4.7,'farm-jeju':4.9,'fish-tongyeong':4.8,parkgolf:4.9};
+const SHOP_BENEFIT={freshmart:'포인트 3% 적립',hanwoo:'포인트 3% 적립',gukbap:'배달·포장 가능',modernwear:'포인트 3% 적립',bakery:'배달·포장 가능',chicken:'배달·포장 가능',daeri:'포인트 3% 적립',flower:'포인트 3% 적립','farm-jeju':'당일 산지직송','fish-tongyeong':'당일 산지직송',parkgolf:'우리동네 특가'};
+const SHOP_EMOJI={chicken:'🍗',parkgolf:'⛳',modernwear:'👕',daeri:'🚗',flower:'💐'};
+function shopRating(id){return SHOP_RATING[id]||4.7}
+function shopBenefit(s){return SHOP_BENEFIT[s[0]]||(shopTop(s)==='farm'?'당일 산지직송':(shopTop(s)==='delivery'?'배달·포장 가능':'포인트 3% 적립'))}
+function shopBestOff(s){let best=0;products.forEach(p=>{if(p.shop===s[0]&&p.off&&p.off>best)best=p.off});return best}
+function shopEmoji(s){return SHOP_EMOJI[s[0]]||((topCatDef(shopTop(s))||{}).emoji)||'🏪'}
+function cardMetaLine(s){
+  if(!s)return '';
+  const d=shopDist(s);
+  const tail=d==null?(s[0]==='daeri'?'전국 출장':(s[0]==='flower'?'전국 배달':'전국 택배')):'약 '+d.toFixed(1)+'km';
+  return '⭐ '+shopRating(s[0]).toFixed(1)+' · '+tail;
+}
+function viewToggleHtml(cardMode){
+  return '<div class="view-toggle" role="group" aria-label="보기 방식">'+
+    '<button type="button" class="vt-btn" data-viewmode="card" aria-pressed="'+cardMode+'">⊞ 카드</button>'+
+    '<button type="button" class="vt-btn" data-viewmode="list" aria-pressed="'+(!cardMode)+'">☰ 목록</button>'+
+  '</div>';
+}
+function shopCard(s){
+  const m=shopMedia[s[0]];
+  const off=shopBestOff(s);
+  const fav=isFav(s[0]);
+  return '<div class="card-item shop-card-item">'+
+    '<a class="card-link" href="#shop/'+s[0]+'">'+
+      '<span class="card-photo">'+(m?'<img src="'+photos[m.main]+'" alt="'+escapeText(s[1]+' '+m.label)+'">':'<span class="card-fallback" aria-hidden="true">'+shopEmoji(s)+'</span>')+
+        (off?'<span class="card-off">'+off+'%</span>':'')+
+        '<span class="card-benefit">'+escapeText(shopBenefit(s))+'</span></span>'+
+      '<span class="card-copy"><strong class="card-title">'+escapeText(s[1])+'</strong>'+
+        '<span class="card-shop">'+escapeText(shopCatText(s))+'</span>'+
+        '<span class="card-meta">'+cardMetaLine(s)+'</span></span>'+
+    '</a>'+
+    '<button type="button" class="card-fav" data-fav="'+s[0]+'" aria-pressed="'+fav+'" aria-label="'+escapeText(s[1])+(fav?' 단골 해제':' 단골 등록')+'">'+(fav?'❤️':'🤍')+'</button>'+
+  '</div>';
+}
+function productCardGrid(p){
+  const s=shopById(p.shop);
+  const ph=p.photo&&photos[p.photo]?photos[p.photo]:'';
+  const off=p.off||0;
+  return '<div class="card-item prod-card-item">'+
+    '<a class="card-link" href="'+p.href+'">'+
+      '<span class="card-photo">'+(ph?'<img src="'+ph+'" alt="'+escapeText(p.name)+'">':'<span class="card-fallback" aria-hidden="true">'+p.emoji+'</span>')+
+        (off?'<span class="card-off">'+off+'%</span>':'')+
+        '<span class="card-benefit">'+escapeText(p.badge||'포인트 3% 적립')+'</span></span>'+
+      '<span class="card-copy"><strong class="card-title">'+escapeText(p.name)+'</strong>'+
+        '<span class="card-price'+(off?'':' plain')+'">'+(p.price?'<b>'+p.price.toLocaleString('ko-KR')+'원</b>':'')+(p.was&&off?'<s>'+p.was.toLocaleString('ko-KR')+'원</s>':'')+'</span>'+
+        '<span class="card-shop">'+escapeText(s?s[1]:'')+'</span>'+
+        '<span class="card-meta">'+cardMetaLine(s)+'</span></span>'+
+    '</a>'+
+  '</div>';
+}
 function nearSection(favs){
   const locals=shops.filter(s=>shopDist(s)!=null);
   const withoutFav=locals.filter(s=>favs.indexOf(s[0])<0);
@@ -753,7 +959,7 @@ function nearSection(favs){
     : '<div class="empty">가까운 동네 가게가 모두 내 단골 가게예요.<a class="secondary" href="#favorites">내 단골 가게 보기</a></div>';
   return '<section>'+
     '<div class="section-title"><h2>📍 내 주위 가까운 매장</h2><a class="more" href="#stores">더 보기 ›</a></div>'+
-    '<div class="nearbar"><span class="near-basis">'+(geoStatus.gps?'현재 위치':'안산시 단원구 중심')+' 기준</span>'+
+    '<div class="nearbar"><span class="near-basis">'+(geoStatus.gps?('현재 위치'+(gpsNearestRegion()?' · '+escapeText(gpsNearestRegion()):'')):'안산시 단원구 중심')+' 기준</span>'+
     '<button type="button" class="geo-btn" data-geo="1">📍 내 위치로 가까운 순</button></div>'+
     geoNoticeHtml()+
     body+
@@ -794,16 +1000,18 @@ function storeView(params){
   const top=params.get('top')||'';
   const sub=params.get('sub')||'';
   const food=params.get('food')||'전체';
-  const region=params.get('area')||'전체 지역';
+  const area=resolveArea(params.get('area')||'전체 지역');
   const favOnly=params.get('fav')==='1';
   const favs=readFavs();
   const topDef=topCatDef(top);
   const isFoodTop=moaIsFoodTop(top);
   const foodActive=isFoodTop&&FOOD_CATS.some(c=>c[0]===food);
-  const regions=['전체 지역','안산시 단원구','통영시','서귀포시','전국 배송'];
   function areaOk(s){
-    if(region==='전체 지역')return true;
-    return region==='전국 배송'?(s[2]==='산지직송'||s[0]==='flower'):s[3]===region;
+    if(area.kind==='all')return true;
+    if(area.kind==='delivery')return s[2]==='산지직송'||s[0]==='flower';
+    const r=shopRegion(s);
+    if(!r)return false;
+    return area.city?r[1]===area.city:r[0]===area.sido;
   }
   function shopHay(s){
     const d=topCatDef(shopTop(s));
@@ -830,7 +1038,7 @@ function storeView(params){
   }):[];
   const list=sortedShops(matches);
   const hasResult=list.length>0||prodMatches.length>0;
-  const activeFilter=!!(top||sub||food!=='전체'||favOnly);
+  const activeFilter=!!(top||sub||food!=='전체'||favOnly||area.kind!=='all');
 
   const topChips='<div class="sub-scroll topcat-scroll" role="group" aria-label="상위 카테고리 9개">'+
     '<button type="button" class="sub-chip" data-topcat="" aria-pressed="'+(!top)+'">전체</button>'+
@@ -853,8 +1061,9 @@ function storeView(params){
       '<a class="search-reset" href="#stores">검색 초기화</a></div>';
   }
 
+  const cardMode=viewMode==='card';
   const prodHtml=prodMatches.length
-    ?'<section aria-label="매칭 상품"><div class="section-title"><h2>🛒 매칭 상품</h2><span class="muted" style="font-size:.86rem;font-weight:700">'+prodMatches.length+'개</span></div><div class="prod-results">'+prodMatches.map(productCard).join('')+'</div></section>'
+    ?'<section aria-label="매칭 상품"><div class="section-title"><h2>🛒 매칭 상품</h2><span class="muted" style="font-size:.86rem;font-weight:700">'+prodMatches.length+'개</span></div><div class="prod-results'+(cardMode?' card-grid':'')+'">'+prodMatches.map(cardMode?productCardGrid:productCard).join('')+'</div></section>'
     :'';
 
   let empty='';
@@ -863,6 +1072,8 @@ function storeView(params){
       empty='<div class="empty">아직 단골 가게가 없어요.<br>가게 옆 <b>🤍 단골 등록</b>을 누르면 여기에 모여요.<a class="secondary" href="#stores">전체 가게 보기</a></div>';
     }else if(query){
       empty='<div class="empty"><div class="empty-ico" aria-hidden="true">🔎</div><strong>“'+escapeText(query)+'” 검색 결과가 없어요.</strong><p>다른 키워드로 검색하거나 아래 인기 검색어를 눌러 보세요.</p>'+searchSuggestHtml('in-empty')+'<a class="secondary" href="#stores">전체 보기</a></div>';
+    }else if(area.kind==='region'){
+      empty='<div class="empty"><div class="empty-ico" aria-hidden="true">📍</div><strong>'+escapeText(area.label)+'에는 아직 등록된 가게가 없어요.</strong><p>다른 지역을 선택하거나 전체 지역의 가게를 둘러보세요.</p><a class="secondary" href="#stores">전체 지역 보기</a></div>';
     }else if(food!=='전체'){
       empty='<div class="empty"><div class="empty-ico" aria-hidden="true">🏪</div><strong>아직 ‘'+escapeText(food)+'’ 카테고리로 등록된 가게가 없어요.</strong><p>곧 동네 가게가 채워질 예정이에요.</p><a class="secondary" href="#stores">전체 가게 보기</a></div>';
     }else if(sub){
@@ -876,18 +1087,21 @@ function storeView(params){
 
   const summary=[];
   if(query)summary.push('‘'+escapeText(query)+'’ 검색');
+  if(area.kind!=='all')summary.push('📍 '+escapeText(area.label));
   if(topDef)summary.push(topDef.emoji+' '+escapeText(topDef.label));
   if(sub)summary.push(escapeText(sub));
   if(foodActive)summary.push(escapeText(food));
 
   return heading('가게 찾기')+searchForm(query)+searchSuggestHtml()+searchHead+geoBox()+(query?'':topChips+subHtml)+
-    '<div class="filter row-filter"><label for="region">지역</label><select id="region">'+regions.map(r=>'<option'+(r===region?' selected':'')+'>'+r+'</option>').join('')+'</select>'+
+    '<div class="filter row-filter"><span class="region-label">지역</span>'+
+      '<button type="button" class="region-btn'+(area.kind==='all'?'':' on')+'" id="regionBtn" data-region-open aria-haspopup="dialog" aria-controls="regionModal" aria-label="지역 선택, 현재 '+escapeText(area.label)+'"><span class="rb-text">'+escapeText(area.label)+'</span><span class="rb-caret" aria-hidden="true">▾</span></button>'+
       '<button type="button" class="chip fav-chip" data-favonly="1" aria-pressed="'+favOnly+'">❤️ 단골만'+(favs.length?' ('+favs.length+')':'')+'</button>'+
       (activeFilter||query?'<a class="search-reset" href="#stores">초기화</a>':'')+
+      viewToggleHtml(cardMode)+
     '</div>'+
     '<p class="count" role="status">'+(summary.length?summary.join(' · ')+' · ':'')+'가게 '+list.length+'곳'+(prodMatches.length?' · 상품 '+prodMatches.length+'개':'')+'</p>'+
     prodHtml+
-    (list.length?'<div class="shop-list">'+list.map(shopRow).join('')+'</div>':'')+
+    (list.length?(cardMode?'<div class="shop-list card-grid">'+list.map(shopCard).join('')+'</div>':'<div class="shop-list">'+list.map(shopRow).join('')+'</div>'):'')+
     empty;
 }
 function favoritesView(){
@@ -974,15 +1188,12 @@ function render(){
     if(q)np.set('q',q);
     goStores(np);
   };
-  function filter(key,val){params.set(key,val);goStores(params)}
-  const region=document.getElementById('region');
-  if(region)region.onchange=()=>filter('area',region.value);
   const h1=content.querySelector('h1');
   document.title=route==='home'?'우리동네 모아 · 동네 장보기':((h1?h1.textContent.trim():'홈')+' · 우리동네 모아');
 }
 /* 한 번만 등록하는 클릭 위임 — 단골·위치·정렬·단골만 필터 */
 document.addEventListener('click',e=>{
-  const t=e.target&&e.target.closest?e.target.closest('[data-fav],[data-geo],[data-sort],[data-favonly],[data-foodcat],[data-foodtoggle],[data-topcat],[data-sub],[data-search-suggest],[data-search-clear]'):null;
+  const t=e.target&&e.target.closest?e.target.closest('[data-fav],[data-geo],[data-sort],[data-favonly],[data-viewmode],[data-foodcat],[data-foodtoggle],[data-topcat],[data-sub],[data-search-suggest],[data-search-clear]'):null;
   if(!t)return;
   if(t.hasAttribute('data-fav')){e.preventDefault();toggleFav(t.getAttribute('data-fav'));return;}
   if(t.hasAttribute('data-geo')){e.preventDefault();requestGeo();return;}
@@ -1023,6 +1234,16 @@ document.addEventListener('click',e=>{
       const params=new URLSearchParams(parts[1]||'');
       if(params.get('q')){params.delete('q');goStores(params);}
     }
+    return;
+  }
+  if(t.hasAttribute('data-viewmode')){
+    e.preventDefault();
+    const m=t.getAttribute('data-viewmode')==='card'?'card':'list';
+    if(viewMode!==m){
+      viewMode=m;
+      try{localStorage.setItem(VIEW_KEY,viewMode)}catch(err){}
+    }
+    refreshInPlace();
     return;
   }
   if(t.hasAttribute('data-favonly')){
@@ -1149,6 +1370,167 @@ document.addEventListener('input',e=>{
     refreshInPlace();
     const ok=STEP2&&STEP2.querySelector('.wd-btn');
     if(ok&&ok.focus)ok.focus({preventScroll:true});
+  });
+})();
+/* ---------- v2.9 전국 지역 선택(시·도 → 시·군·구) + GPS 현재 위치 우선 ---------- */
+(function(){
+  const modal=document.getElementById('regionModal');
+  if(!modal)return;
+  const body=document.getElementById('regionBody');
+  const search=document.getElementById('regionSearch');
+  const clearBtn=document.getElementById('regionSearchClear');
+  const step1=document.getElementById('regionStep1');
+  const step2=document.getElementById('regionStep2');
+  const searchRes=document.getElementById('regionSearchResults');
+  const emptyEl=document.getElementById('regionEmpty');
+  const gpsNote=document.getElementById('regionGpsNote');
+  let curSido='';
+  let lastFocus=null;
+
+  function currentArea(){
+    const qs=location.hash.slice(1).split('?')[1]||'';
+    return resolveArea(new URLSearchParams(qs).get('area')||'전체 지역');
+  }
+  function currentKey(a){return a.kind==='region'?(a.city?a.sido+'>'+a.city:a.sido):a.kind}
+  function row(label,sub,attr,on,side){
+    return '<button type="button" class="region-row'+(on?' on':'')+'" '+attr+' aria-pressed="'+on+'"><span class="rr-main"><strong>'+escapeText(label)+'</strong>'+(sub?'<small>'+escapeText(sub)+'</small>':'')+'</span><span class="rr-side" aria-hidden="true">'+(side!=null?side:(on?'✓':'›'))+'</span></button>';
+  }
+  function step1Html(){
+    const a=currentArea(),key=currentKey(a);
+    let h='';
+    h+=row('📍 전체 지역','전국 모든 동네 가게 보기','data-region-pick="전체 지역"',key==='all',key==='all'?'✓':'');
+    h+=row('🚚 전국 배송','산지직송 · 꽃배달 등 전국 택배 가능 매장','data-region-pick="전국 배송"',key==='delivery',key==='delivery'?'✓':'');
+    h+='<div class="region-group-label">시·도 선택 · 전국 17개</div>';
+    MOA_KR_REGIONS.forEach(r=>{
+      const on=a.kind==='region'&&a.sido===r.name;
+      h+=row(r.name,r.cities.length+'개 시·군·구','data-region-sido="'+escapeText(r.name)+'"',on,'›');
+    });
+    return h;
+  }
+  function renderStep1(){
+    curSido='';
+    step1.innerHTML=step1Html();
+    step1.hidden=false;step2.hidden=true;searchRes.hidden=true;emptyEl.hidden=true;
+    body.scrollTop=0;
+  }
+  function renderStep2(sido){
+    const reg=MOA_KR_REGIONS.find(r=>r.name===sido);
+    if(!reg){renderStep1();return;}
+    curSido=sido;
+    const a=currentArea();
+    let h='<div class="region-crumb"><button type="button" class="region-back" data-region-back>‹ 시·도 전체</button><strong>'+escapeText(sido)+'</strong></div>';
+    const wholeOn=a.kind==='region'&&a.sido===sido&&!a.city;
+    h+=row(sido+' 전체',sido+'의 모든 가게 보기','data-region-pick="'+escapeText(sido)+'"',wholeOn,wholeOn?'✓':'');
+    reg.cities.forEach(c=>{
+      const on=a.kind==='region'&&a.sido===sido&&a.city===c;
+      h+=row(c,'','data-region-pick="'+escapeText(sido+'>'+c)+'"',on,on?'✓':'');
+    });
+    step2.innerHTML=h;
+    step1.hidden=true;step2.hidden=false;searchRes.hidden=true;emptyEl.hidden=true;
+    body.scrollTop=0;
+  }
+  function searchItems(kw){
+    const k=normKo(kw);
+    const items=[];
+    if(normKo('전체 지역').indexOf(k)>=0||normKo('모든 동네 가게').indexOf(k)>=0||k==='전체')items.push({label:'📍 전체 지역',sub:'전국 모든 동네 가게 보기',pick:'전체 지역'});
+    if(normKo('전국 배송').indexOf(k)>=0||normKo('택배 배송').indexOf(k)>=0||k==='전국')items.push({label:'🚚 전국 배송',sub:'산지직송 · 꽃배달 등 전국 택배 가능 매장',pick:'전국 배송'});
+    MOA_KR_REGIONS.forEach(r=>{
+      const rn=normKo(r.name);
+      const short=rn.replace(/(특별시|광역시|특별자치시|특별자치도|도)$/,'');
+      if(rn.indexOf(k)>=0)items.push({label:r.name,sub:r.cities.length+'개 시·군·구 전체',pick:r.name});
+      r.cities.forEach(c=>{
+        const cn=normKo(c);
+        if(cn.indexOf(k)>=0||(k.length>short.length&&k.indexOf(short)===0&&cn.indexOf(k.slice(short.length))>=0))items.push({label:c,sub:r.name,pick:r.name+'>'+c});
+      });
+    });
+    return items;
+  }
+  function renderSearch(kw){
+    const k=normKo(kw);
+    if(!k){if(curSido)renderStep2(curSido);else renderStep1();return;}
+    const items=searchItems(kw);
+    if(!items.length){
+      step1.hidden=true;step2.hidden=true;searchRes.hidden=true;emptyEl.hidden=false;
+      emptyEl.innerHTML='<div class="region-empty"><div class="empty-ico" aria-hidden="true">🔎</div><strong>“'+escapeText(kw)+'” 검색 결과가 없어요.</strong><p>지역명을 다시 확인하거나 전체 지역에서 찾아보세요.</p><button type="button" class="secondary" data-region-pick="전체 지역">전체 지역 보기</button></div>';
+      body.scrollTop=0;
+      return;
+    }
+    const shown=items.slice(0,80);
+    let h='<div class="region-group-label">검색 결과 '+items.length+'개'+(items.length>shown.length?' · 상위 '+shown.length+'개 표시':'')+'</div>';
+    shown.forEach(it=>{h+=row(it.label,it.sub,'data-region-pick="'+escapeText(it.pick)+'"',false,'›');});
+    searchRes.innerHTML=h;
+    step1.hidden=true;step2.hidden=true;searchRes.hidden=false;emptyEl.hidden=true;
+    body.scrollTop=0;
+  }
+  function pickArea(v){
+    const val=String(v||'').trim();
+    const qs=location.hash.slice(1).split('?')[1]||'';
+    const params=new URLSearchParams(qs);
+    if(!val||val==='전체 지역')params.delete('area');else params.set('area',val);
+    closeModal();
+    goStores(params);
+  }
+  function openModal(){
+    lastFocus=document.activeElement;
+    search.value='';clearBtn.hidden=true;
+    gpsNote.textContent=geoStatus.gps?('저장된 내 위치 · 가까운 지역 '+(gpsNearestRegion()||'확인 중')):'';
+    modal.hidden=false;
+    document.body.classList.add('auth-open');
+    const a=currentArea();
+    if(a.kind==='region')renderStep2(a.sido);else renderStep1();
+    setTimeout(()=>{try{search.focus({preventScroll:true})}catch(e){}},40);
+  }
+  function closeModal(){
+    if(modal.hidden)return;
+    modal.hidden=true;
+    document.body.classList.remove('auth-open');
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(e){}}
+  }
+  function gpsAuto(){
+    if(geoStatus.busy)return;
+    gpsNote.textContent='현재 위치를 확인하고 있어요…';
+    locateUser(function(ok){
+      if(!ok){gpsNote.textContent=geoStatus.notice||'위치를 확인할 수 없어 안산시 단원구 중심 기준으로 보여드려요.';return;}
+      const n=nearestShopByGps();
+      const r=n?shopRegion(n.shop):null;
+      closeModal();
+      const qs=location.hash.slice(1).split('?')[1]||'';
+      const params=new URLSearchParams(qs);
+      if(r)params.set('area',r[0]+'>'+r[1]);
+      sortMode='near';
+      if(r)geoStatus.notice='현재 위치 기준 가까운 지역은 '+r[0]+' '+r[1]+'이에요. 가까운 매장부터 보여드려요.';
+      goStores(params);
+      refreshInPlace();
+    });
+  }
+  search.addEventListener('input',()=>{
+    clearBtn.hidden=!search.value;
+    renderSearch(search.value);
+  });
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      const items=searchItems(search.value);
+      if(items.length===1)pickArea(items[0].pick);
+    }
+  });
+  clearBtn.addEventListener('click',()=>{search.value='';clearBtn.hidden=true;renderSearch('');search.focus();});
+  document.addEventListener('click',e=>{
+    const el=e.target;
+    if(!el||!el.closest)return;
+    if(el===modal){closeModal();return;}
+    if(el.closest('[data-region-open]')){e.preventDefault();openModal();return;}
+    if(el.closest('[data-region-close]')){e.preventDefault();closeModal();return;}
+    if(el.closest('[data-region-gps]')){e.preventDefault();gpsAuto();return;}
+    if(el.closest('[data-region-back]')){e.preventDefault();renderStep1();return;}
+    const sidoBtn=el.closest('[data-region-sido]');
+    if(sidoBtn){e.preventDefault();renderStep2(sidoBtn.getAttribute('data-region-sido'));return;}
+    const pickBtn=el.closest('[data-region-pick]');
+    if(pickBtn){e.preventDefault();pickArea(pickBtn.getAttribute('data-region-pick'));return;}
+  });
+  document.addEventListener('keydown',e=>{
+    if(modal.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();closeModal();}
   });
 })();
 let previous=location.hash.split('?')[0];
