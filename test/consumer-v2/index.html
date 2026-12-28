@@ -67,7 +67,7 @@
 .head-actions{display:flex;align-items:center;gap:6px;flex:none}
 .authlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 11px;border-radius:30px;background:#fff3e6;color:#9a4a12;font-size:.82rem;font-weight:750;white-space:nowrap}
 .authlink.on{background:#eef5ee;color:var(--green)}
-.auth-card{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;background:linear-gradient(135deg,#eaf5ee,#f8fbf8);border:1px solid #c9dfcf;margin:2px 0 12px;min-height:64px;flex-wrap:wrap}
+.auth-card{width:100%;text-align:left;display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:16px;background:linear-gradient(135deg,#eaf5ee,#f8fbf8);border:1px solid #c9dfcf;margin:2px 0 12px;min-height:64px;flex-wrap:wrap}
 .auth-card .auth-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff;font-size:1.25rem;flex:none;border:1px solid #dbe8de}
 .auth-card .auth-copy{flex:1;min-width:150px}
 .auth-card .auth-copy strong{display:block;font-size:1.02rem}
@@ -96,10 +96,58 @@
   .head-actions{gap:4px}
 }
 @media(max-width:345px){.ql-text{display:none}}
+
+/* ---------- v2.4 로그인 · 가입 역할 선택(소비자 / 사장님) 모달 ---------- */
+body.auth-open{overflow:hidden}
+.auth-backdrop{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,28,22,.56);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:authFade .18s ease}
+.auth-backdrop[hidden]{display:none}
+.auth-modal{width:min(480px,100%);max-height:90dvh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 44px rgba(0,0,0,.28);animation:authUp .2s ease}
+@keyframes authFade{from{opacity:0}to{opacity:1}}
+@keyframes authUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.auth-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:0 2px}
+.auth-modal-head h2{font-size:1.22rem;font-weight:850;letter-spacing:-.04em}
+.auth-close{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f1f5f2;color:#33463b;font-size:1.04rem;font-weight:800}
+.auth-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;border-radius:16px;background:#eaf1eb}
+.auth-tab{min-height:48px;padding:8px 4px;border-radius:12px;color:#4b5f54;font-size:.9rem;font-weight:750;line-height:1.25;letter-spacing:-.03em;display:flex;align-items:center;justify-content:center;text-align:center}
+.auth-tab[aria-selected="true"]{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(21,84,67,.16)}
+.auth-panel{padding:14px 2px 2px}
+.auth-panel[hidden]{display:none}
+.auth-panel-lead{margin:0;font-size:.94rem;line-height:1.6;color:var(--muted)}
+.auth-panel-lead b{color:var(--ink)}
+.auth-big-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:56px;margin-top:14px;padding:12px 12px;border-radius:16px;background:var(--green);color:#fff;font-size:1.02rem;font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1.35}
+.auth-big-btn.seller{background:#9a4a12}
+.auth-big-btn:active{opacity:.88}
+.auth-sub-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:9px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--green);font-size:.92rem;font-weight:750;text-align:center}
+.auth-panel-note{margin:10px 2px 0;font-size:.82rem;line-height:1.5;color:var(--muted);text-align:center}
+@media(max-width:360px){.auth-modal{padding-inline:13px}.auth-tab{font-size:.84rem}.auth-big-btn{font-size:.95rem}}
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer>우리동네 모아 · 소비자용 테스트 화면
 <button class="source-copy" id="copy-source" type="button">소스 복사</button>
 <p id="copy-status" role="status" aria-live="polite"></p>
-<textarea id="manual-source" aria-label="복사할 전체 HTML 소스" readonly spellcheck="false" wrap="off" hidden></textarea></footer><div class="toast" id="toast" role="status" aria-live="polite"></div><nav class="bar" id="nav" aria-label="주 메뉴"></nav></div>
+<textarea id="manual-source" aria-label="복사할 전체 HTML 소스" readonly spellcheck="false" wrap="off" hidden></textarea></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- v2.4 로그인 · 가입 역할 선택 모달 -->
+<div class="auth-backdrop" id="authModal" hidden>
+  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-head">
+      <h2 id="authModalTitle">로그인 · 가입</h2>
+      <button type="button" class="auth-close" data-auth-close aria-label="닫기">✕</button>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="역할 선택">
+      <button type="button" class="auth-tab" id="authTabConsumer" role="tab" aria-selected="true" aria-controls="authPanelConsumer" data-auth-tab="consumer">🛒 소비자 (손님)</button>
+      <button type="button" class="auth-tab" id="authTabSeller" role="tab" aria-selected="false" aria-controls="authPanelSeller" data-auth-tab="seller" tabindex="-1">🏪 사장님 (판매자)</button>
+    </div>
+    <div class="auth-panel" id="authPanelConsumer" role="tabpanel" aria-labelledby="authTabConsumer">
+      <p class="auth-panel-lead">휴대폰 번호로 간편하게 시작하고, <b>우리동네 모아 포인트</b>와 주문을 이어서 써요.</p>
+      <a class="auth-big-btn" id="authConsumerLink" href="https://chanho0223-cmyk.github.io/wooridongne-moa/test/consumer/?from=v2#/consumer/home">🛒 소비자 로그인 · 가입하기 →</a>
+      <p class="auth-panel-note">기존 우리동네 모아 계정으로 로그인하거나 휴대폰 번호로 새로 가입할 수 있어요.</p>
+    </div>
+    <div class="auth-panel" id="authPanelSeller" role="tabpanel" aria-labelledby="authTabSeller" hidden>
+      <p class="auth-panel-lead">마트·식당·배달·스포츠·카페 등 11종 업종 중 선택해서 간편 가입하거나 기존 데모 매장으로 바로 로그인할 수 있어요.</p>
+      <a class="auth-big-btn seller" id="authSellerLink" href="../seller/">🏪 사장님 로그인 · 매장 가입하기 →</a>
+      <a class="auth-sub-link" href="../seller/">사장님 앱으로 바로 이동</a>
+      <p class="auth-panel-note">가게 등록·상품 관리·주문 접수·정산을 사장님 앱에서 한 번에 할 수 있어요.</p>
+    </div>
+  </div>
+</div><nav class="bar" id="nav" aria-label="주 메뉴"></nav></div>
 <script>
 // Capture the complete page before navigation or search changes its contents.
 const pageSource = '<!doctype html>\n' + document.documentElement.outerHTML + '\n';
@@ -211,8 +259,8 @@ function authCard(){
       '<span class="auth-copy"><strong>'+escapeText(m.name)+' 님, 로그인됨</strong><small>회원 정보·로그아웃은 기존 우리동네 모아 앱에서 관리해요</small></span>'+
       '<a class="auth-mini" href="'+cLink('consumer/me')+'">기존 앱에서 관리</a></div>';
   }
-  return '<a class="auth-card" href="'+cLink('consumer/home')+'"><span class="auth-ico" aria-hidden="true">👤</span>'+
-    '<span class="auth-copy"><strong>로그인 · 회원가입</strong><small>기존 우리동네 모아 계정으로 시작하고 포인트·주문을 이어서 써요</small></span>'+icon('next','end')+'</a>';
+  return '<button type="button" class="auth-card" data-auth-open aria-haspopup="dialog" aria-controls="authModal"><span class="auth-ico" aria-hidden="true">👤</span>'+
+    '<span class="auth-copy"><strong>로그인 · 회원가입</strong><small>기존 우리동네 모아 계정으로 시작하고 포인트·주문을 이어서 써요</small></span>'+icon('next','end')+'</button>';
 }
 
 /* ---------- ❤️ 내 단골 가게 (localStorage: moa_fav_shops_v1) ---------- */
@@ -437,7 +485,7 @@ function render(){
       '<a class="qrlink" href="'+cLink('consumer/qr')+'" aria-label="내 포인트 QR">'+icon('qr')+'<span class="ql-text">내 포인트 QR</span></a>'+
       (getTestMember()
         ? '<a class="authlink on" href="#me">내 정보</a>'
-        : '<a class="authlink" href="'+cLink('consumer/home')+'">로그인 · 가입</a>')+
+        : '<button type="button" class="authlink" data-auth-open aria-haspopup="dialog" aria-controls="authModal">로그인 · 가입</button>')+
     '</div>';
   const [path,qs='']=location.hash.slice(1).split('?');
   const [rawRoute='home',id]=(path||'home').split('/');
@@ -502,6 +550,61 @@ document.addEventListener('click',e=>{
     goStores(params);
   }
 });
+
+/* ---------- v2.4 로그인 · 가입 역할 선택 모달(소비자 / 사장님) ---------- */
+(function(){
+  const modal=document.getElementById('authModal');
+  if(!modal)return;
+  let lastFocus=null;
+  function setTab(role){
+    const seller=role==='seller';
+    const tc=document.getElementById('authTabConsumer'),ts=document.getElementById('authTabSeller');
+    const pc=document.getElementById('authPanelConsumer'),ps=document.getElementById('authPanelSeller');
+    if(tc){tc.setAttribute('aria-selected',String(!seller));tc.tabIndex=seller?-1:0;}
+    if(ts){ts.setAttribute('aria-selected',String(seller));ts.tabIndex=seller?0:-1;}
+    if(pc)pc.hidden=seller;
+    if(ps)ps.hidden=!seller;
+  }
+  function openModal(role){
+    const link=document.getElementById('authConsumerLink');
+    if(link)link.href=cLink('consumer/home');
+    setTab(role||'consumer');
+    lastFocus=document.activeElement;
+    modal.hidden=false;
+    document.body.classList.add('auth-open');
+    const tab=document.getElementById(role==='seller'?'authTabSeller':'authTabConsumer');
+    if(tab&&tab.focus)tab.focus({preventScroll:true});
+  }
+  function closeModal(){
+    if(modal.hidden)return;
+    modal.hidden=true;
+    document.body.classList.remove('auth-open');
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(e){}}
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target;
+    if(!t||!t.closest)return;
+    const opener=t.closest('[data-auth-open]');
+    if(opener){e.preventDefault();openModal(opener.getAttribute('data-auth-open')||'consumer');return;}
+    const tab=t.closest('[data-auth-tab]');
+    if(tab){e.preventDefault();setTab(tab.getAttribute('data-auth-tab'));return;}
+    const closer=t.closest('[data-auth-close]');
+    if(closer){e.preventDefault();closeModal();return;}
+    if(t===modal){closeModal();return;}
+  });
+  document.addEventListener('keydown',e=>{
+    if(modal.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();closeModal();return;}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      const tc=document.getElementById('authTabConsumer'),ts=document.getElementById('authTabSeller');
+      if(!tc||!ts)return;
+      const toSeller=e.key==='ArrowRight'?tc.getAttribute('aria-selected')==='true':ts.getAttribute('aria-selected')==='true';
+      setTab(toSeller?'seller':'consumer');
+      const t=document.getElementById(toSeller?'authTabSeller':'authTabConsumer');
+      if(t&&t.focus)t.focus();
+    }
+  });
+})();
 let previous=location.hash.split('?')[0];
 window.addEventListener('hashchange',()=>{const current=location.hash.split('?')[0];render();if(current!==previous){window.scrollTo(0,0);content.focus({preventScroll:true})}previous=current});
 render();
