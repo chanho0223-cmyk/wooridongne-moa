@@ -17654,6 +17654,7 @@ async function screenOwnerStoreManager() {
   var html = '<div class="page">' + ownerTabsHtml('storemgr') +
     '<div class="flex-between" style="margin:12px 2px 10px"><button class="link-btn" onclick="go(\'#/owner/home\')">‹ 사장님 홈</button><b>🏪 매장·상품 관리</b><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
     '<div class="banner banner-green">손님이 가게를 눌렀을 때 보이는 <b>매장 정보·주소 · 대표 사진 슬라이드 · 카테고리 탭 · 상품 옵션</b>을 여기서 한 번에 관리해요.</div>' +
+    moaCardsSectionHtml() +
 
     storeInfoCardHtml(store) +
 

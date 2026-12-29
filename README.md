@@ -19,7 +19,7 @@
   - **💵 직접 결제(direct) 표시** — 테이블 접수함 `moaTableOrderPayLabel`에 `💵 직접 결제 (현장 카드/현금) · 수납 대기/수납 완료`, 결제내역에 **`💵 직접 결제 (카드/현금)` 배지**. 정산 구분은 **현장 직접 수납**(PG 입금 예정 합계와 분리).
   - **🔔 결제 알림음** — `Web Audio API` 합성 엔진 **`window.moaPlayPaySound(mode)`**(외부 파일 0 · 저작권 0): 기본 **`bell` = 🔔 경쾌한 "딩동~ 찰랑!"**(E6→G6 2음 벨 + 고주파 동전 shimmer) · `cash`(금전등록기 찰랑) · `voice`(speechSynthesis "결제 완료!") · `soft`(2음 차임) · `mute`(무음). **저장 키 `moa_pay_sound_v1`** / 테스트 `moa_test_pay_sound_v1`(기본 `bell`). 홈·주문관리·예치금·결제·입금내역 상단에 **알림음 선택 + `🔊 미리 듣기`** 바.
   - **실시간 알림(시연)** — `storage` 이벤트로 손님 주문(`moa_orders_v1`) · 테이블 QR 결제(`moa_table_orders_v1`) · 예약금 입금(`moa_reservations_v1`) 감지 → `window.moaPlayPaySound()` 자동 재생 + 상단 알림 배너 `🔔 결제 알림 · 23,000원 · 테이블 3번` (정식 앱 FCM 푸시 연동 예정).
-  - **💳 간편결제 · 1초 결제 카드 (공용)** — `💰 선불 예치금`(`#/owner/deposit`)에 카드 섹션 추가. 손님과 **같은 `moa_saved_cards_v1`** 키 조회·등록·삭제. 문구: `사장님도 다른 매장에서 주문할 때는 파트너 PG 1초 결제 · 내 매장 예치금 충전/예약금 에스크로는 토스페이먼츠 에스크로로 연결됩니다.`
+  - **💳 간편결제 · 1초 결제 카드 (공용)** — `🏪 매장·상품 관리`(`#/owner/store-manager`)와 `💰 선불 예치금`(`#/owner/deposit`)에 카드 섹션 추가. 손님과 **같은 `moa_saved_cards_v1`** 키 조회·등록·삭제. 문구: `사장님도 다른 매장에서 주문할 때는 파트너 PG 1초 결제 · 내 매장 예치금 충전/예약금 에스크로는 토스페이먼츠 에스크로로 연결됩니다.`
   - **🔒 토스페이먼츠 에스크로 (충전금 안심 보관 · 정식 연동 예정)** — 예치금 화면 충전 수단 고정 표기. 일반 주문은 **파트너 PG (D+1~D+2 직정산)**로 명확히 구분.
 - 검증: Playwright 390×844 로컬 **73/73 PASS** · 콘솔·페이지 오류 0 · 가로 넘침 0(390·360px) · 깨진 이미지 0 · 본판/테스트 저장 키 분리(`moa_*` ↔ `moa_test_*`) PASS · 회원가입 `나중에 하기` PASS · 직접 결제 선택·제출·사장님 접수함/결제내역 표시 PASS.
 - 스크린샷: `browser/moa_v410_consumer_cards.png` · `browser/moa_v410_seller_payments.png` · `browser/moa_v410_seller_escrow_charge.png`
