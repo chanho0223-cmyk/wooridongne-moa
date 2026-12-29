@@ -867,6 +867,43 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .sd-stay-info .sd-info-row b{color:#1e3a5f}
 .sd-stay-mode .sd-item-copy small{-webkit-line-clamp:3}
 .rsv-stay-note{display:inline-block;margin-top:3px;font-size:.78rem;font-weight:750;color:#1e3a5f}
+
+/* ---------- v4.6 🏨 숙소 외부·공용 사진 5장 · 호실 사진 4장 슬라이더 · 라이트박스 ---------- */
+.sd-slide{position:relative}
+.sd-slide img[data-sd-photo-open]{cursor:zoom-in}
+.sd-stay-mode .sd-dots{left:50%;right:auto;width:max-content;transform:translateX(-50%);bottom:66px;padding:3px 8px;border-radius:12px;background:rgba(20,24,22,.46);align-items:center}
+.sd-stay-mode .sd-dots i{background:rgba(255,255,255,.62)}
+.sd-stay-mode .sd-dots i.on{background:#fff}
+.sd-cap{position:absolute;left:14px;bottom:100px;z-index:2;background:rgba(25,28,26,.76);color:#fff;font-size:.78rem;font-weight:750;padding:4px 10px;border-radius:14px;letter-spacing:-.01em;pointer-events:none;max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-photo-badge{position:absolute;left:5px;top:5px;z-index:2;background:rgba(20,24,22,.74);color:#fff;font-size:.68rem;font-weight:800;line-height:1;padding:4px 7px;border-radius:9px;letter-spacing:-.01em;pointer-events:none}
+.pd-gallery{position:relative;width:100%;overflow:hidden;background:#eef3ee;aspect-ratio:1/.78;max-height:300px;min-height:190px}
+.pd-track{display:flex;height:100%;transition:transform .26s ease}
+.pd-slide{position:relative;flex:0 0 100%;width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#f4f7f4,#e7efe8)}
+.pd-slide img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.pd-slide .pd-emoji{font-size:4.2rem;line-height:1}
+.pd-cap{position:absolute;left:12px;bottom:10px;background:rgba(20,24,22,.72);color:#fff;font-size:.78rem;font-weight:750;padding:4px 10px;border-radius:12px;pointer-events:none}
+.pd-garrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.88);color:#1a2b24;font-size:1.4rem;font-weight:800;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pd-garrow.prev{left:8px}
+.pd-garrow.next{right:8px}
+.pd-gcount{position:absolute;right:12px;top:12px;z-index:2;background:rgba(25,28,26,.78);color:#fff;font-size:.8rem;font-weight:800;padding:4px 10px;border-radius:14px;letter-spacing:.01em}
+.pd-gbadge{position:absolute;left:12px;top:12px;z-index:2;background:rgba(255,255,255,.92);color:#1e3a5f;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:12px}
+.pd-thumbs{display:flex;gap:7px;padding:9px 16px 3px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pd-thumb{position:relative;flex:0 0 auto;width:68px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;background:#eef3ee;padding:0}
+.pd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-thumb span{position:absolute;left:0;right:0;bottom:0;padding:2px 0;background:rgba(15,20,18,.6);color:#fff;font-size:.62rem;font-weight:800;line-height:1.2;text-align:center}
+.pd-thumb.on{border-color:var(--green)}
+.pd-thumb.on span{background:rgba(15,84,67,.88)}
+.moa-lb{position:fixed;inset:0;z-index:200;background:#090b0b;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.moa-lb-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;color:#fff}
+.moa-lb-count{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:16px;font-size:.84rem;font-weight:800}
+.moa-lb-name{flex:1;min-width:0;font-size:.86rem;font-weight:750;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moa-lb-close{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:1.15rem;font-weight:800;display:grid;place-items:center;flex:none}
+.moa-lb-stage{position:relative;z-index:1;width:100%;max-height:82dvh;display:grid;place-items:center;padding:56px 0}
+.moa-lb-stage img{max-width:100%;max-height:76dvh;object-fit:contain;display:block}
+.moa-lb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1a2b24;font-size:1.6rem;font-weight:800;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.moa-lb-arrow.prev{left:10px}
+.moa-lb-arrow.next{right:10px}
+.moa-lb-cap{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));z-index:3;text-align:center;color:#fff;font-size:.92rem;font-weight:750}
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer class="site-footer" aria-label="오리온글로벌 사업자 정보"><div class="sf-links"><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="../delete-account.html">계정 삭제 안내</a></div><div class="sf-biz"><p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p><p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p></div><p class="sf-note">© 오리온글로벌 · 우리동네 모아</p></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- v2.4 로그인 · 가입 역할 선택 모달 -->
 <div class="auth-backdrop" id="authModal" hidden>
@@ -1147,7 +1184,7 @@ function moaTestShopRow(st){
     st.icon||'store',null,st.dong||st.area,st.lat,st.lng,st.food_category||[],st.top_cat,st.sub_cat||'',st.rating||4.7];
 }
 function moaTestProductRows(st){
-  return (st.products||[]).map(p=>({name:p.name,shop:st.id,cat:(st.food_category&&st.food_category[0])||st.sub_cat||'',desc:p.desc||'',emoji:p.emoji||'🛍️',href:'#shop/'+st.id,price:p.price||0,was:p.was||0,off:p.off||0,badge:'포인트 3% 적립',is_test:true,cats:Array.isArray(p.cats)?p.cats.slice():[],options:Array.isArray(p.options)?p.options:[],pop:!!p.pop,basic_sides:p.basic_sides||'',basic_sides_count:Number(p.basic_sides_count)||0,basic_sides_items:p.basic_sides_items||''}));
+  return (st.products||[]).map(p=>({name:p.name,shop:st.id,cat:(st.food_category&&st.food_category[0])||st.sub_cat||'',desc:p.desc||'',emoji:p.emoji||'🛍️',href:'#shop/'+st.id,price:p.price||0,was:p.was||0,off:p.off||0,badge:'포인트 3% 적립',is_test:true,cats:Array.isArray(p.cats)?p.cats.slice():[],options:Array.isArray(p.options)?p.options:[],pop:!!p.pop,basic_sides:p.basic_sides||'',basic_sides_count:Number(p.basic_sides_count)||0,basic_sides_items:p.basic_sides_items||'',detail_images:Array.isArray(p.detail_images)?p.detail_images.slice(0,4):[],detail_captions:Array.isArray(p.detail_captions)?p.detail_captions.slice(0,4):[]}));
 }
 (function(){
   const seed=window.MOA_TEST_STORES_SEED;
@@ -1244,6 +1281,36 @@ function stayInfoHtml(s,d,rcfg){
     '<div class="sd-info-row"><span>🛎️ 체크인 · 체크아웃</span><span><b>'+escapeText(t.ci)+'</b> · <b>'+escapeText(t.co)+'</b></span></div>'+
   '</div>';
 }
+
+/* v4.6 🏨 숙소 외부·공용 5장 · 호실 4장 사진 슬라이더 · 전체화면 라이트박스 */
+let lbState=null;
+let sdSwipeGuard=0;
+function lbPhotos(s,d){
+  if(!lbState)return null;
+  if(lbState.type==='room'){
+    const it=pdFindItem(d); if(!it)return null;
+    const imgs=(Array.isArray(it.detail_images)?it.detail_images.filter(Boolean):[]).slice(0,4);
+    const caps=(Array.isArray(it.detail_captions)?it.detail_captions:[]).slice(0,4).map(x=>String(x||''));
+    return {imgs:imgs,caps:caps,name:it.name};
+  }
+  const items=[];
+  (d.gallery||[]).forEach((g,i)=>{if(g)items.push({src:g,cap:String((d.galleryCaps&&d.galleryCaps[i])||'')})});
+  return {imgs:items.map(x=>x.src),caps:items.map(x=>x.cap),name:s[1]};
+}
+function lightboxHtml(s,d){
+  const p=lbPhotos(s,d);
+  if(!p||!p.imgs.length)return '';
+  const len=p.imgs.length;
+  const idx=((Number(lbState.idx)||0)%len+len)%len;
+  const cap=(p.caps&&p.caps[idx])||'';
+  return '<div class="moa-lb" id="moaLightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기" data-lb-backdrop>'+
+    '<div class="moa-lb-top"><span class="moa-lb-count" id="moaLbCount">'+(idx+1)+' / '+len+'</span><span class="moa-lb-name">'+escapeText(p.name)+'</span><button type="button" class="moa-lb-close" data-lb-close aria-label="닫기">✕</button></div>'+
+    '<div class="moa-lb-stage" data-lb-stage><img src="'+escapeText(p.imgs[idx])+'" alt="'+escapeText(p.name+(cap?' '+cap:'')+' 사진 '+(idx+1))+'"></div>'+
+    (len>1?'<button type="button" class="moa-lb-arrow prev" data-lb-nav="-1" aria-label="이전 사진">‹</button><button type="button" class="moa-lb-arrow next" data-lb-nav="1" aria-label="다음 사진">›</button>':'')+
+    (cap?'<div class="moa-lb-cap" id="moaLbCap">'+escapeText(cap)+'</div>':'')+
+  '</div>';
+}
+
 function isReservationShop(s){
   if(!s)return false;
   const top=shopTop(s);
@@ -1663,14 +1730,25 @@ function storeDetailData(s){
   const preset=moaDefaultStoreCats(shopTop(s),shopSub(s));
   const sellerCats=(sellerSt&&Array.isArray(sellerSt.cats)&&sellerSt.cats.length)?sellerSt.cats.map(x=>String(x)).filter(Boolean):null;
   const tabs=(sellerCats&&sellerCats.length?sellerCats:preset).slice();
-  let gallery=[];
-  if(sellerSt&&Array.isArray(sellerSt.gallery))gallery=sellerSt.gallery.map(resolveMenuImg).filter(Boolean);
+  let gallery=[], galleryCaps=[];
+  const stayShop=rsvIsStay(s);
+  if(stayShop){
+    const extSrc=sellerSt||seedMeta;
+    if(extSrc){
+      const ext=(Array.isArray(extSrc.exterior_photos)&&extSrc.exterior_photos.length)?extSrc.exterior_photos:(Array.isArray(extSrc.gallery)?extSrc.gallery:[]);
+      gallery=ext.map(resolveMenuImg).filter(Boolean).slice(0,5);
+      const caps=Array.isArray(extSrc.exterior_captions)?extSrc.exterior_captions:(Array.isArray(extSrc.gallery_captions)?extSrc.gallery_captions:[]);
+      galleryCaps=caps.slice(0,5).map(x=>String(x||''));
+    }
+  }
+  if(!gallery.length&&sellerSt&&Array.isArray(sellerSt.gallery))gallery=sellerSt.gallery.map(resolveMenuImg).filter(Boolean);
   if(!gallery.length&&base&&Array.isArray(base.gallery))gallery=base.gallery.slice();
   if(!gallery.length){
     const m=shopMedia[id];
     if(m)gallery.push(photos[m.main]);
     products.forEach(p=>{if(p.shop===id&&p.photo&&photos[p.photo]&&gallery.indexOf(photos[p.photo])<0)gallery.push(photos[p.photo])});
   }
+  if(stayShop)gallery=gallery.slice(0,5);
   if(!gallery.length)gallery.push('');
   let items=[];
   if(base&&Array.isArray(base.items))items=base.items.map(it=>Object.assign({},it,{cats:Array.isArray(it.cat)?it.cat:(it.cat?[it.cat]:[])}));
@@ -1692,6 +1770,7 @@ function storeDetailData(s){
           if(mallPromo)ex.promo_badge=mallPromo;
           if(mallSold)ex.sold_out=true;
           if(mallImgs.length&&!(Array.isArray(ex.detail_images)&&ex.detail_images.length))ex.detail_images=mallImgs;
+          if(Array.isArray(p.detail_captions)&&p.detail_captions.length&&!(Array.isArray(ex.detail_captions)&&ex.detail_captions.length))ex.detail_captions=p.detail_captions.slice(0,4);
           if(p.basic_sides&&!ex.basic_sides){ex.basic_sides=p.basic_sides;ex.basic_sides_count=Number(p.basic_sides_count)||0;ex.basic_sides_items=p.basic_sides_items||''}
         }
         return;
@@ -1704,9 +1783,9 @@ function storeDetailData(s){
       const isPop=tabs.indexOf(catName)===0&&(/^(인기|추천|베스트)/.test(tabs[0]||''));
       items.push({
         id:'sp-'+p.id,name:nm,price:eff,was:off?price:0,off:off,desc:p.description||'',
-        img:resolveMenuImg(p.image_url),emoji:p.emoji||'🍽️',cat:[catName],pop:isPop||undefined,
+        img:resolveMenuImg(p.image_url)||(stayShop&&mallImgs[0]?mallImgs[0]:''),emoji:p.emoji||'🍽️',cat:[catName],pop:isPop||undefined,
         origin:p.origin||'',allergy:p.allergy||((p.biz_meta&&p.biz_meta.allergy)||''),options:normOptionGroups(p.option_groups),
-        brand:mallBrand,spec:mallSpec,storage:mallStorage,promo_badge:mallPromo,sold_out:mallSold,detail_images:mallImgs,
+        brand:mallBrand,spec:mallSpec,storage:mallStorage,promo_badge:mallPromo,sold_out:mallSold,detail_images:mallImgs,detail_captions:(Array.isArray(p.detail_captions)?p.detail_captions.slice(0,4):[]),
         delivery_fee_type:(p.delivery_fee_type==='free'||p.delivery_fee_type==='paid')?p.delivery_fee_type:'',delivery_fee:Number(p.delivery_fee)||0,
         basic_sides:p.basic_sides||'',basic_sides_count:Number(p.basic_sides_count)||0,basic_sides_items:p.basic_sides_items||''
       });
@@ -1715,11 +1794,13 @@ function storeDetailData(s){
   if(!items.length){
     products.filter(p=>p.shop===id).forEach((p,i)=>{
       const hasCats=Array.isArray(p.cats)&&p.cats.length;
+      const lpImgs=Array.isArray(p.detail_images)?p.detail_images.map(resolveMenuImg).filter(Boolean):[];
+      const lpCaps=Array.isArray(p.detail_captions)?p.detail_captions.slice(0,4).map(x=>String(x||'')):[];
       items.push({
         id:'lp-'+i,name:p.name,price:p.price||0,was:(p.was&&p.off)?p.was:0,off:p.off||0,desc:p.desc||'',
-        img:(p.photo&&photos[p.photo])?photos[p.photo]:'',emoji:p.emoji||'🍽️',
+        img:(p.photo&&photos[p.photo])?photos[p.photo]:(lpImgs[0]||''),emoji:p.emoji||'🍽️',
         cat:hasCats?p.cats.slice():[tabs[0]],pop:hasCats?!!p.pop:true,origin:'',allergy:'',
-        options:Array.isArray(p.options)?p.options:[],
+        options:Array.isArray(p.options)?p.options:[],detail_images:lpImgs,detail_captions:lpCaps,
         basic_sides:p.basic_sides||'',basic_sides_count:Number(p.basic_sides_count)||0,basic_sides_items:p.basic_sides_items||''
       });
     });
@@ -1748,7 +1829,7 @@ function storeDetailData(s){
   const customerNote=(base&&base.customerNote)||'';
   const address=(sellerSt&&(sellerSt.full_address||sellerSt.address))||'';
   const addressDetail=(sellerSt&&sellerSt.address_detail)||'';
-  return {base:base,seller:seller,tabs:tabs,gallery:gallery,items:items,eta:eta,reviews:reviews,fee:deliveryFee,freeFrom:freeFrom,minOrder:minOrder,origin:origin,allergy:allergy,customerNote:customerNote,address:address,addressDetail:addressDetail,deliveryEnabled:deliveryEnabled,pickupServiceEnabled:pickupServiceEnabled,laundryShop:laundryShop};
+  return {base:base,seller:seller,tabs:tabs,gallery:gallery,galleryCaps:galleryCaps,items:items,eta:eta,reviews:reviews,fee:deliveryFee,freeFrom:freeFrom,minOrder:minOrder,origin:origin,allergy:allergy,customerNote:customerNote,address:address,addressDetail:addressDetail,deliveryEnabled:deliveryEnabled,pickupServiceEnabled:pickupServiceEnabled,laundryShop:laundryShop};
 }
 /* v4.3 — 배달·수거 지원 여부 플래그(기본 true) · 세탁·수선 매장 판별 */
 function moaOffFlag(v){return v===false||v===0||v==='0'||v==='false'||v==='off'||v==='no'}
@@ -1798,7 +1879,10 @@ function mallBadgesHtml(it){
   return h;
 }
 function sdItemRow(it){
-  const img=it.img?'<img src="'+it.img+'" alt="'+escapeText(it.name)+'" loading="lazy">':'<span class="sd-item-emoji" aria-hidden="true">'+(it.emoji||'🍽️')+'</span>';
+  const di=Array.isArray(it.detail_images)?it.detail_images.filter(Boolean):[];
+  const thumb=it.img||di[0]||'';
+  const img=thumb?'<img src="'+thumb+'" alt="'+escapeText(it.name)+'" loading="lazy">':'<span class="sd-item-emoji" aria-hidden="true">'+(it.emoji||'🍽️')+'</span>';
+  const photoBadge=di.length?'<span class="sd-photo-badge" data-photo-badge="'+di.length+'" aria-label="사진 '+di.length+'장">📷 '+di.length+'</span>':'';
   const price='<span class="sd-item-price">'+(it.off?'<span class="sd-off">'+it.off+'%</span>':'')+(it.was&&it.off?'<s>'+it.was.toLocaleString('ko-KR')+'원</s>':'')+'<b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b></span>';
   const dlvBadge=dlvBadgeHtml(it);
   const hay=(it.name+' '+(it.desc||'')).toLowerCase();
@@ -1808,13 +1892,13 @@ function sdItemRow(it){
     '<button type="button" class="sd-item-main" data-open-item="'+escapeText(it.id)+'">'+
       '<span class="sd-item-copy">'+(badges?'<span class="sd-item-badges">'+badges+'</span>':'')+'<strong>'+escapeText(it.name)+'</strong>'+price+dlvBadge+'<small>'+escapeText(it.desc||'')+'</small>'+(chips.length?'<span class="sd-item-chips">'+chips.join('')+'</span>':'')+'</span>'+
     '</button>'+
-    '<div class="sd-item-photo">'+img+'<button type="button" class="sd-quick" data-quick-add="'+escapeText(it.id)+'" aria-label="'+escapeText(it.name)+(it.sold_out?' 품절':' 빠른 담기')+'">'+(it.sold_out?'품절':'+🛒')+'</button></div>'+
+    '<div class="sd-item-photo">'+img+photoBadge+'<button type="button" class="sd-quick" data-quick-add="'+escapeText(it.id)+'" aria-label="'+escapeText(it.name)+(it.sold_out?' 품절':' 빠른 담기')+'">'+(it.sold_out?'품절':'+🛒')+'</button></div>'+
   '</article>';
 }
 
 function shopView(s){
   const id=s[0];
-  if(sdState.shop!==id){sdState={shop:id,cat:'',hero:0,fulfill:'delivery',q:'',infoOpen:false};pdState=null}
+  if(sdState.shop!==id){sdState={shop:id,cat:'',hero:0,fulfill:'delivery',q:'',infoOpen:false};pdState=null;lbState=null}
   const d=storeDetailData(s);
   const tabs=d.tabs.length?d.tabs:['전체'];
   const activeCat=(sdState.cat&&tabs.indexOf(sdState.cat)>=0)?sdState.cat:tabs[0];
@@ -1825,7 +1909,7 @@ function shopView(s){
   const effFul=delivOk?sdState.fulfill:'pickup';
   const etaNow=effFul==='pickup'?d.eta.pickup:d.eta.delivery;
   const shown=d.items.filter(it=>itemInCat(it,activeCat));
-  const slides=d.gallery.map((g,i)=>'<div class="sd-slide">'+(g?'<img src="'+g+'" alt="'+escapeText(s[1]+' 대표 사진 '+(i+1))+'">':'<span aria-hidden="true">'+shopEmoji(s)+'</span>')+'</div>').join('');
+  const slides=d.gallery.map((g,i)=>{const cap=String((d.galleryCaps&&d.galleryCaps[i])||'').trim();return '<div class="sd-slide">'+(g?'<img src="'+g+'" alt="'+escapeText(s[1]+(cap?' '+cap:'')+' 사진 '+(i+1))+'" data-sd-photo-open="'+i+'">':'<span aria-hidden="true">'+shopEmoji(s)+'</span>')+(cap?'<span class="sd-cap" data-sd-cap="'+escapeText(cap)+'">'+escapeText(cap)+'</span>':'')+'</div>';}).join('');
   const n=cartCount();
   const tableNo=currentHashTableNo();
   const rcfg=reservationCfg(s);
@@ -1892,7 +1976,8 @@ function shopView(s){
     (sdState.infoOpen?sdInfoModalHtml(s,d):'')+
   '</div>'+
   (rsvState&&rsvState.open&&rsvState.shop===id?rsvModalHtml(s,d):'')+
-  (pdState&&pdState.shop===id?pdSheetHtml(s,d):'');
+  (pdState&&pdState.shop===id?pdSheetHtml(s,d):'')+
+  (lbState?lightboxHtml(s,d):'');
 }
 
 /* ---------- 상품 상세 시트 ---------- */
@@ -1960,6 +2045,26 @@ function pdSheetHtml(s,d){
   const pdBadges=mallBadgesHtml(it)+dlvBadgeHtml(it);
   const pdChips=mallItemChipsHtml(it);
   const pdDetailImgs=Array.isArray(it.detail_images)?it.detail_images.filter(Boolean):[];
+  const roomMode=rsvIsStay(s)&&pdDetailImgs.length>0;
+  const roomImgs=roomMode?pdDetailImgs.slice(0,4):[];
+  const roomCaps=roomMode?(Array.isArray(it.detail_captions)?it.detail_captions:[]).slice(0,4).map(x=>String(x||'')):[];
+  const roomIdx=Math.min(Math.max(Number(pdState.photoIdx)||0,0),Math.max(roomImgs.length-1,0));
+  pdState.photoIdx=roomIdx;
+  const roomSlides=roomImgs.map((src,ri)=>{
+    const cap=String(roomCaps[ri]||'').trim();
+    return '<div class="pd-slide">'+(src?'<img src="'+escapeText(src)+'" alt="'+escapeText(it.name+(cap?' '+cap:'')+' 사진 '+(ri+1))+'" data-pd-photo-open="'+ri+'">':'<span class="pd-emoji" aria-hidden="true">'+(it.emoji||'🛏️')+'</span>')+(cap?'<span class="pd-cap">'+escapeText(cap)+'</span>':'')+'</div>';
+  }).join('');
+  const roomThumbs=roomImgs.map((src,ri)=>{
+    const cap=String(roomCaps[ri]||'').trim()||('사진 '+(ri+1));
+    return '<button type="button" class="pd-thumb'+(ri===roomIdx?' on':'')+'" data-pd-photo-jump="'+ri+'" aria-label="'+escapeText(cap+' 사진 보기')+'" aria-pressed="'+(ri===roomIdx)+'"><img src="'+escapeText(src)+'" alt=""><span>'+escapeText(cap)+'</span></button>';
+  }).join('');
+  const roomGalleryHtml='<div class="pd-gallery" id="pdRoomGallery" data-pd-gallery>'+
+      '<div class="pd-track" style="transform:translateX(-'+roomIdx*100+'%)">'+roomSlides+'</div>'+
+      (roomImgs.length>1?'<button type="button" class="pd-garrow prev" data-pd-photo-nav="-1" aria-label="이전 사진">‹</button><button type="button" class="pd-garrow next" data-pd-photo-nav="1" aria-label="다음 사진">›</button>':'')+
+      '<span class="pd-gbadge" aria-hidden="true">📷 호실 사진</span>'+
+      '<span class="pd-gcount" id="pdRoomCount">'+(roomIdx+1)+' / '+roomImgs.length+'</span>'+
+    '</div>'+
+    (roomImgs.length>1?'<div class="pd-thumbs" id="pdRoomThumbs" role="group" aria-label="호실 사진 썸네일">'+roomThumbs+'</div>':'');
   return '<div class="pd-backdrop" data-pd-backdrop>'+
     '<div class="pd-sheet" role="dialog" aria-modal="true" aria-labelledby="pdName">'+
       '<div class="pd-head">'+
@@ -1968,7 +2073,7 @@ function pdSheetHtml(s,d){
         '<button type="button" class="pd-orb" data-sd-share aria-label="공유">↗</button>'+
       '</div>'+
       '<div class="pd-scroll">'+
-        '<div class="pd-photo">'+photo+'</div>'+
+        (roomMode?roomGalleryHtml:'<div class="pd-photo">'+photo+'</div>')+
         '<h2 class="pd-name" id="pdName">'+escapeText(it.name)+'</h2>'+
         (pdBadges?'<div class="pd-badges">'+pdBadges+'</div>':'')+
         (pdChips.length?'<div class="pd-chips">'+pdChips.join('')+'</div>':'')+
@@ -1980,7 +2085,7 @@ function pdSheetHtml(s,d){
         '<div class="pd-row"><span>가격</span><b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b></div>'+
         '<div class="pd-row"><span>수량</span><span class="pd-qty"><button type="button" data-pd-qty="-1" aria-label="수량 줄이기"'+(pdState.qty<=1?' disabled':'')+'>−</button><b id="pdQty">'+calc.qty+'</b><button type="button" data-pd-qty="1" aria-label="수량 늘리기"'+(pdState.qty>=20?' disabled':'')+'>+</button></span></div>'+
         optHtml+
-        (pdDetailImgs.length?'<section class="pd-detail-imgs" aria-label="상품 상세 이미지"><h3 class="pd-detail-title">📷 상품 상세</h3>'+pdDetailImgs.map((src,di)=>'<img src="'+escapeText(src)+'" alt="'+escapeText(it.name)+' 상세 이미지 '+(di+1)+'" loading="lazy">').join('')+'</section>':'')+
+        (!roomMode&&pdDetailImgs.length?'<section class="pd-detail-imgs" aria-label="상품 상세 이미지"><h3 class="pd-detail-title">📷 상품 상세</h3>'+pdDetailImgs.map((src,di)=>'<img src="'+escapeText(src)+'" alt="'+escapeText(it.name)+' 상세 이미지 '+(di+1)+'" loading="lazy">').join('')+'</section>':'')+
       '</div>'+
       '<div class="pd-foot">'+
         '<div class="pd-missing" id="pdMissing"'+(miss.length?'':' hidden')+'>'+(miss.length?'필수 옵션을 선택해 주세요 · '+escapeText(miss[0]):'')+'</div>'+
@@ -2001,11 +2106,13 @@ function pdOpen(shopId,itemId){
   if(!it)return;
   const sel={};
   (it.options||[]).forEach((g,gi)=>{sel[gi]=g.required?-1:[]});
-  pdState={shop:shopId,itemId:itemId,qty:1,sel:sel,info:false,scroll:0};
+  lbState=null;
+  pdState={shop:shopId,itemId:itemId,qty:1,sel:sel,info:false,scroll:0,photoIdx:0};
   document.body.classList.add('pd-open');
   render();
 }
 function pdClose(){
+  if(lbState&&lbState.type==='room')lbState=null;
   pdState=null;
   document.body.classList.remove('pd-open');
   render();
@@ -2075,6 +2182,54 @@ document.addEventListener('click',e=>{
   const el=e.target;
   if(!el||!el.closest)return;
   const hit=sel=>el.closest(sel);
+  if(hit('[data-lb-close]')){e.preventDefault();lbState=null;refreshInPlace();return}
+  const lbn=hit('[data-lb-nav]');
+  if(lbn){
+    e.preventDefault();
+    const s=shopById(currentShopId()); if(!s)return;
+    const d=storeDetailData(s); const p=lbPhotos(s,d); if(!p||!p.imgs.length)return;
+    const len=p.imgs.length;
+    lbState.idx=((((Number(lbState.idx)||0)+(Number(lbn.getAttribute('data-lb-nav'))||0))%len)+len)%len;
+    refreshInPlace();return;
+  }
+  if(el.classList&&(el.classList.contains('moa-lb')||el.hasAttribute('data-lb-stage'))){e.preventDefault();lbState=null;refreshInPlace();return}
+  const pgn=hit('[data-pd-photo-nav]');
+  if(pgn){
+    e.preventDefault();
+    if(!pdState)return;
+    const s=shopById(currentShopId()); const d=s?storeDetailData(s):null; const it=d?pdFindItem(d):null;
+    const len=it?Math.min((Array.isArray(it.detail_images)?it.detail_images.filter(Boolean).length:0),4):0;
+    if(len<1)return;
+    const dir=Number(pgn.getAttribute('data-pd-photo-nav'))||0;
+    pdKeepScroll(); pdState.photoIdx=((((Number(pdState.photoIdx)||0)+dir)%len)+len)%len; refreshInPlace();return;
+  }
+  const pgj=hit('[data-pd-photo-jump]');
+  if(pgj){
+    e.preventDefault();
+    if(!pdState)return;
+    const j=Number(pgj.getAttribute('data-pd-photo-jump'))||0;
+    pdKeepScroll(); pdState.photoIdx=Math.max(0,j); refreshInPlace();return;
+  }
+  const pop=hit('[data-pd-photo-open]');
+  if(pop){
+    if(Date.now()-sdSwipeGuard<350)return;
+    e.preventDefault();
+    if(!pdState)return;
+    pdState.photoIdx=Number(pop.getAttribute('data-pd-photo-open'))||0;
+    lbState={type:'room',idx:pdState.photoIdx};
+    pdKeepScroll(); refreshInPlace(); return;
+  }
+  const sop=hit('[data-sd-photo-open]');
+  if(sop){
+    if(Date.now()-sdSwipeGuard<350)return;
+    e.preventDefault();
+    const s=shopById(currentShopId()); if(!s)return;
+    const d=storeDetailData(s);
+    const gi=Math.min(Math.max(Number(sop.getAttribute('data-sd-photo-open'))||0,0),Math.max(d.gallery.length-1,0));
+    let fi=0; for(let k=0;k<gi;k++){if(d.gallery[k])fi++;}
+    lbState={type:'store',idx:fi};
+    refreshInPlace();return;
+  }
   if(hit('[data-sd-back]')){e.preventDefault();location.hash='#stores';return}
   const tcall=hit('[data-table-call]');
   if(tcall){e.preventDefault();submitTableCall(currentShopId(),tcall.getAttribute('data-table-call'));return}
@@ -2181,8 +2336,10 @@ document.addEventListener('input',e=>{
 });
 let sdTouch=null;
 document.addEventListener('touchstart',e=>{
-  const hero=e.target&&e.target.closest?e.target.closest('.sd-hero'):null;
-  sdTouch=(hero&&e.touches&&e.touches[0])?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+  const t=e.target&&e.target.closest?e.target.closest('.sd-hero,.pd-gallery,.moa-lb-stage'):null;
+  let zone='';
+  if(t)zone=t.classList.contains('moa-lb-stage')?'lb':(t.classList.contains('pd-gallery')?'room':'hero');
+  sdTouch=(t&&e.touches&&e.touches[0])?{x:e.touches[0].clientX,y:e.touches[0].clientY,zone:zone}:null;
 },{passive:true});
 document.addEventListener('touchend',e=>{
   if(!sdTouch)return;
@@ -2190,11 +2347,24 @@ document.addEventListener('touchend',e=>{
   const st=sdTouch; sdTouch=null;
   if(!t)return;
   const dx=t.clientX-st.x,dy=t.clientY-st.y;
-  if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.4){
-    const s=shopById(currentShopId()); if(!s)return;
-    const d=storeDetailData(s);
+  if(!(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.4))return;
+  sdSwipeGuard=Date.now();
+  const dir=dx<0?1:-1;
+  const s=shopById(currentShopId()); if(!s)return;
+  const d=storeDetailData(s);
+  if(st.zone==='lb'&&lbState){
+    const p=lbPhotos(s,d); if(!p||p.imgs.length<2)return;
+    const len=p.imgs.length; lbState.idx=(((Number(lbState.idx)||0)+dir)%len+len)%len; refreshInPlace(); return;
+  }
+  if(st.zone==='room'&&pdState){
+    const it=pdFindItem(d);
+    const len=it?Math.min((Array.isArray(it.detail_images)?it.detail_images.filter(Boolean).length:0),4):0;
+    if(len<2)return;
+    pdKeepScroll(); pdState.photoIdx=((((Number(pdState.photoIdx)||0)+dir)%len)+len)%len; refreshInPlace(); return;
+  }
+  if(st.zone==='hero'){
     const len=d.gallery.length;
-    if(len>1){sdState.hero=((sdState.hero+(dx<0?1:-1))%len+len)%len;refreshInPlace()}
+    if(len>1){sdState.hero=((sdState.hero+dir)%len+len)%len;refreshInPlace()}
   }
 },{passive:true});
 

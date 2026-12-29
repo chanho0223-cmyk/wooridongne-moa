@@ -6,6 +6,21 @@
 > - 동기화 스크립트: `work/wooridongne-moa-sync-test.py` · 확인용 테스트 아이콘 3종: `work/wooridongne-moa-test-icons/`
 > - ⚠️ **2026-12-28 소비자 실전본 교체 이후**: 실전 소비자 홈은 `consumer/index.html`(v2 단일 HTML), 기존 소비자 앱 전체는 `consumer/app.html`로 이동했습니다. 동기화 스크립트는 `consumer/index.html`을 `test/consumer/index.html`로 복사하도록 되어 있으니, 소비자 쪽은 스크립트를 그대로 돌리지 말고 `consumer/app.html` → `test/consumer/index.html` 등 대상 파일을 확인한 뒤 동기화하세요. `test/consumer-v2/`는 수동 관리(스크립트 대상 아님).
 
+## 🆕 2026-12-29 — 🏨 우리동네 모아 v4.6 · 숙소 외부·공용 사진 5장 + 호실 사진 4장 슬라이더/업로드
+
+- **소비자앱** (`consumer/index.html` · `test/consumer-v2/index.html`)
+  - 숙소(`stay`) 상세 상단: 외부·공용 사진 **최대 5장** 가로 스와이프 · 좌우 버튼 · `1 / 5` 카운터 · 도트 · 사진 캡션(외관·로비·주차장 등) + 사진 탭 → **전체화면 라이트박스**(좌우 넘기기 · 스와이프 · `×`/배경 탭 닫기).
+  - 숙소 호실 카드: 첫 호실 사진을 썸네일로 표시 + 사진 장수 배지 `📷 4`.
+  - 호실 상세 모달 상단: 호실 사진 **최대 4장** 슬라이더(좌우 버튼 · 썸네일 스트립 침실·욕실·거실·전망 · `1 / 4` 카운터 · 캡션) + 사진 클릭 전체화면 확대.
+  - 시드 필드 `exterior_photos`/`gallery` + `exterior_captions`/`gallery_captions`, 상품 `detail_images`/`room_photos` + `detail_captions` 읽기 (사장님 저장소의 `gallery`·`detail_images`도 동일하게 읽음).
+- **사장님앱** (`seller/index.html` · `test/seller/index.html`)
+  - 숙소 업종: 매장 대표 이미지 → **📸 외부·공용 사진 (최대 5장 — 외관·주차장·로비·수영장·바베큐 등)** · 5장 초과 시 토스트 `숙소 외부·공용 사진은 최대 5장까지 등록할 수 있어요.` 및 차단 · 900px JPEG 0.72 자동 압축 · 대표(1번)·순서·삭제 · `gallery` 저장/유지.
+  - 숙소 상품: **🛏️ 호실 사진 (최대 4장 — 침실·욕실·거실·전망 등)** · 4장 초과 시 토스트 `호실 사진은 최대 4장까지 등록할 수 있어요.` 및 차단 · 850px JPEG 0.72 압축 · ⭐ 대표(1번) 지정 · ▲▼ 순서 · ✕ 삭제 · `detail_images` 저장.
+  - 숙소 상품 목록 카드에 사진 장수 배지 `📷 4장`.
+- **테스트 숙소 시드** — `tst-stay-231`~`240` 10곳 모두 외부·공용 사진 5장 + 객실 상품 42개 각각 호실 사진 4장 (`assets/stay/` 자체 제작 일러스트 WebP 90장 · `test/assets/stay/` 동일 · 타사 사진·상표 0건).
+- 검증: Playwright 390×844 로컬 + 라이브 — v4.6 61/61 PASS · v4.5 회귀 66/66 PASS · 콘솔 오류 0 · 가로 넘침 0 · 깨진 이미지 0.
+- 스크린샷: `browser/moa_stay_exterior_5photos.png` · `browser/moa_stay_room_4photos.png` · `browser/moa_seller_stay_photos_form.png`
+
 ## 🆕 2026-12-28 — 🚀 소비자앱 v2 실전본 반영 (`/consumer/`)
 
 - **실전 소비자 홈 = `consumer/index.html`** — 검증한 `test/consumer-v2/index.html`(커밋 `a337cb7`)을 기반으로 실전본을 만들었습니다.
