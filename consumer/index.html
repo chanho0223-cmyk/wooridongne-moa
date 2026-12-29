@@ -1004,6 +1004,65 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .moa-lb-arrow.prev{left:10px}
 .moa-lb-arrow.next{right:10px}
 .moa-lb-cap{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));z-index:3;text-align:center;color:#fff;font-size:.92rem;font-weight:750}
+
+/* ---------- v4.10 💳 선택형 간편결제 · 1초 결제 카드 ---------- */
+.cards-sec{background:#fff;border:1.5px solid #c7e3d4;border-radius:16px;padding:12px 12px 10px;margin:10px 0 12px;box-shadow:0 1px 2px rgba(16,40,30,.05)}
+.cards-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.cards-head h2{margin:0;font-size:15px;font-weight:850;letter-spacing:-.02em;color:var(--ink)}
+.cards-demo,.qp-demo{font-size:10.5px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.cards-quickpay{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.cards-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#1f2937;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:4px 8px}
+.cards-chip small{font-size:9.5px;font-weight:700;color:#64748b}
+.cards-empty{font-size:12px;font-weight:700;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:9px 10px;line-height:1.5}
+.cards-list{display:grid;gap:6px;margin-bottom:8px}
+.cards-item{display:flex;align-items:center;gap:8px;background:#f8fffb;border:1.5px solid #b7e4cd;border-radius:12px;padding:8px 9px}
+.cards-ico{font-size:20px;flex:none}
+.cards-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cards-copy b{font-size:13px;font-weight:850;color:var(--ink);word-break:break-all}
+.cards-copy small{font-size:10.5px;font-weight:700;color:#47635a;line-height:1.4;word-break:break-all}
+.cards-del{flex:none;font-size:11px;font-weight:800;color:#b91c1c;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:5px 8px}
+.cards-add{width:100%;min-height:42px;border-radius:11px;border:1.5px dashed var(--green);background:#f0fbf5;color:#14532d;font-size:13px;font-weight:850;padding:8px 10px}
+.cards-note{margin:7px 0 0;font-size:11px;font-weight:650;color:#64748b;line-height:1.45}
+.card-backdrop{position:fixed;inset:0;z-index:900;background:rgba(10,25,20,.55);display:flex;align-items:flex-end;justify-content:center;padding:0;overflow-y:auto}
+.card-backdrop[hidden]{display:none}
+.card-modal{width:100%;max-width:430px;max-height:92dvh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.card-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.card-modal-head h2{margin:0;font-size:16px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.card-x{width:32px;height:32px;border-radius:50%;background:#f1f5f9;color:#334155;font-size:14px;font-weight:800;flex:none}
+.card-lead{margin:0 0 10px;font-size:12.5px;font-weight:700;color:#334155;line-height:1.5}
+.card-label{display:block;font-size:11.5px;font-weight:800;color:#334155;margin:8px 0 4px}
+.card-input{width:100%;min-height:44px;border:1.5px solid #cbd5e1;border-radius:10px;padding:9px 11px;font-size:15px;font-weight:700;color:var(--ink);background:#fff;box-sizing:border-box}
+.card-scan{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px dashed #93c5fd;border-radius:10px;padding:8px 9px;line-height:1.45}
+.card-sec{margin:7px 0 0;font-size:11.5px;font-weight:700;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px 9px;line-height:1.45}
+.card-sec span{font-weight:650;color:#47705d}
+.card-btns{display:flex;gap:8px;margin-top:12px}
+.card-cancel,.card-save{flex:1;min-height:46px;border-radius:11px;font-size:13.5px;font-weight:850;padding:8px 10px}
+.card-cancel{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.card-save{background:var(--green);color:#fff}
+/* 주문서·테이블 주문서 간편결제 블록 */
+.qp-box{background:#fff;border:1.5px solid #c7e3d4;border-radius:16px;padding:11px 11px 9px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,40,30,.05)}
+.qp-head h2{margin:0 0 7px;font-size:14.5px;font-weight:850;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.qp-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qp-chip{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;border-radius:11px;border:1.5px solid #dbe4ee;background:#f8fafc;color:#1f2937;font-size:12.5px;font-weight:850;padding:6px 6px}
+.qp-chip small{font-size:9.5px;font-weight:700;color:#64748b}
+.qp-chip.on{border-color:var(--green);background:#e9f9f0;box-shadow:inset 0 0 0 1px var(--green)}
+.qp-sub{margin:9px 0 5px;font-size:11.5px;font-weight:800;color:#334155}
+.qp-cards{display:grid;gap:6px}
+.qp-card{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border-radius:11px;border:1.5px solid #dbe4ee;background:#f8fafc;padding:8px 10px;text-align:left}
+.qp-card b{font-size:12.5px;font-weight:850;color:var(--ink)}
+.qp-card small{font-size:10.5px;font-weight:700;color:#47635a}
+.qp-card.on{border-color:var(--green);background:#e9f9f0;box-shadow:inset 0 0 0 1px var(--green)}
+.qp-empty{font-size:12px;font-weight:700;color:#475569;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 9px;line-height:1.55;margin-top:8px}
+.qp-link{font-size:12px;font-weight:850;color:#14532d;text-decoration:underline;background:none;padding:2px 0}
+.qp-empty-sub{font-size:11px;color:#64748b}
+.qp-empty-sub a{color:#14532d;font-weight:800;text-decoration:underline}
+.qp-save{display:flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:12px;font-weight:800;color:#334155;line-height:1.4}
+.qp-save input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--green)}
+.qp-sel{margin-top:8px;font-size:12px;font-weight:750;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:6px 8px;line-height:1.45;word-break:break-all}
+.qp-note{margin:8px 0 0;font-size:10.8px;font-weight:650;color:#64748b;line-height:1.45}
+
+/* v4.10+ 직접 결제(현장 카드/현금) 칩 */
+.to-pay-chip.direct{background:#dcfce7;color:#166534;border:1px solid #86efac}
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer class="site-footer" aria-label="오리온글로벌 사업자 정보"><div class="sf-links"><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="../delete-account.html">계정 삭제 안내</a></div><div class="sf-biz"><p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p><p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p></div><p class="sf-note">© 오리온글로벌 · 우리동네 모아</p></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- v2.4 로그인 · 가입 역할 선택 모달 -->
 <div class="auth-backdrop" id="authModal" hidden>
@@ -1610,8 +1669,8 @@ function submitTableCall(shopId,type){
 /* ---------- v4.9 🍽️ 비회원 테이블 QR 즉시 주문·결제·추가 주문 ---------- */
 const TABLE_ORDERS_KEY='moa_table_orders_v1';
 const TABLE_ORDER_STATUS_LABEL={new:'접수',preparing:'조리 중',served:'서빙 완료',paid:'계산 완료'};
-const TABLE_ORDER_PAY_LABEL={online_sim:'💳 바로 결제 (시연 · 파트너 PG 연동 예정)',postpay:'🧾 카운터·매장 후불 결제'};
-const TABLE_ORDER_PAY_SHORT={online_sim:'바로 결제(시연)',postpay:'후불'};
+const TABLE_ORDER_PAY_LABEL={online_sim:'💳 바로 결제 (시연 · 파트너 PG 연동 예정)',direct:'💵 직접 결제 (현장 카드/현금)',postpay:'🧾 카운터·매장 후불 결제'};
+const TABLE_ORDER_PAY_SHORT={online_sim:'바로 결제(시연)',direct:'직접 결제',postpay:'후불'};
 let tableOrderState=null;
 function tableNoLabel(t){t=String(t==null?'':t).trim();return /^\d+$/.test(t)?('테이블 '+t+'번'):('테이블 '+(t||''))}
 function tableRoundLabel(r){const n=Number(r)||1;return n<=1?'1차 주문':(n+'차 추가 주문')}
@@ -1645,7 +1704,8 @@ function tableCartSubtotal(list){return (list||[]).reduce((n,it)=>n+((Number(it.
 function tableOrderStatusBadge(o){const st=String(o.status||'new');return '<span class="to-badge st-'+escapeText(st)+'" data-to-status="'+escapeText(st)+'">'+escapeText(TABLE_ORDER_STATUS_LABEL[st]||st)+'</span>'}
 function tableOrderPayHtml(o){
   const online=o.paymentMethod==='online_sim';
-  if(online)return '<span class="to-pay-chip online">💳 '+escapeText(TABLE_ORDER_PAY_SHORT.online_sim)+'</span> <span class="to-pay-state">'+((o.payStatus==='paid'||o.payStatus==='paid_sim')?'결제 완료(시연)':'결제 대기(시연)')+'</span>';
+  if(online)return '<span class="to-pay-chip online">💳 '+escapeText(o.quickPay?('바로 결제 · '+v410QuickShort(o.quickPay)):TABLE_ORDER_PAY_SHORT.online_sim)+'</span> <span class="to-pay-state">'+((o.payStatus==='paid'||o.payStatus==='paid_sim')?'결제 완료(시연)':'결제 대기(시연)')+'</span>';
+  if(o.paymentMethod==='direct')return '<span class="to-pay-chip direct">💵 '+escapeText(o.paymentLabel||'직접 결제 (현장 카드/현금)')+'</span> <span class="to-pay-state">'+(o.payStatus==='paid'?'현장 결제 완료':'직원·카운터에서 직접 결제')+'</span>';
   return '<span class="to-pay-chip post">🧾 '+escapeText(TABLE_ORDER_PAY_SHORT.postpay)+'</span> <span class="to-pay-state">'+(o.payStatus==='paid'?'카운터 계산 완료':'다 드신 뒤 카운터에서 계산')+'</span>';
 }
 function tableOrderItemsHtml(o){
@@ -1666,13 +1726,13 @@ function tableOrderView(shopId){
   if(!s||!tableNo){
     return head+'<div class="empty"><div class="empty-ico" aria-hidden="true">🍽️</div><strong>테이블 번호가 없어요.</strong><p>매장 테이블의 QR로 다시 들어와 주세요.</p><a class="secondary" href="#home">홈으로 가기</a></div>';
   }
-  if(!tableOrderState||tableOrderState.shopId!==shopId||String(tableOrderState.tableNo)!==String(tableNo))tableOrderState={shopId:shopId,tableNo:String(tableNo),pay:'online_sim',note:''};
+  if(!tableOrderState||tableOrderState.shopId!==shopId||String(tableOrderState.tableNo)!==String(tableNo))tableOrderState={shopId:shopId,tableNo:String(tableNo),pay:'online_sim',quickPay:'',saveCardNext:false,note:''};
   const items=tableCartList(shopId,tableNo);
   if(!items.length){
     return head+tableGuestBannerHtml(tableNo)+'<div class="empty"><div class="empty-ico" aria-hidden="true">🧺</div><strong>주문할 메뉴가 없어요.</strong><p>'+escapeText(s[1])+' 메뉴판에서 메뉴를 담아 주세요.</p><a class="secondary" href="'+backHref+'">🍽️ 메뉴 담으러 가기</a></div>';
   }
   const subtotal=tableCartSubtotal(items);
-  const pay=tableOrderState.pay==='postpay'?'postpay':'online_sim';
+  const pay=tableOrderState.pay==='postpay'?'postpay':(tableOrderState.pay==='direct'?'direct':'online_sim');
   const rows=items.map(it=>{
     const unit=(Number(it.price)||0)+(Number(it.optTotal)||0);
     const line=unit*(Number(it.qty)||0);
@@ -1683,8 +1743,10 @@ function tableOrderView(shopId){
   }).join('');
   const payNote=pay==='online_sim'
     ?'💳 바로 결제(시연) — 파트너 PG 정식 연동 시 D+1~D+2 정산으로 처리돼요. 지금은 카드 승인 없이 시연 접수만 돼요.'
-    :'🧾 '+tableNoLabel(tableNo)+' · 다 드신 뒤 카운터에서 테이블 번호로 계산해 주세요.';
-  return head+tableGuestBannerHtml(tableNo)+
+    :(pay==='direct'
+      ?'💵 직접 결제(현장 카드/현금) — 직원에게 또는 카운터에서 카드·현금으로 바로 결제해요. 앱에서는 카드 승인 없이 주문만 접수돼요.'
+      :'🧾 '+tableNoLabel(tableNo)+' · 다 드신 뒤 카운터에서 테이블 번호로 계산해 주세요.');
+  return head+tableGuestBannerHtml(tableNo)+quickPayBlockHtml('to')+
     '<section class="co-sec" data-to-shop><div class="co-shop-head"><strong>'+escapeText(shopEmoji(s)+' '+s[1])+'</strong><span class="co-shop-meta">🪑 '+escapeText(tableDisplay(tableNo))+'</span></div></section>'+
     '<section class="co-sec"><h2 class="co-h"><span class="co-no">1</span>주문 메뉴</h2>'+rows+
       '<div class="co-sum-row" style="margin-top:6px"><span>상품 합계</span><b>'+subtotal.toLocaleString('ko-KR')+'원</b></div></section>'+
@@ -1696,6 +1758,7 @@ function tableOrderView(shopId){
     '<section class="co-sec"><h2 class="co-h"><span class="co-no">3</span>결제 수단</h2>'+
       '<div class="co-pay">'+
         '<button type="button" class="co-payopt" data-to-pay="online_sim" aria-pressed="'+(pay==='online_sim')+'">💳 바로 결제 (시연 · 파트너 PG 연동 예정)<small>D+1~D+2 정산 예정 · 지금은 카드 승인 없이 시연 접수만 돼요</small></button>'+
+        '<button type="button" class="co-payopt" data-to-pay="direct" aria-pressed="'+(pay==='direct')+'">💵 직접 결제 (현장 카드/현금)<small>직원에게 또는 카운터에서 카드·현금으로 바로 결제해요</small></button>'+
         '<button type="button" class="co-payopt" data-to-pay="postpay" aria-pressed="'+(pay==='postpay')+'">🧾 카운터·매장 후불 결제<small>다 드신 뒤 카운터에서 테이블 번호로 계산해요</small></button>'+
       '</div>'+
       '<p class="co-hint" data-to-pay-note style="margin-top:8px">'+escapeText(payNote)+'</p>'+
@@ -1719,18 +1782,20 @@ function submitTableOrder(){
   const noteEl=document.getElementById('toNote');
   if(noteEl)tableOrderState.note=noteEl.value||'';
   const note=String(tableOrderState.note||'').trim().slice(0,120);
-  const pay=tableOrderState.pay==='postpay'?'postpay':'online_sim';
+  const pay=tableOrderState.pay==='postpay'?'postpay':(tableOrderState.pay==='direct'?'direct':'online_sim');
   const pos=nextTableOrderPos(shopId,tableNo);
   const nowIso=new Date().toISOString();
   const d=new Date(),p=n=>String(n).padStart(2,'0');
   const id='TO-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+String(Date.now()).slice(-7);
+  const _tq=v410TableQuickPay(pay);
+  if(tableOrderState.saveCardNext&&_tq.quickKey)v410SaveQuickPayCard(_tq.quickKey);
   const order={
     id:id,orderNo:id,shopId:shopId,shopName:s[1],tableNo:tableNo,round:pos.round,session:pos.session,
     items:items.map(it=>({itemId:it.itemId||'',name:it.name,price:Number(it.price)||0,optTotal:Number(it.optTotal)||0,qty:Number(it.qty)||0,
       lineTotal:((Number(it.price)||0)+(Number(it.optTotal)||0))*(Number(it.qty)||0),opts:(it.opts||[]).slice(),emoji:it.emoji||'🍽️'})),
     subtotal:tableCartSubtotal(items),
     paymentMethod:pay,payStatus:pay==='online_sim'?'paid_sim':'unpaid',
-    paymentLabel:TABLE_ORDER_PAY_LABEL[pay],roundLabel:tableRoundLabel(pos.round),
+    paymentLabel:_tq.label,quickPay:_tq.quickKey||'',payChannel:_tq.channel,roundLabel:tableRoundLabel(pos.round),
     note:note,createdAt:nowIso,updatedAt:nowIso,status:'new',guest:true,
     timeline:[{status:'new',at:nowIso}]
   };
@@ -2635,7 +2700,11 @@ document.addEventListener('click',e=>{
   if(hit('[data-cart-clear]')){e.preventDefault();cartWrite([]);showToast('장바구니를 비웠어요');refreshInPlace();return}
   if(hit('[data-cart-order]')){e.preventDefault();const _cl=cartList();const _tn=(_cl.length&&_cl.every(it=>it&&it.tableNo&&String(it.tableNo)===String(_cl[0].tableNo)))?String(_cl[0].tableNo):'';if(_tn){location.hash='table-order/'+encodeURIComponent(_cl[0].shopId||'')+'?table='+encodeURIComponent(_tn);return}coState=null;location.hash='checkout';return}
   const toPay=hit('[data-to-pay]');
-  if(toPay){e.preventDefault();if(tableOrderState)tableOrderState.pay=toPay.getAttribute('data-to-pay')==='postpay'?'postpay':'online_sim';refreshInPlace();return}
+  if(toPay){e.preventDefault();if(tableOrderState){var _tp=toPay.getAttribute('data-to-pay');tableOrderState.pay=(_tp==='postpay'||_tp==='direct')?_tp:'online_sim';if(tableOrderState.pay!=='online_sim')tableOrderState.quickPay=''}refreshInPlace();return}
+  const tq=hit('[data-to-quick]');
+  if(tq){e.preventDefault();if(tableOrderState){const k='qp:'+tq.getAttribute('data-to-quick');tableOrderState.pay='online_sim';tableOrderState.quickPay=(tableOrderState.quickPay===k)?'':k}refreshInPlace();return}
+  const tc=hit('[data-to-card]');
+  if(tc){e.preventDefault();if(tableOrderState){const k='card:'+tc.getAttribute('data-to-card');tableOrderState.pay='online_sim';tableOrderState.quickPay=(tableOrderState.quickPay===k)?'':k}refreshInPlace();return}
   if(hit('[data-to-submit]')){e.preventDefault();submitTableOrder();return}
   const toAdd=hit('[data-to-addon]');
   if(toAdd){
@@ -2733,6 +2802,161 @@ function getMember(){
     return {id:id,name:name};
   }catch(e){return null}
 }
+/* ---------- v4.10 💳 선택형 간편결제 · 1초 결제 카드 (손님·사장님 공용 · PG 빌링키 토큰 시연) ---------- */
+const SAVED_CARDS_KEY='moa_saved_cards_v1';
+const SAVED_CARD_ISSUERS=['신한카드','국민카드','삼성카드','현대카드','롯데카드','하나카드','우리카드','BC카드','카카오뱅크','토스뱅크'];
+const QUICK_PAY_NAMES={kakaopay:'카카오페이',naverpay:'네이버페이',tosspay:'토스페이',samsungpay:'삼성페이'};
+const QUICK_PAY_LABEL={
+  kakaopay:'카카오페이 (시연 · 파트너 PG 연동 예정)',
+  naverpay:'네이버페이 (시연 · 파트너 PG 연동 예정)',
+  tosspay:'토스페이 (시연 · 파트너 PG 연동 예정)',
+  samsungpay:'삼성페이 (시연 · 파트너 PG 연동 예정)'
+};
+function readSavedCards(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(SAVED_CARDS_KEY)||'[]');
+    if(!Array.isArray(raw))return [];
+    // 실제 카드번호 16자리가 섞인 항목은 절대 저장·표시하지 않는다
+    return raw.filter(c=>c&&c.id&&c.billingKey&&/^\d{4}$/.test(String(c.last4||''))&&!String(c.billingKey).replace(/\D/g,'').match(/\d{15,}/));
+  }catch(e){return[]}
+}
+function writeSavedCards(list){
+  try{localStorage.setItem(SAVED_CARDS_KEY,JSON.stringify((list||[]).slice(0,10)));return true}catch(e){return false}
+}
+function moaNewBillingKey(){return 'sim_bk_'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6)}
+function v410CardLine(c){return c.last4==='0000'?'간편결제 토큰':('•••• '+escapeText(c.last4||'0000'))}
+function v410QuickShort(key){
+  if(!key)return '';
+  if(key.indexOf('card:')===0)return '1초 결제 카드';
+  const k=key.indexOf('qp:')===0?key.slice(3):key;
+  return QUICK_PAY_NAMES[k]||'간편결제';
+}
+function cardsManageHtml(){
+  const cards=readSavedCards();
+  return '<section class="cards-sec" id="savedCardsSection" data-saved-cards>'+
+    '<div class="cards-head"><h2>💳 간편결제 · 1초 결제 카드</h2><span class="cards-demo">시연 · 정식 연동 예정</span></div>'+
+    '<div class="cards-quickpay" aria-label="간편결제 안내">'+Object.keys(QUICK_PAY_NAMES).map(k=>'<span class="cards-chip">'+QUICK_PAY_NAMES[k]+' <small>정식 연동 예정</small></span>').join('')+'</div>'+
+    (cards.length
+      ?'<div class="cards-list">'+cards.map(c=>'<div class="cards-item" data-card-item="'+escapeText(c.id)+'"><span class="cards-ico" aria-hidden="true">💳</span><span class="cards-copy"><b>'+escapeText(c.issuer||'카드')+' · '+escapeText(c.label||'내 카드')+'</b><small>'+v410CardLine(c)+' · PG 빌링키 '+escapeText(String(c.billingKey||'sim_bk_').slice(0,12))+'… (시연 · 정식 PG 빌링키 연동 예정)</small></span><button type="button" class="cards-del" data-card-del="'+escapeText(c.id)+'" aria-label="카드 삭제">삭제</button></div>').join('')+'</div>'
+      :'<div class="cards-empty">아직 등록한 카드가 없어요. 카드 등록은 <b>선택 사항</b>이에요.</div>')+
+    '<button type="button" class="cards-add" data-card-open>+ 1초 결제 카드 등록 (선택 · 시연)</button>'+
+    '<p class="cards-note">🔒 카드번호 16자리는 우리 서버에 저장하지 않고 <b>PG 빌링키 토큰</b>으로만 보관합니다. · 손님·사장님 같은 브라우저에서 <b>카드 1장 공용</b> (시연)</p>'+
+  '</section>';
+}
+function ensureCardModal(){
+  let el=document.getElementById('cardModal');
+  if(el)return el;
+  el=document.createElement('div');
+  el.id='cardModal';el.className='card-backdrop';el.hidden=true;
+  el.innerHTML='<div class="card-modal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">'+
+    '<div class="card-modal-head"><h2 id="cardModalTitle">💳 1초 결제 카드 등록 <span class="qp-demo">선택 · 시연</span></h2><button type="button" class="card-x" data-card-close aria-label="닫기">✕</button></div>'+
+    '<p class="card-lead">카드를 1장 등록해 두면 다음부터 <b>1초 결제</b>가 돼요. <b>등록은 선택 사항</b>이에요.</p>'+
+    '<label class="card-label" for="cardIssuer">카드사</label><select id="cardIssuer" class="card-input">'+SAVED_CARD_ISSUERS.map(x=>'<option>'+x+'</option>').join('')+'</select>'+
+    '<label class="card-label" for="cardLast4">카드 끝 4자리 (예시)</label><input id="cardLast4" class="card-input" inputmode="numeric" maxlength="4" placeholder="예: 1234" autocomplete="off">'+
+    '<label class="card-label" for="cardLabel">카드 별칭</label><input id="cardLabel" class="card-input" maxlength="20" placeholder="예: 내 신한카드" autocomplete="off">'+
+    '<div class="card-scan">📷 <b>카메라 스캔 (정식 연동 예정)</b> — 카드 앞면을 비추면 카드번호·유효기간이 자동으로 입력돼요.</div>'+
+    '<div class="card-sec">🔒 카드번호 16자리는 우리 서버에 저장하지 않고 <b>PG 빌링키 토큰</b>으로만 보관합니다. <span>(시연 · 정식 PG 빌링키 연동 예정)</span></div>'+
+    '<div class="card-btns"><button type="button" class="card-cancel" data-card-close>나중에 하기</button><button type="button" class="card-save" data-card-save>등록하기</button></div>'+
+    '</div>';
+  el.addEventListener('click',e=>{if(e.target===el)closeCardModal()});
+  document.body.appendChild(el);
+  return el;
+}
+function v410CloseCardModal(){const el=document.getElementById('cardModal');if(el)el.hidden=true;document.body.classList.remove('card-open')}
+function v410OpenCardModal(){const el=ensureCardModal();el.hidden=false;document.body.classList.add('card-open');const f=document.getElementById('cardLast4');if(f){f.value='';try{f.focus({preventScroll:true})}catch(e){}}}
+function v410SaveCardModal(){
+  const issuer=(document.getElementById('cardIssuer')||{}).value||SAVED_CARD_ISSUERS[0];
+  const last4=String((document.getElementById('cardLast4')||{}).value||'').replace(/\D/g,'').slice(0,4);
+  const label=String((document.getElementById('cardLabel')||{}).value||'').trim().slice(0,20)||'내 카드';
+  if(!/^\d{4}$/.test(last4)){showToast('카드 끝 4자리(숫자 4개)만 입력해 주세요. 16자리 전체는 받지 않아요.');const f=document.getElementById('cardLast4');if(f)f.focus();return}
+  const cards=readSavedCards();
+  cards.unshift({id:'card_'+Date.now()+'_'+Math.floor(Math.random()*900+100),label:label,issuer:issuer,last4:last4,billingKey:moaNewBillingKey(),createdAt:new Date().toISOString(),ownerRole:'consumer'});
+  if(!writeSavedCards(cards)){showToast('카드를 저장하지 못했어요.');return}
+  v410CloseCardModal();
+  showToast('💳 1초 결제 카드를 등록했어요 (선택 · 시연)');
+  refreshInPlace();
+}
+function v410SaveQuickPayCard(key){
+  if(!key||key.indexOf('card:')===0)return;
+  const k=key.indexOf('qp:')===0?key.slice(3):key;
+  const issuer=QUICK_PAY_NAMES[k]||'간편결제';
+  const label=issuer+' 1초 결제';
+  const cards=readSavedCards();
+  if(cards.some(c=>c.issuer===issuer&&c.label===label))return;
+  cards.unshift({id:'card_'+Date.now()+'_'+Math.floor(Math.random()*900+100),label:label,issuer:issuer,last4:'0000',billingKey:moaNewBillingKey(),createdAt:new Date().toISOString(),ownerRole:'consumer'});
+  writeSavedCards(cards);
+}
+function coEffectivePay(){
+  const cur=String((coState&&coState.quickPay)||'');
+  if(cur.indexOf('card:')===0){
+    const id=cur.slice(5);const c=readSavedCards().find(x=>String(x.id)===String(id));
+    if(c)return{payment:'quickpay',quickKey:cur,channel:'partner_pg',label:'1초 결제 카드 · '+escapeText(c.issuer||'')+' '+v410CardLine(c)+' (시연 · 파트너 PG 연동 예정)'};
+  }
+  if(cur.indexOf('qp:')===0){
+    const k=cur.slice(3);
+    if(QUICK_PAY_LABEL[k])return{payment:'quickpay',quickKey:cur,channel:'partner_pg',label:QUICK_PAY_LABEL[k]};
+  }
+  const p=(coState&&coState.pay)==='bank'?'bank':'meet';
+  return{payment:p,quickKey:'',channel:'offline',label:ORD_PAY_LABEL[p]||''};
+}
+function v410TableQuickPay(pay){
+  if(pay!=='online_sim')return{payment:(pay==='direct'?'direct':'postpay'),quickKey:'',channel:'offline',label:TABLE_ORDER_PAY_LABEL[pay]||TABLE_ORDER_PAY_LABEL.postpay};
+  const cur=String((tableOrderState&&tableOrderState.quickPay)||'');
+  if(cur.indexOf('card:')===0){
+    const id=cur.slice(5);const c=readSavedCards().find(x=>String(x.id)===String(id));
+    if(c)return{payment:'online_sim',quickKey:cur,channel:'partner_pg',label:'1초 결제 카드 · '+escapeText(c.issuer||'')+' '+v410CardLine(c)+' (시연 · 파트너 PG 연동 예정)'};
+  }
+  if(cur.indexOf('qp:')===0){
+    const k=cur.slice(3);
+    if(QUICK_PAY_LABEL[k])return{payment:'online_sim',quickKey:cur,channel:'partner_pg',label:QUICK_PAY_LABEL[k]};
+  }
+  return{payment:'online_sim',quickKey:'',channel:'partner_pg',label:TABLE_ORDER_PAY_LABEL.online_sim};
+}
+function quickPayBlockHtml(mode){
+  const isCo=mode==='co';
+  const st=isCo?(coState||{}):(tableOrderState||{});
+  const cur=String(st.quickPay||'');
+  const cards=readSavedCards();
+  const payBtns=Object.keys(QUICK_PAY_NAMES).map(k=>'<button type="button" class="qp-chip'+(cur===('qp:'+k)?' on':'')+'" aria-pressed="'+(cur===('qp:'+k))+'" data-'+mode+'-quick="'+k+'">'+QUICK_PAY_NAMES[k]+' <small>시연</small></button>').join('');
+  const cardChips=cards.map(c=>'<button type="button" class="qp-card'+(cur===('card:'+c.id)?' on':'')+'" aria-pressed="'+(cur===('card:'+c.id))+'" data-'+mode+'-card="'+escapeText(c.id)+'"><b>💳 '+escapeText(c.label||'내 카드')+'</b><small>'+escapeText(c.issuer||'')+' · '+v410CardLine(c)+'</small></button>').join('');
+  let selNote='';
+  if(cur){
+    const eff=isCo?coEffectivePay():v410TableQuickPay(st.pay||'online_sim');
+    selNote='<div class="qp-sel" data-qp-selected>선택한 결제 수단: <b>'+escapeText(eff.label)+'</b></div>';
+  }
+  return '<section class="qp-box" data-quickpay-box="'+mode+'">'+
+    '<div class="qp-head"><h2>⚡ 간편결제 · 1초 결제 카드 <span class="qp-demo">시연 · 정식 연동 예정</span></h2></div>'+
+    '<div class="qp-chips" role="group" aria-label="간편결제 (시연)">'+payBtns+'</div>'+
+    (cards.length
+      ?'<div class="qp-sub">💳 등록된 1초 결제 카드 (선택)</div><div class="qp-cards" role="group" aria-label="1초 결제 카드">'+cardChips+'</div>'
+      :'<div class="qp-empty">아직 등록한 카드가 없어요. <button type="button" class="qp-link" data-card-open>+ 1초 결제 카드 등록 (선택 · 시연)</button><br><span class="qp-empty-sub">카드 등록은 <b>선택 사항</b>이에요 · <a href="#me">내 정보</a>에서 언제든 등록할 수 있어요.</span></div>'+
+        '<label class="qp-save"><input type="checkbox" data-'+mode+'-savecard'+(st.saveCardNext?' checked':'')+'><span>다음에도 이 카드로 1초 결제할까요? (선택)</span></label>')+
+    selNote+
+    '<p class="qp-note">간편결제·1초 결제 카드는 <b>파트너 PG(D+1~D+2 직정산 · 정식 연동 예정)</b>로 결제돼요. 카드번호 16자리는 저장하지 않고 PG 빌링키 토큰으로만 보관합니다.</p>'+
+  '</section>';
+}
+document.addEventListener('click',e=>{
+  const el=e.target;if(!el||!el.closest)return;
+  const t=el.closest('[data-card-open],[data-card-del],[data-card-close],[data-card-save]');
+  if(!t)return;
+  if(t.closest('#cardModal')&&t!==el&&!t.hasAttribute('data-card-close')&&!t.hasAttribute('data-card-save'))return;
+  if(t.hasAttribute('data-card-open')){e.preventDefault();v410OpenCardModal();return}
+  if(t.hasAttribute('data-card-close')){e.preventDefault();v410CloseCardModal();return}
+  if(t.hasAttribute('data-card-save')){e.preventDefault();v410SaveCardModal();return}
+  if(t.hasAttribute('data-card-del')){
+    e.preventDefault();
+    const id=t.getAttribute('data-card-del');
+    writeSavedCards(readSavedCards().filter(c=>String(c.id)!==String(id)));
+    showToast('카드를 삭제했어요');
+    refreshInPlace();
+    return;
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;if(!el||!el.getAttribute)return;
+  if(el.hasAttribute('data-co-savecard')){if(coState)coState.saveCardNext=!!el.checked;return}
+  if(el.hasAttribute('data-to-savecard')){if(tableOrderState)tableOrderState.saveCardNext=!!el.checked;return}
+});
 function authCard(){
   const m=getMember();
   if(m){
@@ -3177,6 +3401,7 @@ function render(){
     row('내 단골 가게 '+favs.length+'곳','자주 가는 가게 모아보기 · 바로 주문','heart','#favorites')+
     meOrdersRowHtml()+
     meReservationsRowHtml()+
+    cardsManageHtml()+
     row('내 계정','회원 정보와 적립 내역 확인','me',cLink('consumer/me'))+
     row('가족 배송지','받는 분과 주소 관리','gift',cLink('consumer/family'))+
     row('포인트 이용 방법','참여 가게 적립·사용 안내','qr','#points')+
@@ -3910,7 +4135,7 @@ window.addEventListener('storage',e=>{
    ========================================================================== */
 const ORD_STATUS_LABEL={received:'접수 대기',preparing:'준비 중',done:'완료',cancelled:'취소'};
 const ORD_FUL_LABEL={delivery:'배달',pickup:'방문 수령',table:'매장 테이블'};
-const ORD_PAY_LABEL={meet:'만나서 결제 (카드/현금)',bank:'계좌이체 (입금 확인 후 접수)'};
+const ORD_PAY_LABEL={meet:'직접 결제 · 만나서 결제 (카드/현금)',bank:'계좌이체 (입금 확인 후 접수)'};
 const ORD_PICKUP_CHIPS=['바로','15분 뒤','30분 뒤','1시간 뒤','직접 입력'];
 
 function dlvBadgeHtml(it){
@@ -4005,6 +4230,8 @@ function checkoutInit(){
   coState={
     fulfill:'delivery',
     pay:'meet',
+    quickPay:'',
+    saveCardNext:false,
     points:'',
     contact:saved.contact||'',
     address:saved.address||checkoutDefaultArea(),
@@ -4141,7 +4368,7 @@ function coSummaryHtml(ctx){
     '<div class="co-sum-row earn"><span>적립 예정 포인트 (3%)</span><b>+'+ctx.earn.toLocaleString('ko-KR')+'P</b></div>'+
   '</div>'+
   '<button type="button" class="co-submit" id="coSubmit" data-co-submit'+(ctx.blocked?' disabled':'')+'>'+(ctx.tableNo?'🪑 '+escapeText(tableDisplay(ctx.tableNo))+' 주문하기 · ':'주문 접수하기 · ')+ctx.finalAmount.toLocaleString('ko-KR')+'원</button>'+
-  '<p class="co-submit-note">'+(ctx.fulfill==='table'?('🪑 '+escapeText(tableDisplay(ctx.tableNo))+' · 배달비 무료(0원) · 주소 입력 없음'):(ctx.fulfill==='pickup'?'🏪 방문 수령 · 배달비 0원':'🛵 배달 · 배달비 '+(ctx.fee>0?ctx.fee.toLocaleString('ko-KR')+'원':'무료(0원)'))) +' · '+escapeText(ORD_PAY_LABEL[coState.pay]||'')+'</p>';
+  '<p class="co-submit-note">'+(ctx.fulfill==='table'?('🪑 '+escapeText(tableDisplay(ctx.tableNo))+' · 배달비 무료(0원) · 주소 입력 없음'):(ctx.fulfill==='pickup'?'🏪 방문 수령 · 배달비 0원':'🛵 배달 · 배달비 '+(ctx.fee>0?ctx.fee.toLocaleString('ko-KR')+'원':'무료(0원)'))) +' · '+escapeText(coEffectivePay().label)+'</p>';
   return h;
 }
 function refreshCheckoutDerived(){
@@ -4240,16 +4467,16 @@ function checkoutView(){
   const pay=coState.pay==='bank'?'bank':'meet';
   const payHtml='<section class="co-sec"><h2 class="co-h"><span class="co-no">4</span>결제 수단</h2>'+
     '<div class="co-pay">'+
-      '<button type="button" class="co-payopt" data-co-pay="meet" aria-pressed="'+(pay==='meet')+'">💵 만나서 결제 (카드/현금)<small>수령할 때 가게에서 직접 결제해요</small></button>'+
+      '<button type="button" class="co-payopt" data-co-pay="meet" aria-pressed="'+(pay==='meet')+'">💵 직접 결제 · 만나서 결제 (카드/현금)<small>수령할 때 가게에서 카드·현금으로 직접 결제해요</small></button>'+
       '<button type="button" class="co-payopt" data-co-pay="bank" aria-pressed="'+(pay==='bank')+'">🏦 계좌이체 (입금 확인 후 접수)<small>가게 계좌로 입금하면 확인 후 접수돼요</small></button>'+
-      '<button type="button" class="co-payopt is-disabled" disabled aria-disabled="true">💳 온라인 카드 결제 (파트너 PG 연동 준비 중)<small>카드·간편결제는 파트너 PG 연동 준비 중이라 아직 쓸 수 없어요</small></button>'+
+      '<button type="button" class="co-payopt" data-co-quicktop>💳 간편결제 · 1초 결제 카드<small>맨 위에서 선택 (선택 · 시연 · 파트너 PG 연동 예정)</small></button>'+
     '</div>'+
     (pay==='bank'?coBankHtml(ctx.groups):'')+
     '<p class="co-hint" id="coPartnerPgNotice" style="margin-top:8px;text-align:center">💳 일반 주문은 파트너 PG(D+1~D+2 정산·정식 연동 예정)로 결제되며 매출 증빙은 사장님 사업자 명의로 발행됩니다.</p>'+
   '</section>';
-  return head+(ctx.tableNo?'<div class="co-table-badge" data-co-table-badge>🪑 '+escapeText(tableDisplay(ctx.tableNo))+'</div>':'')+shopHtml+fulHtml+laundryHtml+infoHtml+ptsHtml+payHtml+
+  return head+(ctx.tableNo?'<div class="co-table-badge" data-co-table-badge>🪑 '+escapeText(tableDisplay(ctx.tableNo))+'</div>':'')+quickPayBlockHtml('co')+shopHtml+fulHtml+laundryHtml+infoHtml+ptsHtml+payHtml+
     '<div id="coSummary">'+coSummaryHtml(ctx)+'</div>'+
-    '<p class="co-hint" style="text-align:center;margin-top:10px">카드·간편결제는 파트너 PG 연동 준비 중이며, 예약금·에스크로는 토스페이먼츠로 분리 운영돼요. 지금은 만나서 결제와 계좌이체만 접수돼요.</p>';
+    '<p class="co-hint" style="text-align:center;margin-top:10px">일반 주문은 <b>파트너 PG</b>(D+1~D+2 직정산 · 정식 연동 예정), 예약금·에스크로는 <b>토스페이먼츠</b>로 분리 운영돼요. 간편결제·1초 결제 카드는 시연으로 선택할 수 있어요.</p>';
 }
 function submitCheckoutOrder(){
   if(!coState)return;
@@ -4272,12 +4499,14 @@ function submitCheckoutOrder(){
   const laundryDelivery=ctx.anyLaundry&&ctx.canLaundryDelivery&&!!coState.laundryDelivery;
   const laundryNote=ctx.anyLaundry?String(coState.laundryNote||'').trim().slice(0,120):'';
   const laundryService=ctx.anyLaundry?{pickup:laundryPickup,delivery:laundryDelivery,note:laundryNote,available:!((!ctx.canLaundryPickup)&&(!ctx.canLaundryDelivery))}:null;
+  const _eff=coEffectivePay();
+  if(coState&&coState.saveCardNext&&_eff.quickKey)v410SaveQuickPayCard(_eff.quickKey);
   const order={
     id:id,orderNo:id,createdAt:nowIso,updatedAt:nowIso,
     status:'received',
     tableNo:ctx.tableNo||'',tableLabel:ctx.tableNo?tableDisplay(ctx.tableNo):'',
     fulfillment:ctx.fulfill,fulfillmentLabel:ORD_FUL_LABEL[ctx.fulfill],
-    payment:ctx.pay||coState.pay,paymentLabel:ORD_PAY_LABEL[coState.pay]||'',
+    payment:_eff.payment,paymentLabel:_eff.label,quickPay:_eff.quickKey||'',payChannel:_eff.channel,
     contact:contact,
     address:ctx.fulfill==='delivery'?address:'',
     addressDetail:ctx.fulfill==='delivery'?String(coState.addressDetail||'').trim():'',
@@ -4444,7 +4673,12 @@ document.addEventListener('click',e=>{
   const eta=hit('[data-co-eta]');
   if(eta){e.preventDefault();coSyncFields();if(coState)coState.pickupEta=eta.getAttribute('data-co-eta');refreshInPlace();return}
   const pay=hit('[data-co-pay]');
-  if(pay){e.preventDefault();coSyncFields();if(coState)coState.pay=pay.getAttribute('data-co-pay')==='bank'?'bank':'meet';refreshInPlace();return}
+  if(pay){e.preventDefault();coSyncFields();if(coState){coState.pay=pay.getAttribute('data-co-pay')==='bank'?'bank':'meet';coState.quickPay='';}refreshInPlace();return}
+  const cq=hit('[data-co-quick]');
+  if(cq){e.preventDefault();coSyncFields();if(coState){const k='qp:'+cq.getAttribute('data-co-quick');coState.quickPay=(coState.quickPay===k)?'':k}refreshInPlace();return}
+  const cc=hit('[data-co-card]');
+  if(cc){e.preventDefault();coSyncFields();if(coState){const k='card:'+cc.getAttribute('data-co-card');coState.quickPay=(coState.quickPay===k)?'':k}refreshInPlace();return}
+  if(hit('[data-co-quicktop]')){e.preventDefault();const qb=document.querySelector('[data-quickpay-box="co"]');if(qb&&qb.scrollIntoView)qb.scrollIntoView({behavior:'smooth',block:'start'});return}
   const lnd=hit('[data-co-laundry]');
   if(lnd){e.preventDefault();coSyncFields();if(coState){const k=lnd.getAttribute('data-co-laundry');if(k==='laundryPickup'||k==='laundryDelivery')coState[k]=!coState[k]}refreshInPlace();return}
   if(hit('[data-co-points-all]')){e.preventDefault();coSyncFields();const c=coCalc();if(coState)coState.points=String(c.maxUse||0);const pt=document.getElementById('coPoints');if(pt)pt.value=coState?coState.points:'';refreshCheckoutDerived();return}

@@ -1671,6 +1671,85 @@ textarea.input { resize: vertical; min-height: 58px; line-height: 1.45; }
 .tgtpush-entry .tp-e-ico{width:42px;height:42px;border-radius:13px;background:#ede9fe;display:grid;place-items:center;font-size:20px;flex:none}
 .tgtpush-entry b{display:block;font-size:14px;font-weight:900;color:#2e1065}
 .tgtpush-entry small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#5b556e;line-height:1.4}
+
+/* ---------- v4.10 💳 결제·입금내역 · 🔔 결제 알림음 · 1초 결제 카드 ---------- */
+.v410-sndbar{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid #c7e3d4;border-radius:14px;padding:10px 12px;margin:10px 0 4px;box-shadow:var(--shadow)}
+.v410-sndbar-main{display:flex;flex-direction:column;gap:1px}
+.v410-sndbar-main b{font-size:13.5px;font-weight:900;color:var(--ink)}
+.v410-sndbar-cur{font-size:12px;font-weight:800;color:#14532d}
+.v410-sndbar-main small{font-size:10.8px;font-weight:650;color:var(--muted)}
+.v410-sndbar-ctrl{display:flex;gap:6px;align-items:center}
+.v410-sndbar-sel{flex:1;min-width:0;min-height:38px;border:1.5px solid #cbd5e1;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:800;color:var(--ink);background:#fff}
+.v410-sndbar-btn{flex:none;min-height:38px;white-space:nowrap}
+.v410-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.v410-kpi-box{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;box-shadow:var(--shadow);min-width:0}
+.v410-kpi-l{font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.3}
+.v410-kpi-v{font-size:16px;font-weight:900;letter-spacing:-.4px;color:var(--ink);margin-top:2px;word-break:break-all}
+.v410-kpi-v small{font-size:10.5px;font-weight:800;margin-left:1px}
+.v410-kpi-s{font-size:9.8px;font-weight:700;color:#64748b;line-height:1.3;margin-top:2px}
+.v410-paytabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px}
+.v410-paytab{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:850;color:#334155;padding:6px 8px}
+.v410-paytab.on{border-color:var(--green);background:#e9f9f0;color:#14532d;box-shadow:inset 0 0 0 1px var(--green)}
+.v410-paytab span{font-size:10.5px;font-weight:800;color:#64748b;margin-left:3px}
+.v410-payrow{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:7px;box-shadow:var(--shadow);position:relative}
+.v410-payrow.sample{border-style:dashed}
+.v410-pr-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.v410-pr-badge{font-size:10.5px;font-weight:900;color:#14532d;background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:2px 7px}
+.v410-sample{font-size:9.5px;font-weight:800;color:#64748b;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:2px 6px}
+.v410-pr-time{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:auto}
+.v410-pr-title{font-size:13px;font-weight:850;color:var(--ink);line-height:1.35;word-break:break-all}
+.v410-pr-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+.v410-pr-method{font-size:11.3px;font-weight:750;color:#334155}
+.v410-pr-amt{font-size:16px;font-weight:900;color:var(--ink);text-align:right;margin-top:3px;letter-spacing:-.3px}
+.v410-settle-group{background:#fff;border:1.5px solid #bfdbfe;border-radius:14px;padding:10px 10px 6px;margin-bottom:10px;box-shadow:var(--shadow)}
+.v410-settle-group.escrow{border-color:#bbf7d0}
+.v410-sg-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.v410-sg-head b{font-size:13.5px;font-weight:900;color:var(--ink)}
+.v410-sg-sum{font-size:12px;font-weight:900;color:#1d4ed8;background:#eff6ff;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.v410-settle-group.escrow .v410-sg-sum{color:#14532d;background:#f0fdf4}
+.v410-sg-sub{font-size:10.8px;font-weight:700;color:var(--muted);margin:2px 0 7px}
+.v410-strow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.v410-st-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v410-st-main b{font-size:12.3px;font-weight:850;color:var(--ink);line-height:1.35;word-break:break-all}
+.v410-st-main small{font-size:10.3px;font-weight:700;color:var(--muted);line-height:1.35;word-break:break-all}
+.v410-st-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:46%}
+.v410-st-right b{font-size:13.5px;font-weight:900;color:var(--ink);white-space:nowrap}
+.v410-st-right small{font-size:10px;font-weight:700;color:var(--muted);text-align:right;line-height:1.3}
+.v410-empty{font-size:12px;font-weight:700;color:#64748b;padding:10px 0;text-align:center}
+.v410-escrow{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1.5px solid #93c5fd;border-radius:16px;padding:11px 13px;margin:10px 0 4px}
+.v410-escrow-title{font-size:14px;font-weight:900;color:#1e3a8a;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.v410-escrow p{margin:5px 0 6px;font-size:12px;font-weight:750;color:#1f2937;line-height:1.5}
+.v410-escrow-line{font-size:11.8px;font-weight:750;color:#14532d;line-height:1.5}
+.v410-demo{font-size:10px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.v410-cards{background:#fff;border:1.5px solid #c7e3d4;border-radius:16px;padding:12px 12px 10px;margin:10px 0 4px;box-shadow:var(--shadow)}
+.v410-cards-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.v410-cards-head b{font-size:14.5px;font-weight:900;color:var(--ink)}
+.v410-cards-note{margin:5px 0 7px;font-size:11.8px;font-weight:750;color:#28453a;line-height:1.5}
+.v410-cards-note span{color:#64748b;font-weight:650}
+.v410-cards-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.v410-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.3px;font-weight:800;color:#1f2937;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:4px 8px}
+.v410-chip small{font-size:9.3px;font-weight:700;color:#64748b}
+.v410-cards-empty{font-size:12px;font-weight:700;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:9px 10px;line-height:1.5}
+.v410-cards-empty span{display:block;font-size:11px;color:#94a3b8}
+.v410-cards-list{display:grid;gap:6px;margin-bottom:8px}
+.v410-card-item{display:flex;align-items:center;gap:8px;background:#f8fffb;border:1.5px solid #b7e4cd;border-radius:12px;padding:8px 9px}
+.v410-card-ico{font-size:20px;flex:none}
+.v410-card-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v410-card-copy b{font-size:13px;font-weight:850;color:var(--ink);word-break:break-all}
+.v410-card-copy small{font-size:10.5px;font-weight:700;color:#47635a;line-height:1.4;word-break:break-all}
+.v410-card-del{flex:none;font-size:11px;font-weight:800;color:#b91c1c;background:#fff;border:1px solid #fecaca;border-radius:8px;padding:5px 8px}
+.v410-cards-add{width:100%;min-height:42px;border-radius:11px;border:1.5px dashed var(--green);background:#f0fbf5;color:#14532d;font-size:13px;font-weight:850;padding:8px 10px}
+.v410-cards-sec{margin:7px 0 0;font-size:11px;font-weight:650;color:#64748b;line-height:1.45}
+.v410-scan{margin:10px 0 0;font-size:11.5px;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px dashed #93c5fd;border-radius:10px;padding:8px 9px;line-height:1.45}
+.v410-secbox{margin:7px 0 0;font-size:11.5px;font-weight:700;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px 9px;line-height:1.45}
+.v410-secbox span{font-weight:600;color:#47705d}
+.v410-payalert{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:1200;width:min(92vw,420px);display:flex;align-items:center;gap:9px;background:#0f2a20;color:#fff;border:1.5px solid #34d399;border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.v410-pa-ico{font-size:22px;flex:none}
+.v410-pa-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.v410-pa-copy b{font-size:13px;font-weight:900;line-height:1.35}
+.v410-pa-copy span{font-size:11px;font-weight:700;color:#bbf7d0;line-height:1.35}
+
+.v410-pr-badge.direct{color:#92400e;background:#fef3c7;border-color:#fcd34d}
 </style>
 
 <script>
@@ -2360,6 +2439,7 @@ function moaTableOrdersForStore(store) {
 function moaTableOrderPayLabel(o) {
   var online = o.paymentMethod === 'online_sim';
   if (online) return '💳 바로 결제(시연)' + ((o.payStatus === 'paid' || o.payStatus === 'paid_sim') ? ' · 결제 완료(시연)' : '');
+  if (o.paymentMethod === 'direct') return '💵 직접 결제 (현장 카드/현금)' + (o.payStatus === 'paid' ? ' · 수납 완료' : ' · 수납 대기');
   return '🧾 후불' + (o.payStatus === 'paid' ? ' · 계산 완료' : ' (카운터·매장 계산)');
 }
 function moaTableOrderRoundLabel(o) { var r = Number(o.round) || 1; return r <= 1 ? '1차 주문' : (r + '차 추가 주문'); }
@@ -8026,17 +8106,44 @@ window.addEventListener('keydown', function (ev) {
   if (el) { try { el.focus(); } catch (e) { /* ignore */ } }
 });
 window.addEventListener('hashchange', function () { render(); });
-/* v4.9 🍽️ 테이블 주문 실시간 반영 — 같은 브라우저의 다른 탭(손님 QR)에서 주문이 들어오면 토스트 + 접수함 갱신 */
+/* v4.10 🔔 결제 즉시 사장님 폰 알림(시연) — 같은 브라우저 다른 탭의 손님 주문·테이블 QR 결제·예약금 입금을 storage 이벤트로 감지해 알림음 + 실시간 배너 */
 window.addEventListener('storage', function (e) {
-  if (e.key !== MOA_TABLE_ORDERS_KEY) return;
+  if (!e || !e.key) return;
+  var isTable = e.key === MOA_TABLE_ORDERS_KEY;
+  var isOrder = e.key === MOA_APP_ORDERS_KEY;
+  var isResv = e.key === MOA_APP_RESERVATIONS_KEY;
+  if (!isTable && !isOrder && !isResv) return;
   var list = [];
   try { list = JSON.parse(e.newValue || '[]'); } catch (err) { list = []; }
   var latest = (Array.isArray(list) && list.length) ? list[0] : null;
-  if (latest) {
+  if (!latest) return;
+  var line1 = '', line2 = '';
+  if (isTable) {
     var r = Number(latest.round) || 1;
-    toast('🍽️ ' + moaTableDisplay(latest.tableNo) + ' · ' + (r > 1 ? r + '차 추가 주문' : '테이블 주문') + ' · ' + money(latest.subtotal || 0), 'ok');
+    var tAmt = Number(latest.subtotal) || 0;
+    var tOnline = latest.paymentMethod === 'online_sim';
+    var tblLabel = /^\d+$/.test(String(latest.tableNo || '').trim()) ? ('테이블 ' + String(latest.tableNo).trim() + '번') : moaTableDisplay(latest.tableNo);
+    line1 = (tOnline ? '🔔 결제 알림 · ' : '🧾 테이블 주문 · ') + money(tAmt) + ' · ' + tblLabel;
+    line2 = '테이블 QR ' + (r > 1 ? r + '차 추가 주문' : '주문') + (tOnline ? (' · ' + (latest.paymentLabel || '바로 결제(시연)')) : ' · 후불(카운터 계산)');
+    if (tOnline) window.moaPlayPaySound();
+    toast('🔔 ' + tblLabel + ' · ' + (r > 1 ? r + '차 추가 주문' : '테이블 주문') + ' · ' + money(tAmt), 'ok');
+  } else if (isOrder) {
+    var oAmt = Number(latest.finalAmount || latest.total || latest.subtotal || 0);
+    line1 = '🔔 결제 알림 · ' + money(oAmt) + ' · ' + (latest.tableNo ? (/^\d+$/.test(String(latest.tableNo).trim()) ? ('테이블 ' + String(latest.tableNo).trim() + '번') : moaTableDisplay(latest.tableNo)) : (latest.shopName || '주문'));
+    line2 = '일반 주문 · ' + (latest.paymentLabel || '결제') + ' · ' + (latest.status === 'cancelled' ? '취소됨' : '접수 대기');
+    window.moaPlayPaySound();
+    toast('🔔 결제 알림 · ' + money(oAmt) + ' · ' + (latest.shopName || '주문'), 'ok');
+  } else if (isResv) {
+    var dep = Number(latest.deposit) || 0;
+    if (latest.depositType !== 'percent10' || dep <= 0) return;
+    line1 = '🔔 예약금 입금 · ' + money(dep) + ' · ' + (latest.name || '예약') + ' 예약';
+    line2 = '예약금 에스크로 (토스페이먼츠 · 보관) · ' + (latest.date || '') + ' ' + (latest.time || '');
+    window.moaPlayPaySound();
+    toast('🔔 예약금 입금 · ' + money(dep) + ' · ' + (latest.name || '예약'), 'ok');
   }
-  if ((location.hash || '').indexOf('#/owner/orders') === 0) {
+  moaPayAlertBanner(line1, line2);
+  var h = location.hash || '';
+  if (h.indexOf('#/owner/orders') === 0 || h.indexOf('#/owner/payments') === 0 || h.indexOf('#/owner/deposit') === 0 || h.indexOf('#/owner/home') === 0) {
     S._keepScroll = window.scrollY || 0;
     render();
   }
@@ -8107,7 +8214,7 @@ function ownerTabsHtml(active) {
   var tabs = [
     ['home', '🏠 홈', '#/owner/home'], ['storemgr', '🏪 매장·상품', '#/owner/store-manager'], ['products', '📦 상품관리', '#/owner/products'],
     ['quick', '📱 간편등록', '#/owner/quick'], ['detail', '📝 상세페이지', '#/owner/detail'],
-    ['orders', '🧾 주문관리', '#/owner/orders'], ['qr', '📷 QR 적립/사용', '#/owner/qr'],
+    ['orders', '🧾 주문관리', '#/owner/orders'], ['payments', '💳 결제·입금내역', '#/owner/payments'], ['qr', '📷 QR 적립/사용', '#/owner/qr'],
     ['table-qr', '📱 테이블 QR', '#/owner/table-qr'],
     ['deposit', '💰 선불 예치금', '#/owner/deposit'], ['marketing', '📣 홍보·쿠폰', '#/owner/marketing'],
     ['flyers', '📰 전단·대량등록', '#/owner/flyers'], ['pos-import', '⚡ POS 일괄등록', '#/owner/pos-import'], ['pos-csv', '📥 POS CSV 업로드', '#/owner/pos-csv'],
@@ -8176,6 +8283,7 @@ async function screenOwnerHome() {
   var recent = orders.slice(0, 3);
   var locked = store.deposit_balance <= 0;
   var html = '<div class="page">' + ownerTabsHtml('home') +
+    moaPaySoundBarHtml() +
     '<div class="store-head" style="margin-top:12px">' +
       '<div class="store-avatar lg" style="background:' + esc(store.color) + '">' + esc(store.emoji) + '</div>' +
       '<div class="grow"><div class="store-name" style="font-size:19px">' + esc(store.name) + '</div>' +
@@ -8227,6 +8335,7 @@ async function screenOwnerHome() {
       '<button class="quick-btn" onclick="go(\'#/owner/jobs\')"><span class="qi">🧑‍💼</span>구인·구직·심부름</button>' +
       '<button class="quick-btn" onclick="go(\'#/owner/pos-import\')"><span class="qi">⚡</span>POS 일괄등록</button>' +
       '<button class="quick-btn" onclick="go(\'#/owner/table-qr\')"><span class="qi">📱</span>테이블 QR</button>' +
+      '<button class="quick-btn" onclick="go(\'#/owner/payments\')"><span class="qi">💳</span>결제·입금내역</button>' +
     '</div>' +
 
     '<div class="section-title"><h2>최근 주문</h2><button class="more" onclick="go(\'#/owner/orders\')">전체보기</button></div>' +
@@ -9787,6 +9896,7 @@ async function screenOwnerOrders() {
     }).length;
   }
   var html = '<div class="page">' + ownerTabsHtml('orders') +
+    moaPaySoundBarHtml() +
     moaReservationsSectionHtml(store) +
     moaTableInboxSectionHtml(store) +
     moaTableOrdersSectionHtml(store) +
@@ -10144,13 +10254,376 @@ function closeScanner() {
 }
 
 /* ---------- 사장님: 선불 예치금 ---------- */
+/* ==========================================================================
+   v4.10 💳 간편결제·1초 결제 카드(공용) · 🔔 결제 알림음 · 💳 결제·입금내역
+   ========================================================================== */
+var MOA_SAVED_CARDS_KEY = 'moa_test_saved_cards_v1';
+var MOA_PAY_SOUND_KEY = 'moa_test_pay_sound_v1';
+var MOA_CARD_ISSUERS = ['신한카드', '국민카드', '삼성카드', '현대카드', '롯데카드', '하나카드', '우리카드', 'BC카드', '카카오뱅크', '토스뱅크'];
+function moaReadSavedCards() {
+  try {
+    var raw = JSON.parse(localStorage.getItem(MOA_SAVED_CARDS_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    /* 실제 카드번호 16자리가 섞인 항목은 절대 저장·표시하지 않는다 */
+    return raw.filter(function (c) { return c && c.id && c.billingKey && /^\d{4}$/.test(String(c.last4 || '')) && !String(c.billingKey).replace(/\D/g, '').match(/\d{15,}/); });
+  } catch (e) { return []; }
+}
+function moaWriteSavedCards(list) {
+  try { localStorage.setItem(MOA_SAVED_CARDS_KEY, JSON.stringify((list || []).slice(0, 10))); return true; } catch (e) { return false; }
+}
+function moaNewBillingKey() { return 'sim_bk_' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6); }
+function moaCardLine(c) { return c.last4 === '0000' ? '간편결제 토큰' : ('•••• ' + esc(c.last4 || '0000')); }
+
+/* ---------- 🔔 결제 알림음 (Web Audio API 합성 · 외부 파일 0 · 저작권 0) ---------- */
+var MOA_PAY_SOUND_MODES = [
+  ['bell', '🔔 경쾌한 "딩동~ 찰랑!" (기본)'],
+  ['cash', '💰 클래식 금전등록기 "찰랑!"'],
+  ['voice', '🗣️ 짧은 음성 ("결제 완료!")'],
+  ['soft', '✨ 부드러운 2음 차임'],
+  ['mute', '🔇 무음']
+];
+function moaReadPaySound() {
+  try {
+    var v = localStorage.getItem(MOA_PAY_SOUND_KEY) || 'bell';
+    return MOA_PAY_SOUND_MODES.some(function (m) { return m[0] === v; }) ? v : 'bell';
+  } catch (e) { return 'bell'; }
+}
+function moaSetPaySound(mode) {
+  if (!MOA_PAY_SOUND_MODES.some(function (m) { return m[0] === mode; })) mode = 'bell';
+  try { localStorage.setItem(MOA_PAY_SOUND_KEY, mode); } catch (e) {}
+  return mode;
+}
+function moaPaySoundLabel(mode) {
+  for (var i = 0; i < MOA_PAY_SOUND_MODES.length; i++) if (MOA_PAY_SOUND_MODES[i][0] === mode) return MOA_PAY_SOUND_MODES[i][1];
+  return MOA_PAY_SOUND_MODES[0][1];
+}
+var _moaAudioCtx = null;
+function moaGetAudioCtx() {
+  try {
+    if (!_moaAudioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; _moaAudioCtx = new AC(); }
+    if (_moaAudioCtx.state === 'suspended') { try { _moaAudioCtx.resume(); } catch (e) {} }
+    return _moaAudioCtx;
+  } catch (e) { return null; }
+}
+window.moaPlayPaySound = function (mode) {
+  mode = mode || moaReadPaySound();
+  if (!MOA_PAY_SOUND_MODES.some(function (m) { return m[0] === mode; })) mode = 'bell';
+  window.moaLastPaySound = mode;
+  if (mode === 'mute') return;
+  if (mode === 'voice') {
+    try {
+      if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+        var u = new SpeechSynthesisUtterance('결제 완료!');
+        u.lang = 'ko-KR'; u.rate = 1.05; u.pitch = 1.05;
+        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+        return;
+      }
+    } catch (e) {}
+    mode = 'bell';
+  }
+  var ctx = moaGetAudioCtx(); if (!ctx) return;
+  try {
+    var now = ctx.currentTime + 0.02;
+    function tone(freq, start, dur, type, gain) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, now + start);
+      g.gain.setValueAtTime(0.0001, now + start);
+      g.gain.exponentialRampToValueAtTime(gain || 0.2, now + start + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + start); o.stop(now + start + dur + 0.06);
+    }
+    if (mode === 'bell') {
+      /* 🔔 경쾌한 "딩동~ 찰랑!" — 맑은 2음 벨 E6→G6 + 은은한 고주파 동전 shimmer */
+      tone(1318.51, 0, 0.42, 'sine', 0.24); tone(2637.02, 0, 0.2, 'sine', 0.07);
+      tone(1567.98, 0.17, 0.55, 'sine', 0.26); tone(3135.96, 0.17, 0.3, 'sine', 0.08);
+      [0.36, 0.44, 0.52, 0.6].forEach(function (dt, i) { tone(4200 + i * 560, dt, 0.16, 'triangle', 0.045); });
+    } else if (mode === 'cash') {
+      /* 💰 클래식 금전등록기 "찰랑!" */
+      tone(2093.0, 0, 0.24, 'triangle', 0.22); tone(2793.8, 0.06, 0.3, 'triangle', 0.16);
+      [0.14, 0.19, 0.24, 0.3, 0.36, 0.43].forEach(function (dt, i) { tone(3400 + ((i * 3) % 5) * 430, dt, 0.1, 'square', 0.035); });
+    } else {
+      /* ✨ 부드러운 2음 차임 G5→C6 */
+      tone(783.99, 0, 0.45, 'sine', 0.22); tone(1046.5, 0.2, 0.55, 'sine', 0.22);
+    }
+  } catch (e) {}
+};
+function moaPaySoundBarHtml() {
+  var cur = moaReadPaySound();
+  return '<div class="v410-sndbar" data-pay-sound-bar>' +
+    '<div class="v410-sndbar-main"><b>🔔 결제 알림음</b><span class="v410-sndbar-cur" data-pay-sound-current>기본: 경쾌한 "딩동~ 찰랑!"</span>' +
+      '<small>결제 즉시 사장님 폰 알림(시연 · FCM 연동 예정) · 🔊 미리 듣기로 소리를 확인하세요</small></div>' +
+    '<div class="v410-sndbar-ctrl">' +
+      '<select id="paySoundSelect" class="v410-sndbar-sel" aria-label="결제 알림음 선택" onchange="moaOnPaySoundChange(this.value)">' +
+        MOA_PAY_SOUND_MODES.map(function (m) { return '<option value="' + m[0] + '"' + (m[0] === cur ? ' selected' : '') + '>' + esc(m[1]) + '</option>'; }).join('') +
+      '</select>' +
+      '<button type="button" class="btn btn-sm v410-sndbar-btn" id="paySoundPreview" onclick="moaPaySoundPreview()">🔊 미리 듣기</button>' +
+    '</div></div>';
+}
+function moaOnPaySoundChange(mode) {
+  var m = moaSetPaySound(mode);
+  var cur = document.querySelector('[data-pay-sound-current]');
+  if (cur) cur.textContent = (m === 'bell' ? '기본: ' : '선택: ') + moaPaySoundLabel(m).replace(/^[^ ]+ /, '');
+  window.moaPlayPaySound(m);
+  toast('🔔 결제 알림음을 바꿨어요 · ' + moaPaySoundLabel(m), 'ok');
+}
+function moaPaySoundPreview() {
+  var m = moaReadPaySound();
+  window.moaPlayPaySound(m);
+  if (m === 'mute') toast('🔇 무음이 선택되어 있어요. 소리를 들으려면 알림음을 바꿔 주세요.', 'ok');
+  else toast('🔊 미리 듣기 · ' + moaPaySoundLabel(m), 'ok');
+}
+function moaPayAlertBanner(line1, line2) {
+  var old = document.getElementById('moaPayAlertBanner');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  var el = document.createElement('div');
+  el.id = 'moaPayAlertBanner'; el.className = 'v410-payalert'; el.setAttribute('role', 'alert');
+  el.innerHTML = '<div class="v410-pa-ico">🔔</div><div class="v410-pa-copy"><b>' + esc(line1) + '</b>' + (line2 ? '<span>' + esc(line2) + '</span>' : '') + '</div>';
+  document.body.appendChild(el);
+  setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 6000);
+}
+
+/* ---------- 💳 간편결제 · 1초 결제 카드 (손님·사장님 공용) ---------- */
+function moaCardsSectionHtml() {
+  var cards = moaReadSavedCards();
+  return '<div class="v410-cards" data-seller-cards>' +
+    '<div class="v410-cards-head"><b>💳 간편결제 · 1초 결제 카드</b><span class="v410-demo">손님·사장님 공용 · 시연</span></div>' +
+    '<p class="v410-cards-note">사장님도 다른 매장에서 주문할 때는 <b>파트너 PG 1초 결제</b> · 내 매장 예치금 충전/예약금 에스크로는 <b>토스페이먼츠 에스크로</b>로 연결됩니다. <span>(정식 연동 예정)</span></p>' +
+    '<div class="v410-cards-chips">' + ['카카오페이', '네이버페이', '토스페이', '삼성페이'].map(function (n) { return '<span class="v410-chip">' + n + ' <small>정식 연동 예정</small></span>'; }).join('') + '</div>' +
+    (cards.length
+      ? '<div class="v410-cards-list">' + cards.map(function (c) {
+          return '<div class="v410-card-item" data-seller-card-item="' + esc(c.id) + '"><span class="v410-card-ico">💳</span><span class="v410-card-copy"><b>' + esc(c.issuer || '카드') + ' · ' + esc(c.label || '내 카드') + '</b><small>' + moaCardLine(c) + ' · PG 빌링키 ' + esc(String(c.billingKey || 'sim_bk_').slice(0, 12)) + '… (시연 · 정식 PG 빌링키 연동 예정)</small></span><button type="button" class="v410-card-del" onclick="moaSellerDeleteCard(\'' + esc(c.id) + '\')">삭제</button></div>';
+        }).join('') + '</div>'
+      : '<div class="v410-cards-empty">아직 등록한 카드가 없어요. 카드 등록은 <b>선택 사항</b>이에요.<span>손님으로 등록한 카드도 여기에서 그대로 보여요. (같은 브라우저 공용)</span></div>') +
+    '<button type="button" class="v410-cards-add" id="sellerCardAddBtn" onclick="moaSellerOpenCardModal()">+ 1초 결제 카드 등록 (선택 · 시연)</button>' +
+    '<p class="v410-cards-sec">🔒 카드번호 16자리는 우리 서버에 저장하지 않고 PG 빌링키 토큰으로만 보관합니다. (시연 · 정식 PG 빌링키 연동 예정)</p>' +
+  '</div>';
+}
+function moaSellerOpenCardModal() {
+  var html = '<div class="modal-head"><h3>💳 1초 결제 카드 등록 <span class="v410-demo">선택 · 시연</span></h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
+    '<div class="small" style="margin-bottom:8px;line-height:1.55">카드를 1장 등록해 두면 <b>다른 매장 주문은 파트너 PG 1초 결제</b> · <b>내 매장 충전은 토스페이먼츠 에스크로</b>로 이어져요. <b>등록은 선택 사항</b>이에요.</div>' +
+    '<div class="field"><label class="label">카드사</label><select class="select" id="slCardIssuer">' + MOA_CARD_ISSUERS.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>' +
+    '<div class="field"><label class="label">카드 끝 4자리 (예시)</label><input class="input" id="slCardLast4" inputmode="numeric" maxlength="4" placeholder="예: 1234" autocomplete="off"></div>' +
+    '<div class="field"><label class="label">카드 별칭</label><input class="input" id="slCardLabel" maxlength="20" placeholder="예: 내 신한카드" autocomplete="off"></div>' +
+    '<div class="v410-scan">📷 <b>카메라 스캔 (정식 연동 예정)</b> — 카드 앞면을 비추면 카드번호·유효기간이 자동 입력돼요.</div>' +
+    '<div class="v410-secbox">🔒 카드번호 16자리는 우리 서버에 저장하지 않고 <b>PG 빌링키 토큰</b>으로만 보관합니다. <span>(시연 · 정식 PG 빌링키 연동 예정)</span></div>' +
+    '<div class="flex" style="gap:8px;margin-top:10px"><button class="btn btn-block" onclick="closeModal()">나중에 하기</button><button class="btn btn-primary btn-block" id="slCardSaveBtn" onclick="moaSellerSaveCard()">등록하기</button></div>';
+  openModal(html, { center: true });
+}
+function moaSellerSaveCard() {
+  var issuer = (document.getElementById('slCardIssuer') || {}).value || MOA_CARD_ISSUERS[0];
+  var last4 = String((document.getElementById('slCardLast4') || {}).value || '').replace(/\D/g, '').slice(0, 4);
+  var label = String((document.getElementById('slCardLabel') || {}).value || '').trim().slice(0, 20) || '내 카드';
+  if (!/^\d{4}$/.test(last4)) { toast('카드 끝 4자리(숫자 4개)만 입력해 주세요. 16자리 전체는 받지 않아요.', 'err'); return; }
+  var cards = moaReadSavedCards();
+  cards.unshift({ id: 'card_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100), label: label, issuer: issuer, last4: last4, billingKey: moaNewBillingKey(), createdAt: new Date().toISOString(), ownerRole: 'owner' });
+  moaWriteSavedCards(cards);
+  closeModal();
+  toast('💳 1초 결제 카드를 등록했어요 (손님·사장님 공용 · 시연)', 'ok');
+  S._keepScroll = window.scrollY || 0; render();
+}
+function moaSellerDeleteCard(id) {
+  moaWriteSavedCards(moaReadSavedCards().filter(function (c) { return String(c.id) !== String(id); }));
+  toast('카드를 삭제했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0; render();
+}
+
+/* ---------- 🔒 토스페이먼츠 에스크로 (충전금 안심 보관 · 정식 연동 예정) ---------- */
+function moaEscrowChargeBoxHtml() {
+  return '<div class="v410-escrow" data-escrow-box>' +
+    '<div class="v410-escrow-title">🔒 토스페이먼츠 에스크로 <span class="v410-demo">충전금 안심 보관 · 정식 연동 예정</span></div>' +
+    '<p>사장님 충전금(예치금) 충전 · 예약금 에스크로 · 자동 출금은 <b>토스페이먼츠 에스크로(지급대행)</b>로 연결됩니다. <span>(정식 연동 예정)</span></p>' +
+    '<div class="v410-escrow-line">충전 수단: <b>🔒 토스페이먼츠 에스크로 (충전금 안심 보관 · 정식 연동 예정)</b></div>' +
+    '<div class="v410-escrow-line">일반 주문 결제(식당·배달·마트·일반 상점)는 <b>파트너 PG (D+1~D+2 직정산)</b>로 따로 정산돼요.</div>' +
+  '</div>';
+}
+
+/* ---------- 💳 결제내역 · 🏦 입금(정산)내역 ---------- */
+function v410SeoulYMD(iso) {
+  try {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    return String(p).slice(0, 10);
+  } catch (e) { return String(iso || '').slice(0, 10); }
+}
+function v410TodayYMD() { return v410SeoulYMD(new Date().toISOString()); }
+function v410YmdAdd(ymd, days) {
+  var p = String(ymd).split('-').map(Number);
+  if (p.length < 3 || !p[0]) return '';
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+function v410YmdLabel(ymd) { var p = String(ymd).split('-'); return p.length === 3 ? (Number(p[1]) + '/' + Number(p[2])) : (ymd || ''); }
+function v410BuildPayments(store) {
+  var rows = [];
+  /* 1) 소비자앱 일반 주문 (moa_orders_v1 / 테스트 moa_test_orders_v1) */
+  try {
+    moaAppOrdersForStore(store).forEach(function (o) {
+      var amt = Number(o.finalAmount || o.total || 0);
+      if (!amt) { moaAppOrderGroupsForStore(o, store).forEach(function (g) { amt += (Number(g.subtotal) || 0) + (Number(g.deliveryFee) || 0); }); }
+      var online = (o.payChannel === 'partner_pg' || o.payment === 'quickpay');
+      var stChip = o.status === 'cancelled' ? '취소' : (o.status === 'done' ? '완료' : (o.status === 'preparing' ? '준비 중' : '접수 대기'));
+      rows.push({
+        id: String(o.id || o.orderNo || ''), src: 'order', kind: 'order', badge: (o.tableNo ? '테이블 QR' : '일반 주문'),
+        title: (o.orderNo || o.id || '') + ' · ' + (o.shopName || (store && store.name) || '') + ' · ' + stChip,
+        method: o.paymentLabel || (o.payment === 'bank' ? '계좌이체 (입금 확인 후 접수)' : '만나서 결제 (카드/현금)'),
+        amount: amt, at: o.createdAt || new Date().toISOString(), channel: online ? 'partner_pg' : 'offline',
+        payState: online ? (o.status === 'cancelled' ? '승인 취소' : '승인 완료(시연)') : (o.payment === 'bank' ? '입금 확인 대기' : '현장 결제'),
+        settle: online ? 'scheduled' : 'none', counted: online && o.status !== 'cancelled', cancelled: o.status === 'cancelled'
+      });
+    });
+  } catch (e) {}
+  /* 2) 테이블 QR 주문 (moa_table_orders_v1 / 테스트 moa_test_table_orders_v1) */
+  try {
+    moaTableOrdersForStore(store).forEach(function (o) {
+      var online = o.paymentMethod === 'online_sim';
+      var direct = o.paymentMethod === 'direct';
+      rows.push({
+        id: String(o.id || ''), src: 'table', kind: 'table', badge: (Number(o.round) > 1 ? '테이블 QR · 추가 주문' : '테이블 QR'),
+        title: (o.orderNo || o.id || '') + ' · ' + (o.tableNo ? ('테이블 ' + o.tableNo) : '테이블 주문'),
+        method: o.paymentLabel || (online ? '바로 결제(시연)' : (direct ? '💵 직접 결제 (현장 카드/현금)' : '카운터·매장 후불 결제')),
+        amount: Number(o.subtotal) || 0, at: o.createdAt || new Date().toISOString(), channel: online ? 'partner_pg' : 'offline', direct: direct,
+        payState: online ? ((o.payStatus === 'paid' || o.payStatus === 'paid_sim') ? '승인 완료(시연)' : '승인 대기') : (direct ? (o.payStatus === 'paid' ? '현장 결제 완료' : '현장 직접 결제 · 수납 대기') : (o.payStatus === 'paid' ? '카운터 계산 완료' : '후불 · 미결제')),
+        settle: online ? 'scheduled' : 'none', counted: online, cancelled: false
+      });
+    });
+  } catch (e) {}
+  /* 3) 예약금 에스크로 (moa_reservations_v1 / 테스트 moa_test_reservations_v1) */
+  try {
+    moaReservationsForStore(store).forEach(function (r) {
+      if (r.depositType !== 'percent10' || !(Number(r.deposit) > 0)) return;
+      var settled = r.depositStatus === 'settled_sim', refunded = r.depositStatus === 'refunded_sim';
+      rows.push({
+        id: String(r.id || ''), src: 'resv', kind: 'escrow', badge: '예약금 에스크로',
+        title: '예약 ' + (r.date || '') + ' ' + (r.time || '') + ' · ' + (r.name || '') + ' (' + (Number(r.party) || 0) + '명)',
+        method: '토스페이먼츠 에스크로 (' + (r.payMethod === 'bank' ? '계좌이체' : '카드') + ')',
+        amount: Number(r.deposit) || 0, at: r.createdAt || new Date().toISOString(), channel: 'toss_escrow',
+        payState: refunded ? '계약금 환불 완료(시연)' : (settled ? '정산 완료(시연)' : '승인 · 에스크로 보관(시연)'),
+        settle: refunded ? 'refunded' : (settled ? 'settled' : 'escrow'), counted: !refunded && r.status !== 'cancelled', cancelled: r.status === 'cancelled'
+      });
+    });
+  } catch (e) {}
+  /* 4) 시연 기본 샘플 (실제 기록과 함께 보여 주는 예시 — 시연 샘플 배지) */
+  var today = v410TodayYMD(), yst = v410YmdAdd(today, -1), d2 = v410YmdAdd(today, -2), d3 = v410YmdAdd(today, -3);
+  function at(ymd, hm) { return ymd + 'T' + hm + ':00+09:00'; }
+  [
+    { id: 'SAMPLE-PG-1', badge: '테이블 QR', title: '테이블 3번 · 1차 주문', method: '1초 결제 카드 (파트너 PG · 시연)', amount: 23000, at: at(today, '12:18'), channel: 'partner_pg', payState: '승인 완료(시연)', settle: 'scheduled' },
+    { id: 'SAMPLE-PG-2', badge: '일반 주문', title: 'MOA-오늘-1024 · 테이크아웃', method: '카카오페이 (시연 · 파트너 PG 연동 예정)', amount: 18500, at: at(today, '10:42'), channel: 'partner_pg', payState: '승인 완료(시연)', settle: 'scheduled' },
+    { id: 'SAMPLE-PG-3', badge: '일반 주문', title: 'MOA-어제-0918 · 배달', method: '신한카드 •••• 1234 (시연)', amount: 32000, at: at(yst, '19:05'), channel: 'partner_pg', payState: '승인 완료(시연)', settle: 'done' },
+    { id: 'SAMPLE-ES-1', badge: '예약금 에스크로', title: '예약 오늘 18:30 · 김손님 (4명)', method: '토스페이먼츠 에스크로 (카드)', amount: 8000, at: at(today, '09:20'), channel: 'toss_escrow', payState: '승인 · 에스크로 보관(시연)', settle: 'escrow' },
+    { id: 'SAMPLE-PG-4', badge: '일반 주문', title: 'MOA-그제-1102 · 방문 수령', method: '네이버페이 (시연 · 파트너 PG 연동 예정)', amount: 25000, at: at(d2, '15:10'), channel: 'partner_pg', payState: '승인 완료(시연)', settle: 'done' },
+    { id: 'SAMPLE-ES-2', badge: '예약금 에스크로', title: '예약 3일 전 19:00 · 박손님 (2명)', method: '토스페이먼츠 에스크로 (카드)', amount: 12000, at: at(d3, '11:40'), channel: 'toss_escrow', payState: '정산 완료(시연)', settle: 'settled' }
+  ].forEach(function (s) {
+    s.src = 'sample'; s.kind = (s.channel === 'toss_escrow' ? 'escrow' : (s.badge === '테이블 QR' ? 'table' : 'order'));
+    s.counted = true; s.cancelled = false; s.sample = true;
+    rows.push(s);
+  });
+  rows.forEach(function (r) {
+    r.ymd = r.ymd || v410SeoulYMD(r.at);
+    if (!r.settleDate && r.channel === 'partner_pg') r.settleDate = v410YmdAdd(r.ymd, r.settle === 'done' ? 2 : 1);
+  });
+  rows.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+  return rows;
+}
+function v410PayStateClass(r) {
+  if (r.cancelled) return 'gray';
+  if (r.channel === 'partner_pg') return 'green';
+  if (r.channel === 'toss_escrow') return (r.settle === 'escrow') ? 'blue' : 'purple';
+  return 'gray';
+}
+function v410PayRowHtml(r) {
+  return '<div class="v410-payrow' + (r.sample ? ' sample' : '') + '" data-v410-payrow="' + esc(r.id) + '">' +
+    '<div class="v410-pr-top"><span class="v410-pr-badge">' + esc(r.badge) + '</span>' + (r.direct ? '<span class="v410-pr-badge direct">💵 직접 결제 (카드/현금)</span>' : '') + (r.sample ? '<span class="v410-sample">시연 샘플</span>' : '') + '<span class="v410-pr-time">' + esc(fmtDateTime(r.at)) + '</span></div>' +
+    '<div class="v410-pr-title">' + esc(r.title || '') + '</div>' +
+    '<div class="v410-pr-meta"><span class="v410-pr-method">' + esc(r.method || '') + '</span><span class="badge badge-' + v410PayStateClass(r) + '">' + esc(r.payState || '') + '</span></div>' +
+    '<div class="v410-pr-amt">' + Number(r.amount || 0).toLocaleString('ko-KR') + '원</div>' +
+  '</div>';
+}
+function v410SettleRowHtml(r) {
+  var isPg = r.channel === 'partner_pg';
+  var status = isPg ? (r.settle === 'done' ? '입금 완료' : '입금 예정') : (r.settle === 'settled' ? '정산 완료' : (r.settle === 'refunded' ? '환불 완료' : '에스크로 보관'));
+  var when = isPg ? ('입금 예정일 ' + v410YmdLabel(r.settleDate) + (r.settle === 'done' ? ' · 입금 완료' : ' · D+1~D+2')) : (r.settle === 'escrow' ? '토스페이먼츠 에스크로 보관 중' : (r.settle === 'settled' ? '정산 완료 (시연)' : '환불 완료 (시연)'));
+  var cls = isPg ? (r.settle === 'done' ? 'green' : 'amber') : (r.settle === 'escrow' ? 'blue' : 'purple');
+  return '<div class="v410-strow" data-v410-strow="' + esc(r.id) + '">' +
+    '<div class="v410-st-main"><b>' + esc(r.title || '') + '</b><small>' + esc(r.method || '') + ' · ' + esc(fmtDateTime(r.at)) + '</small></div>' +
+    '<div class="v410-st-right"><b>' + Number(r.amount || 0).toLocaleString('ko-KR') + '원</b><span class="badge badge-' + cls + '">' + esc(status) + '</span><small>' + esc(when) + '</small></div>' +
+  '</div>';
+}
+function moaPaymentsTab(t) { S.v410PayTab = t === 'settle' ? 'settle' : 'pay'; S._keepScroll = window.scrollY || 0; render(); }
+function moaPaymentsPeriod(p) { S.v410PayPeriod = ['today', 'month', 'all'].indexOf(p) >= 0 ? p : 'today'; S._keepScroll = window.scrollY || 0; render(); }
+async function screenOwnerPayments() {
+  var store = await ensureOwnerStore();
+  if (!store) return screenOwnerStores();
+  var rows = v410BuildPayments(store);
+  var today = v410TodayYMD(), monthPrefix = today.slice(0, 7);
+  var tab = S.v410PayTab === 'settle' ? 'settle' : 'pay';
+  var period = ['today', 'month', 'all'].indexOf(S.v410PayPeriod) >= 0 ? S.v410PayPeriod : 'today';
+  var todayRows = rows.filter(function (r) { return r.counted && r.ymd === today; });
+  var todayTotal = todayRows.reduce(function (n, r) { return n + (Number(r.amount) || 0); }, 0);
+  var pgPending = rows.filter(function (r) { return r.channel === 'partner_pg' && r.settle === 'scheduled' && !r.cancelled; });
+  var pgScheduled = pgPending.reduce(function (n, r) { return n + (Number(r.amount) || 0); }, 0);
+  var escrowRows = rows.filter(function (r) { return r.channel === 'toss_escrow' && r.settle === 'escrow' && !r.cancelled; });
+  var escrowHeld = escrowRows.reduce(function (n, r) { return n + (Number(r.amount) || 0); }, 0);
+  var kpi = '<div class="v410-kpi">' +
+    '<div class="v410-kpi-box" data-v410-kpi="today"><div class="v410-kpi-l">오늘 결제 합계</div><div class="v410-kpi-v">' + Number(todayTotal).toLocaleString('ko-KR') + '<small>원</small></div><div class="v410-kpi-s">' + todayRows.length + '건 · 파트너 PG + 토스 에스크로</div></div>' +
+    '<div class="v410-kpi-box" data-v410-kpi="pg"><div class="v410-kpi-l">파트너 PG 입금 예정</div><div class="v410-kpi-v">' + Number(pgScheduled).toLocaleString('ko-KR') + '<small>원</small></div><div class="v410-kpi-s">D+1~D+2 직정산 · ' + pgPending.length + '건</div></div>' +
+    '<div class="v410-kpi-box" data-v410-kpi="escrow"><div class="v410-kpi-l">토스 에스크로 보관 중</div><div class="v410-kpi-v">' + Number(escrowHeld).toLocaleString('ko-KR') + '<small>원</small></div><div class="v410-kpi-s">예약금 · ' + escrowRows.length + '건</div></div>' +
+  '</div>';
+  var tabs = '<div class="v410-paytabs" role="tablist" aria-label="결제·입금내역 탭">' +
+    '<button type="button" role="tab" class="v410-paytab' + (tab === 'pay' ? ' on' : '') + '" aria-selected="' + (tab === 'pay') + '" data-v410-tab="payments" onclick="moaPaymentsTab(\'pay\')">💳 결제내역 <span>' + rows.length + '</span></button>' +
+    '<button type="button" role="tab" class="v410-paytab' + (tab === 'settle' ? ' on' : '') + '" aria-selected="' + (tab === 'settle') + '" data-v410-tab="settlement" onclick="moaPaymentsTab(\'settle\')">🏦 입금·정산내역</button>' +
+  '</div>';
+  var body = '';
+  if (tab === 'pay') {
+    body = '<div data-v410-paylist>' + (rows.length ? rows.map(v410PayRowHtml).join('') : '<div class="empty"><div class="e-ico">💳</div>아직 결제 내역이 없어요.</div>') + '</div>';
+  } else {
+    var pf = rows.filter(function (r) {
+      if (r.channel === 'offline' || r.cancelled) return false;
+      if (period === 'today') return r.ymd === today;
+      if (period === 'month') return String(r.ymd).slice(0, 7) === monthPrefix;
+      return true;
+    });
+    var pg = pf.filter(function (r) { return r.channel === 'partner_pg'; });
+    var es = pf.filter(function (r) { return r.channel === 'toss_escrow'; });
+    var sumOf = function (list) { return list.reduce(function (n, r) { return n + (Number(r.amount) || 0); }, 0).toLocaleString('ko-KR'); };
+    var periodChips = '<div class="tab-chips" style="padding:0 0 2px" data-v410-periods>' + [['today', '오늘'], ['month', '이번 달'], ['all', '전체']].map(function (p) {
+      return '<button type="button" class="chip chip-sm' + (period === p[0] ? ' active' : '') + '" data-v410-period="' + p[0] + '" onclick="moaPaymentsPeriod(\'' + p[0] + '\')">' + p[1] + '</button>';
+    }).join('') + '</div>';
+    body = '<div data-v410-settlelist>' + periodChips +
+      '<div class="v410-settle-group" data-v410-channel="partner_pg">' +
+        '<div class="v410-sg-head"><b>🏦 파트너 PG (D+1~D+2 직정산)</b><span class="v410-sg-sum">' + sumOf(pg) + '원 · ' + pg.length + '건</span></div>' +
+        '<div class="v410-sg-sub">일반 주문 · 테이블 QR 결제 · 간편결제 · 1초 결제 카드 (정식 연동 예정)</div>' +
+        (pg.length ? pg.map(v410SettleRowHtml).join('') : '<div class="v410-empty">이 기간의 파트너 PG 내역이 없어요.</div>') +
+      '</div>' +
+      '<div class="v410-settle-group escrow" data-v410-channel="toss_escrow">' +
+        '<div class="v410-sg-head"><b>🔒 토스페이먼츠 (예약금 에스크로 보관/정산)</b><span class="v410-sg-sum">' + sumOf(es) + '원 · ' + es.length + '건</span></div>' +
+        '<div class="v410-sg-sub">예약금 계약금 10% · 충전금 에스크로 (지급대행 · 정식 연동 예정)</div>' +
+        (es.length ? es.map(v410SettleRowHtml).join('') : '<div class="v410-empty">이 기간의 토스 에스크로 내역이 없어요.</div>') +
+      '</div>' +
+    '</div>';
+  }
+  var html = '<div class="page">' + ownerTabsHtml('payments') +
+    moaPaySoundBarHtml() +
+    '<div class="section-title"><h2>💳 결제내역 · 🏦 입금(정산)내역</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + ' · 시연</span></div>' +
+    kpi + tabs + body +
+    '<div class="hint" style="margin-top:10px">🔔 결제가 들어오면 선택한 알림음으로 알려 드려요(시연 · 정식 앱 출시 후 FCM 무료 푸시로 실시간 전송). 일반 주문은 <b>파트너 PG(D+1~D+2)</b>, 예약금·충전금은 <b>토스페이먼츠 에스크로</b>로 나눠 표시합니다. <span class="v410-demo">시연 샘플 포함</span></div>' +
+    '<div class="mt16"></div></div>';
+  return { html: html, nav: 'payments' };
+}
+
 async function screenOwnerDeposit() {
   var store = await ensureOwnerStore();
   if (!store) return screenOwnerStores();
   var ledger = await MoaAPI.storeLedger(store.id);
   var locked = store.deposit_balance <= 0;
   var html = '<div class="page">' + ownerTabsHtml('deposit') +
+    moaPaySoundBarHtml() +
     moaSafeCustodyHtml() +
+    moaEscrowChargeBoxHtml() +
+    moaCardsSectionHtml() +
     '<div class="section-title"><h2>💰 선불 예치금</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
     '<div class="deposit-card ' + (locked ? 'locked' : '') + '">' +
       '<div class="flex-between"><div class="deposit-label">현재 예치금 잔액</div>' +
@@ -11082,6 +11555,7 @@ async function screenOwner(page, param) {
     case 'mall': return screenOwnerMall();
     case 'catalog': return screenOwnerCatalog();
     case 'jobs': return screenOwnerJobs();
+    case 'payments': return screenOwnerPayments();
     case 'settlement': return screenOwnerSettlement();
     case 'producer': return screenOwnerProducer();
     case 'pos-import': return screenOwnerPosImport();

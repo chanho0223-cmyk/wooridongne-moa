@@ -5407,6 +5407,7 @@ async function doLogin() {
     var m = await MoaAPI.signup(name.trim(), phone.trim());
     rememberMember(m);
     toast(m.name + ' 님, 환영해요! 60초 동적 QR이 발급되었어요.', 'ok');
+    S.signupCardPrompt = { id: String(m.id), name: m.name };
     afterLoginGo();
   } catch (e) { toast(e.message, 'err'); }
 }
@@ -5419,6 +5420,57 @@ async function quickLogin(phone) {
     toast(m.name + ' 님으로 로그인했어요.', 'ok');
     afterLoginGo();
   } catch (e) { toast(e.message, 'err'); }
+}
+/* ---------- v4.10 💳 회원가입 완료 — 선택형 1초 결제 카드 등록 (손님·사장님 공용 · PG 빌링키 토큰 시연) ---------- */
+var MOA_SAVED_CARDS_KEY = 'moa_saved_cards_v1';
+var MOA_CARD_ISSUERS = ['신한카드', '국민카드', '삼성카드', '현대카드', '롯데카드', '하나카드', '우리카드', 'BC카드', '카카오뱅크', '토스뱅크'];
+function moaReadSavedCards() {
+  try {
+    var raw = JSON.parse(localStorage.getItem(MOA_SAVED_CARDS_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (c) { return c && c.id && c.billingKey && /^\d{4}$/.test(String(c.last4 || '')); });
+  } catch (e) { return []; }
+}
+function moaWriteSavedCards(list) {
+  try { localStorage.setItem(MOA_SAVED_CARDS_KEY, JSON.stringify((list || []).slice(0, 10))); return true; } catch (e) { return false; }
+}
+function moaNewBillingKey() { return 'sim_bk_' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6); }
+function moaShowSignupCardModal(sp) {
+  sp = sp || {};
+  var html = '<div class="modal-head"><h3>🎉 회원가입 완료! ' + esc(sp.name || '') + ' 님, 환영해요</h3><button class="modal-close" onclick="moaSignupCardLater()" aria-label="닫기">✕</button></div>' +
+    '<div style="margin-bottom:8px;font-size:13px;font-weight:700;line-height:1.55;color:#28453a">카드를 1장 등록해 두면 다음부터 <b>1초 결제</b>가 돼요. <b>등록은 선택 사항</b>이라 <b>나중에 하기</b>로 가입을 바로 마칠 수 있어요.</div>' +
+    '<div class="field"><label class="label">카드사</label><select class="select" id="suCardIssuer">' + MOA_CARD_ISSUERS.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></div>' +
+    '<div class="field"><label class="label">카드 끝 4자리 (예시)</label><input class="input" id="suCardLast4" inputmode="numeric" maxlength="4" placeholder="예: 1234" autocomplete="off"></div>' +
+    '<div class="field"><label class="label">카드 별칭</label><input class="input" id="suCardLabel" maxlength="20" placeholder="예: 내 신한카드" autocomplete="off"></div>' +
+    '<div style="margin:8px 0 0;font-size:11.5px;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px dashed #93c5fd;border-radius:10px;padding:8px 9px;line-height:1.45">📷 <b>카메라 스캔 (정식 연동 예정)</b> — 카드 앞면을 비추면 카드번호·유효기간이 자동으로 입력돼요.</div>' +
+    '<div style="margin:7px 0 0;font-size:11.5px;font-weight:700;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px 9px;line-height:1.45">🔒 카드번호 16자리는 우리 서버에 저장하지 않고 <b>PG 빌링키 토큰</b>으로만 보관합니다. <span style="font-weight:600;color:#47705d">(시연 · 정식 PG 빌링키 연동 예정)</span></div>' +
+    '<div class="flex" style="gap:8px;margin-top:12px">' +
+      '<button class="btn btn-block" id="suCardSave" onclick="moaSignupCardSave()" style="flex:1;min-height:46px">지금 결제 카드 등록하고 1초 결제 (선택)</button>' +
+      '<button class="btn btn-primary btn-block" id="suCardLater" onclick="moaSignupCardLater()" style="flex:1;min-height:46px">나중에 하기</button>' +
+    '</div>';
+  openModal(html, { center: true });
+}
+function moaSignupCardLater() {
+  closeModal();
+  toast('가입 완료! 카드는 나중에 내 정보에서 등록할 수 있어요.', 'ok');
+}
+function moaSignupCardSave() {
+  var issuerEl = document.getElementById('suCardIssuer');
+  var last4El = document.getElementById('suCardLast4');
+  var labelEl = document.getElementById('suCardLabel');
+  var issuer = (issuerEl && issuerEl.value) || MOA_CARD_ISSUERS[0];
+  var last4 = String((last4El && last4El.value) || '').replace(/\D/g, '').slice(0, 4);
+  var label = String((labelEl && labelEl.value) || '').trim().slice(0, 20) || '내 카드';
+  if (!/^\d{4}$/.test(last4)) {
+    toast('카드 끝 4자리(숫자 4개)만 입력해 주세요. 16자리 전체는 받지 않아요.', 'err');
+    if (last4El) last4El.focus();
+    return;
+  }
+  var cards = moaReadSavedCards();
+  cards.unshift({ id: 'card_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100), label: label, issuer: issuer, last4: last4, billingKey: moaNewBillingKey(), createdAt: new Date().toISOString(), ownerRole: 'consumer' });
+  if (!moaWriteSavedCards(cards)) { toast('카드를 저장하지 못했어요.', 'err'); return; }
+  closeModal();
+  toast('💳 1초 결제 카드를 등록했어요 (선택 · 시연 · 내 정보에서 관리)', 'ok');
 }
 function afterLoginGo() {
   var h = location.hash || '';
@@ -6863,6 +6915,7 @@ async function render() {
     S._keepScroll = 0;
     window.scrollTo(0, keepScroll);
     DEFERRED.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
+    if (S.signupCardPrompt) { var _sp = S.signupCardPrompt; S.signupCardPrompt = null; try { moaShowSignupCardModal(_sp); } catch (e) { console.error(e); } }
   } catch (e) {
     console.error(e);
     app.innerHTML = '<div class="shell no-nav">' + topbarHtml() + '<div class="page"><div class="card"><div class="empty"><div class="e-ico">😵</div>' + esc(e.message || '화면을 불러오지 못했어요.') + '<br><button class="btn btn-primary mt12" onclick="render()">다시 시도</button></div></div></div></div>';
