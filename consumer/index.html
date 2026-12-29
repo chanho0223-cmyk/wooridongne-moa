@@ -811,6 +811,51 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .co-table-box{margin:0;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1.5px solid #fdba74;font-size:.9rem;font-weight:750;color:#7c2d12;line-height:1.55}
 .od-table-badge{display:inline-block;margin-bottom:6px;padding:5px 14px;border-radius:999px;background:#ea580c;color:#fff;font-size:.98rem;font-weight:850;letter-spacing:-.02em}
 .ord-table-badge{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;font-size:.76rem;font-weight:850;white-space:nowrap}
+
+/* v4.4 📅 식당 예약 · 노쇼 방지 계약금 10% · 에스크로 안심 보관 */
+.sd-reserve{margin:10px 0 2px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #6ee7b7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.sd-reserve-btn{flex:1 1 auto;min-height:48px;padding:10px 16px;border:0;border-radius:14px;background:#059669;color:#fff;font-size:1rem;font-weight:900;letter-spacing:-.02em;box-shadow:0 4px 12px rgba(5,150,105,.25)}
+.sd-reserve-btn:active{transform:translateY(1px);background:#047857}
+.sd-reserve-hint{flex:0 0 auto;font-size:.8rem;font-weight:800;color:#065f46;line-height:1.35}
+.rsv-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:850;white-space:nowrap}
+.rsv-badge.free{background:#dcfce7;color:#166534}
+.rsv-badge.dep{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.rsv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.rsv-head h2{font-size:1.18rem;font-weight:850;letter-spacing:-.04em}
+.rsv-shop{margin:0 0 8px;font-size:.84rem;font-weight:750;color:#3a4b42;line-height:1.6}
+.rsv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rsv-field{display:grid;gap:4px;margin-bottom:8px;min-width:0}
+.rsv-field label,.rsv-label{font-size:.8rem;font-weight:800;color:#1f3a2e}
+.rsv-input{width:100%;box-sizing:border-box;min-height:44px;padding:9px 11px;border:1.5px solid #cfdcd2;border-radius:11px;font:inherit;font-size:.95rem;font-weight:700;color:#14231d;background:#fff}
+.rsv-input:focus{outline:2px solid #34d399;outline-offset:1px}
+.rsv-deposit{margin:2px 0 8px;padding:11px 12px;border-radius:13px;background:#fffbeb;border:1.5px solid #fcd34d;font-size:.9rem;font-weight:800;color:#92400e;line-height:1.5}
+.rsv-deposit b{font-size:1.08rem;color:#b45309}
+.rsv-deposit small{display:block;font-size:.74rem;font-weight:700;color:#a16207}
+.rsv-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.rsv-payopt{min-height:54px;padding:8px 10px;border:1.5px solid #cfdcd2;border-radius:12px;background:#fff;font-size:.9rem;font-weight:850;color:#26332d;line-height:1.3;text-align:left}
+.rsv-payopt[aria-pressed="true"]{border-color:#059669;background:#ecfdf5;color:#065f46;box-shadow:0 0 0 2px rgba(5,150,105,.15)}
+.rsv-payopt small{display:block;font-size:.7rem;font-weight:650;color:#6b756f;margin-top:2px}
+.rsv-escrow{margin:0 0 8px;padding:11px 12px;border-radius:13px;background:#ecfeff;border:1.5px solid #67e8f9;font-size:.82rem;font-weight:750;color:#155e75;line-height:1.55}
+.rsv-escrow b{color:#0e7490}
+.rsv-escrow-sub{display:block;margin-top:3px;font-size:.73rem;font-weight:700;color:#0e7490}
+.rsv-receipt{margin:0 0 10px;padding:0;border:0;font-size:.78rem;font-weight:700;color:#5b6a61;line-height:1.5}
+.rsv-receipt b{color:#1f3a2e}
+.rsv-submit{width:100%;min-height:50px;border:0;border-radius:14px;background:#059669;color:#fff;font-size:1rem;font-weight:900;letter-spacing:-.02em}
+.rsv-submit:active{background:#047857}
+.rsv-sub-note{margin:6px 0 0;padding:0;border:0;text-align:center;font-size:.75rem;font-weight:700;color:#6b756f;line-height:1.5}
+.rsv-card{background:#fff;border:1.5px solid #d7e0da;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.05);display:grid;gap:6px;margin-bottom:10px}
+.rsv-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rsv-card-shop{font-size:.95rem;font-weight:900;color:#14231d}
+.rsv-card-line{font-size:.86rem;font-weight:800;color:#26332d;line-height:1.45}
+.rsv-card-meta{font-size:.78rem;font-weight:650;color:#6b756f;line-height:1.5}
+.rsv-card-pay{font-size:.82rem;font-weight:800;color:#92400e;line-height:1.45}
+.rsv-status{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:850;white-space:nowrap}
+.rsv-status.requested{background:#fff7ed;border:1px solid #fdba74;color:#9a3412}
+.rsv-status.confirmed{background:#dcfce7;border:1px solid #86efac;color:#166534}
+.rsv-status.visited{background:#e0f2fe;border:1px solid #7dd3fc;color:#075985}
+.rsv-status.cancelled{background:#f3f4f6;border:1px solid #d1d5db;color:#6b7280}
+.rsv-card-cancel{margin-top:2px;padding:7px 10px;border:1.5px solid #fca5a5;border-radius:10px;background:#fff;color:#b91c1c;font-size:.78rem;font-weight:800;justify-self:start}
+@media (max-width:360px){.rsv-grid,.rsv-pay{grid-template-columns:1fr}}
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer class="site-footer" aria-label="오리온글로벌 사업자 정보"><div class="sf-links"><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="../delete-account.html">계정 삭제 안내</a></div><div class="sf-biz"><p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p><p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p></div><p class="sf-note">© 오리온글로벌 · 우리동네 모아</p></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <!-- v2.4 로그인 · 가입 역할 선택 모달 -->
 <div class="auth-backdrop" id="authModal" hidden>
@@ -1114,6 +1159,219 @@ const AREA_KEY='moa_area_pick_v1';
 const SELLER_DB_KEY='moa_local_db_v7';
 const JOBS_KEY='moa_jobs_board_v1';
 const MENU_IMG_BASE='../assets/products/';
+
+/* ---------- v4.4 📅 식당 예약 · 노쇼 방지 계약금 10% · 에스크로 안심 보관 ---------- */
+const RESERVATION_KEY='moa_reservations_v1';
+const RSV_STATUS_LABEL={requested:'접수 대기',confirmed:'예약 확정',visited:'방문 확인 완료',cancelled:'취소'};
+const RSV_WEEKDAY=['일','월','화','수','목','금','토'];
+let rsvState=null;
+function readReservations(){
+  try{const raw=JSON.parse(localStorage.getItem(RESERVATION_KEY)||'[]');return Array.isArray(raw)?raw:[];}
+  catch(e){return []}
+}
+function writeReservations(list){
+  try{localStorage.setItem(RESERVATION_KEY,JSON.stringify(list))}
+  catch(e){showToast('예약 내역을 저장하지 못했어요. 저장 공간을 확인해 주세요.')}
+}
+function reservationNextNo(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const day=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  const prefix='RSV-'+day+'-';
+  const list=readReservations();
+  let n=list.filter(r=>String(r.id||'').indexOf(prefix)===0).length+1;
+  let id=prefix+String(n).padStart(4,'0');
+  while(list.some(r=>r.id===id)){n++;id=prefix+String(n).padStart(4,'0')}
+  return id;
+}
+function rsvTodayStr(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function rsvDefaultDate(){
+  const d=new Date(Date.now()+86400000),p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function rsvDateLabel(r){
+  try{
+    const p=String((r&&r.date)||'').split('-');
+    if(p.length===3){
+      const dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+      return Number(p[1])+'/'+Number(p[2])+'('+RSV_WEEKDAY[dt.getDay()]+') '+String((r&&r.time)||'');
+    }
+  }catch(e){}
+  return String((r&&r.date)||'')+' '+String((r&&r.time)||'');
+}
+function rsvBizNoFmt(v){
+  const d=String(v||'').replace(/[^0-9]/g,'');
+  if(d.length===10)return d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5);
+  return d||String(v||'');
+}
+function rsvDepositOf(amount){return Math.max(0,Math.round((Number(amount)||0)*0.1))}
+function isReservationShop(s){
+  if(!s)return false;
+  const top=shopTop(s);
+  if(top==='restaurant'||top==='delivery')return true;
+  const seller=sellerDbStore(s[0]);const st=seller?seller.store:null;
+  if(st){
+    const bt=String(st.biz_type||'');const bm=(st.biz_meta&&typeof st.biz_meta==='object')?st.biz_meta:{};
+    if(bt==='restaurant'||bt==='delivery'||bm.top_cat==='restaurant'||bm.top_cat==='delivery')return true;
+  }
+  return false;
+}
+function reservationCfg(s){
+  if(!isReservationShop(s))return {eligible:false,enabled:false,depositType:'none',bizRegNo:''};
+  const seller=sellerDbStore(s[0]);const st=seller?seller.store:null;
+  const enabled=st?((st.reservation_enabled===undefined||st.reservation_enabled===null)?true:!moaOffFlag(st.reservation_enabled)):true;
+  const depositType=(st&&st.reservation_deposit_type==='percent10')?'percent10':'none';
+  const bizRegNo=st?(st.biz_reg_no||st.business_no||''):'';
+  return {eligible:true,enabled:enabled,depositType:depositType,bizRegNo:bizRegNo};
+}
+function rsvInit(s){
+  const member=getMember();
+  const co=readCheckoutInfo();
+  rsvState={shop:s[0],open:true,date:rsvDefaultDate(),time:'19:00',party:'4',amount:'100000',name:(member&&member.name)||'',contact:co.contact||'',note:'',pay:'card'};
+}
+function rsvSyncFields(){
+  if(!rsvState)return;
+  document.querySelectorAll('[data-rsv-field]').forEach(el=>{
+    const f=el.getAttribute('data-rsv-field');
+    if(f&&Object.prototype.hasOwnProperty.call(rsvState,f))rsvState[f]=el.value||'';
+  });
+}
+function rsvDepositLineHtml(amount){
+  const amt=Math.max(0,Math.floor(Number(amount)||0));
+  const dep=rsvDepositOf(amt);
+  return '💰 계약금 10% · <b>'+dep.toLocaleString('ko-KR')+'원</b> <small>(예상 금액 '+amt.toLocaleString('ko-KR')+'원의 10%)</small>';
+}
+function rsvSubNoteHtml(dep10,amount){
+  if(!dep10)return '계약금 없는 무료 예약이에요. 사장님이 예약을 확인하면 확정돼요. · 방문 1일 전 취소 100% 환불 · 당일 취소/노쇼 시 매장 정책 적용';
+  return '계약금 '+rsvDepositOf(amount).toLocaleString('ko-KR')+'원은 에스크로 입금 확인 후 사장님께 바로 통보돼요. · 방문 1일 전 취소 100% 환불 · 당일 취소/노쇼 시 매장 정책 적용';
+}
+function rsvModalHtml(s,d){
+  const cfg=reservationCfg(s);
+  const dep10=cfg.depositType==='percent10';
+  const st=rsvState||{};
+  const pay=st.pay==='bank'?'bank':'card';
+  const payHtml=dep10?'<div class="rsv-field"><span class="rsv-label">결제 수단 *</span>'+
+      '<div class="rsv-pay" role="group" aria-label="계약금 결제 수단">'+
+        '<button type="button" class="rsv-payopt" data-rsv-pay="card" aria-pressed="'+(pay==='card')+'">💳 카드 결제<small>카드전표 · 사장님 사업자 명의</small></button>'+
+        '<button type="button" class="rsv-payopt" data-rsv-pay="bank" aria-pressed="'+(pay==='bank')+'">🏦 계좌이체(현금)<small>우리동네 모아 에스크로 계좌 입금</small></button>'+
+      '</div></div>':'';
+  const escrow=dep10?'<div class="rsv-escrow" id="rsvEscrowBox">🔒 <b>에스크로 안심 보관</b> — 계약금은 <b>우리동네 모아 안심 에스크로 계좌</b>에 안전하게 보관되며, <b>입금 확인 즉시 사장님께 통보</b>돼요.<br><span class="rsv-escrow-sub">(현재 시연판 · 정식 PG/에스크로 연동 예정 · 토스페이먼츠 지급대행)</span></div>':'';
+  const receipt='<div class="rsv-receipt">🧾 예약금·음식값의 카드전표/현금영수증은 <b>가게 사장님 사업자(서브몰)</b> 명의로 발행돼요.'+(cfg.bizRegNo?' (사업자등록번호 '+rsvBizNoFmt(cfg.bizRegNo)+')':'')+'</div>';
+  return '<div class="sd-modal-backdrop" data-rsv-backdrop>'+
+    '<div class="sd-modal rsv-modal" role="dialog" aria-modal="true" aria-label="식당 예약하기" id="rsvModal">'+
+      '<div class="rsv-head"><h2>📅 식당 예약하기</h2><button type="button" class="auth-close" data-rsv-close aria-label="닫기">✕</button></div>'+
+      '<div class="rsv-shop">'+escapeText(s[1])+' · '+(dep10?'<span class="rsv-badge dep">💰 계약금 10% 받는 매장</span>':'<span class="rsv-badge free">무료 예약 · 계약금 없음</span>')+'</div>'+
+      '<div class="rsv-grid">'+
+        '<div class="rsv-field"><label for="rsvDate">방문 날짜 *</label><input class="rsv-input" type="date" id="rsvDate" data-rsv-field="date" value="'+escapeText(st.date||'')+'" min="'+rsvTodayStr()+'"></div>'+
+        '<div class="rsv-field"><label for="rsvTime">방문 시간 *</label><input class="rsv-input" type="time" id="rsvTime" data-rsv-field="time" value="'+escapeText(st.time||'')+'"></div>'+
+      '</div>'+
+      '<div class="rsv-grid">'+
+        '<div class="rsv-field"><label for="rsvParty">인원 수 *</label><input class="rsv-input" type="number" id="rsvParty" data-rsv-field="party" inputmode="numeric" min="1" max="50" value="'+escapeText(st.party||'')+'"></div>'+
+        '<div class="rsv-field"><label for="rsvAmount">예상 메뉴 / 금액(원)</label><input class="rsv-input" type="number" id="rsvAmount" data-rsv-field="amount" inputmode="numeric" min="0" step="1000" value="'+escapeText(st.amount||'')+'"></div>'+
+      '</div>'+
+      (dep10?'<div class="rsv-deposit" id="rsvDepositPreview">'+rsvDepositLineHtml(st.amount)+'</div>':'')+
+      payHtml+escrow+
+      '<div class="rsv-grid">'+
+        '<div class="rsv-field"><label for="rsvName">예약자 이름 *</label><input class="rsv-input" type="text" id="rsvName" data-rsv-field="name" maxlength="20" placeholder="예: 홍길동" value="'+escapeText(st.name||'')+'"></div>'+
+        '<div class="rsv-field"><label for="rsvContact">연락처 *</label><input class="rsv-input" type="tel" id="rsvContact" data-rsv-field="contact" inputmode="tel" maxlength="20" placeholder="010-0000-0000" value="'+escapeText(st.contact||'')+'"></div>'+
+      '</div>'+
+      '<div class="rsv-field"><label for="rsvNote">요청사항</label><input class="rsv-input" type="text" id="rsvNote" data-rsv-field="note" maxlength="120" placeholder="예: 창가 자리 부탁해요" value="'+escapeText(st.note||'')+'"></div>'+
+      receipt+
+      '<button type="button" class="rsv-submit" id="rsvSubmitBtn" data-rsv-submit>📅 예약 요청하기</button>'+
+      '<div class="rsv-sub-note" id="rsvSubNote">'+rsvSubNoteHtml(dep10,st.amount)+'</div>'+
+    '</div></div>';
+}
+function submitReservation(){
+  if(!rsvState)return;
+  rsvSyncFields();
+  const s=shopById(rsvState.shop); if(!s)return;
+  const cfg=reservationCfg(s);
+  if(!cfg.enabled){showToast('이 가게는 지금 예약을 받지 않아요.');return}
+  const date=String(rsvState.date||'').trim();
+  const time=String(rsvState.time||'').trim();
+  const party=Math.floor(Number(rsvState.party)||0);
+  const amount=Math.max(0,Math.floor(Number(rsvState.amount)||0));
+  const name=String(rsvState.name||'').trim();
+  const contact=String(rsvState.contact||'').trim();
+  if(!date){showToast('방문 날짜를 선택해 주세요.');return}
+  if(!time){showToast('방문 시간을 선택해 주세요.');return}
+  if(!(party>=1)){showToast('인원 수를 1명 이상 입력해 주세요.');return}
+  if(!name){const el=document.getElementById('rsvName');if(el)el.focus();showToast('예약자 이름을 입력해 주세요.');return}
+  if(!/^[0-9+\-\s()]{9,20}$/.test(contact)){const el=document.getElementById('rsvContact');if(el)el.focus();showToast('연락처를 010-0000-0000 형식으로 입력해 주세요.');return}
+  const dep10=cfg.depositType==='percent10';
+  if(dep10&&!(amount>0)){const el=document.getElementById('rsvAmount');if(el)el.focus();showToast('예상 메뉴 금액을 입력해 주세요. (계약금 10% 자동 계산)');return}
+  const deposit=dep10?rsvDepositOf(amount):0;
+  const pay=rsvState.pay==='bank'?'bank':'card';
+  const nowIso=new Date().toISOString();
+  const id=reservationNextNo();
+  const member=getMember();
+  const rec={
+    id:id,resNo:id,createdAt:nowIso,updatedAt:nowIso,
+    status:'requested',
+    shopId:s[0],shopName:s[1],
+    date:date,time:time,party:party,
+    amount:amount,depositType:dep10?'percent10':'none',deposit:deposit,
+    payMethod:dep10?pay:'',payLabel:dep10?(pay==='bank'?'계좌이체(현금)':'카드 결제'):'',
+    depositStatus:dep10?'escrow_paid_sim':'none',
+    name:name,contact:contact,note:String(rsvState.note||'').trim().slice(0,120),
+    bizRegNo:cfg.bizRegNo||'',
+    memberId:member?member.id:'',memberName:member?member.name:'',
+    timeline:[{status:'requested',at:nowIso}]
+  };
+  const list=readReservations();
+  list.unshift(rec);
+  writeReservations(list);
+  rsvState=null;
+  showToast(dep10?('💰 예약금 '+deposit.toLocaleString('ko-KR')+'원 에스크로 입금 확인 · 사장님께 통보됐어요!'):'📅 무료 예약 요청이 접수됐어요 · 사장님께 통보됐어요!');
+  if(location.hash==='#reservations')render();else location.hash='reservations';
+}
+function rsvCancel(id){
+  const list=readReservations();
+  const r=list.find(x=>String(x.id)===String(id));
+  if(!r)return;
+  if((r.status||'requested')!=='requested'){showToast('접수 대기 상태인 예약만 취소할 수 있어요.');return}
+  const now=new Date().toISOString();
+  r.status='cancelled';r.updatedAt=now;
+  if(r.depositStatus==='escrow_paid_sim')r.depositStatus='refunded_sim';
+  if(!Array.isArray(r.timeline))r.timeline=[];
+  r.timeline.push({status:'cancelled',at:now});
+  writeReservations(list);
+  refreshInPlace();
+  showToast('예약을 취소했어요.');
+}
+function reservationsView(){
+  const all=readReservations().slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  const head=back('내 정보','#me')+heading('내 예약');
+  if(!all.length){
+    return head+'<div class="empty"><div class="empty-ico" aria-hidden="true">📅</div><strong>아직 예약이 없어요.</strong><p>식당·배달 가게 상세에서 📅 예약하기로 예약해 보세요.</p><a class="secondary" href="#stores">가게 둘러보기</a></div>';
+  }
+  let h=head+'<p class="count" role="status">전체 '+all.length+'건</p>';
+  all.forEach(r=>{
+    const st=r.status||'requested';
+    const dep10=r.depositType==='percent10';
+    let payInfo='';
+    if(dep10){
+      const ds=r.depositStatus;
+      payInfo='💰 계약금 '+Number(r.deposit||0).toLocaleString('ko-KR')+'원 · '+(ds==='escrow_paid_sim'?'에스크로 보관 중 (시연)':ds==='settled_sim'?'정산 완료 (시연)':ds==='refunded_sim'?'환불 완료 (시연)':'에스크로')+(r.payLabel?' · '+r.payLabel:'');
+    }else{
+      payInfo='무료 예약 · 계약금 없음';
+    }
+    h+='<article class="rsv-card" data-reservation-id="'+escapeText(r.id)+'" data-resv-status="'+escapeText(st)+'">'+
+      '<div class="rsv-card-top"><span class="rsv-card-shop">'+escapeText(r.shopName||'')+'</span><span class="rsv-status '+st+'">'+escapeText(RSV_STATUS_LABEL[st]||st)+'</span></div>'+
+      '<div class="rsv-card-line">📅 '+escapeText(rsvDateLabel(r))+' · '+Number(r.party||0)+'명</div>'+
+      '<div class="rsv-card-pay">'+escapeText(payInfo)+'</div>'+
+      '<div class="rsv-card-meta">'+escapeText(r.name||'')+' · '+escapeText(r.contact||'')+(r.note?' · 📝 '+escapeText(r.note):'')+' · '+escapeText(fmtOrderTime(r.createdAt))+'</div>'+
+      (st==='requested'?'<button type="button" class="rsv-card-cancel" data-rsv-cancel="'+escapeText(r.id)+'">예약 취소</button>':'')+
+    '</article>';
+  });
+  return h;
+}
+function meReservationsRowHtml(){
+  const n=readReservations().length;
+  return row('내 예약'+(n?' <span class="cnt-badge">'+n+'</span>':''),'식당 예약 · 계약금 에스크로 현황','list','#reservations');
+}
 
 /* ---------- v4.2 🪑 테이블 QR — 테이블 배지 · 직원 호출 · 테이블 주문 ---------- */
 const TABLE_CALLS_KEY='moa_table_calls_v1';
@@ -1517,6 +1775,11 @@ function shopView(s){
   const slides=d.gallery.map((g,i)=>'<div class="sd-slide">'+(g?'<img src="'+g+'" alt="'+escapeText(s[1]+' 대표 사진 '+(i+1))+'">':'<span aria-hidden="true">'+shopEmoji(s)+'</span>')+'</div>').join('');
   const n=cartCount();
   const tableNo=currentHashTableNo();
+  const rcfg=reservationCfg(s);
+  const rsvBar=(rcfg.eligible&&rcfg.enabled)?'<div class="sd-reserve" id="sdReserveBar">'+
+      '<button type="button" class="sd-reserve-btn" id="sdReserveBtn" data-rsv-open aria-haspopup="dialog">📅 예약하기</button>'+
+      '<span class="sd-reserve-hint">'+(rcfg.depositType==='percent10'?'💰 계약금 10% · 노쇼 방지':'무료 예약 · 계약금 없음')+'</span>'+
+    '</div>':'';
   const tableBar=tableNo?'<div class="sd-table-bar" id="sdTableBar" data-table-bar="'+escapeText(tableNo)+'">'+
       '<div class="sd-table-head"><span class="sd-table-badge" id="sdTableBadge" data-table-badge>🪑 '+escapeText(tableDisplay(tableNo))+'</span><span class="sd-table-shop">'+escapeText(s[1])+'</span></div>'+
       '<div class="sd-call-row" role="group" aria-label="직원 호출"><span class="sd-call-label">🔔 직원 호출</span>'+
@@ -1542,6 +1805,7 @@ function shopView(s){
       '<button type="button" class="sd-rating" data-sd-info-open>⭐ '+shopRating(id).toFixed(1)+' ('+d.reviews.toLocaleString('ko-KR')+') ›</button>'+
       '<div><span class="sd-benefit">'+escapeText(shopBenefit(s))+'</span></div>'+
     '</div>'+
+    rsvBar+
     (delivOk
       ? '<div class="sd-ful" role="tablist" aria-label="수령 방식">'+
         '<button type="button" role="tab" class="sd-fulbtn" data-sd-ful="delivery" aria-selected="'+(sdState.fulfill!=='pickup')+'">배달 <b>'+d.eta.delivery+'분</b></button>'+
@@ -1569,6 +1833,7 @@ function shopView(s){
     (n?'<div class="sd-cartbar"><a href="#cart">🧺 장바구니 '+n+'개 · '+cartTotal().toLocaleString('ko-KR')+'원 <b>보기 ›</b></a></div>':'')+
     (sdState.infoOpen?sdInfoModalHtml(s,d):'')+
   '</div>'+
+  (rsvState&&rsvState.open&&rsvState.shop===id?rsvModalHtml(s,d):'')+
   (pdState&&pdState.shop===id?pdSheetHtml(s,d):'');
 }
 
@@ -2331,10 +2596,10 @@ function render(){
     '</div>';
   const [path,qs='']=location.hash.slice(1).split('?');
   const [rawRoute='home',id]=(path||'home').split('/');
-  const known=['home','stores','services','me','points','shop','offer','favorites','cart','jobs','checkout','orders','order-done'];
+  const known=['home','stores','services','me','points','shop','offer','favorites','cart','jobs','checkout','orders','order-done','reservations'];
   const route=known.indexOf(rawRoute)>=0?rawRoute:'home';
   const params=new URLSearchParams(qs);
-  const active=route==='shop'?'stores':route==='points'?'me':route==='offer'?'home':route==='favorites'?'me':route==='cart'||route==='checkout'?'cart':route==='orders'||route==='order-done'?'me':route==='jobs'?'services':route;
+  const active=route==='shop'?'stores':route==='points'?'me':route==='offer'?'home':route==='favorites'?'me':route==='cart'||route==='checkout'?'cart':route==='orders'||route==='order-done'||route==='reservations'?'me':route==='jobs'?'services':route;
   const cartN=cartCount();
   document.getElementById('nav').innerHTML=navItems.map(([k,t,i])=>'<a href="#'+k+'" '+(active===k?'aria-current="page"':'')+'>'+icon(i)+'<span class="nav-lbl">'+t+(k==='cart'&&cartN?'<i class="nav-badge">'+cartN+'</i>':'')+'</span></a>').join('');
   if(route==='shop'&&id&&params.get('table'))saveTableCtx(id,String(params.get('table')).trim());
@@ -2344,6 +2609,7 @@ function render(){
   else if(route==='me')html=heading('내 정보')+authCard()+
     row('내 단골 가게 '+favs.length+'곳','자주 가는 가게 모아보기 · 바로 주문','heart','#favorites')+
     meOrdersRowHtml()+
+    meReservationsRowHtml()+
     row('내 계정','회원 정보와 적립 내역 확인','me',cLink('consumer/me'))+
     row('가족 배송지','받는 분과 주소 관리','gift',cLink('consumer/family'))+
     row('포인트 이용 방법','참여 가게 적립·사용 안내','qr','#points')+
@@ -2364,6 +2630,7 @@ function render(){
   else if(route==='cart')html=cartView();
   else if(route==='checkout')html=checkoutView();
   else if(route==='orders')html=ordersView();
+  else if(route==='reservations')html=reservationsView();
   else if(route==='order-done')html=orderDoneView(id);
   else if(route==='jobs')html=jobsBoardView(params);
   else html=home();
@@ -3462,6 +3729,38 @@ document.addEventListener('input',e=>{
   if(el.id==='coPoints'){if(coState)coState.points=el.value||'';refreshCheckoutDerived();return}
 });
 
+/* v4.4 📅 예약 모달 열기·닫기 · 결제 수단 · 제출 · 예약 취소 */
+document.addEventListener('click',e=>{
+  const el=e.target;
+  if(!el||!el.closest)return;
+  const hit=sel=>el.closest(sel);
+  if(hit('[data-rsv-open]')){
+    e.preventDefault();
+    const s=shopById(currentShopId());if(!s)return;
+    rsvInit(s);
+    refreshInPlace();
+    return;
+  }
+  if(el.hasAttribute&&el.hasAttribute('data-rsv-backdrop')){rsvState=null;refreshInPlace();return}
+  if(hit('[data-rsv-close]')){e.preventDefault();rsvState=null;refreshInPlace();return}
+  const pay=hit('[data-rsv-pay]');
+  if(pay){e.preventDefault();rsvSyncFields();if(rsvState)rsvState.pay=pay.getAttribute('data-rsv-pay')==='bank'?'bank':'card';refreshInPlace();return}
+  if(hit('[data-rsv-submit]')){e.preventDefault();submitReservation();return}
+  const rc=hit('[data-rsv-cancel]');
+  if(rc){e.preventDefault();rsvCancel(rc.getAttribute('data-rsv-cancel'));return}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(!el||!el.getAttribute||!el.hasAttribute('data-rsv-field'))return;
+  const f=el.getAttribute('data-rsv-field');
+  if(rsvState&&Object.prototype.hasOwnProperty.call(rsvState,f))rsvState[f]=el.value||'';
+  if(f==='amount'&&rsvState){
+    const dp=document.getElementById('rsvDepositPreview');
+    if(dp)dp.innerHTML=rsvDepositLineHtml(el.value);
+    const sn=document.getElementById('rsvSubNote');
+    if(sn)sn.innerHTML=rsvSubNoteHtml(true,el.value);
+  }
+});
 let previous=location.hash.split('?')[0];
 window.addEventListener('hashchange',()=>{const current=location.hash.split('?')[0];render();if(current!==previous){window.scrollTo(0,0);content.focus({preventScroll:true})}previous=current});
 render();
