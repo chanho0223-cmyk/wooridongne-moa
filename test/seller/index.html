@@ -1574,6 +1574,35 @@ textarea.input { resize: vertical; min-height: 58px; line-height: 1.45; }
 .tcall-text small{font-size:11px;color:var(--muted);font-weight:600}
 .tcall-done-chip{flex:0 0 auto;padding:4px 9px;border-radius:999px;background:#DCFCE7;color:#166534;font-size:11.5px;font-weight:900;white-space:nowrap}
 .tcall-note{margin-top:2px;padding:8px 10px;border-radius:10px;background:var(--bg);color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.5}
+
+/* ---------- v4.9 🍽️ 테이블 주문·추가 주문 접수함 ---------- */
+.torder-box{display:grid;gap:10px}
+.torder-group{background:#fff;border:1.5px solid #fdba74;border-radius:16px;padding:10px 10px 12px;box-shadow:var(--shadow);display:grid;gap:8px}
+.torder-group.is-paid{border-color:var(--line);background:#fafafa}
+.torder-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.torder-group-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.torder-group-title b{font-size:15px;font-weight:900;color:var(--ink)}
+.torder-group-sum{font-size:12.5px;font-weight:800;color:#9a3412;background:#fff7ed;border:1px solid #fdba74;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.torder-paid-chip{font-size:11.5px;font-weight:900;color:#166534;background:#dcfce7;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.torder-card{background:#f8fbff;border:1.5px solid #93c5fd;border-radius:13px;padding:9px 10px;display:grid;gap:6px}
+.torder-card.st-paid{background:#f9fafb;border-color:var(--line)}
+.torder-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.torder-round{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.torder-round.first{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}
+.torder-round.addon{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
+.torder-time{font-size:11px;font-weight:700;color:var(--muted);margin-right:auto}
+.torder-status{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:900;white-space:nowrap}
+.torder-status.st-new{background:#fee2e2;color:#b91c1c}
+.torder-status.st-preparing{background:#fef3c7;color:#92400e}
+.torder-status.st-served{background:#dbeafe;color:#1d4ed8}
+.torder-status.st-paid{background:#dcfce7;color:#166534}
+.torder-note{margin-top:2px;padding:7px 9px;border-radius:9px;background:#fffbeb;border:1px dashed #fcd34d;font-size:12px;font-weight:750;color:#78350f;line-height:1.45}
+.torder-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:750;color:#374151;flex-wrap:wrap}
+.torder-foot b{font-size:14px;font-weight:900;color:var(--ink)}
+.torder-acts{display:flex;flex-wrap:wrap;gap:6px}
+.torder-acts .btn{flex:1 1 auto;min-height:38px;font-size:12px;padding:6px 8px;white-space:nowrap}
+.torder-acts .btn[disabled]{opacity:.42}
+.torder-done-line{font-size:12px;font-weight:850;color:#166534}
 /* 인쇄용 A4 스티커 시트 (화면에서는 숨김 · 인쇄에서만 표시) */
 #moaPrintSheet{display:none}
 .tq-print-page{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:88mm;gap:2mm}
@@ -2148,6 +2177,7 @@ window.QRGen2 = (function () {
 var MOA_APP_INSTALL_QR_KEY = 'moa_test_app_install_qr_url_v1';
 var MOA_TABLE_LIST_KEY = 'moa_test_table_list_v1';
 var MOA_TABLE_CALLS_KEY = 'moa_test_table_calls_v1';
+var MOA_TABLE_ORDERS_KEY = 'moa_test_table_orders_v1';
 var MOA_TABLE_QR_CONSUMER_BASE = 'https://chanho0223-cmyk.github.io/wooridongne-moa/test/consumer-v2/';
 var MOA_TABLE_QR_DEFAULT_APP_URL = 'https://chanho0223-cmyk.github.io/wooridongne-moa/test/home/';
 var MOA_TABLE_CALL_TYPES = { water: '물 주세요', utensils: '수저·냅킨', staff: '직원 불러주세요', bill: '계산 요청' };
@@ -2312,6 +2342,109 @@ function moaTableCallDone(id) {
   S._keepScroll = window.scrollY || 0;
   render();
 }
+/* ---------- v4.9 🍽️ 테이블 주문·추가 주문 접수함 (소비자앱 moa_test_table_orders_v1) ---------- */
+var MOA_TABLE_ORDER_STATUS = { new: '접수', preparing: '조리 중', served: '서빙 완료', paid: '계산 완료' };
+function moaTableOrdersRead() {
+  try { var raw = JSON.parse(localStorage.getItem(MOA_TABLE_ORDERS_KEY) || '[]'); return Array.isArray(raw) ? raw : []; } catch (e) { return []; }
+}
+function moaTableOrdersWrite(list) {
+  try { localStorage.setItem(MOA_TABLE_ORDERS_KEY, JSON.stringify((list || []).slice(0, 400))); }
+  catch (e) { toast('테이블 주문을 저장하지 못했어요.', 'err'); }
+}
+function moaTableOrdersForStore(store) {
+  var slug = String((store && store.slug) || '').toLowerCase();
+  if (!slug) return [];
+  return moaTableOrdersRead().filter(function (o) { return String(o.shopId || '').toLowerCase() === slug; })
+    .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+}
+function moaTableOrderPayLabel(o) {
+  var online = o.paymentMethod === 'online_sim';
+  if (online) return '💳 바로 결제(시연)' + ((o.payStatus === 'paid' || o.payStatus === 'paid_sim') ? ' · 결제 완료(시연)' : '');
+  return '🧾 후불' + (o.payStatus === 'paid' ? ' · 계산 완료' : ' (카운터·매장 계산)');
+}
+function moaTableOrderRoundLabel(o) { var r = Number(o.round) || 1; return r <= 1 ? '1차 주문' : (r + '차 추가 주문'); }
+function moaTableOrderStatusChip(o) {
+  var st = String(o.status || 'new');
+  return '<span class="torder-status st-' + esc(st) + '" data-torder-status="' + esc(st) + '">' + esc(MOA_TABLE_ORDER_STATUS[st] || st) + '</span>';
+}
+function moaTableOrderAdvance(id, target) {
+  var list = moaTableOrdersRead();
+  var o = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!o) { toast('테이블 주문을 찾을 수 없어요.', 'err'); return; }
+  var st = String(o.status || 'new');
+  var next = st === 'new' ? 'preparing' : (st === 'preparing' ? 'served' : (st === 'served' ? 'paid' : ''));
+  if (!next || next !== target) { toast('지금 상태에서는 바꿀 수 없어요.', 'err'); return; }
+  var now = new Date().toISOString();
+  o.status = target; o.updatedAt = now;
+  if (target === 'paid') { o.payStatus = 'paid'; o.paidAt = now; o.clearedAt = now; }
+  if (!Array.isArray(o.timeline)) o.timeline = [];
+  o.timeline.push({ status: target, at: now });
+  moaTableOrdersWrite(list);
+  toast(target === 'preparing' ? '👨‍🍳 ' + moaTableDisplay(o.tableNo) + ' · 조리 중으로 바꿨어요.' : (target === 'served' ? '🍽️ ' + moaTableDisplay(o.tableNo) + ' · 서빙 완료로 바꿨어요.' : '💳 ' + moaTableDisplay(o.tableNo) + ' · 계산 완료 · 테이블 정리까지 마쳤어요.'), 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+function moaTableOrderCardHtml(o) {
+  var st = String(o.status || 'new');
+  var items = (Array.isArray(o.items) ? o.items : []).map(function (it) {
+    var opts = (Array.isArray(it.opts) ? it.opts : []).map(function (x) {
+      return (x.group ? x.group + ': ' : '') + x.name + (x.price ? ' (+' + Number(x.price).toLocaleString('ko-KR') + '원)' : '');
+    }).join(' · ');
+    var line = it.lineTotal !== undefined ? it.lineTotal : ((Number(it.price) || 0) + (Number(it.optTotal) || 0)) * (Number(it.qty) || 0);
+    return '<div class="item-line"><span class="n">' + esc((it.emoji || '🍽️') + ' ' + it.name) + ' <b>×' + (it.qty || 0) + '</b>' +
+      (opts ? '<br><span class="option-tag">옵션: ' + esc(opts) + '</span>' : '') + '</span>' +
+      '<span class="bold">' + money(line) + '</span></div>';
+  }).join('');
+  var note = String(o.note || '').trim();
+  var isFirst = (Number(o.round) || 1) <= 1;
+  var acts = '<div class="torder-acts">' +
+    '<button type="button" class="btn btn-sm ' + (st === 'new' ? 'btn-orange' : 'btn-outline') + '" data-torder-act="preparing" onclick="moaTableOrderAdvance(\'' + esc(o.id) + '\',\'preparing\')"' + (st === 'new' ? '' : ' disabled aria-disabled="true"') + '>👨‍🍳 조리 중</button>' +
+    '<button type="button" class="btn btn-sm ' + (st === 'preparing' ? 'btn-orange' : 'btn-outline') + '" data-torder-act="served" onclick="moaTableOrderAdvance(\'' + esc(o.id) + '\',\'served\')"' + (st === 'preparing' ? '' : ' disabled aria-disabled="true"') + '>🍽️ 서빙 완료</button>' +
+    '<button type="button" class="btn btn-sm ' + (st === 'served' ? 'btn-primary' : 'btn-outline') + '" data-torder-act="paid" onclick="moaTableOrderAdvance(\'' + esc(o.id) + '\',\'paid\')"' + (st === 'served' ? '' : ' disabled aria-disabled="true"') + '>💳 계산 완료 (테이블 정리)</button>' +
+  '</div>' + (st === 'paid' ? '<div class="torder-done-line">✅ 계산 완료 · 테이블 정리됨' + (o.paidAt ? ' · ' + fmtDateTime(o.paidAt) : '') + '</div>' : '');
+  return '<div class="torder-card st-' + esc(st) + '" data-torder-id="' + esc(o.id) + '" data-torder-round="' + (Number(o.round) || 1) + '" data-torder-status="' + esc(st) + '">' +
+    '<div class="torder-head">' +
+      '<span class="torder-round ' + (isFirst ? 'first' : 'addon') + '">' + esc(moaTableOrderRoundLabel(o)) + '</span>' +
+      '<span class="torder-time">' + fmtDateTime(o.createdAt) + '</span>' + moaTableOrderStatusChip(o) +
+    '</div>' +
+    '<div>' + items + '</div>' +
+    (note ? '<div class="torder-note">📝 요청사항 · ' + esc(note) + '</div>' : '') +
+    '<div class="torder-foot"><span>🙋 ' + (o.guest === false ? '주문' : '비회원 주문') + ' · ' + esc(moaTableOrderPayLabel(o)) + '</span><b>' + money(o.subtotal || 0) + '</b></div>' +
+    acts +
+  '</div>';
+}
+function moaTableOrdersSectionHtml(store) {
+  var all = moaTableOrdersForStore(store);
+  var byTable = {};
+  all.forEach(function (o) { var k = String(o.tableNo || ''); if (!k) return; (byTable[k] = byTable[k] || []).push(o); });
+  var keys = Object.keys(byTable).sort(moaTableSortCompare);
+  var activeCount = all.filter(function (o) { return String(o.status || 'new') !== 'paid'; }).length;
+  var groups = '';
+  keys.forEach(function (k) {
+    var list = byTable[k];
+    var maxSess = 0; list.forEach(function (o) { var s = Number(o.session) || 1; if (s > maxSess) maxSess = s; });
+    var cur = list.filter(function (o) { return (Number(o.session) || 1) === maxSess; })
+      .sort(function (a, b) { return ((Number(a.round) || 0) - (Number(b.round) || 0)) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')); });
+    var total = cur.reduce(function (n, o) { return n + (Number(o.subtotal) || 0); }, 0);
+    var paidAll = cur.length > 0 && cur.every(function (o) { return String(o.status || '') === 'paid'; });
+    var oldCount = list.length - cur.length;
+    groups += '<div class="torder-group' + (paidAll ? ' is-paid' : '') + '" data-torder-group="' + esc(k) + '">' +
+      '<div class="torder-group-head"><div class="torder-group-title">' +
+        '<b>🪑 ' + esc(moaTableDisplay(k)) + '</b>' +
+        '<span class="torder-group-sum" data-torder-group-sum>누적 ' + cur.length + '건 · <b>' + money(total) + '</b></span>' +
+        (paidAll ? '<span class="torder-paid-chip">💳 계산 완료 · 테이블 정리됨</span>' : '') +
+        (oldCount ? '<span class="tiny muted">이전 정산 ' + oldCount + '건</span>' : '') +
+      '</div></div>' +
+      cur.map(moaTableOrderCardHtml).join('') +
+    '</div>';
+  });
+  return '<div class="section-title" style="margin-top:12px"><h2>🍽️ 테이블 주문·추가 주문 접수함 <span class="badge badge-' + (activeCount ? 'orange' : 'gray') + '">' + (activeCount ? '진행 중 ' + activeCount + '건' : '대기 없음') + '</span></h2><span class="tiny muted">손님 테이블 QR → 비회원 바로 주문 · 추가 주문</span></div>' +
+    '<div class="torder-box" id="moaTableOrdersInbox">' +
+      (groups || '<div class="empty" style="padding:14px 10px"><div class="e-ico">🍽️</div>아직 테이블에서 들어온 주문이 없어요.</div>') +
+      '<div class="tcall-note">ℹ️ 손님은 로그인·가입 없이 테이블 QR로 주문하고, 같은 테이블에서 <b>➕ 추가 주문</b>을 하면 2차·3차 주문으로 이어집니다. 현재 시연판은 같은 기기/브라우저 기준이며, 실제 손님 폰 → 사장님 폰 실시간 알림은 서버 DB 연결 후 지원됩니다.</div>' +
+    '</div>';
+}
+
 function moaTableInboxSectionHtml(store) {
   var calls = moaTableCallsFor(store);
   var orders = moaAppOrdersForStore(store).filter(function (o) { return o.tableNo && o.status !== 'cancelled'; });
@@ -7893,6 +8026,21 @@ window.addEventListener('keydown', function (ev) {
   if (el) { try { el.focus(); } catch (e) { /* ignore */ } }
 });
 window.addEventListener('hashchange', function () { render(); });
+/* v4.9 🍽️ 테이블 주문 실시간 반영 — 같은 브라우저의 다른 탭(손님 QR)에서 주문이 들어오면 토스트 + 접수함 갱신 */
+window.addEventListener('storage', function (e) {
+  if (e.key !== MOA_TABLE_ORDERS_KEY) return;
+  var list = [];
+  try { list = JSON.parse(e.newValue || '[]'); } catch (err) { list = []; }
+  var latest = (Array.isArray(list) && list.length) ? list[0] : null;
+  if (latest) {
+    var r = Number(latest.round) || 1;
+    toast('🍽️ ' + moaTableDisplay(latest.tableNo) + ' · ' + (r > 1 ? r + '차 추가 주문' : '테이블 주문') + ' · ' + money(latest.subtotal || 0), 'ok');
+  }
+  if ((location.hash || '').indexOf('#/owner/orders') === 0) {
+    S._keepScroll = window.scrollY || 0;
+    render();
+  }
+});
 window.addEventListener('DOMContentLoaded', function () {
   // v1.2.0 — 서버 공유 주소 /mall/{slug} 로 들어오면 해시 라우팅(#/mall/{slug})으로 연결
   var pathMatch = (location.pathname || '').match(/^\/mall\/([^\/]+)\/?$/);
@@ -9641,6 +9789,7 @@ async function screenOwnerOrders() {
   var html = '<div class="page">' + ownerTabsHtml('orders') +
     moaReservationsSectionHtml(store) +
     moaTableInboxSectionHtml(store) +
+    moaTableOrdersSectionHtml(store) +
     moaAppOrdersSectionHtml(store) +
     '<div class="section-title"><h2>🧾 주문 · 배달 관리</h2><span class="tiny muted">' + esc(store.emoji + ' ' + store.name) + '</span></div>' +
     '<div class="tab-chips">' + filters.map(function (x) {

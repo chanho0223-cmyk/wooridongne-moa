@@ -6,6 +6,20 @@
 > - 동기화 스크립트: `work/wooridongne-moa-sync-test.py` · 확인용 테스트 아이콘 3종: `work/wooridongne-moa-test-icons/`
 > - ⚠️ **2026-12-28 소비자 실전본 교체 이후**: 실전 소비자 홈은 `consumer/index.html`(v2 단일 HTML), 기존 소비자 앱 전체는 `consumer/app.html`로 이동했습니다. 동기화 스크립트는 `consumer/index.html`을 `test/consumer/index.html`로 복사하도록 되어 있으니, 소비자 쪽은 스크립트를 그대로 돌리지 말고 `consumer/app.html` → `test/consumer/index.html` 등 대상 파일을 확인한 뒤 동기화하세요. `test/consumer-v2/`는 수동 관리(스크립트 대상 아님).
 
+## 🆕 2026-12-29 — 🍽️ 우리동네 모아 v4.9 · 비회원 테이블 QR 즉시 주문·결제·추가 주문 + 사장님 테이블 주문·추가 주문 접수함
+
+- **소비자앱** (`consumer/index.html` · `test/consumer-v2/index.html`)
+  - **비회원 테이블 QR 진입 (`#shop/{id}?table=N`)** — 로그인·회원가입 없이 바로 주문. 상단 테이블 바에 **`🍽️ 테이블 {N}번 · 비회원 바로 주문`** 배너(+ `🪑 N번 테이블` 배지) · 기존 **직원 호출 4버튼(💧 물 주세요 · 🥄 수저·냅킨 · 🙋 직원 불러주세요 · 🧾 계산 요청)** 그대로 유지. 진입하면 히어로·배달/픽업 선택 없이 **`🍽️ 테이블 주문 모드`** 로 바로 메뉴판(카테고리 탭 · 메뉴 · 옵션)이 첫 화면에 보임.
+  - **테이블 주문서 (`#table-order/{shopId}?table=N`)** — 담은 메뉴·옵션·수량 + 테이블 번호 + 요청사항(선택). 주소·연락처·로그인 입력 없음. 결제 수단 2가지: **`💳 바로 결제 (시연 · 파트너 PG 연동 예정)`**(D+1~D+2 정산 안내) / **`🧾 카운터·매장 후불 결제`**. **`✅ 테이블 {N}번 주문하기`** → `moa_table_orders_v1`(테스트 `moa_test_table_orders_v1`)에 저장: `{id, shopId, shopName, tableNo, round, session, items, subtotal, paymentMethod, payStatus, note, createdAt, status('new'|'preparing'|'served'|'paid'), guest:true}`. 하단에 작게 `포인트 적립을 원하시면 나중에 앱 가입 가능` 안내만 표시.
+  - **추가 주문 + 누적 합계** — 주문 완료 화면(`#table-done/{orderId}`)과 테이블 QR 상단 바에 **`➕ 추가 주문하기`** · **`🧾 우리 테이블 주문 내역 (누적 N건 · OO,OOO원)`** 버튼 고정. `➕ 추가 주문하기` → 메뉴판으로 돌아가 2차·3차 추가 주문(`round` 자동 증가, 계산 완료된 테이블은 새 손님 1차부터). **`🧾 우리 테이블 주문 내역`** (`#table-history/{shopId}?table=N`) → `1차 주문` / `2차 추가 주문` / `3차 추가 주문`별 메뉴·옵션·금액·결제 방식·상태 배지(`접수` / `조리 중` / `서빙 완료` / `계산 완료`) + **총 누적 합계**. 새로고침 후에도 유지.
+  - 장바구니(`#cart`)가 테이블 주문 상품이면 `🍽️ 테이블 {N}번 · 비회원 바로 주문` 배너와 `🍽️ 테이블 주문서로 가기` 버튼으로 테이블 주문서로 연결.
+- **사장님앱** (`seller/index.html` · `test/seller/index.html`) — `🧾 주문관리`(`#/owner/orders`)에 **`🍽️ 테이블 주문·추가 주문 접수함`** 섹션 추가
+  - **`테이블 N번`별 그룹** — `1차 주문` · `2차 추가 주문` · `3차 추가 주문` 배지, 메뉴·옵션·요청사항, 결제 방식(`바로 결제(시연)` / `후불`), **테이블 누적 합계**(`누적 N건 · OO,OOO원`).
+  - 상태 버튼 **`👨‍🍳 조리 중` → `🍽️ 서빙 완료` → `💳 계산 완료 (테이블 정리)`** (누르면 주문 상태·후불 결제 상태 갱신, 계산 완료 시 `✅ 계산 완료 · 테이블 정리됨` 표시).
+  - **`storage` 이벤트** — 같은 브라우저의 손님 QR 탭에서 주문이 들어오면 사장님 화면에 토스트(`🍽️ 3번 테이블 · 테이블 주문 · 12,000원`)와 함께 접수함이 실시간 갱신. 손님 주문 내역도 사장님 상태 변경을 실시간 반영.
+- 검증: Playwright 390×844 로컬 **45/45 PASS** · 콘솔 오류 0 · 가로 넘침 0 · 깨진 이미지 0 · 본판/테스트 저장 키 분리(`moa_table_orders_v1` ↔ `moa_test_table_orders_v1`) · 기존 직원 호출 회귀 PASS.
+- 스크린샷: `browser/moa_qr_guest_menu_order.png` · `browser/moa_qr_table_history_addon.png` · `browser/moa_seller_table_orders.png`
+
 ## 🆕 2026-12-29 — 📢 우리동네 모아 v4.8 · 구인·구직 ✅ 매칭 완료 + 관심 매장 자동 기록 · 사장님 타겟 이벤트 알림(시연)
 
 - **소비자앱** (`consumer/index.html` · `test/consumer-v2/index.html`)
