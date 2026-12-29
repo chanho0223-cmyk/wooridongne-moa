@@ -10040,6 +10040,7 @@ function adminTabsHtml(active) {
     ['revenue', '💰 수입구조', '#/admin/revenue'],
     ['ledger', '📜 전체 원장', '#/admin/ledger'],
     ['teststores', '🧪 테스트 업소 관리', '#/admin/teststores'],
+    ['pg', '💳 분리 결제(듀얼 PG)', '#/admin/pg'],
   ];
   return '<div class="page wide" style="padding-bottom:0">' +
     '<div class="flex-between wrap" style="margin-bottom:12px">' +
@@ -10592,6 +10593,103 @@ async function screenAdminTestStores() {
   return { html: html };
 }
 
+/* ---------- v4.7 💳 분리 결제(듀얼 PG) 연동 설정 (시연 저장용 · 시크릿 키 입력란 없음) ---------- */
+var ADMIN_PG_CONFIG_KEY = 'moa_test_pg_config_v1';
+var ADMIN_PG_STATUS_OPTS = ['준비 중', '테스트', '운영'];
+function adminPgConfigDefault() {
+  return {
+    partner_name: '', partner_cycle: 'D+1~D+2', partner_api: '', partner_status: '준비 중',
+    escrow_provider: '토스페이먼츠 (서브몰 지급대행)', escrow_fee: 200, escrow_fee_bearer: '출금자 부담', escrow_status: '준비 중',
+    saved_at: ''
+  };
+}
+function adminPgConfigRead() {
+  var d = adminPgConfigDefault();
+  try {
+    var v = JSON.parse(localStorage.getItem(ADMIN_PG_CONFIG_KEY) || 'null');
+    if (v && typeof v === 'object') {
+      ['partner_name', 'partner_cycle', 'partner_api', 'partner_status', 'escrow_status', 'saved_at'].forEach(function (k) {
+        if (typeof v[k] === 'string') d[k] = v[k];
+      });
+    }
+  } catch (e) { /* ignore */ }
+  if (ADMIN_PG_STATUS_OPTS.indexOf(d.partner_status) < 0) d.partner_status = '준비 중';
+  if (ADMIN_PG_STATUS_OPTS.indexOf(d.escrow_status) < 0) d.escrow_status = '준비 중';
+  if (!String(d.partner_cycle || '').trim()) d.partner_cycle = 'D+1~D+2';
+  d.escrow_provider = '토스페이먼츠 (서브몰 지급대행)';
+  d.escrow_fee = 200;
+  d.escrow_fee_bearer = '출금자 부담';
+  return d;
+}
+function adminPgConfigStatusSelect(cur, id) {
+  return '<select class="select" id="' + id + '">' + ADMIN_PG_STATUS_OPTS.map(function (s) {
+    return '<option value="' + esc(s) + '"' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>';
+  }).join('') + '</select>';
+}
+function adminPgConfigCardHtml() {
+  var c = adminPgConfigRead();
+  var partnerLabel = String(c.partner_name || '').trim() || '파트너 PG';
+  return '<div class="card" id="adminDualPgCard" style="padding:18px 20px">' +
+    '<div class="card-title" style="font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">💳 분리 결제(듀얼 PG) 연동 설정 ' +
+      (c.saved_at ? '<span class="badge badge-green" id="pgConfigSavedBadge">저장됨 · ' + esc(fmtDateTime(c.saved_at)) + '</span>' : '<span class="badge badge-amber" id="pgConfigSavedBadge">기본값 · 아직 저장 전</span>') + '</div>' +
+    '<div class="small muted" style="line-height:1.55;margin-bottom:10px">일반 주문(식당·배달·마트·일반 상점)은 <b>파트너 PG</b>, 예약금·노쇼 방지 에스크로와 충전금·정산금 자동 출금은 <b>토스페이먼츠</b>로 분리해 운영해요. <b>(시연 · 정식 연동 예정)</b></div>' +
+    '<div class="card flat" style="margin:0 0 10px;border:1.5px solid #93c5fd;background:#f8fbff">' +
+      '<div class="card-title" style="font-size:14px;margin-bottom:8px;display:block">🏪 일반 주문 파트너 PG <span class="tiny muted" style="font-weight:600;display:block;margin-top:2px">식당·배달·마트·일반 상점 주문 결제</span></div>' +
+      '<div class="form-row2">' +
+        '<div class="field"><label class="label" for="pgPartnerName">업체명 <span class="tiny muted">(비워두면 파트너 PG)</span></label><input class="input" id="pgPartnerName" maxlength="40" placeholder="파트너 PG" value="' + esc(c.partner_name) + '"></div>' +
+        '<div class="field"><label class="label" for="pgPartnerCycle">정산 주기</label><input class="input" id="pgPartnerCycle" maxlength="20" placeholder="D+1~D+2" value="' + esc(c.partner_cycle) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label class="label" for="pgPartnerApi">API 엔드포인트 <span class="tiny muted">(선택 · URL)</span></label><input class="input" id="pgPartnerApi" type="url" inputmode="url" maxlength="200" placeholder="https://..." value="' + esc(c.partner_api) + '"></div>' +
+      '<div class="field"><label class="label" for="pgPartnerStatus">연동 상태</label>' + adminPgConfigStatusSelect(c.partner_status, 'pgPartnerStatus') + '</div>' +
+      '<div class="tiny muted">D+1~D+2 익일·이틀 정산 · 보증보험 면제 조건 · 세무/부가세 직정산 · 매출 증빙은 사장님 사업자 명의</div>' +
+    '</div>' +
+    '<div class="card flat" style="margin:0 0 10px;border:1.5px solid #86efac;background:#f8fff9">' +
+      '<div class="card-title" style="font-size:14px;margin-bottom:8px;display:block">🔒 에스크로·출금 PG <span class="tiny muted" style="font-weight:600;display:block;margin-top:2px">예약금·노쇼 방지 에스크로 · 충전금/정산금 자동 출금</span></div>' +
+      '<div class="form-row2">' +
+        '<div class="field"><label class="label">에스크로·출금 PG</label><div class="input" id="pgEscrowProvider" style="display:flex;align-items:center;background:#f1f5f9">' + esc(c.escrow_provider) + '</div></div>' +
+        '<div class="field"><label class="label">출금 수수료</label><div class="input" id="pgEscrowFee" style="display:flex;align-items:center;background:#f1f5f9">' + Number(c.escrow_fee).toLocaleString('ko-KR') + '원 · ' + esc(c.escrow_fee_bearer) + '</div></div>' +
+      '</div>' +
+      '<div class="field"><label class="label" for="pgEscrowStatus">연동 상태</label>' + adminPgConfigStatusSelect(c.escrow_status, 'pgEscrowStatus') + '</div>' +
+      '<div class="tiny muted">서브몰 정산 · 지급대행 · 출금 수수료 200원은 출금자 부담 · 최소 출금 1,000원 · 1일 한도 5,000,000원</div>' +
+    '</div>' +
+    '<div class="card flat" id="pgRoutingSummary" style="margin:0 0 10px;background:#f8fafc">' +
+      '<div class="tiny bold" style="margin-bottom:4px">🔀 현재 라우팅 요약</div>' +
+      '<div class="small" id="pgRouteOrder"><b>일반 주문 → ' + esc(partnerLabel) + '</b> (' + esc(c.partner_cycle) + ' 정산 · ' + esc(c.partner_status) + ')</div>' +
+      '<div class="small" id="pgRouteEscrow"><b>예약금·출금 → 토스페이먼츠</b> (서브몰 지급대행 · ' + esc(c.escrow_status) + ')</div>' +
+    '</div>' +
+    '<button type="button" class="btn btn-primary" id="pgConfigSaveBtn" onclick="adminSavePgConfigUI()">💾 분리 결제 설정 저장</button>' +
+    '<div class="hint mt8">🔑 시크릿 키·API 키 입력란은 없어요 — 실제 연동 시 키는 <b>서버(백엔드) 환경변수</b>에만 보관합니다. 저장값은 이 브라우저의 <code>localStorage</code>(<code>' + esc(ADMIN_PG_CONFIG_KEY) + '</code>)에만 남고, 새로고침 후에도 유지돼요.</div>' +
+  '</div>';
+}
+function adminSavePgConfigUI() {
+  var g = function (id) { var el = qs('#' + id); return el ? String(el.value || '').trim() : ''; };
+  var api = g('pgPartnerApi');
+  if (api && !/^https?:\/\/[^\s]+$/i.test(api)) { toast('API 엔드포인트는 http:// 또는 https://로 시작하는 URL을 입력해 주세요.', 'err'); return; }
+  var cfg = {
+    partner_name: g('pgPartnerName').slice(0, 40),
+    partner_cycle: g('pgPartnerCycle').slice(0, 20) || 'D+1~D+2',
+    partner_api: api.slice(0, 200),
+    partner_status: g('pgPartnerStatus') || '준비 중',
+    escrow_provider: '토스페이먼츠 (서브몰 지급대행)',
+    escrow_fee: 200,
+    escrow_fee_bearer: '출금자 부담',
+    escrow_status: g('pgEscrowStatus') || '준비 중',
+    saved_at: new Date().toISOString()
+  };
+  try { localStorage.setItem(ADMIN_PG_CONFIG_KEY, JSON.stringify(cfg)); } catch (e) { toast('저장하지 못했어요.', 'err'); return; }
+  toast('💳 분리 결제(듀얼 PG) 설정을 저장했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+async function screenAdminPgConfig() {
+  var html = adminTabsHtml('pg') +
+    '<div class="page wide" style="padding-top:14px">' +
+      adminPgConfigCardHtml() +
+      '<div class="mt16"></div>' +
+    '</div>';
+  return { html: html };
+}
+
 /* ---------- 본사 라우터 ---------- */
 async function screenAdmin(page) {
   switch (page) {
@@ -10604,6 +10702,7 @@ async function screenAdmin(page) {
     case 'proxy': return screenAdminStoreProxy();
     case 'ledger': return screenAdminLedger();
     case 'teststores': return screenAdminTestStores();
+    case 'pg': return screenAdminPgConfig();
     case 'dashboard':
     default: return screenAdminDashboard();
   }

@@ -2394,7 +2394,7 @@ async function screenOwnerTableQr() {
   var SETTLEMENT_DAILY_WITHDRAW_LIMIT = 5000000;
   var SETTLEMENT_WITHDRAW_DAYS = '영업일 1~2일';
   var SETTLEMENT_TRUST_TITLE = '🛡️ 토스페이먼츠 지급대행 · 분리보관 안전계좌';
-  var SETTLEMENT_TRUST_TEXT = '본사 통장을 거치지 않고 PG 안전계좌에 분리 보관 → 타 매장 사용분은 토스페이먼츠가 업소 계좌로 직접 지급 (실연동은 PG사 지급대행/서브몰 정산 심사 후 활성화)';
+  var SETTLEMENT_TRUST_TEXT = '예약금·충전금·정산금 출금 전용 — 본사 통장을 거치지 않고 PG 안전계좌에 분리 보관 → 타 매장 사용분은 토스페이먼츠가 업소 계좌로 직접 지급 (실연동은 PG사 지급대행/서브몰 정산 심사 후 활성화) · 일반 주문 결제는 파트너 PG(D+1~D+2 정산)로 분리 운영';
   var SETTLEMENT_KIND_LABEL = { withdraw: '현금 출금', convert_to_deposit: '적립금 재충전', virtual_account_charge: '가상계좌 충전' };
   var REGION_ALL = '전체 지역';
   var REGION_NATIONWIDE = '전국';
@@ -6225,7 +6225,8 @@ function moaSafeCustodyHtml() {
   return '<div class="moa-safe-badge" role="note" aria-label="충전금·정산금 안심 보관 안내">' +
     '<div class="msb-title">🔒 충전금·정산금 안심 보관 안내</div>' +
     '<p>우리동네 모아는 사장님의 충전금·정산금을 직접 보관하지 않습니다.</p>' +
-    '<p>토스페이먼츠 지급대행(서브몰 정산) 시스템을 통해 안전하게 분리 관리됩니다 (정식 연동 예정).</p>' +
+    '<p><b>일반 주문</b>(식당·배달·마트·일반 상점)은 <b>파트너 PG</b>로 <b>D+1~D+2</b> 정산되며(정식 연동 예정), 매출 증빙은 사장님 사업자 명의로 발행됩니다.</p>' +
+    '<p><b>예약금·충전금·정산금 출금</b>은 <b>토스페이먼츠 지급대행</b>(서브몰 정산) 시스템을 통해 안전하게 분리 관리됩니다 (정식 연동 예정).</p>' +
     '<p>원하실 때 언제든 출금 신청할 수 있으며, 실비 송금 수수료 200원을 제외한 금액이 입금됩니다.</p>' +
     '</div>';
 }

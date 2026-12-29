@@ -2122,7 +2122,7 @@ function pdSheetHtml(s,d){
         '<p class="pd-desc">'+escapeText(it.desc||'')+'</p>'+
         priceLine+
         pdSidesHtml(it)+
-        '<button type="button" class="pd-infobtn" data-pd-info aria-expanded="'+(pdState.info?'true':'false')+'">원산지 · 알레르기/정보 보기 '+(pdState.info?'▴':'▾')+'</button>'+
+        '<button type="button" class="pd-infobtn" data-pd-info aria-expanded="'+(pdState.info?'true':'false')+'">'+(rsvIsStay(s)?'객실 이용 · 비품 안내 보기':'원산지 · 알레르기/정보 보기')+' '+(pdState.info?'▴':'▾')+'</button>'+
         (pdState.info?'<div class="pd-infobox"><p><b>원산지</b>'+escapeText(origin)+'</p><p><b>알레르기 · 정보</b>'+escapeText(allergy)+'</p></div>':'')+
         '<div class="pd-row"><span>가격</span><b>'+Number(it.price||0).toLocaleString('ko-KR')+'원</b></div>'+
         '<div class="pd-row"><span>수량</span><span class="pd-qty"><button type="button" data-pd-qty="-1" aria-label="수량 줄이기"'+(pdState.qty<=1?' disabled':'')+'>−</button><b id="pdQty">'+calc.qty+'</b><button type="button" data-pd-qty="1" aria-label="수량 늘리기"'+(pdState.qty>=20?' disabled':'')+'>+</button></span></div>'+
@@ -3776,13 +3776,14 @@ function checkoutView(){
     '<div class="co-pay">'+
       '<button type="button" class="co-payopt" data-co-pay="meet" aria-pressed="'+(pay==='meet')+'">💵 만나서 결제 (카드/현금)<small>수령할 때 가게에서 직접 결제해요</small></button>'+
       '<button type="button" class="co-payopt" data-co-pay="bank" aria-pressed="'+(pay==='bank')+'">🏦 계좌이체 (입금 확인 후 접수)<small>가게 계좌로 입금하면 확인 후 접수돼요</small></button>'+
-      '<button type="button" class="co-payopt is-disabled" disabled aria-disabled="true">💳 온라인 카드 결제 (PG 연동 준비 중)<small>카드·간편결제 PG는 준비 중이라 아직 쓸 수 없어요</small></button>'+
+      '<button type="button" class="co-payopt is-disabled" disabled aria-disabled="true">💳 온라인 카드 결제 (파트너 PG 연동 준비 중)<small>카드·간편결제는 파트너 PG 연동 준비 중이라 아직 쓸 수 없어요</small></button>'+
     '</div>'+
     (pay==='bank'?coBankHtml(ctx.groups):'')+
+    '<p class="co-hint" id="coPartnerPgNotice" style="margin-top:8px;text-align:center">💳 일반 주문은 파트너 PG(D+1~D+2 정산·정식 연동 예정)로 결제되며 매출 증빙은 사장님 사업자 명의로 발행됩니다.</p>'+
   '</section>';
   return head+(ctx.tableNo?'<div class="co-table-badge" data-co-table-badge>🪑 '+escapeText(tableDisplay(ctx.tableNo))+'</div>':'')+shopHtml+fulHtml+laundryHtml+infoHtml+ptsHtml+payHtml+
     '<div id="coSummary">'+coSummaryHtml(ctx)+'</div>'+
-    '<p class="co-hint" style="text-align:center;margin-top:10px">카드·간편결제는 PG 연동 준비 중이며, 지금은 만나서 결제와 계좌이체만 접수돼요.</p>';
+    '<p class="co-hint" style="text-align:center;margin-top:10px">카드·간편결제는 파트너 PG 연동 준비 중이며, 예약금·에스크로는 토스페이먼츠로 분리 운영돼요. 지금은 만나서 결제와 계좌이체만 접수돼요.</p>';
 }
 function submitCheckoutOrder(){
   if(!coState)return;
