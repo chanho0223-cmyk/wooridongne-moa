@@ -10547,6 +10547,7 @@ async function screenAdminTestStores() {
   var topDefs = (window.MOA_TEST_STORES_SEED && window.MOA_TEST_STORES_SEED.top_cats) || [];
   var groups = {};
   seed.forEach(function (s) { (groups[s.top_cat] = groups[s.top_cat] || []).push(s); });
+  var subSet = {}; seed.forEach(function (s) { subSet[s.top_cat + '|' + s.sub_cat] = 1; }); var subTotal = Object.keys(subSet).length;
   var detailHtml = topDefs.map(function (t) {
     var list = groups[t.key] || [];
     if (!list.length) return '';
@@ -10577,7 +10578,7 @@ async function screenAdminTestStores() {
         kpiHtml('🧪 테스트 업소', seed.length + '곳', '하위 카테고리별 2곳씩', true) +
         kpiHtml('🛍️ 테스트 상품', totalP + '개', '업소마다 탭별 메뉴·사이드·음료', false) +
         kpiHtml('👁️ 손님 화면 노출', visible + '곳', '숨김 ' + hidden + ' · 삭제 ' + deleted, false) +
-        kpiHtml('🏷️ 세부 업종', '115개', '상위 9대 카테고리 + 음식 25종', false) +
+        kpiHtml('🏷️ 세부 업종', subTotal + '개', '상위 ' + topDefs.length + '대 카테고리 + 음식 25종', false) +
       '</div>' +
       '<div class="card"><div class="flex wrap" style="gap:8px">' +
         '<button class="btn btn-primary" id="testStoreToggleAllBtn" onclick="adminTestStoreToggleAll()">' + (h.allHidden ? '👁️ 전체 보이기' : '🙈 전체 숨기기') + '</button>' +

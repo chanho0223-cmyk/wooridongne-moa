@@ -292,7 +292,7 @@ html.moa-wide-mobile.moa-wide-narrow .auth-modal{padding-inline:13px}
 html.moa-wide-mobile.moa-wide-narrow .auth-tab{font-size:.84rem}
 html.moa-wide-mobile.moa-wide-narrow .auth-big-btn{font-size:.95rem}
 
-/* ---------- v2.7 🗂️ 상위 9대 카테고리 · 2단계 세부 업종 · 통합 검색 ---------- */
+/* ---------- v2.7 🗂️ 상위 10대 카테고리 · 2단계 세부 업종 · 통합 검색 ---------- */
 .topcat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 6px}
 .topcat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:88px;padding:10px 4px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fbfdfb,#f2f7f2);color:var(--ink);font-size:.82rem;font-weight:800;line-height:1.25;letter-spacing:-.05em;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 .topcat .tc-emoji{font-size:1.6rem;line-height:1}
@@ -858,6 +858,17 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .rsv-status.cancelled{background:#f3f4f6;border:1px solid #d1d5db;color:#6b7280}
 .rsv-card-cancel{margin-top:2px;padding:7px 10px;border:1.5px solid #fca5a5;border-radius:10px;background:#fff;color:#b91c1c;font-size:.78rem;font-weight:800;justify-self:start}
 @media (max-width:360px){.rsv-grid,.rsv-pay{grid-template-columns:1fr}}
+
+/* ---------- v4.5 🏨 숙소(호텔·모텔·펜션·게스트하우스·캠핑·글램핑) 대분류 · 10번째 타일 가운데 정렬 ---------- */
+.topcat-grid>.topcat[data-topcat="stay"]{grid-column:2}
+.sd-stay{margin:10px 0 2px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f0fdfa);border:1.5px solid #93c5fd}
+.sd-stay-head{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:800;color:#1e3a5f;line-height:1.4}
+.sd-stay-ico{font-size:1.25rem;line-height:1}
+.sd-stay-sub{margin-top:4px;font-size:.8rem;font-weight:700;color:#3b5b7a;line-height:1.45}
+.sd-stay-info .sd-info-row>span:last-child{text-align:right}
+.sd-stay-info .sd-info-row b{color:#1e3a5f}
+.sd-stay-mode .sd-item-copy small{-webkit-line-clamp:3}
+.rsv-stay-note{display:inline-block;margin-top:3px;font-size:.78rem;font-weight:750;color:#1e3a5f}
 </style></head><body><a class="skip" href="#content" onclick="event.preventDefault();document.querySelector('main').focus()">본문으로 이동</a><div class="shell"><header id="header"></header><main id="content" tabindex="-1"></main><footer class="site-footer" aria-label="오리온글로벌 사업자 정보"><div class="sf-links"><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="../delete-account.html">계정 삭제 안내</a></div><div class="sf-biz"><p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p><p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p></div><p class="sf-note">© 오리온글로벌 · 우리동네 모아 · 테스트 화면</p>
 <button class="source-copy" id="copy-source" type="button">소스 복사</button>
 <p id="copy-status" role="status" aria-live="polite"></p>
@@ -1012,7 +1023,7 @@ const shops=[
  ['parkgolf','그린 실내파크골프장','스포츠','안산시 단원구','실내파크골프 당구장 스크린야구 스포츠','pin',9,'고잔동',37.3195,126.8185,[],'sports','실내파크골프']
 ];
 
-/* ---------- v2.7 🗂️ 상위 9대 카테고리 · 2단계 세부 업종 (사장님앱 MOA_TOP_CATS와 동일) ---------- */
+/* ---------- v2.7 🗂️ 상위 10대 카테고리 · 2단계 세부 업종 (사장님앱 MOA_TOP_CATS와 동일) ---------- */
 const MOA_TOP_CATS=[
  {key:'mart',emoji:'🛒',label:'마트·슈퍼',subs:['동네마트','식자재마트','슈퍼','편의점','정육점','수산시장/생선가게','청과/야채','반찬가게','떡집','건강식품']},
  {key:'restaurant',emoji:'🍽️',label:'식당',food:true,subs:[]},
@@ -1022,11 +1033,12 @@ const MOA_TOP_CATS=[
  {key:'goods',emoji:'🧴',label:'용품·생활판매',subs:['생활용품','주방용품','문구/사무','철물/공구','인테리어/조명','가전/전자','휴대폰/PC','자동차용품','반려동물','꽃/화원','의료/건강기기']},
  {key:'farm',emoji:'🌱',label:'산지직송',subs:['과일/채소','쌀/잡곡','수산물','축산물','지역 특산물','가공식품']},
  {key:'service',emoji:'✂️',label:'뷰티·생활서비스',subs:['미용실','네일/속눈썹','피부/마사지','세탁·수선','집수리/설비','청소','이사','학원/교습','사진/인쇄','대리운전']},
- {key:'etc',emoji:'🏪',label:'기타 판매점',subs:['안경/보청기','금은방/시계','서점','완구','악기','중고/리사이클','캠핑/낚시','떡/베이커리','기타 자유업종']}
+ {key:'etc',emoji:'🏪',label:'기타 판매점',subs:['안경/보청기','금은방/시계','서점','완구','악기','중고/리사이클','캠핑/낚시','떡/베이커리','기타 자유업종']},
+ {key:'stay',emoji:'🏨',label:'숙소',subs:['호텔','모텔','펜션','게스트하우스','캠핑·글램핑']}
 ];
 function topCatDef(key){for(let i=0;i<MOA_TOP_CATS.length;i++)if(MOA_TOP_CATS[i].key===key)return MOA_TOP_CATS[i];return null}
 function moaIsFoodTop(key){return key==='restaurant'||key==='delivery'}
-const TOPCAT_IMG={mart:'../assets/cats/cat_mart.webp',restaurant:'../assets/cats/cat_restaurant.webp',delivery:'../assets/cats/cat_delivery.webp',sports:'../assets/cats/cat_sports.webp',fashion:'../assets/cats/cat_fashion.webp',goods:'../assets/cats/cat_goods.webp',farm:'../assets/cats/cat_farm.webp',service:'../assets/cats/cat_service.webp',etc:'../assets/cats/cat_etc.webp'};
+const TOPCAT_IMG={mart:'../assets/cats/cat_mart.webp',restaurant:'../assets/cats/cat_restaurant.webp',delivery:'../assets/cats/cat_delivery.webp',sports:'../assets/cats/cat_sports.webp',fashion:'../assets/cats/cat_fashion.webp',goods:'../assets/cats/cat_goods.webp',farm:'../assets/cats/cat_farm.webp',service:'../assets/cats/cat_service.webp',etc:'../assets/cats/cat_etc.webp',stay:'../assets/cats/cat_stay.webp'};
 const QUICK_IMG={jobs_seek:'../assets/cats/quick_jobs_seek.webp',jobs_offer:'../assets/cats/quick_jobs_offer.webp',gift:'../assets/cats/quick_gift2.webp',ticket:'../assets/cats/quick_coupon2.webp'};
 
 /* ---------- v2.9 전국 17개 시·도 → 시·군·구 2단계 지역 선택 ---------- */
@@ -1158,6 +1170,7 @@ const products=[
 
 /* ---------- v4.1 🧪 하위 카테고리별 [테스트] 업소 (assets/data/test_stores_seed.js · 관리자에서 일괄 숨기기/삭제) ---------- */
 const TEST_HIDE_KEY='moa_test_hide_test_stores_v1';
+const TEST_SEED_META={};
 function readTestHide(){
   try{const v=JSON.parse(localStorage.getItem(TEST_HIDE_KEY)||'null');if(v&&typeof v==='object')return {allHidden:!!v.allHidden,deletedAll:!!v.deletedAll,hidden:Array.isArray(v.hidden)?v.hidden:[],deleted:Array.isArray(v.deleted)?v.deleted:[]};}catch(e){}
   return {allHidden:false,deletedAll:false,hidden:[],deleted:[]};
@@ -1172,7 +1185,7 @@ function moaTestStoreVisible(st,h){
 function moaTestShopRow(st){
   const def=topCatDef(st.top_cat)||{label:st.top_cat};
   return [st.id,st.name,def.label,st.area,
-    [st.name,st.sub_cat,(st.food_category||[]).join(' '),st.area,st.dong||''].join(' '),
+    [st.name,st.sub_cat,(st.food_category||[]).join(' '),st.area,st.dong||'',(st.top_cat==='stay'?('숙소 숙박 객실 '+(st.products||[]).map(p=>p.name).join(' ')):'')].join(' '),
     st.icon||'store',null,st.dong||st.area,st.lat,st.lng,st.food_category||[],st.top_cat,st.sub_cat||'',st.rating||4.7];
 }
 function moaTestProductRows(st){
@@ -1183,6 +1196,7 @@ function moaTestProductRows(st){
   if(!seed||!Array.isArray(seed.stores))return;
   const h=readTestHide();
   seed.stores.forEach(st=>{
+    TEST_SEED_META[st.id]=st;
     if(!moaTestStoreVisible(st,h))return;
     if(shops.some(x=>x[0]===st.id))return;
     shops.push(moaTestShopRow(st));
@@ -1249,10 +1263,33 @@ function rsvBizNoFmt(v){
   return d||String(v||'');
 }
 function rsvDepositOf(amount){return Math.max(0,Math.round((Number(amount)||0)*0.1))}
+
+/* v4.5 🏨 숙소 상세 · 숙박 안내 (체크인/체크아웃) */
+function rsvIsStay(s){return shopTop(s)==='stay'}
+function staySchedule(s){
+  const m=TEST_SEED_META[s[0]]||{};
+  return {ci:m.check_in||'15:00',co:m.check_out||'11:00'};
+}
+function stayBarHtml(s){
+  const t=staySchedule(s);
+  return '<div class="sd-stay" id="sdStayBar" role="note" aria-label="숙박 안내">'+
+    '<div class="sd-stay-head"><span class="sd-stay-ico" aria-hidden="true">🏨</span><span>숙박 안내 · <b>체크인 '+escapeText(t.ci)+'</b> · <b>체크아웃 '+escapeText(t.co)+'</b></span></div>'+
+    '<div class="sd-stay-sub">객실별 기준 인원·주말/성수기 요금은 아래 객실 안내를 확인해 주세요. · 체크인/체크아웃 시간은 객실마다 다를 수 있어요.</div>'+
+  '</div>';
+}
+function stayInfoHtml(s,d,rcfg){
+  const t=staySchedule(s);
+  return '<div class="sd-info sd-stay-info" id="sdStayInfo">'+
+    '<div class="sd-info-row"><span>🛏️ 객실</span><span><b>'+d.items.length+'</b>가지 · 기준 인원은 객실 안내 참고</span></div>'+
+    '<div class="sd-info-row"><span>💰 예약금</span><span>'+(rcfg.depositType==='percent10'?'<b>계약금 10%</b> · 에스크로 보관 (시연)':'<b>계약금 없음</b> · 무료 예약')+'</span></div>'+
+    '<div class="sd-info-row"><span>💳 결제</span><span>카드 · 계좌이체(현금)</span></div>'+
+    '<div class="sd-info-row"><span>🛎️ 체크인 · 체크아웃</span><span><b>'+escapeText(t.ci)+'</b> · <b>'+escapeText(t.co)+'</b></span></div>'+
+  '</div>';
+}
 function isReservationShop(s){
   if(!s)return false;
   const top=shopTop(s);
-  if(top==='restaurant'||top==='delivery')return true;
+  if(top==='restaurant'||top==='delivery'||top==='stay')return true;
   const seller=sellerDbStore(s[0]);const st=seller?seller.store:null;
   if(st){
     const bt=String(st.biz_type||'');const bm=(st.biz_meta&&typeof st.biz_meta==='object')?st.biz_meta:{};
@@ -1262,7 +1299,7 @@ function isReservationShop(s){
 }
 function reservationCfg(s){
   if(!isReservationShop(s))return {eligible:false,enabled:false,depositType:'none',bizRegNo:''};
-  const seller=sellerDbStore(s[0]);const st=seller?seller.store:null;
+  const seller=sellerDbStore(s[0]);const st=seller?seller.store:(TEST_SEED_META[s[0]]||null);
   const enabled=st?((st.reservation_enabled===undefined||st.reservation_enabled===null)?true:!moaOffFlag(st.reservation_enabled)):true;
   const depositType=(st&&st.reservation_deposit_type==='percent10')?'percent10':'none';
   const bizRegNo=st?(st.biz_reg_no||st.business_no||''):'';
@@ -1271,7 +1308,8 @@ function reservationCfg(s){
 function rsvInit(s){
   const member=getTestMember();
   const co=readCheckoutInfo();
-  rsvState={shop:s[0],open:true,date:rsvDefaultDate(),time:'19:00',party:'4',amount:'100000',name:(member&&member.name)||'',contact:co.contact||'',note:'',pay:'card'};
+  const stay=rsvIsStay(s);
+  rsvState={shop:s[0],open:true,date:rsvDefaultDate(),time:stay?'15:00':'19:00',party:stay?'2':'4',amount:'100000',name:(member&&member.name)||'',contact:co.contact||'',note:'',pay:'card'};
 }
 function rsvSyncFields(){
   if(!rsvState)return;
@@ -1292,6 +1330,7 @@ function rsvSubNoteHtml(dep10,amount){
 function rsvModalHtml(s,d){
   const cfg=reservationCfg(s);
   const dep10=cfg.depositType==='percent10';
+  const stay=rsvIsStay(s);
   const st=rsvState||{};
   const pay=st.pay==='bank'?'bank':'card';
   const payHtml=dep10?'<div class="rsv-field"><span class="rsv-label">결제 수단 *</span>'+
@@ -1300,18 +1339,20 @@ function rsvModalHtml(s,d){
         '<button type="button" class="rsv-payopt" data-rsv-pay="bank" aria-pressed="'+(pay==='bank')+'">🏦 계좌이체(현금)<small>우리동네 모아 에스크로 계좌 입금</small></button>'+
       '</div></div>':'';
   const escrow=dep10?'<div class="rsv-escrow" id="rsvEscrowBox">🔒 <b>에스크로 안심 보관</b> — 계약금은 <b>우리동네 모아 안심 에스크로 계좌</b>에 안전하게 보관되며, <b>입금 확인 즉시 사장님께 통보</b>돼요.<br><span class="rsv-escrow-sub">(현재 시연판 · 정식 PG/에스크로 연동 예정 · 토스페이먼츠 지급대행)</span></div>':'';
-  const receipt='<div class="rsv-receipt">🧾 예약금·음식값의 카드전표/현금영수증은 <b>가게 사장님 사업자(서브몰)</b> 명의로 발행돼요.'+(cfg.bizRegNo?' (사업자등록번호 '+rsvBizNoFmt(cfg.bizRegNo)+')':'')+'</div>';
+  const receipt='<div class="rsv-receipt">🧾 예약금·'+(stay?'숙박비':'음식값')+'의 카드전표/현금영수증은 <b>가게 사장님 사업자(서브몰)</b> 명의로 발행돼요.'+(cfg.bizRegNo?' (사업자등록번호 '+rsvBizNoFmt(cfg.bizRegNo)+')':'')+'</div>';
+  const sched=stay?staySchedule(s):null;
+  const stayNote=stay?'<span class="rsv-stay-note">🛎️ 체크인 '+escapeText(sched.ci)+' · 체크아웃 '+escapeText(sched.co)+' (객실별 안내 참고)</span><br>':'';
   return '<div class="sd-modal-backdrop" data-rsv-backdrop>'+
-    '<div class="sd-modal rsv-modal" role="dialog" aria-modal="true" aria-label="식당 예약하기" id="rsvModal">'+
-      '<div class="rsv-head"><h2>📅 식당 예약하기</h2><button type="button" class="auth-close" data-rsv-close aria-label="닫기">✕</button></div>'+
-      '<div class="rsv-shop">'+escapeText(s[1])+' · '+(dep10?'<span class="rsv-badge dep">💰 계약금 10% 받는 매장</span>':'<span class="rsv-badge free">무료 예약 · 계약금 없음</span>')+'</div>'+
+    '<div class="sd-modal rsv-modal" role="dialog" aria-modal="true" aria-label="'+(stay?'숙박 예약하기':'식당 예약하기')+'" id="rsvModal">'+
+      '<div class="rsv-head"><h2>'+(stay?'🏨 숙박 예약하기':'📅 식당 예약하기')+'</h2><button type="button" class="auth-close" data-rsv-close aria-label="닫기">✕</button></div>'+
+      '<div class="rsv-shop">'+escapeText(s[1])+' · '+(dep10?'<span class="rsv-badge dep">💰 계약금 10% 받는 매장</span>':'<span class="rsv-badge free">무료 예약 · 계약금 없음</span>')+'<br>'+stayNote+'</div>'+
       '<div class="rsv-grid">'+
-        '<div class="rsv-field"><label for="rsvDate">방문 날짜 *</label><input class="rsv-input" type="date" id="rsvDate" data-rsv-field="date" value="'+escapeText(st.date||'')+'" min="'+rsvTodayStr()+'"></div>'+
-        '<div class="rsv-field"><label for="rsvTime">방문 시간 *</label><input class="rsv-input" type="time" id="rsvTime" data-rsv-field="time" value="'+escapeText(st.time||'')+'"></div>'+
+        '<div class="rsv-field"><label for="rsvDate">'+(stay?'체크인 날짜 *':'방문 날짜 *')+'</label><input class="rsv-input" type="date" id="rsvDate" data-rsv-field="date" value="'+escapeText(st.date||'')+'" min="'+rsvTodayStr()+'"></div>'+
+        '<div class="rsv-field"><label for="rsvTime">'+(stay?'체크인 시간 *':'방문 시간 *')+'</label><input class="rsv-input" type="time" id="rsvTime" data-rsv-field="time" value="'+escapeText(st.time||'')+'"></div>'+
       '</div>'+
       '<div class="rsv-grid">'+
-        '<div class="rsv-field"><label for="rsvParty">인원 수 *</label><input class="rsv-input" type="number" id="rsvParty" data-rsv-field="party" inputmode="numeric" min="1" max="50" value="'+escapeText(st.party||'')+'"></div>'+
-        '<div class="rsv-field"><label for="rsvAmount">예상 메뉴 / 금액(원)</label><input class="rsv-input" type="number" id="rsvAmount" data-rsv-field="amount" inputmode="numeric" min="0" step="1000" value="'+escapeText(st.amount||'')+'"></div>'+
+        '<div class="rsv-field"><label for="rsvParty">'+(stay?'숙박 인원 *':'인원 수 *')+'</label><input class="rsv-input" type="number" id="rsvParty" data-rsv-field="party" inputmode="numeric" min="1" max="50" value="'+escapeText(st.party||'')+'"></div>'+
+        '<div class="rsv-field"><label for="rsvAmount">'+(stay?'객실 / 예상 금액(원)':'예상 메뉴 / 금액(원)')+'</label><input class="rsv-input" type="number" id="rsvAmount" data-rsv-field="amount" inputmode="numeric" min="0" step="1000" value="'+escapeText(st.amount||'')+'"></div>'+
       '</div>'+
       (dep10?'<div class="rsv-deposit" id="rsvDepositPreview">'+rsvDepositLineHtml(st.amount)+'</div>':'')+
       payHtml+escrow+
@@ -1319,9 +1360,9 @@ function rsvModalHtml(s,d){
         '<div class="rsv-field"><label for="rsvName">예약자 이름 *</label><input class="rsv-input" type="text" id="rsvName" data-rsv-field="name" maxlength="20" placeholder="예: 홍길동" value="'+escapeText(st.name||'')+'"></div>'+
         '<div class="rsv-field"><label for="rsvContact">연락처 *</label><input class="rsv-input" type="tel" id="rsvContact" data-rsv-field="contact" inputmode="tel" maxlength="20" placeholder="010-0000-0000" value="'+escapeText(st.contact||'')+'"></div>'+
       '</div>'+
-      '<div class="rsv-field"><label for="rsvNote">요청사항</label><input class="rsv-input" type="text" id="rsvNote" data-rsv-field="note" maxlength="120" placeholder="예: 창가 자리 부탁해요" value="'+escapeText(st.note||'')+'"></div>'+
+      '<div class="rsv-field"><label for="rsvNote">요청사항</label><input class="rsv-input" type="text" id="rsvNote" data-rsv-field="note" maxlength="120" placeholder="'+(stay?'예: 레이트 체크아웃 · 조용한 방 부탁해요':'예: 창가 자리 부탁해요')+'" value="'+escapeText(st.note||'')+'"></div>'+
       receipt+
-      '<button type="button" class="rsv-submit" id="rsvSubmitBtn" data-rsv-submit>📅 예약 요청하기</button>'+
+      '<button type="button" class="rsv-submit" id="rsvSubmitBtn" data-rsv-submit>'+(stay?'🏨 숙박 예약 요청하기':'📅 예약 요청하기')+'</button>'+
       '<div class="rsv-sub-note" id="rsvSubNote">'+rsvSubNoteHtml(dep10,st.amount)+'</div>'+
     '</div></div>';
 }
@@ -1331,19 +1372,20 @@ function submitReservation(){
   const s=shopById(rsvState.shop); if(!s)return;
   const cfg=reservationCfg(s);
   if(!cfg.enabled){showToast('이 가게는 지금 예약을 받지 않아요.');return}
+  const stay=rsvIsStay(s);
   const date=String(rsvState.date||'').trim();
   const time=String(rsvState.time||'').trim();
   const party=Math.floor(Number(rsvState.party)||0);
   const amount=Math.max(0,Math.floor(Number(rsvState.amount)||0));
   const name=String(rsvState.name||'').trim();
   const contact=String(rsvState.contact||'').trim();
-  if(!date){showToast('방문 날짜를 선택해 주세요.');return}
-  if(!time){showToast('방문 시간을 선택해 주세요.');return}
-  if(!(party>=1)){showToast('인원 수를 1명 이상 입력해 주세요.');return}
+  if(!date){showToast(stay?'체크인 날짜를 선택해 주세요.':'방문 날짜를 선택해 주세요.');return}
+  if(!time){showToast(stay?'체크인 시간을 선택해 주세요.':'방문 시간을 선택해 주세요.');return}
+  if(!(party>=1)){showToast(stay?'숙박 인원을 1명 이상 입력해 주세요.':'인원 수를 1명 이상 입력해 주세요.');return}
   if(!name){const el=document.getElementById('rsvName');if(el)el.focus();showToast('예약자 이름을 입력해 주세요.');return}
   if(!/^[0-9+\-\s()]{9,20}$/.test(contact)){const el=document.getElementById('rsvContact');if(el)el.focus();showToast('연락처를 010-0000-0000 형식으로 입력해 주세요.');return}
   const dep10=cfg.depositType==='percent10';
-  if(dep10&&!(amount>0)){const el=document.getElementById('rsvAmount');if(el)el.focus();showToast('예상 메뉴 금액을 입력해 주세요. (계약금 10% 자동 계산)');return}
+  if(dep10&&!(amount>0)){const el=document.getElementById('rsvAmount');if(el)el.focus();showToast(stay?'객실 / 예상 금액을 입력해 주세요. (계약금 10% 자동 계산)':'예상 메뉴 금액을 입력해 주세요. (계약금 10% 자동 계산)');return}
   const deposit=dep10?rsvDepositOf(amount):0;
   const pay=rsvState.pay==='bank'?'bank':'card';
   const nowIso=new Date().toISOString();
@@ -1387,7 +1429,7 @@ function reservationsView(){
   const all=readReservations().slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
   const head=back('내 정보','#me')+heading('내 예약');
   if(!all.length){
-    return head+'<div class="empty"><div class="empty-ico" aria-hidden="true">📅</div><strong>아직 예약이 없어요.</strong><p>식당·배달 가게 상세에서 📅 예약하기로 예약해 보세요.</p><a class="secondary" href="#stores">가게 둘러보기</a></div>';
+    return head+'<div class="empty"><div class="empty-ico" aria-hidden="true">📅</div><strong>아직 예약이 없어요.</strong><p>식당·배달·숙소 가게 상세에서 📅 예약하기로 예약해 보세요.</p><a class="secondary" href="#stores">가게 둘러보기</a></div>';
   }
   let h=head+'<p class="count" role="status">전체 '+all.length+'건</p>';
   all.forEach(r=>{
@@ -1412,7 +1454,7 @@ function reservationsView(){
 }
 function meReservationsRowHtml(){
   const n=readReservations().length;
-  return row('내 예약'+(n?' <span class="cnt-badge">'+n+'</span>':''),'식당 예약 · 계약금 에스크로 현황','list','#reservations');
+  return row('내 예약'+(n?' <span class="cnt-badge">'+n+'</span>':''),'식당·숙소 예약 · 계약금 에스크로 현황','list','#reservations');
 }
 
 /* ---------- v4.2 🪑 테이블 QR — 테이블 배지 · 직원 호출 · 테이블 주문 ---------- */
@@ -1459,11 +1501,17 @@ const MOA_DEFAULT_STORE_CATS={
   goods:['인기상품','신상품','베스트','생활용품','행사특가'],
   farm:['인기상품','제철특가','선물세트','소포장','정기배송'],
   service:['인기서비스','기본·케어','패키지','추천제품'],
+  stay:['인기객실','숙박','대실/당일','추가 옵션','행사특가'],
   etc:['인기상품','신상품','추천','행사특가']
 };
 const MOA_DEFAULT_SUB_CATS={
   '카페·디저트':['인기메뉴','커피','음료·차','디저트','세트'],
-  '정육점':['인기상품','한우','한돈','양념육','선물세트']
+  '정육점':['인기상품','한우','한돈','양념육','선물세트'],
+  '호텔':['인기객실','스탠다드','디럭스·스위트','조식·옵션'],
+  '모텔':['인기객실','대실/당일','숙박','특실·VIP','추가 옵션'],
+  '펜션':['인기객실','커플·독채','가족·복층','바베큐·옵션'],
+  '게스트하우스':['인기객실','도미토리','프라이빗','조식·옵션'],
+  '캠핑·글램핑':['인기객실','글램핑','오토캠핑','장작·바베큐']
 };
 function moaDefaultStoreCats(topKey,subKey){
   const sub=String(subKey||'');
@@ -1652,6 +1700,8 @@ function storeDetailData(s){
   const base=STORE_MENUS[id]||null;
   const seller=sellerDbStore(id);
   const sellerSt=seller?seller.store:null;
+  const seedMeta=TEST_SEED_META[id]||null;
+  const metaSt=sellerSt||seedMeta;
   const preset=moaDefaultStoreCats(shopTop(s),shopSub(s));
   const sellerCats=(sellerSt&&Array.isArray(sellerSt.cats)&&sellerSt.cats.length)?sellerSt.cats.map(x=>String(x)).filter(Boolean):null;
   const tabs=(sellerCats&&sellerCats.length?sellerCats:preset).slice();
@@ -1716,8 +1766,8 @@ function storeDetailData(s){
       });
     });
   }
-  const deliveryEnabled=!(sellerSt&&moaOffFlag(sellerSt.delivery_enabled));
-  const pickupServiceEnabled=!(sellerSt&&moaOffFlag(sellerSt.pickup_service_enabled));
+  const deliveryEnabled=!(metaSt&&moaOffFlag(metaSt.delivery_enabled));
+  const pickupServiceEnabled=!(metaSt&&moaOffFlag(metaSt.pickup_service_enabled));
   const laundryShop=moaIsLaundryShop(sellerSt,s);
   const eta=base?base.eta:{delivery:(shopTop(s)==='delivery'?35:40),pickup:25};
   const reviews=base?base.reviews:Math.round(shopRating(id)*10)*17;
@@ -1734,6 +1784,7 @@ function storeDetailData(s){
     it.dlvLabel=(dt==='free'||dfe<=0)?'무료배달':('배달비 '+dfe.toLocaleString('ko-KR')+'원');
   });
   if(!deliveryEnabled)items.forEach(it=>{it.dlvType='free';it.dlvFee=0;it.dlvLabel='방문 수령 전용'});
+  if(shopTop(s)==='stay')items.forEach(it=>{it.dlvLabel=''});
   const origin=(base&&base.origin)||(sellerSt&&sellerSt.description)||'매장·원산지 정보는 가게에서 등록한 내용을 기준으로 안내해요.';
   const allergy=(base&&base.allergy)||'알레르기 유발 성분이 있는 메뉴는 주문 전에 꼭 확인해 주세요.';
   const customerNote=(base&&base.customerNote)||'';
@@ -1763,8 +1814,10 @@ function sdInfoModalHtml(s,d){
       '<div class="sd-modal-head"><h2>매장·원산지정보</h2><button type="button" class="auth-close" data-sd-info-close aria-label="닫기">✕</button></div>'+
       '<p><b>가게</b>'+escapeText(s[1])+' · '+escapeText(shopCatText(s))+' · '+escapeText(shopArea(s))+'</p>'+
       (d.address?'<p><b>매장 주소</b>'+escapeText(d.address+(d.addressDetail&&d.address.indexOf(d.addressDetail)<0?' '+d.addressDetail:''))+'</p>':'')+
-      '<p><b>도착 예상 시간</b>배달 '+d.eta.delivery+'분 · 픽업(포장) '+d.eta.pickup+'분</p>'+
-      '<p><b>최소주문 · 배달비</b>최소주문 '+(d.minOrder?d.minOrder.toLocaleString('ko-KR')+'원':'제한 없음')+' · 배달비 '+d.fee.toLocaleString('ko-KR')+'원 ('+d.freeFrom.toLocaleString('ko-KR')+'원 이상 무료)</p>'+
+      (rsvIsStay(s)
+        ? '<p><b>숙박 안내</b>체크인 '+escapeText(staySchedule(s).ci)+' · 체크아웃 '+escapeText(staySchedule(s).co)+' · 기준 인원·주말/성수기 요금은 객실 안내 참고</p>'
+        : '<p><b>도착 예상 시간</b>배달 '+d.eta.delivery+'분 · 픽업(포장) '+d.eta.pickup+'분</p>'+
+          '<p><b>최소주문 · 배달비</b>최소주문 '+(d.minOrder?d.minOrder.toLocaleString('ko-KR')+'원':'제한 없음')+' · 배달비 '+d.fee.toLocaleString('ko-KR')+'원 ('+d.freeFrom.toLocaleString('ko-KR')+'원 이상 무료)</p>')+
       '<p><b>원산지</b>'+escapeText(d.origin)+'</p>'+
       '<p><b>알레르기 · 주의사항</b>'+escapeText(d.allergy)+'</p>'+
       (d.customerNote?'<p><b>포장·배달 안내</b>'+escapeText(d.customerNote)+'</p>':'')+
@@ -1818,8 +1871,9 @@ function shopView(s){
   const n=cartCount();
   const tableNo=currentHashTableNo();
   const rcfg=reservationCfg(s);
+  const isStay=rsvIsStay(s);
   const rsvBar=(rcfg.eligible&&rcfg.enabled)?'<div class="sd-reserve" id="sdReserveBar">'+
-      '<button type="button" class="sd-reserve-btn" id="sdReserveBtn" data-rsv-open aria-haspopup="dialog">📅 예약하기</button>'+
+      '<button type="button" class="sd-reserve-btn" id="sdReserveBtn" data-rsv-open aria-haspopup="dialog">'+(isStay?'📅 숙박 예약하기':'📅 예약하기')+'</button>'+
       '<span class="sd-reserve-hint">'+(rcfg.depositType==='percent10'?'💰 계약금 10% · 노쇼 방지':'무료 예약 · 계약금 없음')+'</span>'+
     '</div>':'';
   const tableBar=tableNo?'<div class="sd-table-bar" id="sdTableBar" data-table-bar="'+escapeText(tableNo)+'">'+
@@ -1828,7 +1882,7 @@ function shopView(s){
         ['water','utensils','staff','bill'].map(k=>'<button type="button" class="sd-call-btn" data-table-call="'+k+'">'+({water:'💧 물 주세요',utensils:'🥄 수저·냅킨',staff:'🙋 직원 불러주세요',bill:'🧾 계산 요청'})[k]+'</button>').join('')+
       '</div>'+
     '</div>':'';
-  return '<div class="sd" data-shop-id="'+escapeText(id)+'">'+
+  return '<div class="sd'+(isStay?' sd-stay-mode':'')+'" data-shop-id="'+escapeText(id)+'">'+
     tableBar+
     '<div class="sd-hero" id="sdHero">'+
       '<div class="sd-track" style="transform:translateX(-'+heroIdx*100+'%)">'+slides+'</div>'+
@@ -1848,20 +1902,24 @@ function shopView(s){
       '<div><span class="sd-benefit">'+escapeText(shopBenefit(s))+'</span></div>'+
     '</div>'+
     rsvBar+
-    (delivOk
+    (isStay
+      ? stayBarHtml(s)
+      : (delivOk
       ? '<div class="sd-ful" role="tablist" aria-label="수령 방식">'+
         '<button type="button" role="tab" class="sd-fulbtn" data-sd-ful="delivery" aria-selected="'+(sdState.fulfill!=='pickup')+'">배달 <b>'+d.eta.delivery+'분</b></button>'+
         '<button type="button" role="tab" class="sd-fulbtn" data-sd-ful="pickup" aria-selected="'+(sdState.fulfill==='pickup')+'">픽업(포장) <b>'+d.eta.pickup+'분</b></button>'+
       '</div>'
-      : '<div class="sd-ful is-off" role="status" data-sd-pickup-only><span class="sd-fulonly">🏪 방문 수령 전용 <small>이 가게는 배달을 하지 않아요 · 픽업(포장) '+d.eta.pickup+'분</small></span></div>')+
-    '<div class="sd-info">'+
+      : '<div class="sd-ful is-off" role="status" data-sd-pickup-only><span class="sd-fulonly">🏪 방문 수령 전용 <small>이 가게는 배달을 하지 않아요 · 픽업(포장) '+d.eta.pickup+'분</small></span></div>'))+
+    (isStay
+      ? stayInfoHtml(s,d,rcfg)
+      : '<div class="sd-info">'+
       '<div class="sd-info-row"><span class="sd-info-main"><i aria-hidden="true">🕒</i><span>'+(delivOk?'도착까지 약 ':'픽업(포장) 약 ')+'<b>'+etaNow+'분</b></span></span><button type="button" class="sd-info-link" data-sd-info-open>매장·원산지정보 ›</button></div>'+
       '<div class="sd-info-row"><span>최소주문</span><b>'+(d.minOrder?d.minOrder.toLocaleString('ko-KR')+'원':'제한 없음')+'</b></div>'+
       (delivOk
         ? '<div class="sd-info-row"><span>배달비</span><span class="sd-fee">'+d.fee.toLocaleString('ko-KR')+'원 <small>('+d.freeFrom.toLocaleString('ko-KR')+'원 이상 무료)</small></span></div>'
         : '<div class="sd-info-row"><span>배달</span><span class="sd-fee">배달 안 함 · <b>방문 수령 전용 (배달비 0원)</b></span></div>')+
-    '</div>'+
-    '<div class="sd-perk">🍀 우리동네 모아 혜택 · '+escapeText(shopBenefit(s))+(delivOk?(sdState.fulfill==='pickup'?(shopBenefit(s).indexOf('포장')<0?' · 픽업(포장) 가능':''):(shopBenefit(s).indexOf('배달')<0?' · 배달·포장 가능':'')):' · 방문 수령 전용')+'</div>'+
+    '</div>')+
+    '<div class="sd-perk">🍀 우리동네 모아 혜택 · '+escapeText(shopBenefit(s))+(isStay?' · 예약금 에스크로 안전 보관 (시연)':(delivOk?(sdState.fulfill==='pickup'?(shopBenefit(s).indexOf('포장')<0?' · 픽업(포장) 가능':''):(shopBenefit(s).indexOf('배달')<0?' · 배달·포장 가능':'')):' · 방문 수령 전용'))+'</div>'+
     '<form class="sd-search finder" role="search" id="sd-search-form" onsubmit="return false;">'+icon('search')+
       '<input id="sd-search" type="search" placeholder="'+escapeText(s[1])+' 내 메뉴/상품을 찾아보세요" aria-label="매장 내 메뉴·상품 검색" value="'+escapeText(sdState.q)+'" autocomplete="off" enterkeyhint="search">'+
       '<button type="button" class="search-clear" data-sd-qclear aria-label="검색어 지우기"'+(sdState.q?'':' hidden')+'>×</button>'+
@@ -2189,7 +2247,7 @@ let toastTimer=null;
 const content=document.querySelector('main');
 function row(title,sub,key,href){return '<a class="row" href="'+href+'"><span class="tileicon">'+icon(key)+'</span><span class="copy"><strong>'+title+'</strong><small>'+sub+'</small></span>'+icon('next','end')+'</a>'}
 function heading(title){return '<div class="page-title"><h1>'+title+'</h1></div>'}
-const SEARCH_SUGGEST=['마트','정육','치킨','한식','감귤','커피','당구장'];
+const SEARCH_SUGGEST=['마트','정육','치킨','한식','감귤','커피','당구장','숙소','펜션','호텔'];
 function searchForm(query=''){return '<form class="finder" role="search" id="search-form">'+icon('search')+'<input name="q" aria-label="가게나 상품 검색" placeholder="가게나 상품 검색" type="search" autocomplete="off" enterkeyhint="search" value="'+escapeText(query)+'"><button type="button" class="search-clear" data-search-clear aria-label="검색어 지우기"'+(query?'':' hidden')+'>×</button><button type="submit" class="search-go">검색</button></form>'}
 function searchSuggestHtml(extra){return '<div class="search-suggest'+(extra?' '+extra:'')+'" aria-label="추천 인기 검색어"><span class="ss-label">인기 검색어</span>'+SEARCH_SUGGEST.map(w=>'<button type="button" class="ss-chip" data-search-suggest="'+escapeText(w)+'">'+escapeText(w)+'</button>').join('')+'</div>'}
 function quick(title,key,href,sub){const src=QUICK_IMG[key];return '<a href="'+href+'"><i>'+(src?'<img src="'+src+'" alt="" width="56" height="56">':icon(key))+'</i><span class="qk-label">'+title+'</span>'+(sub?'<small class="qk-sub">'+sub+'</small>':'')+'</a>'}
@@ -2455,7 +2513,7 @@ function favoritesSection(favs){
   '</section>';
 }
 function topCatGridHtml(){
-  return '<div class="cat-ribbon"><small>CATEGORY</small><b>카테고리</b></div><div class="topcat-grid" id="topCatGrid" role="group" aria-label="상위 카테고리 9개">'+MOA_TOP_CATS.map(c=>{
+  return '<div class="cat-ribbon"><small>CATEGORY</small><b>카테고리</b></div><div class="topcat-grid" id="topCatGrid" role="group" aria-label="상위 카테고리 10개">'+MOA_TOP_CATS.map(c=>{
     const on=homeFoodOpen===c.key;
     const img=TOPCAT_IMG[c.key];
     return '<button type="button" class="topcat" data-topcat="'+c.key+'" aria-pressed="'+on+'">'+(img?'<img class="tc-img" src="'+img+'" alt="" width="56" height="56">':'<span class="tc-emoji" aria-hidden="true">'+c.emoji+'</span>')+'<span class="tc-name">'+escapeText(c.label)+'</span></button>';
@@ -2539,7 +2597,7 @@ function storeView(params){
   const hasResult=list.length>0||prodMatches.length>0;
   const activeFilter=!!(top||sub||food!=='전체'||favOnly||area.kind!=='all');
 
-  const topChips='<div class="sub-scroll topcat-scroll" role="group" aria-label="상위 카테고리 9개">'+
+  const topChips='<div class="sub-scroll topcat-scroll" role="group" aria-label="상위 카테고리 10개">'+
     '<button type="button" class="sub-chip" data-topcat="" aria-pressed="'+(!top)+'">전체</button>'+
     MOA_TOP_CATS.map(c=>'<button type="button" class="sub-chip" data-topcat="'+c.key+'" aria-pressed="'+(top===c.key)+'">'+c.emoji+' '+escapeText(c.label)+'</button>').join('')+
   '</div>';

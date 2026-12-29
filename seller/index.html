@@ -2360,6 +2360,7 @@ async function screenOwnerTableQr() {
     { key: 'service', label: '세탁·수선·수리', emoji: '🧺' },
     { key: 'delivery', label: '배달 전문', emoji: '🛵' },
     { key: 'etc', label: '꽃집·대리·기타', emoji: '✨' },
+    { key: 'stay', label: '숙소/호텔/펜션', emoji: '🏨' },
   ];
   var BIZ_MAP = {}; BIZ.forEach(function (b) { BIZ_MAP[b.key] = b; });
   // v1.6.0 — 🌾 농부·어부 산지직송 생산자 업종 (매장 업종 칩 BIZ에는 넣지 않음)
@@ -2762,7 +2763,7 @@ async function screenOwnerTableQr() {
       gallery: Array.isArray(s.gallery) ? s.gallery.slice() : [], cats: Array.isArray(s.cats) ? s.cats.slice() : [],
       delivery_enabled: !(s.delivery_enabled === 0 || s.delivery_enabled === false || s.delivery_enabled === '0' || s.delivery_enabled === 'false'),
       pickup_service_enabled: !(s.pickup_service_enabled === 0 || s.pickup_service_enabled === false || s.pickup_service_enabled === '0' || s.pickup_service_enabled === 'false'),
-      reservation_enabled: (s.reservation_enabled === undefined || s.reservation_enabled === null) ? ((s.biz_type === 'restaurant' || s.biz_type === 'delivery' || ((s.biz_meta || {}).top_cat === 'restaurant' || (s.biz_meta || {}).top_cat === 'delivery')) ? true : false) : !(s.reservation_enabled === 0 || s.reservation_enabled === false || s.reservation_enabled === '0' || s.reservation_enabled === 'false'),
+      reservation_enabled: (s.reservation_enabled === undefined || s.reservation_enabled === null) ? ((s.biz_type === 'restaurant' || s.biz_type === 'delivery' || s.biz_type === 'stay' || ((s.biz_meta || {}).top_cat === 'restaurant' || (s.biz_meta || {}).top_cat === 'delivery' || (s.biz_meta || {}).top_cat === 'stay')) ? true : false) : !(s.reservation_enabled === 0 || s.reservation_enabled === false || s.reservation_enabled === '0' || s.reservation_enabled === 'false'),
       reservation_deposit_type: s.reservation_deposit_type === 'percent10' ? 'percent10' : 'none',
       biz_reg_no: s.biz_reg_no || s.business_no || '',
       created_at: s.created_at,
@@ -2914,7 +2915,7 @@ async function screenOwnerTableQr() {
       full_address: (function () { var fa = String(data.full_address || '').trim(); return fa || [String(data.address || '').trim(), String(data.address_detail || '').trim()].filter(Boolean).join(' '); })(),
       delivery_enabled: (data.delivery_enabled === false || data.delivery_enabled === 0 || data.delivery_enabled === '0' || data.delivery_enabled === 'false') ? 0 : 1,
       pickup_service_enabled: (data.pickup_service_enabled === false || data.pickup_service_enabled === 0 || data.pickup_service_enabled === '0' || data.pickup_service_enabled === 'false') ? 0 : 1,
-      reservation_enabled: (bt === 'restaurant' || bt === 'delivery' || data.reservation_enabled === true || data.reservation_enabled === 1) ? 1 : 0,
+      reservation_enabled: (bt === 'restaurant' || bt === 'delivery' || bt === 'stay' || data.reservation_enabled === true || data.reservation_enabled === 1) ? 1 : 0,
       reservation_deposit_type: data.reservation_deposit_type === 'percent10' ? 'percent10' : 'none',
       biz_reg_no: String(data.biz_reg_no || data.business_no || '').replace(/[^0-9]/g, '').slice(0, 10),
     };
@@ -14756,7 +14757,7 @@ var MOA_FOOD_CATS = [
 var MOA_FOOD_CAT_NAMES = MOA_FOOD_CATS.map(function (c) { return c.name; });
 function moaIsFoodBiz(db) { return db === 'restaurant' || db === 'delivery'; }
 
-/* v2.7 — 🗂️ 상위 9대 카테고리 · 2단계 세부 업종 (소비자앱 MOA_TOP_CATS와 동일) */
+/* v2.7 — 🗂️ 상위 10대 카테고리 · 2단계 세부 업종 (소비자앱 MOA_TOP_CATS와 동일) */
 var MOA_TOP_CATS = [
   { key: 'mart', emoji: '🛒', label: '마트·슈퍼', subs: ['동네마트', '식자재마트', '슈퍼', '편의점', '정육점', '수산시장/생선가게', '청과/야채', '반찬가게', '떡집', '건강식품'] },
   { key: 'restaurant', emoji: '🍽️', label: '식당', food: true, subs: [] },
@@ -14766,12 +14767,13 @@ var MOA_TOP_CATS = [
   { key: 'goods', emoji: '🧴', label: '용품·생활판매', subs: ['생활용품', '주방용품', '문구/사무', '철물/공구', '인테리어/조명', '가전/전자', '휴대폰/PC', '자동차용품', '반려동물', '꽃/화원', '의료/건강기기'] },
   { key: 'farm', emoji: '🌱', label: '산지직송', subs: ['과일/채소', '쌀/잡곡', '수산물', '축산물', '지역 특산물', '가공식품'] },
   { key: 'service', emoji: '✂️', label: '뷰티·생활서비스', subs: ['미용실', '네일/속눈썹', '피부/마사지', '세탁·수선', '집수리/설비', '청소', '이사', '학원/교습', '사진/인쇄', '대리운전'] },
-  { key: 'etc', emoji: '🏪', label: '기타 판매점', subs: ['안경/보청기', '금은방/시계', '서점', '완구', '악기', '중고/리사이클', '캠핑/낚시', '떡/베이커리', '기타 자유업종'] }
+  { key: 'etc', emoji: '🏪', label: '기타 판매점', subs: ['안경/보청기', '금은방/시계', '서점', '완구', '악기', '중고/리사이클', '캠핑/낚시', '떡/베이커리', '기타 자유업종'] },
+  { key: 'stay', emoji: '🏨', label: '숙소', subs: ['호텔', '모텔', '펜션', '게스트하우스', '캠핑·글램핑'] }
 ];
 function moaTopDef(key) { for (var i = 0; i < MOA_TOP_CATS.length; i++) if (MOA_TOP_CATS[i].key === key) return MOA_TOP_CATS[i]; return null; }
 function moaTopIsFood(key) { return key === 'restaurant' || key === 'delivery'; }
 function moaTopSubs(key) { var d = moaTopDef(key); if (!d) return []; return moaTopIsFood(key) ? MOA_FOOD_CAT_NAMES : (d.subs || []); }
-var MOA_BIZ_TOP_MAP = { mart: 'mart', restaurant: 'restaurant', delivery: 'delivery', cafe: 'restaurant', sports: 'sports', butcher: 'mart', fashion: 'fashion', beauty: 'service', service: 'service', producer: 'farm', etc: 'etc' };
+var MOA_BIZ_TOP_MAP = { mart: 'mart', restaurant: 'restaurant', delivery: 'delivery', cafe: 'restaurant', sports: 'sports', butcher: 'mart', fashion: 'fashion', beauty: 'service', service: 'service', producer: 'farm', stay: 'stay', etc: 'etc' };
 function moaDefaultTopForBiz(key) { return MOA_BIZ_TOP_MAP[key] || 'etc'; }
 function moaTopChipsHtml(cur, mode) {
   var fn = mode === 'entry' ? 'moaEntryPickTopCat' : 'moaChangeStoreTopCat';
@@ -14823,6 +14825,8 @@ var MOA_BIZ_TYPES = [
     nameLabel: '상품명', namePh: '예: 제주 노지 감귤 3kg · 통영 생물 고등어 1kg', priceLabel: '가격' },
   { key: 'etc', db: 'etc', emoji: '✨', label: '꽃집 · 대리 · 기타', desc: '직접 업종명 입력 · 판매 형태', color: '#6B7280',
     nameLabel: '상품명', namePh: '예: 3단 축하 화환 · 시내 대리 5km · 현관 열쇠 수리', priceLabel: '가격' },
+  { key: 'stay', db: 'stay', emoji: '🏨', label: '숙소 · 호텔 · 펜션', desc: '호텔 · 모텔 · 펜션 · 게스트하우스 · 캠핑·글램핑', color: '#0E7490',
+    nameLabel: '객실명', namePh: '예: 스탠다드 더블룸 · 커플 독채 · 글램핑 텐트 A', priceLabel: '1박 요금' },
 ];
 
 /* 업종별 맞춤 입력칸 — type: text | chips(하나) | multi(여러 개) | toggle
@@ -14911,6 +14915,15 @@ var MOA_BIZ_FIELDS = {
     { k: 'forms', label: '판매 형태', type: 'multi', opts: ['예약', '픽업', '배달', '방문', '전국 택배'] },
     { k: 'note', label: '자유 안내', type: 'text', ph: '예: 24시간 연중무휴 · 당일 3시간 배송' },
   ],
+  stay: [
+    { k: 'check_in', label: '체크인 시간', type: 'chips', opts: ['15:00', '16:00', '17:00', '18:00'] },
+    { k: 'check_out', label: '체크아웃 시간', type: 'chips', opts: ['10:00', '11:00', '12:00'] },
+    { k: 'stay_type', label: '운영 형태', type: 'multi', opts: ['숙박', '대실·당일', '조식 제공', '바베큐·화로'] },
+    { k: 'stay_people', label: '기준 인원 · 최대 인원', type: 'text', ph: '예: 기준 2인 · 최대 4인' },
+    { k: 'stay_rooms', label: '객실 종류', type: 'text', ph: '예: 스탠다드 더블룸 · 디럭스 트윈룸 · 패밀리 스위트' },
+    { k: 'stay_note', label: '주말 · 성수기 요금 안내', type: 'text', ph: '예: 주말/성수기 요금 별도 · 입실 15:00 · 퇴실 11:00' },
+    { k: 'stay_amenity', label: '객실 비품 · 서비스', type: 'multi', opts: ['조식', '어메니티', '바베큐', '장작·화로', '수건', '주차'] },
+  ],
 };
 
 OWNER_BIZ_CATS = Object.assign({}, OWNER_BIZ_CATS, {
@@ -14921,6 +14934,7 @@ OWNER_BIZ_CATS = Object.assign({}, OWNER_BIZ_CATS, {
   etc: ['꽃집', '대리운전', '기타'],
   farm: ['과일', '채소', '쌀·잡곡', '수산', '가공품'],
   fisher: ['생선', '조개·굴', '건어물', '해산물'],
+  stay: ['인기객실', '스탠다드·디럭스', '숙박', '대실·당일', '조식·추가 옵션'],
 });
 OWNER_BIZ_EMOJIS = Object.assign({}, OWNER_BIZ_EMOJIS, {
   sports: ['🎱', '⛳', '🏌️', '🏋️', '🎯'],
@@ -14930,6 +14944,7 @@ OWNER_BIZ_EMOJIS = Object.assign({}, OWNER_BIZ_EMOJIS, {
   etc: ['✨', '💐', '🚗', '🔑', '🎈'],
   farm: ['🍊', '🍎', '🥬', '🍚', '🥔'],
   fisher: ['🐟', '🦐', '🦪', '🦑', '🐙'],
+  stay: ['🛏️', '🏨', '🏠', '⛺', '🔥', '🧖'],
 });
 OWNER_BIZ_OPTION_HINT = Object.assign({}, OWNER_BIZ_OPTION_HINT, {
   sports: '예: 18홀 라운드 · 2시간 · 룸/타석 지정',
@@ -14939,6 +14954,7 @@ OWNER_BIZ_OPTION_HINT = Object.assign({}, OWNER_BIZ_OPTION_HINT, {
   etc: '예: 리본 문구 · 희망 배송 시간 · 요청 사항',
   farm: '예: 3kg 1박스 · 당일 수확 · 무료배송',
   fisher: '예: 손질 여부 · 냉장/냉동 · 1kg',
+  stay: '예: 기준 2인(최대 4인) · 체크인 15:00 · 조식/바베큐 추가',
 });
 
 /* ---------- 업종 도우미 ---------- */
@@ -14993,7 +15009,7 @@ function moaBizSwitcherHtml(store, withSearch) {
   '</div>';
   if (withSearch) h += moaCategorySearchHtml(store);
   h += '<div class="foodcat-store-pick" id="storeTopCatPick" style="margin-top:8px">' +
-    '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">🗂️ 상위 카테고리 <span style="font-weight:600">— 손님 홈 9대 카테고리에 표시돼요</span></div>' +
+    '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">🗂️ 상위 카테고리 <span style="font-weight:600">— 손님 홈 10대 카테고리에 표시돼요</span></div>' +
     moaTopChipsHtml(topCur, 'store') +
   '</div>';
   if (moaTopIsFood(topCur)) {
@@ -15373,7 +15389,7 @@ function moaEntryStep2Html(st) {
       }).join('') + '</div></div>' +
     '<div class="field"><label class="label" for="suRoad">도로명·지번 주소 (번지 포함) <span class="req">*</span></label><input class="input" id="suRoad" placeholder="예: 광덕대로 123 또는 고잔동 543-1" value="' + esc(st.road || '') + '" oninput="S.sellerEntry.road=this.value"><div class="hint">번지까지 정확히 적어 주세요 — 손님 화면 「매장·원산지정보」에 표시돼요.</div></div>' +
     '<div class="field"><label class="label" for="suAddrDetail">상세주소 (층·호수·건물명) <span class="muted" style="font-weight:600">(선택)</span></label><input class="input" id="suAddrDetail" placeholder="예: 1층 102호" value="' + esc(st.detail || '') + '" oninput="S.sellerEntry.detail=this.value"></div>' +
-    '<div class="field" id="entryTopCatField"><label class="label">🗂️ 상위 카테고리 <span class="muted" style="font-weight:600">(손님 홈 9대 카테고리 · 선택)</span></label>' + moaTopChipsHtml(st.topCat || '', 'entry') + '<div class="hint">손님이 홈 화면 9대 카테고리에서 내 가게를 찾아요.</div></div>' +
+    '<div class="field" id="entryTopCatField"><label class="label">🗂️ 상위 카테고리 <span class="muted" style="font-weight:600">(손님 홈 10대 카테고리 · 선택)</span></label>' + moaTopChipsHtml(st.topCat || '', 'entry') + '<div class="hint">손님이 홈 화면 10대 카테고리에서 내 가게를 찾아요.</div></div>' +
     (moaTopIsFood(st.topCat) ? '<div class="field" id="entryFoodCatField"><label class="label">🍽️ 세부 음식 카테고리 <span class="muted" style="font-weight:600">(선택 · 하나만)</span></label>' + moaFoodCatChipsHtml(st.foodCat || '', 'entry') + '<div class="hint">손님이 「배달 · 식당 카테고리」에서 내 가게를 찾을 수 있어요.</div></div>'
       : (st.topCat ? '<div class="field" id="entrySubCatField"><label class="label">🏷️ 세부 업종 <span class="muted" style="font-weight:600">(선택 · 하나만)</span></label>' + moaSubChipsHtml(st.topCat, st.subCat || '', 'entry') + '<div class="hint">손님이 세부 업종 칩으로 내 가게를 찾을 수 있어요.</div></div>' : '')) +
     '<div class="field"><label class="label" for="suRate">대표 적립률 <span class="muted" style="font-weight:600">— 기본 2~3%</span></label><div class="input-wrap"><input class="input" id="suRate" type="number" inputmode="decimal" step="0.5" placeholder="3" value="' + esc(st.rate) + '" oninput="S.sellerEntry.rate=this.value"><span class="suffix">%</span></div>' +
@@ -16614,11 +16630,17 @@ var MOA_DEFAULT_STORE_CATS = {
   goods: ['인기상품', '신상품', '베스트', '생활용품', '행사특가'],
   farm: ['인기상품', '제철특가', '선물세트', '소포장', '정기배송'],
   service: ['인기서비스', '기본·케어', '패키지', '추천제품'],
+  stay: ['인기객실', '숙박', '대실/당일', '추가 옵션', '행사특가'],
   etc: ['인기상품', '신상품', '추천', '행사특가']
 };
 var MOA_DEFAULT_SUB_CATS = {
   '카페·디저트': ['인기메뉴', '커피', '음료·차', '디저트', '세트'],
-  '정육점': ['인기상품', '한우', '한돈', '양념육', '선물세트']
+  '정육점': ['인기상품', '한우', '한돈', '양념육', '선물세트'],
+  '호텔': ['인기객실', '스탠다드', '디럭스·스위트', '조식·옵션'],
+  '모텔': ['인기객실', '대실/당일', '숙박', '특실·VIP', '추가 옵션'],
+  '펜션': ['인기객실', '커플·독채', '가족·복층', '바베큐·옵션'],
+  '게스트하우스': ['인기객실', '도미토리', '프라이빗', '조식·옵션'],
+  '캠핑·글램핑': ['인기객실', '글램핑', '오토캠핑', '장작·바베큐']
 };
 function moaDefaultStoreCatsFor(topKey, subKey, bizType) {
   var sub = String(subKey || '');
@@ -17179,7 +17201,12 @@ function moaIsReserveBiz(store) {
   if (!store) return false;
   var bt = String(store.biz_type || '');
   var bm = (store.biz_meta && typeof store.biz_meta === 'object') ? store.biz_meta : {};
-  return bt === 'restaurant' || bt === 'delivery' || bm.top_cat === 'restaurant' || bm.top_cat === 'delivery';
+  return bt === 'restaurant' || bt === 'delivery' || bt === 'stay' || bm.top_cat === 'restaurant' || bm.top_cat === 'delivery' || bm.top_cat === 'stay';
+}
+function moaIsStayBiz(store) {
+  if (!store) return false;
+  var bm = (store.biz_meta && typeof store.biz_meta === 'object') ? store.biz_meta : {};
+  return String(store.biz_type || '') === 'stay' || bm.top_cat === 'stay';
 }
 function moaResvSettingsDraft(store) {
   if (!S.resvSettings || S.resvSettings.storeId !== store.id) {
@@ -17223,9 +17250,10 @@ async function saveReservationSettings() {
 function storeReservationCardHtml(store) {
   var d = moaResvSettingsDraft(store);
   var food = moaIsReserveBiz(store);
+  var stay = moaIsStayBiz(store);
   return '<div class="card" id="smReservationCard">' +
-    '<div class="card-title">📅 식당 예약 · 노쇼 방지 예약금 설정 <span class="badge ' + (d.enabled ? 'badge-green' : 'badge-gray') + '">' + (d.enabled ? '예약 받기 ON' : '예약 OFF') + '</span></div>' +
-    '<div class="hint" style="margin-bottom:8px">손님 앱 가게 상세에 <b>📅 예약하기</b> 버튼이 생겨요. 노쇼가 걱정되면 <b>계약금 10%</b>를 받고, 부담 없이 받으려면 <b>계약금 없음(무료 예약)</b>을 고르세요.' + (food ? '' : ' <b>(식당·배달 매장용 — 지금 업종은 손님 화면 예약 버튼이 안 보여요)</b>') + '</div>' +
+    '<div class="card-title">' + (stay ? '🏨 숙소 예약 · 노쇼 방지 예약금 설정' : '📅 식당 예약 · 노쇼 방지 예약금 설정') + ' <span class="badge ' + (d.enabled ? 'badge-green' : 'badge-gray') + '">' + (d.enabled ? '예약 받기 ON' : '예약 OFF') + '</span></div>' +
+    '<div class="hint" style="margin-bottom:8px">' + (stay ? '손님 앱 숙소 상세에 <b>📅 숙박 예약하기</b> 버튼이 생겨요.' : '손님 앱 가게 상세에 <b>📅 예약하기</b> 버튼이 생겨요.') + ' 노쇼가 걱정되면 <b>계약금 10%</b>를 받고, 부담 없이 받으려면 <b>계약금 없음(무료 예약)</b>을 고르세요.' + (food ? '' : ' <b>(식당·배달·숙소 매장용 — 지금 업종은 손님 화면 예약 버튼이 안 보여요)</b>') + '</div>' +
     '<label for="smResvEnabled" style="display:flex;align-items:center;gap:8px;min-height:44px;font-weight:750;font-size:14px"><input type="checkbox" id="smResvEnabled" style="width:20px;height:20px;flex:none"' + (d.enabled ? ' checked' : '') + ' onchange="setResvEnabled(this.checked)"> 예약 받기 <span class="muted" style="font-weight:600;font-size:12.5px">— 끄면 손님 화면에서 예약 버튼이 사라져요</span></label>' +
     '<div class="field" style="margin-top:6px"><span class="label">예약금 방식</span>' +
       '<div class="resv-opt-grid" role="group" aria-label="예약금 방식">' +
@@ -17233,7 +17261,7 @@ function storeReservationCardHtml(store) {
         '<button type="button" class="resv-opt" data-resv-type="percent10" aria-pressed="' + (d.type === 'percent10') + '" onclick="setResvType(\'percent10\')">계약금 10% 받기 (노쇼 방지)</button>' +
       '</div>' +
     '</div>' +
-    '<div class="hint" style="margin-top:8px">💡 환불 규정: <b>방문 1일 전 취소 시 100% 환불 · 당일 취소/노쇼 시 매장 정책 적용</b></div>' +
+    '<div class="hint" style="margin-top:8px">💡 환불 규정: <b>' + (stay ? '체크인' : '방문') + ' 1일 전 취소 시 100% 환불 · 당일 취소/노쇼 시 매장 정책 적용</b></div>' +
     '<div class="hint">🔒 계약금 10%는 손님이 <b>카드 결제</b> 또는 <b>계좌이체(현금)</b>로 우리동네 모아 안심 에스크로에 입금하면 <b>입금 확인 즉시 사장님께 통보</b>돼요. <b>(현재 시연판 · 정식 PG/에스크로 연동 예정)</b></div>' +
     '<button type="button" class="btn btn-primary btn-block" id="saveResvSettingsBtn" style="margin-top:8px" onclick="saveReservationSettings()">💾 예약 설정 저장</button>' +
   '</div>';
