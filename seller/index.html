@@ -1615,6 +1615,33 @@ textarea.input { resize: vertical; min-height: 58px; line-height: 1.45; }
 
 /* ---------- v4.6 🏨 숙소 외부·공용 사진 5장 · 호실 사진 4장 ---------- */
 .sm-photo-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 20px; background: #e0f2fe; color: #075985; font-size: 11px; font-weight: 800; vertical-align: middle; white-space: nowrap; }
+
+/* ---------- v4.8 🎯 관심 손님 타겟 이벤트 알림 (시연) · 구인 공고 매칭 완료 ---------- */
+.tgtpush-card{border:1.5px solid #c4b5fd;background:linear-gradient(150deg,#faf5ff,#ffffff 65%)}
+.tgtpush-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tgtpush-demo{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#ede9fe;color:#5b21b6;font-size:11px;font-weight:850}
+.tgtpush-stats{display:grid;grid-template-columns:1fr;gap:7px;margin-top:8px}
+.tgtpush-tier{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1.5px solid #ddd6fe;border-radius:12px;background:#fff}
+.tgtpush-tier input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:#7c3aed}
+.tgtpush-tier-main{flex:1;min-width:0}
+.tgtpush-tier-main b{display:block;font-size:13px;font-weight:900;color:#2e1065}
+.tgtpush-tier-main small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#5b556e;line-height:1.45}
+.tgtpush-real{color:#15803d;font-weight:900}
+.tgtpush-example{color:#7c3aed;font-weight:850}
+.tgtpush-field{margin-top:8px}
+.tgtpush-field label{display:block;margin-bottom:4px;font-size:12px;font-weight:850;color:#3f3358}
+.tgtpush-field input,.tgtpush-field textarea{width:100%;min-height:42px;padding:9px 11px;border:1.5px solid #cfc7e6;border-radius:11px;background:#fff;font-size:14px;font-weight:700;color:#1f1636}
+.tgtpush-field textarea{min-height:60px;resize:vertical;line-height:1.45}
+.tgtpush-rules{margin-top:10px;padding:9px 10px;border-radius:11px;background:#f5f3ff;border:1px dashed #a78bfa;font-size:11.5px;font-weight:750;color:#4c1d95;line-height:1.55}
+.tgtpush-send{width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:#6d28d9;color:#fff;font-size:14.5px;font-weight:900}
+.tgtpush-send:active{background:#5b21b6}
+.tgtpush-hist{margin-top:10px}
+.tgtpush-hist-item{padding:8px 10px;border-radius:11px;background:#fff;border:1px solid #e4def5;margin-top:6px;font-size:12px;font-weight:700;color:#40355e;line-height:1.45}
+.tgtpush-hist-item b{font-size:12.5px;font-weight:900;color:#2e1065}
+.tgtpush-entry{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:12px 13px;border:1.5px solid #c4b5fd;border-radius:16px;background:linear-gradient(140deg,#faf5ff,#fff);box-shadow:var(--shadow)}
+.tgtpush-entry .tp-e-ico{width:42px;height:42px;border-radius:13px;background:#ede9fe;display:grid;place-items:center;font-size:20px;flex:none}
+.tgtpush-entry b{display:block;font-size:14px;font-weight:900;color:#2e1065}
+.tgtpush-entry small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#5b556e;line-height:1.4}
 </style>
 
 <script>
@@ -4023,6 +4050,7 @@ async function screenOwnerTableQr() {
       errand_chat_id: erChatRow ? erChatRow.id : null,
       alba_gender: j.alba_gender || '무관', alba_age: j.alba_age || '무관',
       fee_status: j.job_type === 'errand' ? '' : (j.fee_status || 'paid'), fee_paid_at: j.fee_paid_at || null, fee_depositor: j.fee_depositor || '', fee_confirmed_by: j.fee_confirmed_by || '',
+      matched_at: j.matched_at || null,
       worker_completed_at: j.worker_completed_at || null, auto_settle_at: j.auto_settle_at || null,
       settle_disputed_at: j.settle_disputed_at || null, settle_dispute_reason: j.settle_dispute_reason || '', settle_dispute_by: j.settle_dispute_by || '',
       settled_at: j.settled_at || null, settle_mode: j.settle_mode || '', worker_memo: j.worker_memo || '', proof_photo: j.proof_photo || null,
@@ -4031,7 +4059,7 @@ async function screenOwnerTableQr() {
   function findJob(id) { var j = db.jobs.filter(function (x) { return x.id === id; })[0]; if (!j) fail('JOB_NOT_FOUND', '구인·구직·심부름 공고를 찾을 수 없습니다.', 404); return j; }
   function listJobs(opts) {
     opts = opts || {};
-    var rank = { '모집중': 0, '배정·진행중': 1, '완료': 2, '마감': 3, '입금 대기': 4, '관리자 입금 확인 대기': 6, '이의 신청 · 정산 보류': 5 };
+    var rank = { '모집중': 0, '배정·진행중': 1, '매칭 완료': 2, '완료': 3, '마감': 4, '입금 대기': 5, '관리자 입금 확인 대기': 7, '이의 신청 · 정산 보류': 6 };
     var tRank = { daily: 0, longterm: 1, errand: 2, cleaning: 3, etc: 4 };
     var showUnpaid = opts.include_unpaid === true || opts.include_unpaid === 'true' || !!opts.store_id;
     var list = db.jobs.slice().filter(function (j) {
@@ -4188,6 +4216,21 @@ async function screenOwnerTableQr() {
     res.payouts_done = payouts; res.fee_logged = fee * payouts.length;
     res.message = '✅ 완료 정산! ' + payouts.map(function (p) { return p.applicant_name + ' ' + p.payout_amount.toLocaleString() + '원(' + p.payout_mode_label + ')'; }).join(', ') + ' · 플랫폼 수수료 ' + res.fee_logged.toLocaleString() + '원 수익 원장 기록';
     return res;
+  }
+  function markJobMatched(jobId, data) {
+    data = data || {};
+    var j = findJob(jobId);
+    var on = data.matched !== false;
+    if (on) {
+      if (j.status === '입금 대기' || j.status === '관리자 입금 확인 대기') fail('JOB_NOT_PUBLIC', '입금 확인 후 공개된 공고만 매칭 완료로 바꿀 수 있어요.', 400);
+      if (j.status === '완료') fail('JOB_ALREADY_DONE', '이미 완료 정산된 공고예요.', 409);
+      j.status = '매칭 완료'; j.matched_at = nowIso();
+    } else {
+      if (j.status !== '매칭 완료') fail('NOT_MATCHED', '매칭 완료 상태인 공고만 다시 모집할 수 있어요.', 400);
+      j.status = '모집중'; j.matched_at = null;
+    }
+    save();
+    return serJob(j);
   }
   function revenueSummary() {
     var st = settlements(), pointFee = st.totals.fee;
@@ -5927,6 +5970,7 @@ async function screenOwnerTableQr() {
     applyJob: function (jobId, data) { load(); return applyJob(jobId, data); },
     selectJobApplicant: function (jobId, appId) { load(); return selectJobApplicant(jobId, appId); },
     completeJobPosting: function (jobId, data) { load(); return completeJobPosting(jobId, data); },
+    markJobMatched: function (jobId, data) { load(); return markJobMatched(jobId, data); },
     adminRevenue: function () { load(); return revenueSummary(); },
     revenueSimulate: function (params) { load(); return simulateRevenue(params); },
     // v1.5.0 — ⚡ POS 일괄등록 · 자동 매칭 · 🔄 실시간 POS 가격 자동 연동
@@ -7965,6 +8009,8 @@ async function screenOwnerHome() {
 
     ownerMallCardHtml(store) +
 
+    '<button type="button" class="tgtpush-entry" onclick="go(\'#/owner/marketing\')" data-target-push-entry><span class="tp-e-ico">🎯</span><span><b>관심 손님 타겟 이벤트 알림</b><small>매장을 본 · 장바구니 · 단골 손님에게만 행사 알림 보내기 (시연)</small></span></button>' +
+
     '<div class="pos-banner-card" onclick="go(\'#/owner/pos-import\')">' +
       '<div class="pb-ico">⚡</div>' +
       '<div class="grow"><div class="pb-title">POS 일괄등록 · 실시간 가격 자동 연동</div>' +
@@ -9959,6 +10005,112 @@ async function screenOwnerDeposit() {
 }
 
 /* ---------- 사장님: 홍보 · 재방문 쿠폰 ---------- */
+/* ---------- v4.8 🎯 관심 손님 타겟 이벤트 알림 (시연 · 소비자앱 관심 기록 읽기) ---------- */
+var TGT_INTEREST_KEY = 'moa_interest_logs_v1';
+var TGT_PROMO_PUSH_KEY = 'moa_promo_pushes_v1';
+var TGT_PUSH_OPTIN_KEY = 'moa_push_optin_v1';
+var TGT_TIER_DEFS = [
+  { key: 'loyal', label: '단골·구매', rank: '1순위', emoji: '❤️', example: 12, desc: '단골 등록·주문·예약까지 한 손님' },
+  { key: 'cart', label: '장바구니 담고 미결제', rank: '2순위', emoji: '🧺', example: 18, desc: '장바구니에 담았지만 아직 주문하지 않은 손님' },
+  { key: 'viewed', label: '최근 30일 매장 구경', rank: '3순위', emoji: '👀', example: 64, desc: '최근 30일 안에 매장 상세를 열어 본 손님' }
+];
+var TGT_TIER_LABEL = { loyal: '단골·구매', cart: '장바구니', viewed: '최근 30일 방문' };
+function tgtReadInterestLogs() {
+  var map = {};
+  try { var raw = JSON.parse(localStorage.getItem(TGT_INTEREST_KEY) || '{}'); if (raw && typeof raw === 'object' && !Array.isArray(raw)) map = raw; } catch (e) {}
+  var cutoff = Date.now() - 30 * 86400000, out = {};
+  Object.keys(map).forEach(function (k) {
+    var v = map[k]; if (!v || typeof v !== 'object') return;
+    var at = Date.parse(v.lastAt || '') || 0; if (!at || at < cutoff) return;
+    out[k] = { shopId: String(v.shopId || k), shopName: String(v.shopName || ''), tier: v.tier || 'viewed', lastAt: v.lastAt, count: Number(v.count) || 1 };
+  });
+  return out;
+}
+function tgtReadPushOptin() {
+  try { var v = JSON.parse(localStorage.getItem(TGT_PUSH_OPTIN_KEY) || '{}'); if (v && typeof v === 'object' && !Array.isArray(v)) return { agreed: !!v.agreed, shops: (v.shops && typeof v.shops === 'object') ? v.shops : {} }; } catch (e) {}
+  return { agreed: false, shops: {} };
+}
+function tgtStoreLogs(store) {
+  var all = tgtReadInterestLogs(), slug = String((store && store.slug) || '').toLowerCase(), name = String((store && store.name) || '');
+  var out = [];
+  Object.keys(all).forEach(function (k) {
+    var l = all[k];
+    if (String(l.shopId).toLowerCase() === slug || String(l.shopId) === String(store.id) || (name && l.shopName === name)) out.push(l);
+  });
+  return out;
+}
+function tgtReadPushes() {
+  try { var raw = JSON.parse(localStorage.getItem(TGT_PROMO_PUSH_KEY) || '[]'); return Array.isArray(raw) ? raw : []; } catch (e) { return []; }
+}
+function tgtWritePushes(list) { try { localStorage.setItem(TGT_PROMO_PUSH_KEY, JSON.stringify((list || []).slice(0, 100))); return true; } catch (e) { return false; } }
+function tgtSeoulHour() {
+  try { var h = new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul', hour: '2-digit', hour12: false }); return Number(String(h).replace(/[^0-9]/g, '')) % 24; } catch (e) { return new Date().getHours(); }
+}
+function targetPushCardHtml(store) {
+  var logs = tgtStoreLogs(store);
+  var slug = String((store && store.slug) || '').toLowerCase();
+  var pushes = tgtReadPushes().filter(function (p) { return String(p.shopId || '').toLowerCase() === slug; });
+  var weekAgo = Date.now() - 7 * 86400000, weekCount = pushes.filter(function (p) { return (Date.parse(p.createdAt || '') || 0) >= weekAgo; }).length;
+  var demoTotal = TGT_TIER_DEFS.reduce(function (n, t) { return n + t.example; }, 0);
+  var optin = tgtReadPushOptin();
+  var tierHtml = TGT_TIER_DEFS.map(function (t) {
+    var real = logs.filter(function (l) { return l.tier === t.key; }).length;
+    return '<label class="tgtpush-tier" data-tp-tier-row="' + t.key + '">' +
+      '<input type="checkbox" data-tp-tier="' + t.key + '" checked aria-label="' + esc(t.rank + ' ' + t.label) + '">' +
+      '<span class="tgtpush-tier-main"><b>' + t.emoji + ' ' + esc(t.label) + ' <span class="tiny muted">(' + esc(t.rank) + ')</span></b>' +
+        '<small>' + esc(t.desc) + '<br><span class="tgtpush-real">실제 기록 ' + real + '명</span> · <span class="tgtpush-example">시연 예시 ' + t.example + '명</span></small></span>' +
+    '</label>';
+  }).join('');
+  var hist = pushes.slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); }).slice(0, 5);
+  return '<div class="card tgtpush-card" id="targetPushCard">' +
+    '<div class="card-title tgtpush-title">🎯 관심 손님 타겟 이벤트 알림 <span class="tgtpush-demo">시연 · FCM 푸시 연동 예정</span></div>' +
+    '<div class="hint">모든 손님에게 보내지 않고, <b>이 매장을 본·장바구니에 담은·단골·구매한 손님</b> 중 <b>광고성 정보 수신에 동의한 손님</b>에게만 행사 알림을 보내요.</div>' +
+    '<div class="banner banner-info" style="margin:8px 0 0">📊 이 매장 관심 손님 — <b>실제 기록 ' + logs.length + '명</b> <span class="tiny muted">(이 기기 소비자앱 자동 기록 · 동의 ' + (optin.agreed ? 'ON' : 'OFF') + ')</span> · <span class="tgtpush-example">시연 예시 ' + demoTotal + '명</span></div>' +
+    '<div class="tgtpush-stats">' + tierHtml + '</div>' +
+    '<div class="tgtpush-field"><label for="tpTitle">이벤트 제목 <span class="req">*</span></label><input id="tpTitle" maxlength="50" placeholder="예: 이번 주말 단골 감사 10% 할인"></div>' +
+    '<div class="tgtpush-field"><label for="tpBody">짧은 내용</label><textarea id="tpBody" maxlength="140" placeholder="예: 토·일 이틀간 우리 매장에서만 · 배달·픽업 모두 적용"></textarea></div>' +
+    '<div class="tgtpush-field"><label for="tpCoupon">선택 쿠폰 문구</label><input id="tpCoupon" maxlength="40" placeholder="예: 단골 3,000원 할인 쿠폰"></div>' +
+    '<div class="tgtpush-rules">🛡️ <b>피로도 방지 규칙</b> · 가게당 주 1~2회 권장 (이번 주 ' + weekCount + '회 발송) · <b>야간 21:00~08:00 발송 제한</b> · 광고성 수신 동의 고객만 대상 · 언제든 수신 거부 가능</div>' +
+    '<button type="button" class="tgtpush-send" id="tpSendBtn" onclick="sendTargetPromoPush()">📢 타겟 알림 발송(시연)</button>' +
+    '<div class="tgtpush-hist"><div class="tiny muted bold">📜 발송 이력 ' + pushes.length + '건</div>' +
+      (hist.length ? hist.map(function (p) {
+        return '<div class="tgtpush-hist-item"><b>' + esc(p.title || '') + '</b> <span class="tiny muted">' + fmtDateTime(p.createdAt) + '</span><br>대상: ' + esc((p.tiers || []).map(function (k) { return TGT_TIER_LABEL[k] || k; }).join(' · ') || '-') + (p.coupon ? ' · 쿠폰: ' + esc(p.coupon) : '') + '</div>';
+      }).join('') : '<div class="hint">아직 보낸 타겟 알림이 없어요.</div>') +
+    '</div>' +
+  '</div>';
+}
+function sendTargetPromoPush() {
+  var titleEl = qs('#tpTitle');
+  var title = String(titleEl ? titleEl.value : '').trim();
+  if (title.length < 2) { toast('이벤트 제목을 2자 이상 입력해 주세요.', 'err'); if (titleEl) titleEl.focus(); return; }
+  var tiers = [];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tp-tier]'), function (cb) { if (cb.checked) tiers.push(cb.getAttribute('data-tp-tier')); });
+  if (!tiers.length) { toast('알림을 받을 관심 손님 단계를 하나 이상 선택해 주세요.', 'err'); return; }
+  var hr = tgtSeoulHour();
+  if (hr >= 21 || hr < 8) { toast('🌙 야간(21:00~08:00)에는 광고성 알림을 보낼 수 없어요. 08시 이후에 다시 시도해 주세요.', 'err'); return; }
+  var bodyEl = qs('#tpBody'), couponEl = qs('#tpCoupon');
+  var body = String(bodyEl ? bodyEl.value : '').trim();
+  var coupon = String(couponEl ? couponEl.value : '').trim();
+  ensureOwnerStore().then(function (store) {
+    if (!store) { toast('매장 정보를 찾을 수 없어요.', 'err'); return; }
+    var logs = tgtStoreLogs(store);
+    var pushes = tgtReadPushes();
+    var rec = {
+      id: 'pp' + Date.now(), shopId: String(store.slug || ('store-' + store.id)).toLowerCase(), shopName: store.name,
+      title: title, body: body, coupon: coupon, tiers: tiers,
+      realRecorded: logs.length,
+      targetCounts: { loyal: logs.filter(function (l) { return l.tier === 'loyal'; }).length, cart: logs.filter(function (l) { return l.tier === 'cart'; }).length, viewed: logs.filter(function (l) { return l.tier === 'viewed'; }).length },
+      demoExampleCounts: { loyal: 12, cart: 18, viewed: 64 },
+      createdAt: new Date().toISOString(), demo: true, delivery: '시연 기록 · 정식 앱 출시 후 FCM 무료 푸시 연동 예정'
+    };
+    pushes.unshift(rec);
+    if (!tgtWritePushes(pushes)) { toast('타겟 알림 이력을 저장하지 못했어요.', 'err'); return; }
+    toast('선택한 관심 손님에게 타겟 알림을 기록했어요 (시연 · 정식 앱에서 FCM 무료 푸시 연동 예정)', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  });
+}
+
 async function screenOwnerMarketing() {
   var store = await ensureOwnerStore();
   if (!store) return screenOwnerStores();
@@ -9978,6 +10130,8 @@ async function screenOwnerMarketing() {
       '<button class="btn btn-primary btn-block" onclick="sendFlashNotice()">📨 알림 보내기</button>' +
       '<div class="hint">📌 시제품: 실제 푸시/문자는 나가지 않고, 손님 앱의 <b>혜택 › 동네 특가</b>와 홈 특가 배너에 바로 나타납니다.</div>' +
     '</div>' +
+
+    targetPushCardHtml(store) +
 
     '<div class="card">' +
       '<div class="card-title">🎁 자동 재방문 쿠폰</div>' +
@@ -12496,8 +12650,8 @@ function jobFeeCalc(jobType, pay) {
 }
 
 function jobStatusBadge(status) {
-  var cls = { '모집중': 'badge-green', '배정·진행중': 'badge-blue', '완료': 'badge-purple', '마감': 'badge-amber', '입금 대기': 'badge-amber', '관리자 입금 확인 대기': 'badge-amber', '이의 신청 · 정산 보류': 'badge-red' }[status] || 'badge-gray';
-  var lbl = status === '입금 대기' ? '⏳ 입금 대기 (비공개)' : (status === '관리자 입금 확인 대기' ? '⏳ 관리자 입금 확인 대기 (비공개)' : status);
+  var cls = { '모집중': 'badge-green', '배정·진행중': 'badge-blue', '매칭 완료': 'badge-purple', '완료': 'badge-purple', '마감': 'badge-amber', '입금 대기': 'badge-amber', '관리자 입금 확인 대기': 'badge-amber', '이의 신청 · 정산 보류': 'badge-red' }[status] || 'badge-gray';
+  var lbl = status === '입금 대기' ? '⏳ 입금 대기 (비공개)' : (status === '관리자 입금 확인 대기' ? '⏳ 관리자 입금 확인 대기 (비공개)' : (status === '매칭 완료' ? '✅ 매칭 완료' : status));
   return '<span class="badge ' + cls + '">' + esc(lbl) + '</span>';
 }
 function appStatusBadge(status) {
@@ -13086,6 +13240,14 @@ async function completeJobOwner(jobId, appId) {
     render();
   } catch (e) { toast(e.message, 'err'); }
 }
+async function markOwnerJobMatched(jobId, on) {
+  try {
+    await MoaAPI.markJobMatched(jobId, { matched: !!on });
+    toast(on ? '✅ 매칭 완료로 표시했어요' : '↩ 다시 모집을 시작했어요', 'ok');
+    S._keepScroll = window.scrollY || 0;
+    render();
+  } catch (e) { toast(e.message || '상태를 바꾸지 못했어요.', 'err'); }
+}
 
 function ownerJobApplicantRowHtml(j, a) {
   var canSelect = a.status === '지원됨' && j.status !== '완료' && j.status !== '마감';
@@ -13179,6 +13341,8 @@ async function screenOwnerJobs() {
         jobFeeBoxHtml(j) +
         ownerJobSettleHtml(j) +
         (jobLevelComplete ? '<button class="btn btn-orange btn-block mt8" onclick="completeJobOwner(' + j.id + ')">💰 채택된 지원자 완료 정산</button>' : '') +
+        (j.status === '모집중' ? '<button class="btn btn-outline btn-block mt8" data-job-match="' + j.id + '" onclick="markOwnerJobMatched(' + j.id + ', true)">✅ 매칭 완료</button>' : '') +
+        (j.status === '매칭 완료' ? '<div class="fee-paid-line">✅ <b>매칭 완료</b> <span class="tiny muted">다시 모집하면 목록에 다시 노출돼요</span></div><button class="btn btn-outline btn-block mt8" data-job-rematch="' + j.id + '" onclick="markOwnerJobMatched(' + j.id + ', false)">↩ 다시 모집 (모집 중으로 되돌리기)</button>' : '') +
         appsHtml +
       '</div>';
     }).join('') : '<div class="empty"><div class="e-ico">🧑‍💼</div>아직 올린 공고가 없어요.<br>위에서 첫 공고를 등록해 보세요.</div>') +
