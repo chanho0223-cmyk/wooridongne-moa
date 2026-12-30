@@ -161,8 +161,10 @@ h1, h2, h3, h4, p { margin: 0; }
   border-bottom: 1px solid var(--line-2);
   padding: 10px 14px 8px;
 }
-.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 10px; }
+/* v4.17 — 로고·브랜드명은 남는 폭을 차지하고 남는 글자는 말줄임, 우측 버튼은 절대 줄지 않게(겹침 방지) */
+.brand { display: flex; align-items: center; gap: 9px; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.brand > div { flex: 1 1 auto; min-width: 0; overflow: hidden; }
 .brand-logo {
   width: 36px; height: 36px; border-radius: 11px; flex: none;
   background: linear-gradient(160deg, #22C55E, #15803D);
@@ -171,8 +173,8 @@ h1, h2, h3, h4, p { margin: 0; }
   box-shadow: 0 3px 8px rgba(22, 163, 74, .3);
 }
 .brand-logo-img { display: block; padding: 0; background: transparent; object-fit: cover; overflow: hidden; }
-.brand-name { font-weight: 800; font-size: 17px; letter-spacing: -.6px; line-height: 1.15; white-space: nowrap; }
-.brand-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 178px; }
+.brand-name { font-weight: 800; font-size: 17px; letter-spacing: -.6px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .role-tabs { display: flex; background: var(--bg); border-radius: 12px; padding: 3px; gap: 2px; flex: none; }
 .role-tab {
   border: 0; background: transparent; padding: 6px 9px; border-radius: 9px;
@@ -1128,7 +1130,7 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .role-tabs { display: none !important; }
 .top-home-link { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--green-dark); background: var(--green-tint); border: 1px solid var(--green-soft); padding: 7px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
 /* ===== v4.15 — 손님 ↔ 사장님 통합 모드 전환 버튼 (상단 헤더) ===== */
-.moa-mode-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.moa-mode-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; flex-shrink: 0; margin-left: auto; }
 .moa-mode-btn { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; padding: 7px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; line-height: 1.15; }
 .moa-mode-btn:hover { background: #DBEAFE; }
 .moa-mode-btn:active { transform: translateY(1px); }
@@ -1149,11 +1151,23 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
   .page-badge { font-size: 10px; padding: 1.5px 6px; margin-left: 2px; }
   .moa-mode-actions { gap: 5px; }
   .moa-mode-btn, .top-home-link { font-size: 12px; padding: 6px 8px; }
-}
-@media (max-width: 430px) {
+  /* v4.17 — 모바일(≤480px)에서는 긴 "← 소개 홈페이지" 대신 "← 소개 홈" */
   .top-home-link .thl-full { display: none; }
   .top-home-link .thl-short { display: inline; }
 }
+/* v4.17 — 인앱 브라우저가 viewport를 무시하고 980px 레이아웃으로 열어도(html.moa-vp-fallback: zoom 보정)
+   미디어쿼리가 980px로 평가되므로, 폰 폭과 같은 컴팩트 헤더를 클래스로 직접 적용해 겹침을 막는다. */
+html.moa-vp-fallback .topbar { padding-left: 10px; padding-right: 10px; }
+html.moa-vp-fallback .topbar-row { gap: 8px; }
+html.moa-vp-fallback .brand { gap: 7px; }
+html.moa-vp-fallback .brand-logo { width: 32px; height: 32px; border-radius: 10px; font-size: 14px; }
+html.moa-vp-fallback .brand-name { font-size: 15px; }
+html.moa-vp-fallback .brand-sub { display: none; }
+html.moa-vp-fallback .page-badge { font-size: 10px; padding: 1.5px 6px; margin-left: 2px; }
+html.moa-vp-fallback .moa-mode-actions { gap: 5px; }
+html.moa-vp-fallback .moa-mode-btn, html.moa-vp-fallback .top-home-link { font-size: 12px; padding: 6px 8px; }
+html.moa-vp-fallback .top-home-link .thl-full { display: none; }
+html.moa-vp-fallback .top-home-link .thl-short { display: inline; }
 @media (max-width: 380px) {
   .topbar { padding-left: 8px; padding-right: 8px; }
   .topbar-row { gap: 6px; }
