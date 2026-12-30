@@ -1137,6 +1137,29 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .moa-mode-btn.sw-to-consumer { color: #15803D; background: #ECFDF5; border-color: #A7F3D0; }
 .moa-mode-btn.sw-to-consumer:hover { background: #D1FAE5; }
 .top-home-link .thl-short { display: none; }
+/* ===== v4.19 — 현재 화면 | 화면 전환 바 (헤더 바로 아래 1줄, 헷갈림 0%) ===== */
+.moa-switchbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; min-width: 0; margin-top: 8px; padding: 6px 8px 6px 12px; border-radius: 12px; border: 1.5px solid #86EFAC; background: #ECFDF5; }
+.moa-switchbar-now { flex: 0 1 auto; min-width: 0; font-size: 13px; font-weight: 900; letter-spacing: -.3px; line-height: 1.2; color: #15803D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.moa-switchbar-go { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 8px 12px; border-radius: 999px; background: #2563EB; color: #fff !important; font-size: 13px; font-weight: 800; letter-spacing: -.3px; line-height: 1.15; white-space: nowrap; text-decoration: none; box-shadow: 0 2px 6px rgba(37, 99, 235, .3); }
+.moa-switchbar-go:hover { background: #1D4ED8; }
+.moa-switchbar-go:active { transform: translateY(1px); }
+.moa-switchbar--seller { border-color: #93C5FD; background: #EFF6FF; }
+.moa-switchbar--seller .moa-switchbar-now { color: #1D4ED8; }
+.moa-switchbar--seller .moa-switchbar-go { background: #16A34A; box-shadow: 0 2px 6px rgba(22, 163, 74, .3); }
+.moa-switchbar--seller .moa-switchbar-go:hover { background: #15803D; }
+@media (max-width: 480px) {
+  .moa-switchbar { margin-top: 7px; padding: 5px 6px 5px 10px; gap: 6px; }
+  .moa-switchbar-now { font-size: 12.5px; }
+  .moa-switchbar-go { font-size: 12px; padding: 7px 10px; }
+}
+@media (max-width: 380px) {
+  .moa-switchbar { padding: 5px 5px 5px 8px; gap: 5px; }
+  .moa-switchbar-now { font-size: 11.5px; }
+  .moa-switchbar-go { font-size: 11.5px; padding: 6px 8px; }
+}
+html.moa-vp-fallback .moa-switchbar { margin-top: 7px; padding: 5px 6px 5px 10px; gap: 6px; }
+html.moa-vp-fallback .moa-switchbar-now { font-size: 12.5px; }
+html.moa-vp-fallback .moa-switchbar-go { font-size: 12px; padding: 7px 10px; }
 .moa-mode-card { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; border: 1.5px solid #BFDBFE; background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
 .moa-mode-card .mmc-ico { flex: none; width: 42px; height: 42px; border-radius: 13px; background: #2563EB; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 21px; box-shadow: 0 3px 8px rgba(37, 99, 235, .28); }
 .moa-mode-card .mmc-title { font-size: 15.5px; font-weight: 900; color: #1E3A8A; letter-spacing: -.3px; }
@@ -5774,17 +5797,22 @@ function topbarHtml() {
     '<div class="topbar-row">' +
       '<a class="brand" href="' + brandHref + '">' +
         '<img class="brand-logo brand-logo-img" src="' + (window.MOA_BRAND_ICON || '../assets/icons/consumer-icon-192.png') + '" alt="우리동네 모아">' +
-        '<div><div class="brand-name">우리동네 모아' + (window.MOA_PAGE_BADGE ? ' <span class="page-badge">' + window.MOA_PAGE_BADGE + '</span>' : '') + '</div>' +
+        '<div><div class="brand-name">우리동네 모아</div>' +
         '<div class="brand-sub">' + (window.MOA_SUB_TEXT || '동네 모든 가게 통합 포인트 · 주문 · 배달 · 홍보') + '</div></div>' +
       '</a>' +
       (locked
         ? '<div class="moa-mode-actions">' +
-            '<a class="moa-mode-btn" id="moaModeSwitchBtn" href="../seller/" data-mode="seller" aria-label="사장님 모드로 전환">🏪 사장님</a>' +
             '<a class="top-home-link" href="../home/">' + (window.MOA_TOP_HOME_TEXT || '소개 홈 ›') + '</a>' +
           '</div>'
         : '<div class="role-tabs">' + roleTab('consumer', '손님') + roleTab('owner', '사장님') + roleTab('rider', '배달') + roleTab('admin', '본사') + '</div>') +
     '</div>' +
-    '<div class="disclaimer">' + (window.MOA_DISCLAIMER || '📌 시제품(PoC): 선불 충전·결제·알림은 실제 PG/은행/문자 연동 없는 시뮬레이션입니다.') + '</div>' +
+    (locked
+      ? '<div class="moa-switchbar moa-switchbar--consumer" id="moaSwitchBar" role="navigation" aria-label="손님 · 사장님 화면 전환">' +
+          '<span class="moa-switchbar-now" id="moaSwitchNow">현재: 🛒 손님 화면</span>' +
+          '<a class="moa-switchbar-go" id="moaModeSwitchBtn" href="../seller/" data-mode="seller" aria-label="사장님 화면으로 바꾸기">🏪 사장님 화면으로 바꾸기 ›</a>' +
+        '</div>'
+      : '') +
+    (window.MOA_DISCLAIMER ? '<div class="disclaimer">' + window.MOA_DISCLAIMER + '</div>' : '') +
   '</header>';
 }
 
