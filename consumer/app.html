@@ -289,8 +289,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero-btns { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
 .hero-btns .btn { background: rgba(255, 255, 255, .18); color: #fff; font-size: 12.5px; padding: 7px 11px; border-radius: 10px; }
 .hero-btns .btn.solid { background: #fff; color: var(--green-dark); }
+.qr-cta-row { display: flex; gap: 8px; margin-top: 12px; position: relative; z-index: 1; }
+.qr-cta { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 56px; padding: 10px 6px; border-radius: 15px; font-size: 16px; font-weight: 900; letter-spacing: -.3px; white-space: nowrap; border: 2px solid transparent; box-shadow: 0 5px 14px rgba(0, 0, 0, .18); }
+.qr-cta:active { transform: scale(.97); }
+.qr-cta .qr-cta-ico { font-size: 19px; line-height: 1; }
+.qr-cta-earn { background: #fff; color: #15803D; border-color: #fff; }
+.qr-cta-use { background: #111827; color: #fff; border-color: rgba(255, 255, 255, .55); }
 .qr-wrap { width: 112px; height: 112px; background: #fff; border-radius: 16px; padding: 5px; flex: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
-.qr-wrap.lg { width: 250px; height: 250px; padding: 10px; border-radius: 22px; margin: 0 auto; }
+.qr-wrap.lg { width: min(82vw, 320px, 100%); max-width: 100%; height: auto; aspect-ratio: 1 / 1; padding: 12px; border-radius: 26px; margin: 0 auto; }
 .qr-wrap.sm { width: 72px; height: 72px; padding: 4px; border-radius: 12px; }
 .qr-wrap svg { width: 100%; height: 100%; display: block; }
 .countdown { height: 8px; background: rgba(255, 255, 255, .25); border-radius: 99px; margin-top: 12px; overflow: hidden; }
@@ -301,8 +307,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .qr-code b { font-weight: 800; letter-spacing: .3px; }
 .qr-big-card { text-align: center; }
 .qr-big-token { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); margin-top: 8px; word-break: break-all; }
-.qr-use-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.qr-use-quick .btn { flex: 1 1 30%; min-height: 44px; padding: 10px 8px; font-size: 13px; font-weight: 800; border-radius: 12px; white-space: nowrap; }
+.qr-use-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.qr-use-quick .btn { flex: 1 1 30%; min-height: 42px; padding: 9px 6px; font-size: 12.5px; font-weight: 800; border-radius: 12px; white-space: nowrap; }
+.qr-use-panel.qr-use-focus { border: 2px solid #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, .18), var(--shadow); }
+.qr-use-panel.qr-use-focus #qrUseInput { border-color: #16A34A; box-shadow: 0 0 0 3px rgba(22, 163, 74, .22); }
 
 /* ---------- 특가 배너 스크롤 ---------- */
 .flash-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 2px 14px 6px; margin: 0 -14px; scrollbar-width: none; }
@@ -5586,8 +5594,21 @@ function clearTimers() {
 /* ---------- 역할 / 라우팅 ---------- */
 function parseHash() {
   var raw = (location.hash || '').replace(/^#\/?/, '');
+  var qi = raw.indexOf('?');
+  var query = qi >= 0 ? raw.slice(qi + 1) : '';
+  if (qi >= 0) raw = raw.slice(0, qi);
   var parts = raw.split('/').filter(Boolean);
-  return { parts: parts, role: parts[0] || 'consumer', page: parts[1] || '', param: parts[2] || '' };
+  return { parts: parts, role: parts[0] || 'consumer', page: parts[1] || '', param: parts[2] || '', query: query };
+}
+function hashQueryParam(key) {
+  var segs = (parseHash().query || '').split('&');
+  var k = key + '=';
+  for (var i = 0; i < segs.length; i++) {
+    if (segs[i].indexOf(k) === 0) {
+      try { return decodeURIComponent(segs[i].slice(k.length).replace(/\+/g, ' ')); } catch (e) { return segs[i].slice(k.length); }
+    }
+  }
+  return '';
 }
 
 function switchRole(role) {
@@ -6320,11 +6341,14 @@ async function screenConsumerHome() {
         '</div>' +
         '<div onclick="go(\'#/consumer/qr\')" style="cursor:pointer">' + qrBoxHtml('') + '</div>' +
       '</div>' +
-      '<div class="qr-code"><b>' + esc(member.member_code) + '</b> · 사장님께 이 QR을 보여 주세요</div>' +
+      '<div class="qr-code"><b>' + esc(member.member_code) + '</b> · 이 QR로 포인트 적립 · 사용 (사장님께 보여 주세요)</div>' +
       '<div class="countdown"><div class="countdown-bar" data-qr-bar></div></div>' +
       '<div class="cd-row"><span>🔄 동적 QR · <b data-qr-sec>60</b>초 후 자동 갱신</span><button onclick="refreshQr(true)">새 QR 받기</button></div>' +
+      '<div class="qr-cta-row">' +
+        '<button type="button" class="qr-cta qr-cta-earn" onclick="goConsumerQrEarn()"><span class="qr-cta-ico">➕</span>포인트 적립</button>' +
+        '<button type="button" class="qr-cta qr-cta-use" onclick="goConsumerQrUse()"><span class="qr-cta-ico">💳</span>포인트 사용</button>' +
+      '</div>' +
       '<div class="hero-btns">' +
-        '<button class="btn solid" onclick="go(\'#/consumer/qr\')">📱 내 QR 크게 보기</button>' +
         '<button class="btn" onclick="go(\'#/consumer/orders\')">🧾 내 주문</button>' +
         '<button class="btn" onclick="go(\'#/consumer/deals\')">🎁 쿠폰·혜택</button>' +
       '</div>' +
@@ -6353,6 +6377,8 @@ async function screenConsumerHome() {
 }
 
 function clearSearch() { S.consumerFilter.q = ''; render(); }
+function goConsumerQrEarn() { S.qrUsePoints = 0; go('#/consumer/qr'); }   // v4.13 — 홈 '➕ 포인트 적립': 0P 적립 전용 QR로 바로 열기
+function goConsumerQrUse() { go('#/consumer/qr?mode=use'); }
 
 /* ---------- v1.2.0 — 🏪 매장별 전용 쇼핑몰 (멀티테넌트 스토어프런트) ---------- */
 async function ensureMalls() {
@@ -6756,21 +6782,12 @@ async function screenConsumerQr() {
   await refreshQr();
   var maxPts = S.qrMemberPoints;
   var usePts = qrUseClamp(S.qrUsePoints);
+  var useMode = hashQueryParam('mode') === 'use';   // v4.13 — 홈 '💳 포인트 사용'으로 진입: 미리 담기 입력칸 강조·포커스
   var html = '<div class="page">' +
-    '<div class="card qr-big-card" style="padding:22px 16px">' +
-      '<div class="flex-between" style="margin-bottom:14px"><button class="link-btn" onclick="history.back()">‹ 뒤로</button><b>내 동적 QR</b><span class="badge-online">온·오프라인 통합</span></div>' +
-      qrBoxHtml('lg') +
-      '<div class="center" style="margin-top:10px"><span id="qrUseStateBadge" data-qr-use-badge class="badge ' + (usePts > 0 ? 'badge-green' : 'badge-gray') + '" style="font-size:12.5px;padding:6px 11px">' + qrUseBadgeText(usePts) + '</span></div>' +
-      '<div style="font-size:26px;font-weight:900;margin-top:14px">' + Number(member.points).toLocaleString('ko-KR') + ' P</div>' +
-      '<div class="small muted">' + esc(member.name) + ' 님 · <b>' + esc(member.member_code) + '</b></div>' +
-      '<div class="countdown" style="background:#E5E7EB;margin-top:14px"><div class="countdown-bar" data-qr-bar style="background:#16A34A"></div></div>' +
-      '<div class="small muted mt8">🔄 <b data-qr-sec>60</b>초마다 자동으로 바뀌는 인증 QR · 화면 캡처는 사용할 수 없어요</div>' +
-      '<div class="qr-big-token" data-qr-token></div>' +
-      '<button class="btn btn-ghost mt12" onclick="refreshQr(true)">새 QR 받기</button>' +
-    '</div>' +
-    '<div class="card qr-use-panel" id="qrUsePanel" style="padding:16px">' +
-      '<div class="flex-between" style="margin-bottom:6px"><b>💳 사용할 포인트 미리 담기</b><span class="badge badge-gray">보유 ' + pts(maxPts) + '</span></div>' +
-      '<div class="small muted" style="line-height:1.5">쓸 포인트를 미리 담아 두면 사장님이 이 QR을 찍는 순간 <b>💳 포인트 사용</b> 탭과 금액이 자동으로 채워져요. <b>최종 차감은 사장님이 확인 버튼을 눌러야</b> 돼요.</div>' +
+    '<div class="flex-between" style="margin:2px 2px 10px"><button class="link-btn" onclick="history.back()">‹ 뒤로</button><b>내 동적 QR</b><span class="badge-online">온·오프라인 통합</span></div>' +
+    '<div class="card qr-use-panel' + (useMode ? ' qr-use-focus' : '') + '" id="qrUsePanel" style="padding:14px">' +
+      '<div class="flex-between" style="margin-bottom:5px"><b>💳 사용할 포인트 미리 담기</b><span class="badge badge-gray">보유 ' + pts(maxPts) + '</span></div>' +
+      '<div class="small muted" style="font-size:12px;line-height:1.45">쓸 포인트를 미리 담아 두면 사장님이 이 QR을 찍는 순간 <b>💳 포인트 사용</b> 탭과 금액이 자동으로 채워져요. <b>최종 차감은 사장님이 확인 버튼을 눌러야</b> 돼요.</div>' +
       '<div class="qr-use-quick">' +
         '<button type="button" data-qr-quick-zero class="btn ' + (usePts === 0 ? 'btn-primary' : 'btn-outline') + '" onclick="setQrUsePoints(0)">적립만(0P)</button>' +
         '<button type="button" class="btn btn-outline" onclick="addQrUsePoints(1000)">+1,000P</button>' +
@@ -6778,12 +6795,32 @@ async function screenConsumerQr() {
         '<button type="button" data-qr-quick-max class="btn ' + (usePts > 0 && usePts >= maxPts ? 'btn-primary' : 'btn-outline') + '" onclick="setQrUsePoints(qrUseMaxPoints())">전액 사용</button>' +
         '<button type="button" class="btn btn-ghost" onclick="setQrUsePoints(0)">초기화</button>' +
       '</div>' +
-      '<div class="input-wrap" style="margin-top:10px"><input class="input" id="qrUseInput" type="number" inputmode="numeric" min="0" step="1" max="' + maxPts + '" placeholder="직접 입력 (예: 3000)" value="' + (usePts > 0 ? String(usePts) : '') + '" oninput="onQrUseInput(this)"><span class="suffix">P</span></div>' +
-      '<div class="tiny muted" style="margin-top:6px">보유 포인트를 넘으면 <b>최대 금액</b>으로 자동 조정돼요 · 음수·소수는 들어가지 않아요</div>' +
+      '<div class="input-wrap" style="margin-top:8px"><input class="input" id="qrUseInput" type="number" inputmode="numeric" min="0" step="1" max="' + maxPts + '" placeholder="직접 입력 (예: 3000)" value="' + (usePts > 0 ? String(usePts) : '') + '" oninput="onQrUseInput(this)"><span class="suffix">P</span></div>' +
+      '<div class="tiny muted" style="margin-top:5px">보유 포인트를 넘으면 <b>최대 금액</b>으로 자동 조정돼요 · 음수·소수는 들어가지 않아요</div>' +
+    '</div>' +
+    '<div class="card qr-big-card" style="padding:18px 14px">' +
+      qrBoxHtml('lg') +
+      '<div class="center" style="margin-top:10px"><span id="qrUseStateBadge" data-qr-use-badge class="badge ' + (usePts > 0 ? 'badge-green' : 'badge-gray') + '" style="font-size:12.5px;padding:6px 11px">' + qrUseBadgeText(usePts) + '</span></div>' +
+      '<div style="font-size:26px;font-weight:900;margin-top:10px">' + Number(member.points).toLocaleString('ko-KR') + ' P</div>' +
+      '<div class="small muted">' + esc(member.name) + ' 님 · <b>' + esc(member.member_code) + '</b></div>' +
+      '<div class="countdown" style="background:#E5E7EB;margin-top:10px"><div class="countdown-bar" data-qr-bar style="background:#16A34A"></div></div>' +
+      '<div class="small muted mt8">🔄 <b data-qr-sec>60</b>초마다 자동으로 바뀌는 인증 QR · 화면 캡처는 사용할 수 없어요</div>' +
+      '<div class="qr-big-token" data-qr-token></div>' +
+      '<button class="btn btn-ghost mt12" onclick="refreshQr(true)">새 QR 받기</button>' +
     '</div>' +
     '<div class="card flat tight small muted" style="line-height:1.55">💡 <b>사장님께 보여 주세요.</b> 매장에서 손님이 이 QR을 보여 주면 사장님이 QR 적립/포인트 사용 화면에서 확인합니다. 카메라가 안 되면 <b>' + esc(member.member_code) + '</b> 코드를 직접 입력해도 돼요.</div>' +
   '</div>';
   defer(function () { startQrTicker(); });
+  if (useMode) {
+    defer(function () {
+      setTimeout(function () {
+        var el = document.getElementById('qrUseInput');
+        if (el) { try { el.focus({ preventScroll: true }); if (el.select) el.select(); } catch (e) { try { el.focus(); } catch (e2) {} } }
+        var pn = document.getElementById('qrUsePanel');
+        if (pn && pn.scrollIntoView) { try { pn.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      }, 60);
+    });
+  }
   return { html: html, nav: 'home' };
 }
 
