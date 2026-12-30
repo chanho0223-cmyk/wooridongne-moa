@@ -6051,9 +6051,9 @@ function setMallCat(c) { S.mallCat = c; render(); }
 function homeServiceShortcutsHtml() {
   return homeJobShortcutsHtml() +
   '<div class="shortcut-row">' +
-    '<div class="shortcut-card daeri" onclick="go(\'#/mall/daeri\')">' +
+    '<a class="shortcut-card daeri" href="../daeri/" style="text-decoration:none;color:inherit">' +
       '<div class="sc-ico">🚗</div><div class="grow"><div class="sc-title">대리운전</div>' +
-      '<div class="sc-sub">24시간 · 기본 15,000원~ · 포인트 5% 적립</div></div><span class="store-arrow">›</span></div>' +
+      '<div class="sc-sub">24시간 · 기본 20,000원~ · 1회 1,000원 적립</div></div><span class="store-arrow">›</span></a>' +
     '<div class="shortcut-card flower" onclick="go(\'#/mall/flower\')">' +
       '<div class="sc-ico">💐</div><div class="grow"><div class="sc-title">꽃집 전국배달</div>' +
       '<div class="sc-sub">화환·꽃다발·화분 · 전국 당일 3시간 배송</div></div><span class="store-arrow">›</span></div>' +
@@ -6235,7 +6235,7 @@ async function screenMallStorefront(slug) {
       '</div>' +
     '</div>' +
     '<div class="mall-point-bar"><span>👤 <b>' + esc(member.name) + '</b> 님 · 통합 포인트 <b class="green">' + Number(member.points).toLocaleString('ko-KR') + 'P</b> · 이 쇼핑몰에서 적립 → 동네 어느 가게에서나 사용</span><button class="link-btn" onclick="go(\'#/consumer/me\')">내 포인트 ›</button></div>' +
-    (storeIsDaeri(store) ? daeriPanelHtml(member) : '') +
+    (storeIsDaeri(store) ? '<div class="card" style="border:1.5px solid #93C5FD;background:#EFF6FF"><a href="../daeri/" style="display:block;text-align:center;font-weight:800;color:#1D4ED8;text-decoration:none;padding:4px 0">🚗 바로안심 대리 바로 열기</a></div>' + daeriPanelHtml(member) : '') +
     (store.is_producer ? '<div class="card producer-mall-banner">' +
       '<div class="flex"><div class="store-avatar sm" style="background:' + esc(store.color) + '">' + esc(store.emoji) + '</div>' +
       '<div class="grow"><b>🌾 ' + esc(store.biz_label) + ' 개인 상점</b> <span class="badge badge-green">산지 ' + esc(store.origin_area) + '</span> <span class="badge badge-blue">🚚 전국 택배 배송</span>' +
@@ -6434,6 +6434,7 @@ async function screenConsumerStore(storeId) {
       '<p class="small muted" style="line-height:1.5">' + esc(store.description) + '</p>' +
       '<div class="flex wrap mt8 tiny muted"><span>🛵 배달비 ' + money(store.delivery_fee) + ' · ' + money(store.free_delivery_from) + ' 이상 무료</span><span>🏪 픽업 시 배달비 0원 + 픽업 보너스</span></div>' +
     '</div>' +
+    (storeIsDaeri(store) ? '<div class="card" style="border:1.5px solid #93C5FD;background:#EFF6FF"><a href="../daeri/" style="display:block;text-align:center;font-weight:800;color:#1D4ED8;text-decoration:none;padding:4px 0">🚗 바로안심 대리 바로 열기</a></div>' : '') +
     (storeFlyers.length ? '<div class="section-title"><h2>📰 이 가게 전단</h2><span class="tiny muted">' + storeFlyers.length + '장 진행 중</span></div>' +
       storeFlyers.map(storeFlyerRowHtml).join('') : '') +
     '<div class="tab-chips">' + ['전체'].concat(cats).map(function (c) {

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1528">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="바로안심 대리 관리자 콘솔 — 로지·콜마너 연동·요금 설정, 콜 접수·배차 제어, 기사 취소 자동 재등록, 회원·포인트 관리 (관리자 전용)">
+<title>바로안심 대리 관리자</title>
+<link rel="manifest" href="./manifest-admin.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="../icons/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+
+<!-- ============ 관리자 로그인 ============ -->
+<div id="adminLogin" class="admin-login">
+  <div class="al-card">
+    <img src="../icons/logo.png" alt="바로안심 대리 로고" class="al-logo">
+    <div class="al-en">BARO ANSIM ADMIN</div>
+    <h1>바로안심 대리 관리자</h1>
+    <p>로지·콜마너 연동·요금 설정 · 콜 접수/배차 제어 · 회원·포인트 관리</p>
+    <label class="field"><span>관리자 비밀번호</span>
+      <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="관리자 비밀번호를 입력하세요">
+    </label>
+    <div id="adminLoginErr" class="form-error" style="color:var(--danger);font-weight:800;margin-top:8px" hidden></div>
+    <button type="button" id="btnAdminLogin" class="btn primary big" style="margin-top:14px">관리자 로그인</button>
+    <p class="al-hint">기본 비밀번호: <b>moaon1900</b> (기존 사용자 앱 관례 통일) · 보안을 위해 로그인 후 [연동·요금 설정]에서 반드시 변경하세요.</p>
+    <p class="al-links"><a href="../">← 바로안심 대리 앱으로 돌아가기</a></p>
+  </div>
+</div>
+
+<!-- ============ 관리자 콘솔 ============ -->
+<div id="adminApp" hidden>
+  <header class="admin-header">
+    <div class="ah-brand">
+      <img src="../icons/logo.png" alt="로고">
+      <div><b>바로안심 대리 관리자</b><span>BARO ANSIM ADMIN CONSOLE</span></div>
+    </div>
+    <nav class="ah-tabs" aria-label="관리자 메뉴">
+      <button type="button" data-atab="dash" class="active">📊 대시보드</button>
+      <button type="button" data-atab="calls">📞 콜 접수·배차</button>
+      <button type="button" data-atab="settings">⚙️ 연동·요금 설정</button>
+      <button type="button" data-atab="members">👥 회원·포인트</button>
+    </nav>
+    <div class="ah-right">
+      <span class="badge muted" title="현재 데이터는 이 브라우저의 localStorage에 저장됩니다">이 브라우저 저장소 기준</span>
+      <button type="button" id="btnAdminLogout" class="btn ghost small">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section id="atab-dash" class="atab"></section>
+    <section id="atab-calls" class="atab" hidden></section>
+    <section id="atab-settings" class="atab" hidden></section>
+    <section id="atab-members" class="atab" hidden></section>
+  </main>
+</div>
+
+<!-- 공용 다이얼로그 -->
+<div id="adminDialog" class="dlg-backdrop" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true">
+    <h3 id="adlgTitle"></h3>
+    <div class="dlg-body" id="adlgBody"></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="adlgCancel">취소</button>
+      <button type="button" class="btn primary" id="adlgOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../common.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>

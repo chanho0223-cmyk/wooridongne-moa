@@ -1,0 +1,19 @@
+{
+  "name": "바로안심 대리 관리자",
+  "short_name": "바로안심 관리자",
+  "description": "바로안심 대리 관리자 — 로지·콜마너 연동·요금 설정, 콜 접수·배차 제어, 회원·포인트 관리 (관리자 전용)",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B1528",
+  "background_color": "#F5F0E3",
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "../icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

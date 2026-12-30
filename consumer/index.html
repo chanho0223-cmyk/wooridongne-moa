@@ -1318,7 +1318,7 @@ const products=[
  {name:'양념 치킨',shop:'chicken',cat:'치킨',desc:'매콤달콤 양념 · 배달 전용',emoji:'🍗',href:'#shop/chicken',price:21000,badge:'배달·포장 가능'},
  {name:'실내파크골프 2시간',shop:'parkgolf',cat:'실내파크골프',desc:'예약 가능 · 장비 대여',emoji:'⛳',href:'#shop/parkgolf',price:25000,was:30000,off:17,badge:'우리동네 특가'},
  {name:'3단 축하 화환',shop:'flower',cat:'꽃/화원',desc:'전국 당일 배송',emoji:'💐',href:'#shop/flower',price:55000,badge:'포인트 3% 적립'},
- {name:'기본 시내 대리 5km',shop:'daeri',cat:'대리운전',desc:'24시간 연중무휴',emoji:'🚗',href:'#shop/daeri',price:12000,badge:'포인트 3% 적립'},
+ {name:'기본 시내 대리 5km',shop:'daeri',cat:'대리운전',desc:'24시간 연중무휴',emoji:'🚗',href:'../daeri/',price:20000,badge:'포인트 3% 적립'},
  {name:'통영 생물 고등어',shop:'fish-tongyeong',cat:'수산물',desc:'통영 앞바다 당일 손질',emoji:'🐟',href:'#shop/fish-tongyeong',photo:'mackerel',price:14400,was:18000,off:20,badge:'당일 산지직송'}
 ];
 
@@ -1358,7 +1358,7 @@ function moaTestProductRows(st){
   });
 })();
 
-const services=[['구직 · 일할 곳 찾기','구인·구직 글 목록 · 구직 글 등록','list','#jobs?tab=seek'],['구인 · 일할 사람 찾기','사장님·소비자 구인 등록 · 구인 글 목록','store','#jobs?tab=offer'],['대리운전','출발지와 도착지 입력','car','mall/daeri'],['꽃배달','꽃다발·화환 주문','gift','mall/flower'],['동네 심부름','이웃에게 도움 요청','bag','consumer/errand'],['청소 요청','가정·사무실 청소 신청','home','consumer/request/cleaning']];
+const services=[['구직 · 일할 곳 찾기','구인·구직 글 목록 · 구직 글 등록','list','#jobs?tab=seek'],['구인 · 일할 사람 찾기','사장님·소비자 구인 등록 · 구인 글 목록','store','#jobs?tab=offer'],['대리운전','기본 20,000원~ · 출발지와 도착지 입력','car','../daeri/'],['꽃배달','꽃다발·화환 주문','gift','mall/flower'],['동네 심부름','이웃에게 도움 요청','bag','consumer/errand'],['청소 요청','가정·사무실 청소 신청','home','consumer/request/cleaning']];
 const navItems=[['home','홈','home'],['stores','가게 찾기','store'],['services','생활서비스','services'],['cart','장바구니','bag'],['me','내 정보','me']];
 const FAV_KEY='moa_fav_shops_v1';
 const GEO_KEY='moa_geo_loc';
@@ -2322,6 +2322,7 @@ function shopView(s){
       '<div><span class="sd-benefit">'+escapeText(shopBenefit(s))+'</span></div>'+
       '<div><button type="button" class="sd-notify'+(notifyOn?' on':'')+'" data-shop-notify="'+escapeText(id)+'" aria-pressed="'+notifyOn+'">🔔 이 가게 행사 알림 '+(notifyOn?'켜짐':'켜기')+'</button><span class="sd-notify-note">광고성 정보 수신 동의 · 야간(21:00~08:00) 발송 안 함</span></div>'+
     '</div>'))+
+    (id==='daeri'?'<a class="primary" href="../daeri/" style="display:block;text-align:center;margin:12px 14px 0">🚗 바로안심 대리 바로 열기</a>':'')+
     rsvBar+
     (tableMode
       ? '<div class="sd-ful sd-ful-table" role="tab" aria-selected="true" data-sd-ful-table><span class="sd-fulonly">🍽️ 테이블 주문 모드 <small>배달·포장 없이 테이블로 가져다 드려요 · 배달비 0원</small></span></div>'
@@ -3361,7 +3362,7 @@ function favoritesView(){
     '<a class="row" href="#shop/'+s[0]+'">'+shopThumb(s)+
     '<span class="copy"><strong>'+escapeText(s[1])+'</strong><small>'+escapeText(shopCatText(s))+' · '+escapeText(s[3])+'</small><small class="dist">'+distLine(s)+'</small></span></a>'+
     '<div class="fav-actions">'+
-      '<a class="mini-btn" href="'+cLink('mall/'+s[0])+'">'+(s[0]==='daeri'?'대리운전 요청':'주문하기')+'</a>'+
+      '<a class="mini-btn" href="'+(s[0]==='daeri'?'../daeri/':cLink('mall/'+s[0]))+'">'+(s[0]==='daeri'?'대리운전 요청':'주문하기')+'</a>'+
       favButton(s[0])+
     '</div>'+
   '</div>').join('');
@@ -3395,7 +3396,7 @@ function render(){
   if(route==='shop'&&id&&params.get('table'))saveTableCtx(id,String(params.get('table')).trim());
   let html='';const favs=readFavs();
   if(route==='stores')html=storeView(params);
-  else if(route==='services')html=heading('생활서비스')+services.map(([t,s,i,url])=>row(t,s,i,url.charAt(0)==='#'?url:cLink(url))).join('');
+  else if(route==='services')html=heading('생활서비스')+services.map(([t,s,i,url])=>row(t,s,i,(url.charAt(0)==='#'||url.indexOf('../')===0||url.charAt(0)==='/')?url:cLink(url))).join('');
   else if(route==='me')html=heading('내 정보')+authCard()+
     pushOptinCardHtml()+promoInboxHtml()+
     row('내 단골 가게 '+favs.length+'곳','자주 가는 가게 모아보기 · 바로 주문','heart','#favorites')+

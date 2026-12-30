@@ -1,0 +1,19 @@
+{
+  "name": "바로안심 대리 — 버튼 한 번으로 바로, 밤길까지 안심",
+  "short_name": "바로안심 대리",
+  "description": "바로안심 대리 — 내 위치 자동 출발지, 우리집·자주 가는 도착지 원클릭, 경유지 추가, 로지·콜마너 설정 요금 자동 입력, 1회 이용 시 1,000원 포인트 자동 적립 대리운전 호출 앱",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B1528",
+  "background_color": "#FAF6EC",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
