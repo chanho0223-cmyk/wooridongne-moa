@@ -6,6 +6,17 @@
 > - 동기화 스크립트: `work/wooridongne-moa-sync-test.py` · 확인용 테스트 아이콘 3종: `work/wooridongne-moa-test-icons/`
 > - ⚠️ **2026-12-28 소비자 실전본 교체 이후**: 실전 소비자 홈은 `consumer/index.html`(v2 단일 HTML), 기존 소비자 앱 전체는 `consumer/app.html`로 이동했습니다. 동기화 스크립트는 `consumer/index.html`을 `test/consumer/index.html`로 복사하도록 되어 있으니, 소비자 쪽은 스크립트를 그대로 돌리지 말고 `consumer/app.html` → `test/consumer/index.html` 등 대상 파일을 확인한 뒤 동기화하세요. `test/consumer-v2/`는 수동 관리(스크립트 대상 아님).
 
+## 🆕 2026-12-30 — 📱 우리동네 모아 v4.12 · 손님 QR에 사용할 포인트 미리 담기 + 아이폰 Safari 호환 카메라 QR 스캔(jsQR)
+
+- **손님앱** (`consumer/app.html` · `test/consumer/index.html`)
+  - **`내 포인트 QR`(`#/consumer/qr`) — `💳 사용할 포인트 미리 담기` 패널** — 빠른 버튼 `적립만(0P)` · `+1,000P` · `+5,000P` · `전액 사용` · `초기화` + 직접 입력칸(`min=0`, 보유 포인트 상한 자동 클램핑, 음수·소수 차단). QR 바로 아래 배지: `💳 3,000P 사용 요청이 담긴 QR이에요` / `➕ 적립 전용 QR이에요`.
+  - **QR 페이로드** — 0P는 기존 토큰(`MM-100001:BUCKET:SIG`, `QRGen` 버전2) 그대로 100% 호환, 금액이 담기면 `MM-100001:BUCKET:SIG:U3000`(25바이트 초과 → `QRGen2` 버전 1~10 · 오류정정 M · 8마스크 자동, `consumer/app.html`에 내장). 60초 자동 갱신(`refreshQr`)에도 담은 금액 유지.
+- **사장님앱** (`seller/index.html` · `test/seller/index.html`)
+  - **`:U<금액>` 자동 반영** — QR 스캔·직접 입력 후 `손님 확인`(`verifyCustomer`) 시 `:U<금액>`이 있으면 **`💳 포인트 사용` 탭 자동 전환 + `사용할 포인트` 자동 입력 + 손님 확인 배지 + 안내 배너/토스트** `손님이 3,000P 사용을 요청했어요 — 금액을 자동으로 입력했어요 (확인 후 차감)`. **자동 차감 없음** — 사장님이 `💳 3,000P 사용 확정`을 눌러야 차감. 0P/기존 토큰은 기존 동작 유지(현재 탭 유지·금액 미변경). USB QR 스캐너(POS) 모드도 `:U<금액>`을 포인트 사용 요청으로 인식해 적립으로 오인하지 않음.
+  - **아이폰 Safari·인앱 브라우저 호환 카메라 QR 스캔** — `assets/vendor/jsQR.js`(공식 jsQR 1.4.0 · Apache-2.0 · `assets/vendor/jsQR.LICENSE.txt`) 로컬 번들(외부 CDN 0 · 오프라인 PWA 동작). `BarcodeDetector` 지원 시 `⚡ 고속 자동 스캔`, 미지원·생성/실행 예외 시 자동으로 `<video>` + `<canvas>` + `jsQR` **`🔄 호환 스캔 모드`** 폴백. 인식 즉시 `closeScanner()`(카메라 트랙 중지·타이머 정리), 모달 닫기·페이지 이동·권한 거부 시에도 스트림 누수 0. `getUserMedia` 미지원 시 기존 회원 코드 직접 입력 안내 모달.
+- 검증: 로컬 Playwright 390×844 본판+테스트 **76/76 PASS** (0P → +1,000P → +5,000P 누적 → 전액 → 초기화 → 직접 3000, 소수/음수 차단·잔액 클램핑, 렌더 SVG → **jsQR 디코딩 일치**, 사장님 자동 전환·배너·자동 입력·자동 차감 0·확정 시 차감, `BarcodeDetector=undefined` 호환 스캔 모드에서 캔버스 카메라 QR 실제 인식 → 자동 입력, 콘솔·pageerror 0, 가로 넘침 0px).
+- 스크린샷: `browser/moa_qr_consumer_amount.png` · `browser/moa_qr_seller_autofill.png`
+
 ## 🆕 2026-12-29 — 🔔 우리동네 모아 v4.10 · 선택형 카드 등록(손님·사장님 공용) + 간편결제 + 충전금 에스크로 분리 + 사장님 결제·입금내역 + "딩동~ 찰랑!" 알림음 + 💵 직접 결제
 
 - **소비자앱** (`consumer/index.html` · `test/consumer-v2/index.html` · 회원가입 완료 `consumer/app.html` · `test/consumer/index.html`)

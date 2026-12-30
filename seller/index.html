@@ -301,6 +301,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .qr-code b { font-weight: 800; letter-spacing: .3px; }
 .qr-big-card { text-align: center; }
 .qr-big-token { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); margin-top: 8px; word-break: break-all; }
+.qr-use-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.qr-use-quick .btn { flex: 1 1 30%; min-height: 44px; padding: 10px 8px; font-size: 13px; font-weight: 800; border-radius: 12px; white-space: nowrap; }
 
 /* ---------- 특가 배너 스크롤 ---------- */
 .flash-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 2px 14px 6px; margin: 0 -14px; scrollbar-width: none; }
@@ -1767,6 +1769,7 @@ window.MOA_BRAND_ICON = '../assets/icons/seller-icon-192.png';
 <div id="modal-root"></div>
 <div id="toast-root"></div>
 <div id="moaPrintSheet" aria-hidden="true"></div>
+<script src="../assets/vendor/jsQR.js"></script>
 <script>
 window.MOA_STANDALONE = true;
 window.MOA_PRODUCT_PHOTOS = {"products":{"1":"banana.webp","2":"farm_citrus.webp","3":"lettuce.webp","4":"eggs.webp","5":"milk.webp","6":"fresh_beef.webp","7":"water_pack.webp","8":"instant_rice.webp","9":"fresh_beef.webp","10":"fresh_pork.webp","11":"pork_neck.webp","12":"whole_chicken.webp","13":"tteokgalbi.webp","14":"beef_soup_chunks.webp","15":"hairtail.webp","16":"pork_gukbap.webp","17":"beef_gukbap.webp","18":"kimchi_jjigae.webp","19":"jeyuk_bokkeum.webp","20":"haemul_pajeon.webp","21":"rice_bowl.webp","22":"sweatshirt.webp","23":"denim_pants.webp","24":"tshirt.webp","25":"knit_sweater.webp","26":"canvas_tote.webp","27":"field_jacket.webp","28":"salt_bread.webp","29":"croissant.webp","30":"strawberry_cake.webp","31":"milk_bread.webp","32":"baguette.webp","33":"americano.webp","34":"cafe_latte.webp","35":"haircut_scissors.webp","36":"hair_clinic.webp","37":"hair_dye.webp","38":"daeri_car.webp","39":"daeri_car.webp","40":"daeri_car.webp","41":"daeri_key.webp","42":"wreath_congrats.webp","43":"wreath_condolence.webp","44":"rose_bouquet.webp","45":"orchid_pot.webp","46":"money_tree_pot.webp","47":"condolence_basket.webp","48":"farm_citrus.webp","49":"fresh_veggies.webp","50":"farm_strawberry.webp","51":"fish_mackerel.webp","52":"oysters.webp","53":"dried_fish_set.webp"},"catalog":{"1":"ramen_spicy.webp","2":"water_pack.webp","3":"instant_rice.webp","4":"toilet_paper.webp","5":"detergent.webp","6":"cola.webp","7":"milk.webp","8":"ramen_mild.webp","9":"gochujang.webp","10":"cooking_oil.webp","11":"tuna_can.webp","12":"rice_sack.webp","13":"chili_pepper.webp","14":"green_onion.webp","15":"potato.webp","16":"farm_citrus.webp","17":"apple.webp","18":"banana.webp","19":"hairtail.webp","20":"fish_mackerel.webp","21":"squid.webp","22":"fresh_beef.webp","23":"fresh_pork.webp","24":"chicken_pieces.webp","25":"fried_chicken.webp","26":"yangnyeom_chicken.webp","27":"combination_pizza.webp","28":"jajangmyeon.webp","29":"jjamppong.webp","30":"tangsuyuk.webp","31":"tteokbokki.webp","32":"jokbal_bossam.webp","33":"pork_gukbap.webp","34":"americano.webp","35":"daeri_car.webp","36":"daeri_car.webp","37":"daeri_car.webp","38":"daeri_key.webp","39":"wreath_congrats.webp","40":"wreath_condolence.webp","41":"rose_bouquet.webp","42":"orchid_pot.webp","43":"money_tree_pot.webp","44":"condolence_basket.webp"}};
@@ -2741,8 +2744,11 @@ async function screenOwnerTableQr() {
     return code + ':' + String(b % 1000000).padStart(6, '0') + ':' + sign(code, b);
   }
   function verifyToken(token) {
-    var p = String(token || '').trim().toUpperCase().split(':');
-    if (p.length !== 3 || !MEMBER_CODE_RE.test(p[0]) || !/^\d+$/.test(p[1])) fail('INVALID_QR', 'QR 형식이 올바르지 않습니다.');
+    /* 기존 MOA:MM-000000:bucket:sig 형식과 새 :U<금액> 꼬리(사용 요청 포인트) 모두 허용 — 100% 하위 호환 */
+    var raw = String(token || '').trim().toUpperCase();
+    if (raw.indexOf('MOA:') === 0) raw = raw.slice(4);
+    var p = raw.split(':');
+    if ((p.length !== 3 && p.length !== 4) || !MEMBER_CODE_RE.test(p[0]) || !/^\d+$/.test(p[1]) || (p.length === 4 && !/^U\d+$/.test(p[3]))) fail('INVALID_QR', 'QR 형식이 올바르지 않습니다.');
     var nb = bucketNow(), shown = parseInt(p[1], 10), cands = [];
     [0, 1].forEach(function (off) { var b = nb - off; if (b % 1000000 === shown) cands.push(b); });
     if (!cands.length) fail('INVALID_QR', 'QR이 만료되었습니다. 손님 화면의 새 QR을 보여 달래 주세요.');
@@ -3119,11 +3125,17 @@ async function screenOwnerTableQr() {
     d.members.push(m); save();
     return serMember(m);
   }
-  function memberQr(id) {
+  function memberQr(id, points) {
     var m = db.members.filter(function (x) { return x.id === id; })[0];
     if (!m) fail('MEMBER_NOT_FOUND', '회원을 찾을 수 없습니다.', 404);
+    var req = Math.max(0, Math.floor(Number(points) || 0));
+    var bal = memberBalance(m.id);
+    if (req > bal) req = Math.max(0, bal); // 보유 포인트 상한 클램핑
     var token = signToken(m.member_code);
-    return { member_id: id, member_name: m.name, member_code: m.member_code, token: token, svg: window.QRGen.svg(token, 240), seconds_left: secondsLeft(), bucket_seconds: 60 };
+    if (req > 0) token += ':U' + req;
+    // 0P(기존 토큰)는 기존 QRGen(버전2) 그대로 → 100% 호환 · 금액이 담겨 25바이트를 넘으면 QRGen2(버전 1~10)
+    var svg = (token.length <= 25 || !window.QRGen2) ? window.QRGen.svg(token, 240) : window.QRGen2.svg(token, 240, { ecl: 'M', border: 4 });
+    return { member_id: id, member_name: m.name, member_code: m.member_code, token: token, requested_points: req, svg: svg, seconds_left: secondsLeft(), bucket_seconds: 60 };
   }
   function memberLedger(id) {
     return db.point_ledger.filter(function (l) { return l.member_id === id; }).slice().sort(function (a, b) { return b.id - a.id; }).slice(0, 60).map(function (l) { return serLedger(l, true); });
@@ -6100,7 +6112,7 @@ async function screenOwnerTableQr() {
     members: function () { load(); return db.members.slice().sort(function (a, b) { return a.id - b.id; }).map(serMember); },
     signup: function (name, phone) { load(); return signup(name, phone); },
     member: function (id) { load(); var m = db.members.filter(function (x) { return x.id === id; })[0]; if (!m) fail('MEMBER_NOT_FOUND', '회원을 찾을 수 없습니다.', 404); return serMember(m); },
-    memberQr: function (id) { load(); return memberQr(id); },
+    memberQr: function (id, points) { load(); return memberQr(id, points); },
     memberLedger: function (id) { load(); return memberLedger(id); },
     memberCoupons: function (id) { load(); return memberCoupons(id); },
     verifyQr: function (code) { load(); return serMember(resolveCustomer(code)); },
@@ -6262,6 +6274,14 @@ function esc(s) {
 }
 function money(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
 function pts(n) { return Number(n || 0).toLocaleString('ko-KR') + 'P'; }
+/* 손님 QR에 담긴 사용 요청 포인트(:U<금액>) 파싱 — 없으면 0 · 기존 토큰(MM-100001:123456:SIG)과 하위 호환 */
+function qrParseRequestedPoints(raw) {
+  var t = String(raw || '').trim().toUpperCase();
+  if (t.indexOf('MOA:') === 0) t = t.slice(4);
+  var p = t.split(':');
+  if (p.length >= 4) { var m = /^U(\d+)$/.exec(p[3]); if (m) return Math.max(0, Math.floor(Number(m[1]) || 0)); }
+  return 0;
+}
 function ratePct(r) { return (Math.round(Number(r || 0) * 1000) / 10) + '%'; }
 function fmtDateTime(iso) {
   if (!iso) return '';
@@ -6323,6 +6343,7 @@ function openModal(html, opts) {
   document.body.style.overflow = 'hidden';
 }
 function closeModal() {
+  if (typeof stopScanCapture === 'function') stopScanCapture(); // 모달을 닫으면 카메라 스트림·스캔 타이머 즉시 정리
   var root = document.getElementById('modal-root');
   if (root) root.innerHTML = '';
   document.body.style.overflow = '';
@@ -6353,6 +6374,9 @@ var S = {
   qrMode: 'earn',
   qrCustomer: null,
   qrAmount: '',
+  qrUsePoints: 0,
+  qrReqPoints: 0,
+  qrReqMsg: '',
   qrHistory: [],
   productForm: null,
   storeForm: null,
@@ -6414,6 +6438,7 @@ function defer(fn) { DEFERRED.push(fn); }
 function clearTimers() {
   S.intervals.forEach(function (id) { clearInterval(id); });
   S.intervals = [];
+  if (typeof stopScanCapture === 'function') stopScanCapture();
   if (S.scanStream) {
     try { S.scanStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ }
     S.scanStream = null;
@@ -6602,20 +6627,77 @@ function logoutConsumer() {
 
 /* ---------- 동적 QR ---------- */
 async function refreshQr(force) {
-  if (!S.member || S.qrBusy) return;
+  if (!S.member) return;
+  if (S.qrBusy) { S.qrRetry = true; return; }
   S.qrBusy = true;
   try {
-    var q = await MoaAPI.memberQr(S.member.id);
-    S.qr = { memberId: S.member.id, svg: q.svg, token: q.token, code: q.member_code, expiresAt: Date.now() + q.seconds_left * 1000, bucket: q.bucket_seconds };
+    var wantPts = qrUseClamp(S.qrUsePoints);
+    var q = await MoaAPI.memberQr(S.member.id, wantPts);
+    S.qrUsePoints = q.requested_points || 0; // 60초 자동 갱신 때도 담아 둔 사용 금액 유지
+    S.qr = { memberId: S.member.id, svg: q.svg, token: q.token, code: q.member_code, requested: q.requested_points || 0, expiresAt: Date.now() + q.seconds_left * 1000, bucket: q.bucket_seconds };
     paintQr();
   } catch (e) { /* ignore */ }
   S.qrBusy = false;
+  if (S.qrRetry) { S.qrRetry = false; refreshQr(true); }
 }
 function paintQr() {
   if (!S.qr) return;
   qsa('[data-qr-svg]').forEach(function (el) { el.innerHTML = S.qr.svg; });
   qsa('[data-qr-token]').forEach(function (el) { el.textContent = S.qr.token; });
+  paintQrUseBadge();
   tickQr();
+}
+/* ---------- 손님 QR: 사용할 포인트 미리 담기 ---------- */
+function qrUseMaxPoints() {
+  var n = (S.qrMemberPoints !== undefined && S.qrMemberPoints !== null) ? S.qrMemberPoints : ((S.member && S.member.points) || 0);
+  return Math.max(0, Math.floor(Number(n) || 0));
+}
+function qrUseClamp(v) {
+  var n = Math.floor(Number(v) || 0);
+  if (!(n > 0)) return 0;
+  var max = qrUseMaxPoints();
+  if (n > max) n = max;
+  return n;
+}
+function qrUseBadgeText(n) {
+  return n > 0 ? ('💳 ' + pts(n) + ' 사용 요청이 담긴 QR이에요') : '➕ 적립 전용 QR이에요';
+}
+function paintQrUseBadge() {
+  var n = S.qr && S.qr.requested !== undefined ? S.qr.requested : S.qrUsePoints;
+  qsa('[data-qr-use-badge]').forEach(function (el) {
+    el.textContent = qrUseBadgeText(n);
+    el.className = 'badge ' + (n > 0 ? 'badge-green' : 'badge-gray');
+  });
+  var max = qrUseMaxPoints();
+  qsa('[data-qr-quick-zero]').forEach(function (el) { el.className = 'btn ' + (n === 0 ? 'btn-primary' : 'btn-outline'); });
+  qsa('[data-qr-quick-max]').forEach(function (el) { el.className = 'btn ' + (n > 0 && n >= max ? 'btn-primary' : 'btn-outline'); });
+}
+function setQrUsePoints(v) {
+  S.qrUsePoints = qrUseClamp(v);
+  S._qrUseDirty = false;
+  render();
+}
+function addQrUsePoints(delta) {
+  S.qrUsePoints = qrUseClamp((Number(S.qrUsePoints) || 0) + (Number(delta) || 0));
+  S._qrUseDirty = false;
+  render();
+}
+function onQrUseInput(el) {
+  var raw = String((el && el.value) || '');
+  var negative = /^\s*-/.test(raw);                             // 음수는 0으로 (보유 포인트 밖으로 못 뺌)
+  var intPart = raw.split('.')[0].replace(/[^0-9]/g, '');       // 소수·문자 차단
+  var n = negative ? 0 : (intPart === '' ? 0 : parseInt(intPart, 10));
+  if (!(n > 0)) n = 0;
+  var max = qrUseMaxPoints();
+  if (n > max) { n = max; if (el) el.value = String(n); }       // 보유 포인트 상한 자동 클램핑
+  else if (negative) { if (el) el.value = ''; }
+  else if (raw !== String(n) && raw.indexOf('.') >= 0) { if (el) el.value = intPart === '' ? '' : String(n); }
+  S.qrUsePoints = n;
+  clearTimeout(S._qrUseTimer);
+  S._qrUseTimer = setTimeout(function () {
+    S.qrUsePoints = qrUseClamp(S.qrUsePoints);
+    refreshQr(true);
+  }, 420);
 }
 function tickQr() {
   if (!S.qr) return;
@@ -7500,17 +7582,36 @@ async function screenConsumerQr() {
   await bootMember();
   if (!S.member) return { html: screenConsumerLogin(), noNav: true };
   var member = await MoaAPI.member(S.member.id);
+  S.member = member;
+  S.qrMemberPoints = Math.max(0, Math.floor(Number(member.points) || 0));
+  S.qrUsePoints = qrUseClamp(S.qrUsePoints);
   await refreshQr();
+  var maxPts = S.qrMemberPoints;
+  var usePts = qrUseClamp(S.qrUsePoints);
   var html = '<div class="page">' +
     '<div class="card qr-big-card" style="padding:22px 16px">' +
       '<div class="flex-between" style="margin-bottom:14px"><button class="link-btn" onclick="history.back()">‹ 뒤로</button><b>내 동적 QR</b><span class="badge-online">온·오프라인 통합</span></div>' +
       qrBoxHtml('lg') +
+      '<div class="center" style="margin-top:10px"><span id="qrUseStateBadge" data-qr-use-badge class="badge ' + (usePts > 0 ? 'badge-green' : 'badge-gray') + '" style="font-size:12.5px;padding:6px 11px">' + qrUseBadgeText(usePts) + '</span></div>' +
       '<div style="font-size:26px;font-weight:900;margin-top:14px">' + Number(member.points).toLocaleString('ko-KR') + ' P</div>' +
       '<div class="small muted">' + esc(member.name) + ' 님 · <b>' + esc(member.member_code) + '</b></div>' +
       '<div class="countdown" style="background:#E5E7EB;margin-top:14px"><div class="countdown-bar" data-qr-bar style="background:#16A34A"></div></div>' +
       '<div class="small muted mt8">🔄 <b data-qr-sec>60</b>초마다 자동으로 바뀌는 인증 QR · 화면 캡처는 사용할 수 없어요</div>' +
       '<div class="qr-big-token" data-qr-token></div>' +
       '<button class="btn btn-ghost mt12" onclick="refreshQr(true)">새 QR 받기</button>' +
+    '</div>' +
+    '<div class="card qr-use-panel" id="qrUsePanel" style="padding:16px">' +
+      '<div class="flex-between" style="margin-bottom:6px"><b>💳 사용할 포인트 미리 담기</b><span class="badge badge-gray">보유 ' + pts(maxPts) + '</span></div>' +
+      '<div class="small muted" style="line-height:1.5">쓸 포인트를 미리 담아 두면 사장님이 이 QR을 찍는 순간 <b>💳 포인트 사용</b> 탭과 금액이 자동으로 채워져요. <b>최종 차감은 사장님이 확인 버튼을 눌러야</b> 돼요.</div>' +
+      '<div class="qr-use-quick">' +
+        '<button type="button" data-qr-quick-zero class="btn ' + (usePts === 0 ? 'btn-primary' : 'btn-outline') + '" onclick="setQrUsePoints(0)">적립만(0P)</button>' +
+        '<button type="button" class="btn btn-outline" onclick="addQrUsePoints(1000)">+1,000P</button>' +
+        '<button type="button" class="btn btn-outline" onclick="addQrUsePoints(5000)">+5,000P</button>' +
+        '<button type="button" data-qr-quick-max class="btn ' + (usePts > 0 && usePts >= maxPts ? 'btn-primary' : 'btn-outline') + '" onclick="setQrUsePoints(qrUseMaxPoints())">전액 사용</button>' +
+        '<button type="button" class="btn btn-ghost" onclick="setQrUsePoints(0)">초기화</button>' +
+      '</div>' +
+      '<div class="input-wrap" style="margin-top:10px"><input class="input" id="qrUseInput" type="number" inputmode="numeric" min="0" step="1" max="' + maxPts + '" placeholder="직접 입력 (예: 3000)" value="' + (usePts > 0 ? String(usePts) : '') + '" oninput="onQrUseInput(this)"><span class="suffix">P</span></div>' +
+      '<div class="tiny muted" style="margin-top:6px">보유 포인트를 넘으면 <b>최대 금액</b>으로 자동 조정돼요 · 음수·소수는 들어가지 않아요</div>' +
     '</div>' +
     '<div class="card flat tight small muted" style="line-height:1.55">💡 <b>사장님께 보여 주세요.</b> 매장에서 손님이 이 QR을 보여 주면 사장님이 QR 적립/포인트 사용 화면에서 확인합니다. 카메라가 안 되면 <b>' + esc(member.member_code) + '</b> 코드를 직접 입력해도 돼요.</div>' +
   '</div>';
@@ -9938,9 +10039,11 @@ async function screenOwnerQr() {
         '<div class="flex-between"><div><b>' + esc(cust.name) + ' 손님</b> <span class="badge badge-green">확인됨</span>' +
           '<div class="tiny muted mt4">' + esc(cust.phone) + ' · ' + esc(cust.member_code) + '</div></div>' +
           '<div class="right"><div class="tiny muted">보유 통합 포인트</div><b style="font-size:20px">' + pts(cust.points) + '</b></div></div>' +
-        '<button class="link-btn mt4" onclick="S.qrCustomer=null;S.qrCodeText=\'\';S.qrResult=null;render()">다른 손님으로 변경</button>' +
+        '<button class="link-btn mt4" onclick="S.qrCustomer=null;S.qrCodeText=\'\';S.qrResult=null;S.qrReqPoints=0;S.qrReqMsg=\'\';render()">다른 손님으로 변경</button>' +
       '</div>' : '') +
     '</div>' +
+
+    (cust && S.qrReqPoints > 0 ? '<div class="banner banner-warn" id="qrRequestBanner" style="font-weight:800">💳 ' + esc(S.qrReqMsg || ('손님이 ' + pts(S.qrReqPoints) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요 (확인 후 차감)')) + '</div>' : '') +
 
     (mode === 'earn'
       ? '<div class="card">' +
@@ -10061,7 +10164,19 @@ async function posSubmitCode(raw) {
   pos.busy = true;
   try {
     var m = await MoaAPI.verifyQr(code);
+    var reqPts = qrParseRequestedPoints(code);
     S.qrCustomer = m; S.qrCodeText = code; S.qrResult = null;
+    if (reqPts > 0) {
+      /* 사용 요청 금액이 담긴 QR — 적립으로 오인하지 않게 💳 포인트 사용 탭으로 전환 (자동 차감 없음) */
+      S.qrMode = 'redeem'; S.qrAmount = String(reqPts); S.qrReqPoints = reqPts;
+      S.qrReqMsg = '손님이 ' + pts(reqPts) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요 (확인 후 차감)';
+      pos.code = ''; pos.step = 'scan'; pos.busy = false;
+      posBeep(true);
+      toast('💳 손님이 ' + pts(reqPts) + ' 사용을 요청했어요 — 💳 포인트 사용 탭에서 확인 후 확정해 주세요', 'ok');
+      render();
+      return;
+    }
+    S.qrReqPoints = 0; S.qrReqMsg = '';
     pos.code = code; pos.step = 'amount'; S.qrAmount = '';
     pos.busy = false;
     posBeep(true);
@@ -10120,8 +10235,19 @@ async function verifyCustomer() {
   if (!code) { toast('손님 QR 또는 회원 코드를 입력해 주세요.', 'err'); return; }
   try {
     var m = await MoaAPI.verifyQr(code);
+    var reqPts = qrParseRequestedPoints(code); // QR에 담긴 사용 요청 금액 (:U<금액>)
     S.qrCustomer = m; S.qrCodeText = code; S.qrResult = null;
-    toast(m.name + ' 손님 확인 완료 ✅', 'ok');
+    if (reqPts > 0) {
+      /* 자동 차감 없음 — 사용 탭 전환 + 금액만 채워 두고, 사장님이 '사용 확정'을 눌러야 차감 */
+      S.qrMode = 'redeem';
+      S.qrAmount = String(reqPts);
+      S.qrReqPoints = reqPts;
+      S.qrReqMsg = '손님이 ' + pts(reqPts) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요 (확인 후 차감)';
+      toast('💳 손님이 ' + pts(reqPts) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요', 'ok');
+    } else {
+      S.qrReqPoints = 0; S.qrReqMsg = '';
+      toast(m.name + ' 손님 확인 완료 ✅', 'ok');
+    }
     render();
   } catch (e) {
     S.qrCustomer = null;
@@ -10136,6 +10262,7 @@ async function submitQrEarn() {
     S.qrResult = res.member.name + ' 손님에게 ' + pts(res.earned) + ' 적립 완료 · 예치금 잔액 ' + money(res.deposit_after);
     S.qrCustomer = res.member;
     S.qrAmount = '';
+    S.qrReqPoints = 0; S.qrReqMsg = '';
     S.ownerStore = null;
     openModal('<div class="modal-head"><h3>✅ 적립 완료</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
       '<div class="center" style="padding:8px 0 14px"><div style="font-size:44px">🎉</div>' +
@@ -10154,6 +10281,7 @@ async function submitQrRedeem() {
     S.qrResult = res.member.name + ' 손님 ' + pts(res.redeemed) + ' 사용 완료 · 손님 잔액 ' + pts(res.member.points);
     S.qrCustomer = res.member;
     S.qrAmount = '';
+    S.qrReqPoints = 0; S.qrReqMsg = '';
     openModal('<div class="modal-head"><h3>✅ 포인트 사용 완료</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
       '<div class="center" style="padding:8px 0 14px"><div style="font-size:44px">💳</div>' +
       '<div style="font-size:24px;font-weight:900;color:var(--green);margin-top:6px">−' + pts(res.redeemed) + '</div>' +
@@ -10163,47 +10291,103 @@ async function submitQrRedeem() {
   } catch (e) { toast(e.message, 'err'); }
 }
 
-/* 카메라 QR 스캔 (BarcodeDetector 지원 시) + 수동 입력 안내 fallback */
+/* 카메라 QR 스캔 — BarcodeDetector(고속 자동 스캔) 우선 · 미지원/실행 예외 시 canvas + jsQR(호환 스캔 모드) 자동 폴백
+   · 아이폰 Safari · 인앱 브라우저 · Firefox 등에서도 카메라 QR이 동작한다. (jsQR 1.4.0 로컬 번들 · 외부 CDN 없음) */
+function stopScanCapture() {
+  if (S.scanTimer) { try { clearInterval(S.scanTimer); } catch (e) { /* ignore */ } S.scanTimer = null; }
+  if (S.scanStream) { try { S.scanStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ } S.scanStream = null; }
+}
+function scannerManualModal(reason) {
+  openModal('<div class="modal-head"><h3>📷 카메라 QR 스캔</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
+    '<div class="banner banner-warn">' + esc(reason || '이 브라우저/기기에서는 카메라를 열 수 없어요.') + '<br>손님 화면의 QR 아래 <b>회원 코드(MM-000000)</b>를 입력하거나, 아래 데모 손님 칩을 눌러 주세요.</div>' +
+    '<button class="btn btn-primary btn-block" onclick="closeModal();qs(\'#qrCodeInput\')&&qs(\'#qrCodeInput\').focus()">회원 코드 직접 입력하기</button>', { center: true });
+}
+function setScanModeBadge(mode) {
+  var el = qs('#scanModeBadge');
+  if (!el) return;
+  if (mode === 'fast') { el.textContent = '⚡ 고속 자동 스캔'; el.className = 'badge badge-dark'; }
+  else { el.textContent = '🔄 호환 스캔 모드'; el.className = 'badge badge-blue'; }
+}
 function openScanner() {
-  var supported = ('BarcodeDetector' in window) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
-  if (!supported) {
-    openModal('<div class="modal-head"><h3>📷 카메라 QR 스캔</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
-      '<div class="banner banner-warn">이 브라우저/기기에서는 카메라 QR 자동 인식을 지원하지 않아요.<br>손님 화면의 QR 아래 <b>회원 코드(MM-000000)</b>를 입력하거나, 아래 데모 손님 칩을 눌러 주세요.</div>' +
-      '<button class="btn btn-primary btn-block" onclick="closeModal();qs(\'#qrCodeInput\')&&qs(\'#qrCodeInput\').focus()">회원 코드 직접 입력하기</button>', { center: true });
-    return;
-  }
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { scannerManualModal(); return; }
+  var canFast = (typeof window.BarcodeDetector === 'function');          // 아이폰 Safari·Firefox 등은 false → jsQR 호환 스캔
+  var canCompat = (typeof window.jsQR === 'function');
+  if (!canFast && !canCompat) { scannerManualModal('이 브라우저/기기에서는 카메라 QR 자동 인식을 지원하지 않아요.'); return; }
+  stopScanCapture();
+  var mode = canFast ? 'fast' : 'compat';
   openModal('<div class="modal-head"><h3>📷 손님 QR을 카메라에 비춰 주세요</h3><button class="modal-close" onclick="closeScanner()">✕</button></div>' +
-    '<div class="scan-video-wrap"><video id="scanVideo" playsinline muted></video></div>' +
+    '<div class="center" style="margin-bottom:8px"><span id="scanModeBadge" class="badge ' + (mode === 'fast' ? 'badge-dark' : 'badge-blue') + '">' + (mode === 'fast' ? '⚡ 고속 자동 스캔' : '🔄 호환 스캔 모드') + '</span></div>' +
+    '<div class="scan-video-wrap"><video id="scanVideo" playsinline muted autoplay></video></div>' +
     '<div class="hint center">인식이 안 되면 창을 닫고 회원 코드를 직접 입력하세요.</div>');
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
-    S.scanStream = stream;
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }).then(function (stream) {
     var video = qs('#scanVideo');
-    if (!video) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* */ } return; }
+    if (!video) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ } return; }
+    S.scanStream = stream;
+    try { video.muted = true; video.setAttribute('playsinline', ''); } catch (e) { /* ignore */ }
     video.srcObject = stream;
-    video.play().catch(function () {});
-    var detector;
-    try { detector = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = new window.BarcodeDetector(); }
-    var busy = false;
-    S.intervals.push(setInterval(function () {
+    try { var p = video.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ }
+    var useFast = (mode === 'fast');
+    var detector = null;
+    if (useFast) {
+      try { detector = new window.BarcodeDetector({ formats: ['qr_code'] }); }
+      catch (e1) { try { detector = new window.BarcodeDetector(); } catch (e2) { detector = null; useFast = false; } }
+      if (!detector) useFast = false;
+    }
+    if (!useFast) {
+      if (typeof window.jsQR !== 'function') { stopScanCapture(); scannerManualModal('이 브라우저/기기에서는 카메라 QR 자동 인식을 지원하지 않아요.'); return; }
+      setScanModeBadge('compat');
+    }
+    var busy = false, fastFails = 0, canvas = null, ctx = null;
+    function finishScan(raw) {
+      raw = String(raw || '').trim();
+      if (!raw || !S.scanStream) return;
+      closeScanner();                       // 인식 즉시 카메라 트랙 중지 + 타이머 정리
+      S.qrCodeText = raw;
+      var inp = qs('#qrCodeInput');
+      if (inp) inp.value = raw;
+      verifyCustomer();                     // :U<금액> 이 있으면 💳 포인트 사용 탭 전환 + 금액 자동 입력
+    }
+    function fallbackToJsQR() {
+      if (typeof window.jsQR !== 'function') return false;
+      useFast = false; detector = null; fastFails = 0;
+      setScanModeBadge('compat');
+      return true;
+    }
+    S.scanTimer = setInterval(function () {
       if (busy || !S.scanStream) return;
-      busy = true;
-      detector.detect(video).then(function (codes) {
-        busy = false;
-        if (codes && codes.length) {
-          var raw = codes[0].rawValue;
-          closeScanner();
-          S.qrCodeText = raw;
-          verifyCustomer();
-        }
-      }).catch(function () { busy = false; });
-    }, 500));
+      if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+      if (useFast && detector) {
+        busy = true;
+        detector.detect(video).then(function (codes) {
+          busy = false; fastFails = 0;
+          if (codes && codes.length && codes[0].rawValue) finishScan(codes[0].rawValue);
+        }).catch(function () {
+          busy = false; fastFails++;
+          if (fastFails >= 2) fallbackToJsQR(); // 실행 예외 → canvas + jsQR 폴백
+        });
+      } else if (typeof window.jsQR === 'function') {
+        busy = true;
+        try {
+          var vw = video.videoWidth, vh = video.videoHeight;
+          var scale = Math.min(1, 900 / Math.max(vw, vh));
+          var cw = Math.max(1, Math.round(vw * scale)), ch = Math.max(1, Math.round(vh * scale));
+          if (!canvas) { canvas = document.createElement('canvas'); ctx = canvas.getContext('2d', { willReadFrequently: true }); }
+          if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+          ctx.drawImage(video, 0, 0, cw, ch);
+          var img = ctx.getImageData(0, 0, cw, ch);
+          var res = window.jsQR(img.data, cw, ch, { inversionAttempts: 'dontInvert' });
+          busy = false;
+          if (res && res.data) finishScan(res.data);
+        } catch (e3) { busy = false; }
+      }
+    }, 220);
   }).catch(function () {
-    closeModal();
-    toast('카메라를 열 수 없어요. 회원 코드를 직접 입력해 주세요.', 'err');
+    stopScanCapture();
+    scannerManualModal('카메라를 열 수 없어요. (권한 거부 또는 카메라 없음)');
   });
 }
 function closeScanner() {
-  if (S.scanStream) { try { S.scanStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* */ } S.scanStream = null; }
+  stopScanCapture();
   closeModal();
 }
 
