@@ -180,9 +180,18 @@ h1,h2,h3,h4,p{margin:0}
 .won-input>span{font-weight:900;font-size:1.1rem;color:var(--navy)}
 .breakdown{margin-top:10px;background:var(--bg-2);border-radius:12px;padding:10px 12px;font-size:.86rem;color:var(--muted);line-height:1.6}
 .breakdown .bd-row{display:flex;justify-content:space-between;gap:8px}
-.breakdown .bd-row b{color:var(--ink);font-weight:800}
+.breakdown .bd-row b{color:var(--ink);font-weight:800;white-space:nowrap}
 .breakdown .bd-total{border-top:1px dashed var(--gold-line);margin-top:4px;padding-top:5px;font-size:.96rem;color:var(--ink);font-weight:800}
 .breakdown .bd-total b{font-size:1.05rem;color:var(--gold-d)}
+
+/* 운행금액 카드 안 포인트 사용 블록 */
+.fare-points{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--gold-line);background:linear-gradient(180deg,#FFF9E8,#FFFDF6)}
+.fare-points .point-head{margin-bottom:6px}
+.fare-points .point-head h2{font-size:1.02rem}
+.fare-points .point-custom{gap:6px;margin-top:8px}
+.fare-points .point-calc{margin-top:8px}
+.fare-points .fineprint{margin-top:6px}
+.fare-card>.fineprint{margin-top:6px}
 
 /* 포인트 카드 */
 .point-card{border-width:2px;border-color:var(--gold-line);background:linear-gradient(180deg,#FFF9E8,#FFFDF6)}
@@ -217,9 +226,9 @@ h1,h2,h3,h4,p{margin:0}
 /* 진행 중 호출 카드 */
 .active-call{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:12px;border-radius:16px;background:var(--navy);color:#FFF6DE;border:2px solid var(--gold);cursor:pointer;width:100%;text-align:left}
 .active-call .ac-ico{font-size:1.5rem}
-.active-call .ac-main{flex:1;min-width:0}
-.active-call .ac-title{font-weight:900;font-size:.98rem}
-.active-call .ac-sub{font-size:.8rem;color:#D9CDAE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.active-call .ac-main{flex:1;min-width:0;display:block}
+.active-call .ac-title{display:block;font-weight:900;font-size:.98rem}
+.active-call .ac-sub{display:block;font-size:.8rem;color:#D9CDAE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .active-call .ac-go{flex:none;font-weight:900;color:var(--gold-l);font-size:.9rem}
 
 /* ---------- 하단 탭 ---------- */

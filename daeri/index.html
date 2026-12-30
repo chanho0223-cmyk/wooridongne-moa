@@ -273,40 +273,32 @@
         </div>
       </div>
 
-      <!-- 5 접수 채널 -->
-      <div class="card">
-        <div class="card-head"><span class="step-no">5</span><h2>접수 채널 (로지 · 콜마너)</h2></div>
-        <div id="channelOptions" class="channel-opts"></div>
-      </div>
-
-      <!-- 6 예상 요금 -->
-      <div class="card">
-        <div class="card-head"><span class="step-no">6</span><h2>예상 요금</h2><span class="auto-badge" id="fareSourceBadge">설정 요금 자동 입력</span></div>
-        <div id="fareCompare" class="fare-compare"></div>
-        <label class="field fare-field"><span>호출 요금 (로지·콜마너 설정 금액 자동 입력 · 직접 수정 가능)</span>
+      <!-- 5 운행금액 (거리·심야·경유 반영 + 직접 수정 + 보유 포인트 사용) -->
+      <div class="card fare-card" id="fareCard">
+        <div class="card-head"><span class="step-no">5</span><h2>운행금액</h2><span class="auto-badge" id="fareSourceBadge">자동 반영</span></div>
+        <label class="field fare-field"><span>운행금액 (거리·심야·경유 자동 반영 · 직접 수정 가능)</span>
           <div class="won-input"><input id="fareInput" type="number" inputmode="numeric" step="100" min="0" placeholder="0"><span>원</span></div>
         </label>
         <div id="fareBreakdown" class="breakdown"></div>
-        <p class="fineprint">※ 예상 요금이며 실제 배차 시 변동될 수 있습니다. 요금은 운행 후 기사님께 직접 결제합니다.</p>
-      </div>
+        <p class="fineprint">※ 배차 시 변동 가능 · 요금은 운행 후 기사님께 직접 결제</p>
 
-      <!-- 7 포인트 사용 (전용 카드) -->
-      <div class="card point-card" id="pointCard">
-        <div class="point-head">
-          <h2>💰 보유 포인트 사용</h2>
-          <div class="point-balance">보유 <b id="pointCardBalance">0P</b></div>
+        <div class="fare-points" id="pointCard">
+          <div class="point-head">
+            <h2>💰 보유 포인트 사용</h2>
+            <div class="point-balance">보유 <b id="pointCardBalance">0P</b></div>
+          </div>
+          <div class="point-presets" id="pointPresets">
+            <button type="button" class="p-btn add" data-add="1000">+1,000원</button>
+            <button type="button" class="p-btn" data-act="all">전액 사용</button>
+            <button type="button" class="p-btn" data-act="reset">초기화 (0원)</button>
+          </div>
+          <div class="point-custom">
+            <input id="pointCustomInput" type="number" inputmode="numeric" placeholder="직접 입력 (1,000원 단위)" step="1000" min="0" aria-label="직접 입력할 포인트 금액 (1,000원 단위)">
+            <button type="button" id="btnPointCustom" class="btn ghost">+ 이 금액 추가</button>
+          </div>
+          <div id="pointCalc" class="point-calc"></div>
+          <p class="fineprint">※ 누를 때마다 누적 합산(보유 포인트·운행금액 한도) · 호출 취소 시 전액 환급 · 운행 완료 시 1회 1,000P 적립.</p>
         </div>
-        <div class="point-presets" id="pointPresets">
-          <button type="button" class="p-btn add" data-add="1000">+1,000원</button>
-          <button type="button" class="p-btn" data-act="all">전액 사용</button>
-          <button type="button" class="p-btn" data-act="reset">초기화 (0원)</button>
-        </div>
-        <div class="point-custom">
-          <input id="pointCustomInput" type="number" inputmode="numeric" placeholder="직접 입력 (1,000원 단위)" step="1000" min="0" aria-label="직접 입력할 포인트 금액 (1,000원 단위)">
-          <button type="button" id="btnPointCustom" class="btn ghost">+ 이 금액 추가</button>
-        </div>
-        <div id="pointCalc" class="point-calc"></div>
-        <p class="fineprint">※ 버튼을 누를 때마다 사용 포인트가 누적 합산됩니다(보유 포인트·호출 요금을 넘을 수 없음). 사용한 포인트는 호출 취소 시 전액 환급되고, 운행을 마치면 1회 이용 적립 1,000P가 자동 적립됩니다.</p>
       </div>
 
       <button type="button" id="btnCall" class="btn call-btn">🚗 대리운전 호출하기</button>

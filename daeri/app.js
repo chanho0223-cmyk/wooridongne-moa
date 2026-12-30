@@ -485,12 +485,12 @@
       if (Array.isArray(arr) && arr.length) {
         d.lat = Math.round(parseFloat(arr[0].lat) * 1e6) / 1e6;
         d.lng = Math.round(parseFloat(arr[0].lon) * 1e6) / 1e6;
-        setDestStatus('ok', '도착지 위치 확인됨 · 직선거리 기준으로 예상 요금을 계산합니다.');
+        setDestStatus('ok', '도착지 위치 확인됨 · 직선거리 기준으로 운행금액을 계산합니다.');
       } else {
         var g = guessCoordsFromAddress(addr);
         if (g) {
           d.lat = g.lat; d.lng = g.lng;
-          setDestStatus('ok', '도착지 위치를 ' + g.name + ' 지역 기준(대략)으로 추정해 예상 요금을 계산합니다. 실제 요금은 배차 시 확정됩니다.');
+          setDestStatus('ok', '도착지 위치를 ' + g.name + ' 지역 기준(대략)으로 추정해 운행금액을 계산합니다. 실제 요금은 배차 시 확정됩니다.');
         } else {
           d.lat = null; d.lng = null;
           setDestStatus('warn', '도착지 위치를 찾지 못해 기본 구간 요금으로 계산합니다. (실제 요금은 배차 시 확정)');
@@ -504,7 +504,7 @@
       var g2 = guessCoordsFromAddress(addr);
       if (g2) {
         d.lat = g2.lat; d.lng = g2.lng;
-        setDestStatus('ok', '도착지 위치를 ' + g2.name + ' 지역 기준(대략)으로 추정해 예상 요금을 계산합니다. 실제 요금은 배차 시 확정됩니다.');
+        setDestStatus('ok', '도착지 위치를 ' + g2.name + ' 지역 기준(대략)으로 추정해 운행금액을 계산합니다. 실제 요금은 배차 시 확정됩니다.');
       } else {
         d.lat = null; d.lng = null;
         setDestStatus('warn', '도착지 위치를 확인하지 못해 기본 구간 요금으로 계산합니다. (실제 요금은 배차 시 확정)');
@@ -550,17 +550,16 @@
     if (!state.draft) return;
     var d = state.draft;
     var fares = contextFares();
+    normalizeDraftChannel(fares.cfg);
     var auto = autoFareFor(fares, d.channel, d.bothChoice);
     if (d.fareSource !== 'manual' || opts.resetManual) { d.fare = auto.value; d.fareSource = 'auto'; }
     d.fare = Math.max(0, Math.round(Number(d.fare) || 0));
 
-    // 포인트 사용 상한 자동 조정 (보유 포인트·호출 요금 초과 불가)
+    // 포인트 사용 상한 자동 조정 (보유 포인트·운행금액 초과 불가)
     var maxUse = Math.min(state.user.points || 0, d.fare);
     if (d.pointsUsed > maxUse) d.pointsUsed = maxUse;
     if (d.pointsUsed < 0) d.pointsUsed = 0;
 
-    renderChannelOptions(fares);
-    renderFareCompare(fares, auto);
     state.cfgSig = JSON.stringify(fares.cfg);
     if (document.activeElement !== $('fareInput')) $('fareInput').value = d.fare;
     renderFareBreakdown(fares, auto);
@@ -568,80 +567,37 @@
     saveDraft();
   }
 
-  function renderChannelOptions(fares) {
-    var cfg = fares.cfg;
+  /* 채널 선택 화면은 없앴지만 내부 배차 접수 기본값('both')은 유지한다.
+     관리자 설정에서 한 채널만 켜져 있으면 그 채널로 맞춰 autoFareFor가 켜진 채널 요금을 쓰도록 한다. */
+  function normalizeDraftChannel(cfg) {
     var d = state.draft;
     var bothDisabled = !(cfg.logi.enabled && cfg.callmanner.enabled) && (cfg.logi.enabled || cfg.callmanner.enabled);
     var allDisabled = !cfg.logi.enabled && !cfg.callmanner.enabled;
     if (bothDisabled && d.channel === 'both') d.channel = cfg.logi.enabled ? 'logi' : 'callmanner';
     if (!cfg.logi.enabled && d.channel === 'logi' && !allDisabled) d.channel = cfg.callmanner.enabled ? 'callmanner' : 'both';
     if (!cfg.callmanner.enabled && d.channel === 'callmanner' && !allDisabled) d.channel = cfg.logi.enabled ? 'logi' : 'both';
-
-    var html = '';
-    html += '<label class="ch-opt' + (d.channel === 'both' ? ' active' : '') + (bothDisabled ? ' disabled' : '') + '">' +
-      '<input type="radio" name="ch" data-channel="both" value="both"' + (d.channel === 'both' ? ' checked' : '') + (bothDisabled ? ' disabled' : '') + '>' +
-      '<span class="ch-main"><span class="ch-title">로지 + 콜마너 동시 접수 <span class="badge gold">추천</span></span>' +
-      '<span class="ch-sub">두 배차망에 동시에 접수해 배차 가능성을 높여요 · 로지 ' + B.won(fares.logi.total) + ' / 콜마너 ' + B.won(fares.callmanner.total) + '</span></span>' +
-      '<span class="ch-fare">' + B.won(Math.max(fares.logi.total, fares.callmanner.total)) + '~</span></label>';
-
-    [['logi', '로지(Logi)'], ['callmanner', '콜마너(CallManner)']].forEach(function (pair) {
-      var key = pair[0], label = pair[1], ch = cfg[key];
-      var dis = !ch.enabled && !allDisabled;
-      html += '<label class="ch-opt' + (d.channel === key ? ' active' : '') + (dis ? ' disabled' : '') + '">' +
-        '<input type="radio" name="ch" data-channel="' + key + '" value="' + key + '"' + (d.channel === key ? ' checked' : '') + (dis ? ' disabled' : '') + '>' +
-        '<span class="ch-main"><span class="ch-title">' + label + (dis ? ' <span class="badge muted">관리자 설정에서 꺼짐</span>' : '') + '</span>' +
-        '<span class="ch-sub">' + B.MODE_LABEL[ch.mode] + ' · 설정 요금 ' + B.won(fares[key].total) + '</span></span>' +
-        '<span class="ch-fare">' + B.won(fares[key].total) + '</span></label>';
-    });
-    $('channelOptions').innerHTML = html;
-  }
-
-  function renderFareCompare(fares, auto) {
-    var d = state.draft, cfg = fares.cfg;
-    var html = '';
-    if (d.channel === 'both') {
-      var L = fares.logi.total, C = fares.callmanner.total;
-      var high = Math.max(L, C), low = Math.min(L, C);
-      var sameFare = high === low;
-      var highCh = L >= C ? '로지' : '콜마너', lowCh = L <= C ? '로지' : '콜마너';
-      html += '<div class="fc-row">' +
-        '<button type="button" class="fc-card' + (d.bothChoice !== 'low' ? ' active' : '') + '" data-both="high">' +
-        '<div class="fc-name">높은 금액 자동 입력 <span class="fc-rec">추천</span></div>' +
-        '<div class="fc-amt">' + B.won(high) + '</div><div class="fc-sub">' + (sameFare ? '로지·콜마너 동일 요금' : highCh + ' 설정가 · 배차가 빨라져요') + '</div></button>' +
-        '<button type="button" class="fc-card' + (d.bothChoice === 'low' ? ' active' : '') + '" data-both="low">' +
-        '<div class="fc-name">낮은 금액 자동 입력</div>' +
-        '<div class="fc-amt">' + B.won(low) + '</div><div class="fc-sub">' + (sameFare ? '로지·콜마너 동일 요금' : lowCh + ' 설정가 · 더 저렴해요') + '</div></button>' +
-        '</div>';
-      html += '<div class="fc-row" style="margin-top:8px">' +
-        '<div class="fc-card' + (auto.channelKey === 'logi' ? ' active' : '') + '" style="cursor:default"><div class="fc-name">로지(Logi) 설정 요금</div><div class="fc-amt">' + B.won(L) + '</div><div class="fc-sub">' + B.esc(fares.logi.tierLabel) + '</div></div>' +
-        '<div class="fc-card' + (auto.channelKey === 'callmanner' ? ' active' : '') + '" style="cursor:default"><div class="fc-name">콜마너(CallManner) 설정 요금</div><div class="fc-amt">' + B.won(C) + '</div><div class="fc-sub">' + B.esc(fares.callmanner.tierLabel) + '</div></div>' +
-        '</div>';
-    } else {
-      var key = d.channel === 'logi' ? 'logi' : 'callmanner';
-      var f = fares[key];
-      html += '<div class="fc-card active" style="cursor:default"><div class="fc-name">' + (key === 'logi' ? '로지(Logi)' : '콜마너(CallManner)') + ' 설정 요금 자동 입력</div>' +
-        '<div class="fc-amt">' + B.won(f.total) + '</div><div class="fc-sub">' + B.esc(f.tierLabel) + (f.nightApplied ? ' · 심야할증 ' + f.nightPct + '% 적용' : '') + '</div></div>';
-    }
-    $('fareCompare').innerHTML = html;
   }
 
   function renderFareBreakdown(fares, auto) {
     var d = state.draft, cfg = fares.cfg;
     var key = d.channel === 'both' ? auto.channelKey : (d.channel === 'logi' ? 'logi' : 'callmanner');
     var f = fares[key];
-    var name = key === 'logi' ? '로지(Logi)' : '콜마너(CallManner)';
     var rows = '';
-    rows += '<div class="bd-row"><span>' + name + ' 기본 요금 (' + B.esc(f.tierLabel) + ')</span><b>' + B.won(f.base) + '</b></div>';
+    rows += '<div class="bd-row"><span>기본 요금 (' + B.esc(f.tierLabel) + ')</span><b>' + B.won(f.base) + '</b></div>';
     rows += '<div class="bd-row"><span>경유지 ' + f.viaCount + '곳 × ' + B.won(f.viaFee) + '</span><b>' + B.won(f.via) + '</b></div>';
     rows += '<div class="bd-row"><span>심야할증 ' + f.nightPct + '% (' + B.esc(cfg[key].nightFrom) + '~' + B.esc(cfg[key].nightTo) + ')</span><b>' + (f.nightApplied ? B.won(f.night) : '해당 없음') + '</b></div>';
-    if (fares.distanceKm != null) rows += '<div class="bd-row"><span>예상 주행거리 (직선 × 1.3)</span><b>약 ' + fares.distanceKm + 'km</b></div>';
-    rows += '<div class="bd-row bd-total"><span>' + name + ' 기준 예상 요금</span><b>' + B.won(f.total) + '</b></div>';
+    if (fares.distanceKm != null) rows += '<div class="bd-row"><span>주행거리 (직선 × 1.3)</span><b>약 ' + fares.distanceKm + 'km</b></div>';
+    rows += '<div class="bd-row bd-total"><span>운행금액</span><b>' + B.won(f.total) + '</b></div>';
     if (d.fareSource === 'manual') {
-      rows += '<div class="bd-row" style="margin-top:4px"><span>현재 호출 요금은 직접 수정한 금액입니다.</span><button type="button" class="link-btn" id="btnResetFare" style="min-height:34px;font-size:.84rem">자동 금액(' + B.won(auto.value) + ')으로 되돌리기</button></div>';
+      rows += '<div class="bd-row" style="margin-top:4px"><span>현재 운행금액은 직접 수정한 금액입니다.</span><button type="button" class="link-btn" id="btnResetFare" style="min-height:34px;font-size:.84rem">자동 금액(' + B.won(auto.value) + ')으로 되돌리기</button></div>';
     }
-    $('fareBreakdown').innerHTML = rows;
-    $('fareSourceBadge').textContent = d.fareSource === 'manual' ? '직접 수정한 요금' : (auto.label.indexOf('높은') >= 0 ? '높은 금액 자동 입력' : auto.label.indexOf('낮은') >= 0 ? '낮은 금액 자동 입력' : '설정 요금 자동 입력');
-    $('fareSourceBadge').style.background = d.fareSource === 'manual' ? '#FDE9D6' : '';
+    var bd = $('fareBreakdown');
+    if (bd) bd.innerHTML = rows;
+    var badge = $('fareSourceBadge');
+    if (badge) {
+      badge.textContent = d.fareSource === 'manual' ? '직접 수정' : '자동 반영';
+      badge.style.background = d.fareSource === 'manual' ? '#FDE9D6' : '';
+    }
   }
 
   function renderPointsUI() {
@@ -665,11 +621,11 @@
 
     var html;
     if (used > 0) {
-      html = '호출 요금 <b>' + B.won(fare) + '</b> <span class="pc-minus">- 포인트 사용 ' + B.won(used) + '</span>' +
+      html = '운행금액 <b>' + B.won(fare) + '</b> <span class="pc-minus">- 포인트 사용 ' + B.won(used) + '</span>' +
         '<span class="pc-big">= 최종 결제 예상액 ' + B.won(pay) + '</span>' +
         '<span style="display:block;font-size:.78rem;font-weight:600;color:#D9CDAE;margin-top:3px">남은 보유 포인트 ' + B.won(Math.max(0, balance - used)) + ' · 운행 완료 시 +' + B.won(B.loadConfig().earnPoints) + ' 적립</span>';
     } else {
-      html = '선택한 포인트 없음 (사용 안함)<span class="pc-big">호출 요금 ' + B.won(fare) + ' · 최종 결제 예상액 ' + B.won(pay) + '</span>';
+      html = '선택한 포인트 없음 (사용 안함)<span class="pc-big">운행금액 ' + B.won(fare) + ' · 최종 결제 예상액 ' + B.won(pay) + '</span>';
     }
     $('pointCalc').innerHTML = html;
   }
@@ -836,7 +792,7 @@
       '<div class="stat-box"><div class="sb-label">누적 적립</div><div class="sb-val">' + B.num(u.totalEarned || 0) + 'P</div></div>' +
       '<div class="stat-box"><div class="sb-label">누적 이용</div><div class="sb-val">' + (u.totalCalls || 0) + '회</div></div>' +
       '</div>';
-    html += '<div class="notice-line" style="margin-top:10px">🎁 대리운전 1회 이용(운행 완료) 시 <b>' + B.num(cfg.earnPoints) + '원</b> 포인트가 자동 적립됩니다. 포인트는 호출 요금에서 1,000원 단위로 누적 사용할 수 있고, 호출 취소 시 전액 환급됩니다. (무상 프로모션 포인트 · 현금 환급 불가)</div>';
+    html += '<div class="notice-line" style="margin-top:10px">🎁 대리운전 1회 이용(운행 완료) 시 <b>' + B.num(cfg.earnPoints) + '원</b> 포인트가 자동 적립됩니다. 포인트는 운행금액에서 1,000원 단위로 누적 사용할 수 있고, 호출 취소 시 전액 환급됩니다. (무상 프로모션 포인트 · 현금 환급 불가)</div>';
     html += '<div class="section-label">적립 · 사용 · 환급 내역</div>';
     var ledger = Array.isArray(u.ledger) ? u.ledger : [];
     if (!ledger.length) {
@@ -951,7 +907,7 @@
     d.queriedAddress = (lat != null ? address : '');
     $('destAddress').value = address;
     if (lat == null) { setDestStatus('', ''); geocodeDest(); }
-    else { setDestStatus('ok', '도착지 위치 확인됨 · 거리 기준으로 예상 요금을 계산합니다.'); refreshFareUI({ resetManual: true }); }
+    else { setDestStatus('ok', '도착지 위치 확인됨 · 거리 기준으로 운행금액을 계산합니다.'); refreshFareUI({ resetManual: true }); }
     saveDraft();
   }
 
@@ -1042,7 +998,7 @@
     if (!d.pickup.address.trim()) { toast('출발지 주소를 입력해 주세요.'); $('pickupAddress').focus(); return; }
     if (!d.dest.address.trim()) { toast('도착지 주소를 입력해 주세요.'); $('destAddress').focus(); return; }
     refreshFareUI();
-    if (!(d.fare >= 1000)) { toast('호출 요금을 확인해 주세요. (1,000원 이상)'); $('fareInput').focus(); return; }
+    if (!(d.fare >= 1000)) { toast('운행금액을 확인해 주세요. (1,000원 이상)'); $('fareInput').focus(); return; }
     var u = state.user;
     var used = Math.min(d.pointsUsed || 0, u.points || 0, d.fare);
     var pay = d.fare - used;
@@ -1058,8 +1014,8 @@
       viaHtml +
       '<div class="kv-row"><span class="kv-k">도착지</span><span class="kv-v">' + B.esc(d.dest.address) + '</span></div>' +
       '<div class="kv-row"><span class="kv-k">차량</span><span class="kv-v">' + B.esc(d.gear) + ' · ' + B.esc(d.carType) + (d.memo ? ' · 메모: ' + B.esc(d.memo) : '') + '</span></div>' +
-      '<div class="kv-row"><span class="kv-k">접수 채널</span><span class="kv-v">' + B.esc(chNames) + '</span></div>' +
-      '<div class="kv-row"><span class="kv-k">요금</span><span class="kv-v">호출 요금 ' + B.won(d.fare) + (used > 0 ? ' · 포인트 사용 -' + B.won(used) : '') + ' → <b>현장 결제 예상 ' + B.won(pay) + '</b></span></div>' +
+      '<div class="kv-row"><span class="kv-k">배차 접수</span><span class="kv-v">' + B.esc(chNames) + '</span></div>' +
+      '<div class="kv-row"><span class="kv-k">운행금액</span><span class="kv-v">' + B.won(d.fare) + (used > 0 ? ' · 포인트 사용 -' + B.won(used) : '') + ' → <b>현장 결제 예상 ' + B.won(pay) + '</b></span></div>' +
       '</div>' +
       '<div class="dlg-amt" style="margin-bottom:8px">최종 결제 예상액 <span class="to">' + B.won(pay) + '</span></div>' +
       '<p style="font-size:.85rem">바로안심 대리는 호출·배차 요청을 제휴 배차망(' + B.esc(chNames) + ')에 전달하는 중개 플랫폼입니다. 대리운전 보험 가입 및 사고 처리는 배정된 업체·기사 기준을 따릅니다.</p>' +
@@ -1320,14 +1276,14 @@
     html += '<div class="kv-row"><span class="kv-k">도착지</span><span class="kv-v">' + B.esc(call.destination.address) + '</span></div>' +
       '<div class="kv-row"><span class="kv-k">차량</span><span class="kv-v">' + B.esc(call.vehicle.gear) + ' · ' + B.esc(call.vehicle.type) + '</span></div>' +
       (call.memo ? '<div class="kv-row"><span class="kv-k">요청 메모</span><span class="kv-v">' + B.esc(call.memo) + '</span></div>' : '') +
-      '<div class="kv-row"><span class="kv-k">접수 채널</span><span class="kv-v">' + B.esc(chs.map(function (c) { return B.CHANNEL_SHORT[c]; }).join(' + ')) + ' (' + chs.map(function (c) { return B.MODE_LABEL[cfg[c].mode]; }).join(' / ') + ')</span></div>' +
+      '<div class="kv-row"><span class="kv-k">배차 채널</span><span class="kv-v">' + B.esc(chs.map(function (c) { return B.CHANNEL_SHORT[c]; }).join(' + ')) + ' (' + chs.map(function (c) { return B.MODE_LABEL[cfg[c].mode]; }).join(' / ') + ')</span></div>' +
       '</div>';
 
     // 요금 요약
     html += '<div class="fare-sum">' +
-      '<div class="fs-row"><span>원래 호출 요금</span><b>' + B.won(f.originalFare) + '</b></div>' +
+      '<div class="fs-row"><span>원래 운행금액</span><b>' + B.won(f.originalFare) + '</b></div>' +
       (incTotal > 0 ? '<div class="fs-row"><span>요금 인상 누적 (' + (f.increases || []).length + '회)</span><b style="color:var(--gold-d)">+' + B.won(incTotal) + '</b></div>' : '') +
-      '<div class="fs-row"><span>최종 호출 요금 (기사님 안내)</span><b>' + B.won(f.finalFare) + '</b></div>' +
+      '<div class="fs-row"><span>최종 운행금액 (기사님 안내)</span><b>' + B.won(f.finalFare) + '</b></div>' +
       ((call.pointsUsed || 0) > 0 ? '<div class="fs-row"><span>포인트 사용 (고객 차감)</span><b style="color:var(--danger)">-' + B.won(call.pointsUsed) + (call.pointsRefunded ? ' (환급됨)' : '') + '</b></div>' : '') +
       '<div class="fs-row fs-final"><span>현장 결제 예상액</span><b>' + B.won(pay) + '</b></div>';
     if ((f.increases || []).length) {
@@ -1360,7 +1316,7 @@
         '</div>' +
         '<div class="point-calc" style="margin-top:10px">현재 <b>' + B.won(cur) + '</b>' +
         (canRaise ? ' → 예정 <b>' + B.won(newFare) + '</b> (+' + B.won(addTotal) + ')' : ' · 아직 올린 금액 없음') +
-        '<span class="pc-big">' + (call.pointsUsed > 0 ? '예상 현장 결제액: ' + B.won(Math.max(0, newFare - call.pointsUsed)) + ' (포인트 ' + B.won(call.pointsUsed) + ' 차감 후)' : '최종 호출 요금 ' + B.won(newFare)) + '</span></div>' +
+        '<span class="pc-big">' + (call.pointsUsed > 0 ? '예상 현장 결제액: ' + B.won(Math.max(0, newFare - call.pointsUsed)) + ' (포인트 ' + B.won(call.pointsUsed) + ' 차감 후)' : '최종 운행금액 ' + B.won(newFare)) + '</span></div>' +
         '<div class="sheet-actions" style="margin-top:10px">' +
         '<div class="row2">' +
         '<button type="button" class="btn ghost" data-raise-act="reset"' + (state.raisePendingAdd === 0 && state.raiseFinal == null ? ' disabled' : '') + '>초기화</button>' +
@@ -1733,22 +1689,8 @@
       saveDraft();
     });
 
-    // 채널
-    $('channelOptions').addEventListener('change', function (e) {
-      var t = e.target;
-      if (!t || t.type !== 'radio' || !t.getAttribute('data-channel')) return;
-      state.draft.channel = t.getAttribute('data-channel');
-      state.draft.fareSource = 'auto';
-      refreshFareUI({ resetManual: true });
-    });
-
-    // 요금 비교 카드(동시 접수 시 높은/낮은 금액 선택)
-    $('fareCompare').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-both]'); if (!b) return;
-      state.draft.bothChoice = b.getAttribute('data-both');
-      refreshFareUI({ resetManual: true });
-    });
-    // 호출 요금 직접 수정
+    // (채널 선택·요금 비교 카드 UI는 삭제됨 — 내부 기본값 both/high 유지)
+    // 운행금액 직접 수정
     $('fareInput').addEventListener('input', function () {
       var v = Math.max(0, Math.floor(Number(this.value) || 0));
       state.draft.fare = v;
@@ -1912,7 +1854,7 @@
     if (!(v > 0)) { toast('사용할 포인트 금액을 숫자로 입력해 주세요.'); return; }
     if (v % 1000 !== 0 && v !== remainBalance) { toast('직접 입력은 1,000원 단위로 입력해 주세요. (남은 보유 포인트 ' + B.won(remainBalance) + ' 전액은 그대로 입력 가능)'); return; }
     if (v > remainBalance) { toast('보유 포인트(' + B.won(balance) + ')를 넘을 수 없어요. 남은 사용 가능 ' + B.won(remainBalance)); return; }
-    if (v > remainFare) { toast('호출 요금을 넘는 포인트는 사용할 수 없어요. (남은 ' + B.won(remainFare) + ')'); return; }
+    if (v > remainFare) { toast('운행금액을 넘는 포인트는 사용할 수 없어요. (남은 ' + B.won(remainFare) + ')'); return; }
     d.pointsUsed = used + v;
     input.value = '';
     refreshFareUI();
