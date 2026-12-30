@@ -1125,6 +1125,43 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 /* ===== 우리동네 모아 v2 — 분리 페이지 확장 스타일 ===== */
 .role-tabs { display: none !important; }
 .top-home-link { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: var(--green-dark); background: var(--green-tint); border: 1px solid var(--green-soft); padding: 7px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+/* ===== v4.15 — 손님 ↔ 사장님 통합 모드 전환 버튼 (상단 헤더) ===== */
+.moa-mode-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.moa-mode-btn { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 800; color: #1D4ED8; background: #EFF6FF; border: 1px solid #BFDBFE; padding: 7px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; line-height: 1.15; }
+.moa-mode-btn:hover { background: #DBEAFE; }
+.moa-mode-btn:active { transform: translateY(1px); }
+.moa-mode-btn.sw-to-consumer { color: #15803D; background: #ECFDF5; border-color: #A7F3D0; }
+.moa-mode-btn.sw-to-consumer:hover { background: #D1FAE5; }
+.top-home-link .thl-short { display: none; }
+.moa-mode-card { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; border: 1.5px solid #BFDBFE; background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+.moa-mode-card .mmc-ico { flex: none; width: 42px; height: 42px; border-radius: 13px; background: #2563EB; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 21px; box-shadow: 0 3px 8px rgba(37, 99, 235, .28); }
+.moa-mode-card .mmc-title { font-size: 15.5px; font-weight: 900; color: #1E3A8A; letter-spacing: -.3px; }
+.moa-mode-card .mmc-desc { font-size: 11.5px; color: #1E40AF; line-height: 1.45; margin-top: 3px; }
+.moa-mode-card .mmc-arrow { flex: none; font-size: 22px; font-weight: 800; color: #2563EB; }
+@media (max-width: 480px) {
+  .topbar { padding-left: 10px; padding-right: 10px; }
+  .topbar-row { gap: 8px; }
+  .brand { gap: 7px; }
+  .brand-logo { width: 32px; height: 32px; border-radius: 10px; font-size: 14px; }
+  .brand-name { font-size: 15px; }
+  .page-badge { font-size: 10px; padding: 1.5px 6px; margin-left: 2px; }
+  .moa-mode-actions { gap: 5px; }
+  .moa-mode-btn, .top-home-link { font-size: 12px; padding: 6px 8px; }
+}
+@media (max-width: 430px) {
+  .top-home-link .thl-full { display: none; }
+  .top-home-link .thl-short { display: inline; }
+}
+@media (max-width: 380px) {
+  .topbar { padding-left: 8px; padding-right: 8px; }
+  .topbar-row { gap: 6px; }
+  .brand { gap: 6px; }
+  .brand-logo { width: 30px; height: 30px; border-radius: 9px; }
+  .brand-name { font-size: 14px; }
+  .page-badge { font-size: 9.5px; padding: 1px 5px; }
+  .moa-mode-actions { gap: 4px; }
+  .moa-mode-btn, .top-home-link { font-size: 11.5px; padding: 5px 7px; }
+}
 .moa-v2-backbar { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; margin: 0 0 8px; padding: 5px 8px 5px 8px; background: #E8F5EC; border: 1px solid #B7D9C4; border-radius: 12px; }
 .moa-v2-backbar .moa-v2-back { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 12px; border-radius: 999px; background: var(--green, #16A34A); color: #fff !important; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .moa-v2-backbar .moa-v2-hint { font-size: 11px; font-weight: 700; color: #166534; line-height: 1.3; }
@@ -5658,7 +5695,10 @@ function topbarHtml() {
         '<div class="brand-sub">' + (window.MOA_SUB_TEXT || '동네 모든 가게 통합 포인트 · 주문 · 배달 · 홍보') + '</div></div>' +
       '</a>' +
       (locked
-        ? '<a class="top-home-link" href="../home/">' + (window.MOA_TOP_HOME_TEXT || '소개 홈 ›') + '</a>'
+        ? '<div class="moa-mode-actions">' +
+            '<a class="moa-mode-btn" id="moaModeSwitchBtn" href="../seller/" data-mode="seller" aria-label="사장님 모드로 전환">🏪 사장님</a>' +
+            '<a class="top-home-link" href="../home/">' + (window.MOA_TOP_HOME_TEXT || '소개 홈 ›') + '</a>' +
+          '</div>'
         : '<div class="role-tabs">' + roleTab('consumer', '손님') + roleTab('owner', '사장님') + roleTab('rider', '배달') + roleTab('admin', '본사') + '</div>') +
     '</div>' +
     '<div class="disclaimer">' + (window.MOA_DISCLAIMER || '📌 시제품(PoC): 선불 충전·결제·알림은 실제 PG/은행/문자 연동 없는 시뮬레이션입니다.') + '</div>' +
@@ -7261,6 +7301,12 @@ async function screenConsumerMe() {
         '<div class="right"><div class="badge-online">온·오프라인 통합 적립</div><div class="tiny muted mt4">사용 가능 쿠폰 ' + activeCoupons + '장</div></div></div>' +
       '<div class="flex mt12" style="gap:8px"><button class="btn btn-primary btn-block" onclick="go(\'#/consumer/qr\')">📱 내 QR 보기</button><button class="btn btn-outline btn-block" onclick="go(\'#/consumer/deals\')">🎟️ 쿠폰함</button></div>' +
     '</div>' +
+
+    '<a class="card moa-mode-card" id="moaMeSwitchSeller" href="../seller/" aria-label="사장님 모드로 전환">' +
+      '<div class="mmc-ico">🏪</div>' +
+      '<div class="grow"><div class="mmc-title">🏪 사장님 모드로 전환</div><div class="mmc-desc">가게를 운영 중이라면 사장님 앱으로 바로 이동 — 상품 등록 · QR 적립/사용 · 정산</div></div>' +
+      '<span class="mmc-arrow">›</span>' +
+    '</a>' +
 
     '<div class="card">' +
       '<div class="card-title">🔄 다른 손님 계정으로 체험 <span class="tiny muted" style="font-weight:600">(데모)</span></div>' +
