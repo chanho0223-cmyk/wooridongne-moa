@@ -272,6 +272,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .banner-danger { background: var(--red-soft); color: var(--red); }
 .banner-info { background: var(--blue-soft); color: #075985; }
 .banner-green { background: var(--green-soft); color: var(--green-dark); }
+/* ===== v4.16 — 🛡️ 사장님 본인 번호 셀프 적립·사용 차단 경고 배지 ===== */
+.qr-self-warn { font-weight: 900; border: 1.5px solid #F87171; box-shadow: 0 2px 8px rgba(220, 38, 38, .14); letter-spacing: -.2px; }
 
 /* ---------- 소비자 히어로(포인트 + 동적 QR) ---------- */
 .hero {
@@ -2806,6 +2808,16 @@ async function screenOwnerTableQr() {
   function nowIso() { return new Date().toISOString(); }
   function fail(code, message, status) { var e = new Error(message); e.code = code; e.status = status || 400; throw e; }
   function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+  /* v4.16 — 🛡️ 사장님 본인 번호 셀프 적립·사용 차단 (매장 번호와 회원 번호 숫자만 비교 · 둘 다 9자리 이상일 때만) */
+  function sameOwnerPhone(store, member) {
+    var a = digits(store && store.phone), b = digits(member && member.phone);
+    return a.length >= 9 && b.length >= 9 && a === b;
+  }
+  function selfTradeBlock(store, member, kind) {
+    if (!sameOwnerPhone(store, member)) return;
+    if (kind === 'redeem') fail('SELF_REDEEM_BLOCKED', '사장님 본인 번호로는 내 가게에서 포인트를 사용할 수 없어요 (다른 가게에서는 정상 이용 가능).', 403);
+    fail('SELF_EARN_BLOCKED', '사장님 본인 번호로는 내 가게에 포인트를 적립할 수 없어요 (다른 가게에서는 정상 이용 가능).', 403);
+  }
   function fmtPhone(d) {
     if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
     if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
@@ -3343,6 +3355,7 @@ async function screenOwnerTableQr() {
     if (s.status !== 'active') fail('STORE_PENDING', '본사 승인 전인 매장은 적립할 수 없습니다.', 409);
     if (amount <= 0) fail('INVALID_AMOUNT', '구매 금액을 입력해 주세요.');
     var m = resolveCustomer(code);
+    selfTradeBlock(s, m, 'earn');
     var earn = floor(amount * s.earn_rate);
     if (earn <= 0) fail('EARN_ZERO', '적립할 포인트가 없습니다.');
     if (s.deposit_balance <= 0) fail('DEPOSIT_LOCKED', '선불 예치금이 0원이라 적립이 자동 잠겼습니다. 예치금을 충전해 주세요.', 409);
@@ -3356,6 +3369,7 @@ async function screenOwnerTableQr() {
     var s = findStore(storeId); amount = Math.floor(Number(amount) || 0);
     if (amount <= 0) fail('INVALID_AMOUNT', '사용할 포인트를 입력해 주세요.');
     var m = resolveCustomer(code);
+    selfTradeBlock(s, m, 'redeem');
     var bal = memberBalance(m.id);
     if (bal < amount) fail('INSUFFICIENT_POINTS', '손님 포인트가 부족합니다. (보유 ' + bal.toLocaleString() + 'P)', 409);
     addLedger({ type: 'redeem', store_id: storeId, member_id: m.id, amount: -amount, channel: 'store_qr', note: '매장 QR 포인트 사용 · ' + amount.toLocaleString() + 'P' });
@@ -3484,6 +3498,11 @@ async function screenOwnerTableQr() {
     if (!member) fail('MEMBER_NOT_FOUND', '회원을 찾을 수 없습니다.', 404);
     var store = findStore(storeId);
     if (!ORDERABLE_STATUS[store.status]) fail('STORE_PENDING', '본사 승인 전인 매장은 주문할 수 없습니다.', 409);
+    /* v4.16 — 🛡️ 사장님 본인 번호(내 가게) 주문은 포인트 적립·사용 차단 */
+    if (sameOwnerPhone(store, member)) {
+      if (Math.floor(Number(data.points_used) || 0) > 0) fail('SELF_REDEEM_BLOCKED', '사장님 본인 번호로는 내 가게에서 포인트를 사용할 수 없어요 (다른 가게에서는 정상 이용 가능).', 403);
+      fail('SELF_EARN_BLOCKED', '사장님 본인 번호로는 내 가게에 포인트를 적립할 수 없어요 (다른 가게에서는 정상 이용 가능).', 403);
+    }
     if (!itemsIn.length) fail('EMPTY_CART', '장바구니가 비어 있습니다.');
     var pickup = '', dropoff = '', carKey = 'auto', daeriExtra = 0, tierKey = '';
     if (isDaeri) {
@@ -3598,6 +3617,7 @@ async function screenOwnerTableQr() {
     var now = nowIso();
     if (target === 'done') {
       var store = findStore(o.store_id), earn = o.points_earned;
+      if (earn > 0) selfTradeBlock(store, db.members.filter(function (x) { return x.id === o.member_id; })[0], 'earn');
       if (earn > 0 && store.deposit_balance < earn) fail('DEPOSIT_INSUFFICIENT', '선불 예치금이 부족해 주문 완료(적립 지급 ' + earn.toLocaleString() + 'P)를 할 수 없습니다. 예치금을 충전한 뒤 다시 완료해 주세요. (현재 잔액 ' + store.deposit_balance.toLocaleString() + '원)', 409);
       if (earn > 0) {
         store.deposit_balance -= earn;
@@ -3746,6 +3766,7 @@ async function screenOwnerTableQr() {
     var amount = Math.floor(Number(data.amount) || 0);
     if (amount <= 0) fail('INVALID_AMOUNT', '주문 금액(amount)을 입력해 주세요.');
     var m = extMember(data.phone);
+    selfTradeBlock(s, m, 'earn');
     var dup = db.point_ledger.filter(function (l) { return l.type === 'earn' && l.channel === 'online_mall' && l.store_id === s.id && l.ref === orderNo && l.member_id === m.id; })[0];
     if (dup) return { duplicate: true, earned: dup.amount, amount: amount, order_no: orderNo, deposit_after: dup.deposit_after || 0, member: serMember(m), channel: 'online_mall', message: '이미 적립된 주문번호입니다. (중복 적립 방지)' };
     var earn = floor(amount * s.earn_rate);
@@ -3765,6 +3786,7 @@ async function screenOwnerTableQr() {
     var amount = Math.floor(Number(data.amount) || 0);
     if (amount <= 0) fail('INVALID_AMOUNT', '사용할 포인트(amount)를 입력해 주세요.');
     var m = extMember(data.phone);
+    selfTradeBlock(s, m, 'redeem');
     var dup = db.point_ledger.filter(function (l) { return l.type === 'redeem' && l.channel === 'online_mall' && l.store_id === s.id && l.ref === orderNo && l.member_id === m.id; })[0];
     if (dup) return { duplicate: true, redeemed: -dup.amount, order_no: orderNo, member: serMember(m), channel: 'online_mall', message: '이미 사용 처리된 주문번호입니다. (중복 사용 방지)' };
     var bal = memberBalance(m.id);
@@ -4070,6 +4092,7 @@ async function screenOwnerTableQr() {
   }
   function grantOrderCompletionEarn(o, now) {
     var store = findStore(o.store_id), earn = o.points_earned;
+    if (earn > 0) selfTradeBlock(store, db.members.filter(function (x) { return x.id === o.member_id; })[0], 'earn');
     if (earn > 0 && store.deposit_balance < earn) fail('DEPOSIT_INSUFFICIENT', '선불 예치금이 부족해 주문 완료(적립 지급 ' + earn.toLocaleString() + 'P)를 할 수 없습니다. 예치금을 충전한 뒤 다시 완료해 주세요. (현재 잔액 ' + store.deposit_balance.toLocaleString() + '원)', 409);
     if (earn > 0) {
       store.deposit_balance -= earn;
@@ -10127,6 +10150,7 @@ async function screenOwnerQr() {
           '<div class="right"><div class="tiny muted">보유 통합 포인트</div><b style="font-size:20px">' + pts(cust.points) + '</b></div></div>' +
         '<button class="link-btn mt4" onclick="S.qrCustomer=null;S.qrCodeText=\'\';S.qrResult=null;S.qrReqPoints=0;S.qrReqMsg=\'\';render()">다른 손님으로 변경</button>' +
       '</div>' : '') +
+    (cust && moaIsSelfTrade(store, cust) ? '<div class="banner banner-danger qr-self-warn" id="qrSelfOwnerWarn" role="alert">⚠️ 본인 매장 번호예요 — 셀프 적립·사용이 차단돼요</div>' : '') +
     '</div>' +
 
     (cust && S.qrReqPoints > 0 ? '<div class="banner banner-warn" id="qrRequestBanner" style="font-weight:800">💳 ' + esc(S.qrReqMsg || ('손님이 ' + pts(S.qrReqPoints) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요 (확인 후 차감)')) + '</div>' : '') +
@@ -10315,6 +10339,12 @@ function fillQrCode(code) {
   if (inp) inp.value = code;
   verifyCustomer();
 }
+/* v4.16 — 🛡️ 사장님 본인 번호(매장 대표번호 = 손님 휴대폰, 숫자 9자리 이상) 셀프 적립·사용 차단 안내 */
+function moaPhoneDigits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+function moaIsSelfTrade(store, member) {
+  var a = moaPhoneDigits(store && store.phone), b = moaPhoneDigits(member && member.phone);
+  return a.length >= 9 && b.length >= 9 && a === b;
+}
 async function verifyCustomer() {
   var inp = qs('#qrCodeInput');
   var code = ((inp && inp.value) || S.qrCodeText || '').trim();
@@ -10322,6 +10352,7 @@ async function verifyCustomer() {
   try {
     var m = await MoaAPI.verifyQr(code);
     var reqPts = qrParseRequestedPoints(code); // QR에 담긴 사용 요청 금액 (:U<금액>)
+    var selfTrade = moaIsSelfTrade(await ensureOwnerStore(), m); // v4.16 — 본인 매장 번호 셀프 거래 안내
     S.qrCustomer = m; S.qrCodeText = code; S.qrResult = null;
     if (reqPts > 0) {
       /* 자동 차감 없음 — 사용 탭 전환 + 금액만 채워 두고, 사장님이 '사용 확정'을 눌러야 차감 */
@@ -10329,10 +10360,10 @@ async function verifyCustomer() {
       S.qrAmount = String(reqPts);
       S.qrReqPoints = reqPts;
       S.qrReqMsg = '손님이 ' + pts(reqPts) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요 (확인 후 차감)';
-      toast('💳 손님이 ' + pts(reqPts) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요', 'ok');
+      toast(selfTrade ? '⚠️ 본인 매장 번호예요 — 셀프 적립·사용이 차단돼요' : ('💳 손님이 ' + pts(reqPts) + ' 사용을 요청했어요 — 금액을 자동으로 입력했어요'), selfTrade ? 'err' : 'ok');
     } else {
       S.qrReqPoints = 0; S.qrReqMsg = '';
-      toast(m.name + ' 손님 확인 완료 ✅', 'ok');
+      toast(selfTrade ? '⚠️ 본인 매장 번호예요 — 셀프 적립·사용이 차단돼요' : (m.name + ' 손님 확인 완료 ✅'), selfTrade ? 'err' : 'ok');
     }
     render();
   } catch (e) {
