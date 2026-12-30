@@ -3,6 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 인앱 WebView(viewport 메타 무시 → 980px PC 폭으로 열림) 자동 보정. 첫 렌더링 전에 실행
+     홈 화면 설치 앱(standalone)에서도 Chrome '데스크톱 사이트' 설정으로 980px PC 폭으로 열리는 경우를 보정하도록 standalone 제외 조건 없음 -->
+<script>
+(function(){
+  var de=document.documentElement;
+  function isMobileDevice(){
+    try{
+      var ua=navigator.userAgent||'';
+      var uaMobile=/Android|iPhone|iPad|iPod|KAKAOTALK|NAVER/i.test(ua);
+      var touch=(navigator.maxTouchPoints||0)>0;
+      var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+      var sMin=Math.min(sw||9999, sh||9999);
+      return (uaMobile||touch) && sMin>0 && sMin<=600;
+    }catch(e){ return false; }
+  }
+  function vpGuard(){
+    try{
+      var iw=window.innerWidth||de.clientWidth||0;
+      var ih=window.innerHeight||de.clientHeight||0;
+      var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+      var sMin=Math.min(sw||9999, sh||9999), sMax=Math.max(sw||0, sh||0);
+      var ua=''; try{ ua=navigator.userAgent||''; }catch(e){}
+      var uaPhone=/iPhone|iPod|Android.*Mobile|KAKAOTALK|NAVER/i.test(ua);
+      /* standalone(홈 화면 설치 앱)이어도 보정 대상에서 빼지 않는다.
+         - Chrome '데스크톱 사이트' 설정이 켜진 폰에서는 standalone으로 실행돼도 innerWidth가 980px로 열림 → zoom 보정 발동
+         - 정상 모바일(iw ≈ screen 폭, iw <= targetW*1.35)에서는 아래 조건에 걸리지 않아 아무 일도 일어나지 않음
+         - 실제 PC 데스크톱(모바일 기기 아님 · sMin>600 · 모바일 UA 아님)에서도 발동하지 않음 */
+      var mobile=isMobileDevice();
+      var targetW=0;
+      if(mobile && iw>0){
+        /* 회전(가로) 시에는 긴 변이 현재 화면 폭 */
+        var portrait=(ih>=iw);
+        targetW=portrait?sMin:sMax;
+      }else if(uaPhone && iw>=700 && (sw===0 || sMin>600)){
+        /* screen 정보까지 깨진 인앱 WebView(휴대폰 UA + 700px 이상 레이아웃) → 기준 폭 390px */
+        targetW=390;
+      }
+      var z=0;
+      if(targetW>0 && iw>0 && iw>targetW*1.35){
+        z=iw/targetW;
+        if(z>3.2) z=3.2;
+      }
+      var on=z>0;
+      de.classList.toggle('inapp-zoom', on);
+      if(on){
+        var zr=Math.round(z*1000)/1000;
+        var vw=iw/z, vh=ih/z;
+        de.style.setProperty('--vp-zoom', String(zr));
+        de.style.setProperty('--vp-w', vw.toFixed(1)+'px');
+        de.style.setProperty('--vp-h', vh.toFixed(1)+'px');
+        de.classList.toggle('vp-narrow', vw<=380.5);
+        de.setAttribute('data-vp-z', String(zr));
+      }else{
+        de.style.removeProperty('--vp-zoom');
+        de.style.removeProperty('--vp-w');
+        de.style.removeProperty('--vp-h');
+        de.classList.remove('vp-narrow');
+        de.setAttribute('data-vp-z', '1');
+      }
+      de.setAttribute('data-vp-iw', String(iw));
+      de.setAttribute('data-vp-sw', String(sw));
+    }catch(e){}
+  }
+  vpGuard();
+  window.addEventListener('resize', vpGuard);
+  window.addEventListener('orientationchange', function(){ setTimeout(vpGuard, 120); });
+  window.addEventListener('pageshow', function(){ vpGuard(); setTimeout(vpGuard, 150); });
+  window.addEventListener('load', vpGuard);
+  document.addEventListener('DOMContentLoaded', vpGuard);
+  window.__vpGuard=vpGuard;
+})();
+</script>
 <meta name="theme-color" content="#0B1528">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="바로안심 대리 관리자 콘솔 — 로지·콜마너 연동·요금 설정, 콜 접수·배차 제어, 기사 취소 자동 재등록, 회원·포인트 관리 (관리자 전용)">

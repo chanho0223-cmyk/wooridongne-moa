@@ -4,15 +4,6 @@
   var B = window.BaroAnsim;
   function $(id) { return document.getElementById(id); }
 
-  var QUICK_REGIONS = [
-    { name: '안산 고잔동', address: '경기도 안산시 단원구 고잔동', lat: 37.3125, lng: 126.8226 },
-    { name: '안산 중앙역', address: '경기도 안산시 단원구 중앙역', lat: 37.3157, lng: 126.8387 },
-    { name: '수원 인계동', address: '경기도 수원시 팔달구 인계동', lat: 37.2633, lng: 127.0322 },
-    { name: '서울 강남역', address: '서울특별시 강남구 강남대로 강남역', lat: 37.4979, lng: 127.0276 },
-    { name: '인천 부평역', address: '인천광역시 부평구 부평역', lat: 37.4894, lng: 126.7246 },
-    { name: '부천 상동', address: '경기도 부천시 원미구 상동', lat: 37.5043, lng: 126.7630 }
-  ];
-
   /* 도착지 주소에서 시·군 이름을 찾아 대략 좌표(시청 기준)로 거리 추정 (Nominatim 결과가 없을 때 fallback) */
   var REGION_COORDS = [
     ['서울', 37.5665, 126.9780], ['부산', 35.1796, 129.0756], ['대구', 35.8714, 128.6014], ['인천', 37.4563, 126.7052],
@@ -148,6 +139,70 @@
     return found;
   }
 
+  /* ============================ 우리동네 모아 SSO (같은 origin localStorage 공유) ============================
+     - 모아 소비자 로그인: localStorage 'moa_member_id'(회원 id) + 'moa_local_db_v7'.members[]
+     - 대리 세션이 없고, 대리에서 방금 직접 로그아웃(sessionStorage.baro_ansim_manual_logout)한 상태가 아니면
+       모아 회원의 이름·전화번호를 정규화해 baro_ansim_users 에 없을 때만 자동 등록(source:'moa', 비밀번호 없는 SSO)하고
+       baro_ansim_session 을 자동 발급해 로그인 화면을 건너뛰고 곧바로 호출 화면으로 들어간다.
+     - 모아에서 로그아웃(moa_member_id 없음) 상태면 자동 로그인하지 않고 일반 로그인 화면(+ 설치 배너)을 보여준다.
+     - 기존 baro_ansim 자체 로그인·회원가입·데모 체험·포인트 로직은 그대로 둔다. */
+  var MOA_MEMBER_KEY = 'moa_member_id';
+  var MOA_DB_KEY = 'moa_local_db_v7';
+  var MANUAL_LOGOUT_KEY = 'baro_ansim_manual_logout';
+
+  function isMoaManualLogout() { try { return sessionStorage.getItem(MANUAL_LOGOUT_KEY) === '1'; } catch (e) { return false; } }
+  function setMoaManualLogout(on) {
+    try { if (on) sessionStorage.setItem(MANUAL_LOGOUT_KEY, '1'); else sessionStorage.removeItem(MANUAL_LOGOUT_KEY); } catch (e) {}
+  }
+
+  function readMoaSessionMember() {
+    try {
+      var id = localStorage.getItem(MOA_MEMBER_KEY);
+      if (!id) return null;
+      var db = null;
+      try { db = JSON.parse(localStorage.getItem(MOA_DB_KEY) || 'null'); } catch (e1) { db = null; }
+      var list = db && Array.isArray(db.members) ? db.members : [];
+      var m = null;
+      for (var i = 0; i < list.length; i++) { if (list[i] && String(list[i].id) === String(id)) { m = list[i]; break; } }
+      if (!m) return null;
+      var name = String(m.name == null ? '' : m.name).replace(/\s+/g, ' ').trim();
+      var phone = B.canonicalPhone(m.phone);
+      if (!validatePhone(phone)) return null;
+      if (!name) name = '모아 회원';
+      return { id: String(m.id), name: name, phone: phone, memberCode: m.member_code || '' };
+    } catch (e) { return null; }
+  }
+
+  function tryMoaAutoLogin() {
+    if (isMoaManualLogout()) return false;
+    var mm = readMoaSessionMember();
+    if (!mm) return false;
+    var users = B.loadUsers();
+    var user = findUserByPhone(users, mm.phone);
+    var now = new Date().toISOString();
+    if (!user) {
+      /* 모아 연동 자동 등록 — 비밀번호 없는 SSO 계정 */
+      user = {
+        phone: mm.phone, name: mm.name, pin: null, demo: false,
+        source: 'moa', moaMemberId: mm.id,
+        points: 0, totalEarned: 0, totalUsed: 0, totalCalls: 0,
+        home: { address: '', detail: '', lat: null, lng: null },
+        favorites: [], ledger: [],
+        agreed: { terms: true, privacy: true, location: true, age19: true, at: now, version: '2026-12-30', via: 'moa' },
+        createdAt: now
+      };
+      users[user.phone] = user;
+      B.saveUsers(users);
+    } else if (!user.moaMemberId) {
+      user.moaMemberId = mm.id;
+      users[user.phone] = user;
+      B.saveUsers(users);
+    }
+    B.setSession({ phone: user.phone, autoLogin: false, at: now, via: 'moa', moaMemberId: mm.id });
+    enterApp(user);
+    return true;
+  }
+
   function restoreSession() {
     var s = B.getSession();
     if (!s || !s.phone) return false;
@@ -183,6 +238,7 @@
     $('dialogModal').hidden = true;
     if ($('installSheet')) $('installSheet').hidden = true;
     if (typeof switchAuthTab === 'function') switchAuthTab('login');
+    renderInstallBanner();
     window.scrollTo(0, 0);
   }
 
@@ -250,6 +306,7 @@
     var user = findUserByPhone(users, phone);
     if (!user) return showFormError('loginError', '가입된 회원이 없습니다. 위 [회원가입]을 눌러 먼저 가입해 주세요.');
     if (String(user.pin) !== String(pin)) return showFormError('loginError', '간편 비밀번호가 맞지 않습니다. 다시 확인해 주세요.');
+    setMoaManualLogout(false);
     B.setSession({ phone: user.phone, autoLogin: $('loginAuto').checked, at: new Date().toISOString() });
     enterApp(user);
     toast(user.name + '님, 반갑습니다!');
@@ -282,6 +339,7 @@
     };
     users[phone] = user;
     B.saveUsers(users);
+    setMoaManualLogout(false);
     B.setSession({ phone: phone, autoLogin: $('signupAuto').checked, at: now });
     enterApp(user);
     toast('가입이 완료되었습니다. ' + name + '님, 반갑습니다!');
@@ -303,6 +361,7 @@
       B.applyLedger(user, { type: 'demo', amount: B.APP.demoStartPoints, memo: '데모 체험 시작 포인트 (실제 가입 아님)' });
       B.saveUsers(users);
     }
+    setMoaManualLogout(false);
     B.setSession({ phone: phone, autoLogin: true, at: new Date().toISOString(), demo: true });
     enterApp(user);
     toast('데모 체험을 시작합니다 — ' + B.APP.demoName + '님 (실제 가입 아님)');
@@ -327,17 +386,12 @@
     var btn = $('btnMyLocation');
     btn.disabled = false; btn.textContent = '📍 내 위치';
     setPickupStatus('err', msg);
-    if (!state.draft.pickup.address) {
-      // 위치 권한이 없어도 막히지 않도록: 직접 입력/빠른 지역 선택 안내
-      var reg = $('pickupQuickRegions');
-      if (reg) reg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
   }
 
   function locatePickup(auto) {
     if (state.locateBusy) return;
     if (!navigator.geolocation) {
-      return locateFail('이 브라우저에서는 위치 기능을 사용할 수 없습니다. 출발지 주소를 직접 입력하거나 아래 빠른 지역을 선택해 주세요.');
+      return locateFail('이 브라우저에서는 위치 기능을 사용할 수 없습니다. 출발지 주소를 직접 입력해 주세요.');
     }
     state.locateBusy = true;
     state.draft.autoLocated = true; saveDraft();
@@ -348,8 +402,8 @@
   }
 
   function onGeoErr(err) {
-    var msg = '위치 권한이 거부되었거나 위치를 확인하지 못했습니다. 출발지 주소를 직접 입력하거나 아래 [빠른 지역]을 누르면 그대로 호출할 수 있습니다.';
-    if (err && err.code === 3) msg = '위치 확인 시간이 초과되었습니다. 출발지 주소를 직접 입력하거나 아래 [빠른 지역]을 눌러 주세요.';
+    var msg = '위치 권한이 거부되었거나 위치를 확인하지 못했습니다. 출발지 주소를 직접 입력하면 그대로 호출할 수 있습니다.';
+    if (err && err.code === 3) msg = '위치 확인 시간이 초과되었습니다. 출발지 주소를 직접 입력해 주세요.';
     locateFail(msg);
   }
 
@@ -368,7 +422,7 @@
         $('pickupAddress').value = addr;
         setPickupStatus('ok', '📍 위치기반 자동 등록 완료 (위도 ' + lat + ', 경도 ' + lng + ') · 주소가 틀리면 직접 고쳐 주세요.');
       } else {
-        setPickupStatus('warn', '위치 좌표는 확인했습니다(위도 ' + lat + ', 경도 ' + lng + '). 주소 변환에 실패했으니 출발지 주소를 직접 입력하거나 아래 [빠른 지역]을 선택해 주세요.');
+        setPickupStatus('warn', '위치 좌표는 확인했습니다(위도 ' + lat + ', 경도 ' + lng + '). 주소 변환에 실패했으니 출발지 주소를 직접 입력해 주세요.');
       }
       saveDraft();
       refreshFareUI({ resetManual: true });
@@ -458,16 +512,6 @@
       saveDraft();
       refreshFareUI();
     });
-  }
-
-  function useQuickRegion(idx) {
-    var r = QUICK_REGIONS[idx]; if (!r) return;
-    state.draft.pickup.address = r.address;
-    state.draft.pickup.lat = r.lat; state.draft.pickup.lng = r.lng;
-    $('pickupAddress').value = r.address;
-    setPickupStatus('ok', '빠른 지역 선택: ' + r.name + ' (위치 좌표 기준 · 주소는 직접 고칠 수 있어요)');
-    saveDraft();
-    refreshFareUI({ resetManual: true });
   }
 
   /* ============================ 요금 계산 / 렌더 ============================ */
@@ -637,14 +681,6 @@
     $('demoBadge').hidden = !u.demo;
   }
 
-  function renderPickupQuick() {
-    var html = '';
-    QUICK_REGIONS.forEach(function (r, i) {
-      html += '<button type="button" class="chip small" data-region="' + i + '">' + B.esc(r.name) + '</button>';
-    });
-    $('pickupQuickRegions').innerHTML = html;
-  }
-
   function renderViaList() {
     var d = state.draft;
     var list = $('viaList');
@@ -740,7 +776,6 @@
     syncInputsFromDraft();
     paintPickupStatus();
     paintDestStatus();
-    renderPickupQuick();
     renderViaList();
     renderFavChips();
     renderRecentChips();
@@ -829,6 +864,7 @@
     html += '<div class="card">' +
       '<div class="me-row"><span class="mr-k">이름</span><span class="mr-v">' + B.esc(u.name) + (u.demo ? ' <span class="badge demo">데모 체험</span>' : '') + '</span></div>' +
       '<div class="me-row"><span class="mr-k">휴대폰</span><span class="mr-v">' + B.esc(u.phone) + '</span></div>' +
+      ((u.source === 'moa' || u.moaMemberId) ? '<div class="me-row"><span class="mr-k">로그인 연동</span><span class="mr-v"><span class="badge info" id="moaLinkBadge">우리동네 모아 연동 로그인</span></span></div>' : '') +
       '<div class="me-row"><span class="mr-k">보유 포인트</span><span class="mr-v">' + B.num(u.points || 0) + 'P</span></div>' +
       '<div class="me-row"><span class="mr-k">우리집</span><span class="mr-v">' + (u.home && u.home.address ? B.esc(u.home.address) + (u.home.detail ? ' (' + B.esc(u.home.detail) + ')' : '') : '미등록') + '</span></div>' +
       '<div class="me-row"><span class="mr-k">자주 가는 곳</span><span class="mr-v">' + ((u.favorites || []).length) + '곳</span></div>' +
@@ -1597,10 +1633,6 @@
     });
     $('pickupDetail').addEventListener('input', function () { state.draft.pickup.detail = this.value; saveDraft(); });
     $('btnMyLocation').addEventListener('click', function () { state.draft.autoLocated = true; locatePickup(false); });
-    $('pickupQuickRegions').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-region]'); if (!b) return;
-      useQuickRegion(Number(b.getAttribute('data-region')));
-    });
 
     // 경유지
     $('btnAddVia').addEventListener('click', function () {
@@ -1889,17 +1921,20 @@
 
   /* ============================ 계정 동작 ============================ */
   function openPinDialog() {
+    var hasPin = state.user.pin != null && state.user.pin !== '';
     openConfirm({
       title: '🔑 간편 비밀번호 변경',
-      html: '<label class="field" style="margin-top:0"><span>현재 간편 비밀번호</span><input id="pinCur" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="현재 4~6자리"></label>' +
+      html: (hasPin
+          ? '<label class="field" style="margin-top:0"><span>현재 간편 비밀번호</span><input id="pinCur" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="현재 4~6자리"></label>'
+          : '<p class="fineprint" style="margin-top:0">우리동네 모아 연동 로그인 계정(비밀번호 없음)입니다. 대리 앱에서도 간편 비밀번호로 로그인하려면 새 비밀번호를 정해 주세요.</p>') +
         '<label class="field"><span>새 간편 비밀번호 (4~6자리)</span><input id="pinNew" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="새 숫자 4~6자리"></label>' +
         '<label class="field"><span>새 간편 비밀번호 확인</span><input id="pinNew2" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="한 번 더 입력"></label>' +
         '<div class="form-error" id="pinErr" hidden></div>',
       okText: '변경하기', cancelText: '취소',
       onOk: function () {
-        var cur = $('pinCur').value, n1 = $('pinNew').value, n2 = $('pinNew2').value;
+        var cur = ($('pinCur') ? $('pinCur').value : ''), n1 = $('pinNew').value, n2 = $('pinNew2').value;
         var err = '';
-        if (String(state.user.pin) !== String(cur)) err = '현재 간편 비밀번호가 맞지 않습니다.';
+        if (hasPin && String(state.user.pin) !== String(cur)) err = '현재 간편 비밀번호가 맞지 않습니다.';
         else if (!/^\d{4,6}$/.test(n1)) err = '새 간편 비밀번호는 숫자 4~6자리로 정해 주세요.';
         else if (n1 !== n2) err = '새 간편 비밀번호가 서로 다릅니다.';
         if (err) {
@@ -1927,6 +1962,7 @@
     openConfirm({
       title: '로그아웃', html: '이 기기에서 로그아웃할까요?<br>입력한 주소와 초안은 남아 있고, 다시 로그인하면 이어서 사용할 수 있습니다.', okText: '로그아웃', cancelText: '취소',
       onOk: function () {
+        setMoaManualLogout(true); /* 모아에 로그인돼 있어도 바로 자동 로그인으로 튕기지 않게 */
         B.clearSession();
         showLogin();
         toast('로그아웃되었습니다.');
@@ -1949,6 +1985,7 @@
         var calls = B.loadCalls().filter(function (c) { return c.userPhone !== u.phone; });
         B.saveCalls(calls);
         try { localStorage.removeItem('baro_ansim_draft_' + u.phone); } catch (e) {}
+        setMoaManualLogout(true);
         B.clearSession();
         showLogin();
         toast('회원 탈퇴가 완료되었습니다. 모든 데이터가 삭제되었습니다.');
@@ -2113,7 +2150,8 @@
     if (!hostPath) return '';
     return 'intent://' + hostPath + '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(installUrl()) + ';end';
   }
-  function installBannerHTML() {
+  function installBannerHTML(sfx) {
+    sfx = sfx || '';
     if (isStandaloneMode() || isInstallDone() || isInstallHidden()) return '';
     var inapp = isInAppBrowser();
     var ios = isIOSDevice();
@@ -2121,31 +2159,35 @@
     var sub, go;
     if (inapp && android) {
       sub = '카톡·피클 등 앱 안에서는 설치가 막혀요 · 크롬으로 열어 설치';
-      go = '<a class="ib-go" id="btnInstallGo" href="' + B.esc(installChromeIntentHref()) + '" rel="noopener">🚀 크롬으로 열기</a>';
+      go = '<a class="ib-go" id="btnInstallGo' + sfx + '" href="' + B.esc(installChromeIntentHref()) + '" rel="noopener">🚀 크롬으로 열기</a>';
     } else if (inapp && ios) {
       sub = 'Safari로 열어 공유 → 홈 화면에 추가로 설치하세요';
-      go = '<button type="button" class="ib-go" id="btnInstallGo">사용법 ›</button>';
+      go = '<button type="button" class="ib-go" id="btnInstallGo' + sfx + '">사용법 ›</button>';
     } else {
       sub = '홈 화면에 아이콘을 바로 추가해요';
-      go = '<button type="button" class="ib-go" id="btnInstallGo">설치 ›</button>';
+      go = '<button type="button" class="ib-go" id="btnInstallGo' + sfx + '">설치 ›</button>';
     }
-    return '<div class="install-banner" id="installBanner" role="region" aria-label="홈 화면 앱 설치">' +
+    return '<div class="install-banner" id="installBanner' + sfx + '" role="region" aria-label="홈 화면 앱 설치">' +
       '<span class="ib-ic"><img src="./icons/logo.png" alt="바로안심 대리 로고"></span>' +
-      '<button type="button" class="ib-main" id="btnInstallBannerMain" aria-label="홈 화면에 앱 설치 안내 열기">' +
+      '<button type="button" class="ib-main" id="btnInstallBannerMain' + sfx + '" aria-label="홈 화면에 앱 설치 안내 열기">' +
         '<span class="ib-t">📲 홈 화면에 앱 설치</span>' +
         '<span class="ib-s">' + B.esc(sub) + '</span>' +
       '</button>' +
       go +
-      '<button type="button" class="ib-x" id="btnInstallHide" aria-label="설치 배너 닫기">✕</button>' +
+      '<button type="button" class="ib-x" id="btnInstallHide' + sfx + '" aria-label="설치 배너 닫기">✕</button>' +
       '</div>';
   }
   function renderInstallBanner() {
-    var slot = $('installSlot');
-    if (!slot) return;
-    var html = installBannerHTML();
-    if (slot.getAttribute('data-sig') === html) return;
-    slot.setAttribute('data-sig', html);
-    slot.innerHTML = html;
+    /* 호출 탭(#installSlot)과 로그인 화면(#installSlotLogin) 두 곳에 같은 배너를 그린다.
+       - 설치 완료(appinstalled/프롬프트 수락) · standalone 실행 · ✕ 닫기는 두 슬롯 모두 비워 동시에 숨긴다. */
+    [['installSlot', ''], ['installSlotLogin', 'Login']].forEach(function (pair) {
+      var slot = $(pair[0]);
+      if (!slot) return;
+      var html = installBannerHTML(pair[1]);
+      if (slot.getAttribute('data-sig') === html) return;
+      slot.setAttribute('data-sig', html);
+      slot.innerHTML = html;
+    });
   }
   function openInstallSheet() {
     var body = $('installSheetBody');
@@ -2230,23 +2272,24 @@
         });
       }
     } catch (e) {}
-    var slot = $('installSlot');
-    if (slot) {
+    ['installSlot', 'installSlotLogin'].forEach(function (id) {
+      var slot = $(id);
+      if (!slot) return;
       slot.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
-        if (t.closest('#btnInstallHide')) {
+        if (t.closest('[id^="btnInstallHide"]')) {
           try { localStorage.setItem(INSTALL_HIDE_KEY, '1'); } catch (err) {}
           renderInstallBanner();
           return;
         }
-        if (t.closest('#btnInstallGo') || t.closest('#btnInstallBannerMain')) {
-          var go = t.closest('#btnInstallGo');
+        if (t.closest('[id^="btnInstallGo"]') || t.closest('[id^="btnInstallBannerMain"]')) {
+          var go = t.closest('[id^="btnInstallGo"]');
           if (go && go.tagName === 'A') return; /* 인앱 안드로이드의 🚀 크롬으로 열기 링크는 기본 이동 */
           installAppFlow();
         }
       });
-    }
+    });
     if ($('installSheetClose')) $('installSheetClose').addEventListener('click', closeInstallSheet);
     if ($('installSheet')) $('installSheet').addEventListener('click', function (e) { if (e.target === $('installSheet')) closeInstallSheet(); });
     if ($('installSheetBody')) $('installSheetBody').addEventListener('click', function (e) {
@@ -2266,9 +2309,12 @@
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     }
     if (!restoreSession()) {
-      $('loginView').hidden = false;
-      $('appView').hidden = true;
+      if (!tryMoaAutoLogin()) {
+        $('loginView').hidden = false;
+        $('appView').hidden = true;
+      }
     }
+    renderInstallBanner();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -158,3 +158,23 @@ h1,h2,h3,h4,p{margin:0}
   .ah-right{margin-left:auto}
   .admin-main{padding:12px 10px 50px}
 }
+
+/* ===== 인앱 WebView 980px 축소 자동 보정 (html.inapp-zoom) =====
+   zoom 으로 390px 안팎 모바일 폭을 복원할 때
+   - vh 는 zoom 이 곱해져 커지므로 --vp-h 로 교체하고
+   - @media(max-width:640px) 는 980px 레이아웃에서 걸리지 않으므로 같은 모바일 배치를 직접 적용한다 */
+html.inapp-zoom{
+  zoom:var(--vp-zoom,2.5);
+  width:var(--vp-w,390px);
+  min-width:0;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+html.inapp-zoom body{width:100%;max-width:none}
+html.inapp-zoom .admin-login{min-height:var(--vp-h,844px)}
+html.inapp-zoom .admin-header{padding:8px 10px}
+html.inapp-zoom .ah-tabs{order:3;width:100%}
+html.inapp-zoom .ah-right{margin-left:auto}
+html.inapp-zoom .admin-main{max-width:none;padding:12px 10px 50px}
+html.inapp-zoom #toast{max-width:calc(var(--vp-w,390px) - 32px)}
+html.inapp-zoom .dialog{max-width:none}

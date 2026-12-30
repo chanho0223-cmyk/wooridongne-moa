@@ -1,5 +1,5 @@
 /* 바로안심 대리 — network-first, offline-friendly service worker */
-const CACHE = 'baro-ansim-v4';
+const CACHE = 'baro-ansim-v6';
 const CORE = [
   './',
   './index.html',
