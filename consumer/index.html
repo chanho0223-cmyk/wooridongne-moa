@@ -290,7 +290,7 @@ html.moa-wide-mobile.moa-wide-narrow .auth-modal{padding-inline:13px}
 html.moa-wide-mobile.moa-wide-narrow .auth-tab{font-size:.84rem}
 html.moa-wide-mobile.moa-wide-narrow .auth-big-btn{font-size:.95rem}
 
-/* ---------- v2.7 🗂️ 상위 10대 카테고리 · 2단계 세부 업종 · 통합 검색 ---------- */
+/* ---------- v2.7 🗂️ 상위 11대 카테고리 · 2단계 세부 업종 · 통합 검색 ---------- */
 .topcat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 6px}
 .topcat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:88px;padding:10px 4px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fbfdfb,#f2f7f2);color:var(--ink);font-size:.82rem;font-weight:800;line-height:1.25;letter-spacing:-.05em;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 .topcat .tc-emoji{font-size:1.6rem;line-height:1}
@@ -563,12 +563,15 @@ html.moa-wide-mobile .sd-modal{width:var(--moa-wm-w,390px);max-width:100%;max-he
 .cat-ribbon small{font-size:.7rem;letter-spacing:.34em;color:#9c8a6b;font-weight:800}
 .cat-ribbon b{font-size:1.28rem;font-weight:850;letter-spacing:-.05em;color:#231d16}
 .topcat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 8px}
-.topcat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:108px;padding:12px 4px 10px;border:1px solid #e6dcc8;border-radius:18px;background:linear-gradient(180deg,#fdfcf8,#f8f3ea);color:#231d16;font-size:.92rem;font-weight:800;line-height:1.25;letter-spacing:-.045em;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(120,95,50,.08)}
+.topcat{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:108px;padding:12px 4px 10px;border:1px solid #e6dcc8;border-radius:18px;background:linear-gradient(180deg,#fdfcf8,#f8f3ea);color:#231d16;font-size:.92rem;font-weight:800;line-height:1.25;letter-spacing:-.045em;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 2px 6px rgba(120,95,50,.08)}
 .topcat .tc-img{display:block;width:56px;height:56px;object-fit:contain;flex:none}
 .topcat .tc-emoji{font-size:1.7rem;line-height:1}
 .topcat .tc-name{display:block;max-width:100%}
 .topcat[aria-pressed="true"]{background:#edf6f0;border-color:var(--green);color:var(--green);box-shadow:0 4px 12px rgba(21,84,67,.18)}
 .topcat[data-topcat="restaurant"][aria-pressed="true"],.topcat[data-topcat="delivery"][aria-pressed="true"]{background:#fdf1e6;border-color:#c1621c;color:#9a4a12}
+.topcat[data-topcat="hospital"]{border:1.5px solid #4ea860;background:linear-gradient(180deg,#f8fdf7,#eef8ef);box-shadow:0 2px 8px rgba(78,168,96,.16)}
+.topcat .tc-new{position:absolute;top:7px;left:7px;display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:999px;background:#ee1d23;color:#fff;font-size:.58rem;font-weight:900;letter-spacing:.02em;line-height:1.25;box-shadow:0 2px 5px rgba(238,29,35,.28);pointer-events:none}
+.topcat[data-topcat="hospital"][aria-pressed="true"]{background:#e6f5ea;border-color:#4ea860;color:#1e6b3a}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 22px}
 .quick a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 0;font-size:.87rem;font-weight:800;color:#231d16;letter-spacing:-.03em}
 .quick i,.quick a:nth-child(1) i,.quick a:nth-child(2) i,.quick a:nth-child(3) i{display:grid;place-items:center;width:60px;height:60px;border-radius:17px;background:#fdfbf7;border:1px solid #e6dcc8;box-shadow:0 2px 6px rgba(120,95,50,.08);color:inherit;font-style:normal}
@@ -576,6 +579,7 @@ html.moa-wide-mobile .sd-modal{width:var(--moa-wm-w,390px);max-width:100%;max-he
 @media(max-width:370px){
   .topcat{min-height:102px;padding:10px 3px 9px;font-size:.84rem}
   .topcat .tc-img{width:48px;height:48px}
+  .topcat .tc-new{top:5px;left:5px;padding:1px 5px;font-size:.52rem}
   .topcat-grid{gap:7px}
   .quick i,.quick a:nth-child(1) i,.quick a:nth-child(2) i,.quick a:nth-child(3) i{width:54px;height:54px}
   .quick i img{width:34px;height:34px}
@@ -957,7 +961,7 @@ html.moa-wide-mobile.moa-wide-narrow .quick.quick-4 i img{width:50px;height:50px
 .rsv-card-cancel{margin-top:2px;padding:7px 10px;border:1.5px solid #fca5a5;border-radius:10px;background:#fff;color:#b91c1c;font-size:.78rem;font-weight:800;justify-self:start}
 @media (max-width:360px){.rsv-grid,.rsv-pay{grid-template-columns:1fr}}
 
-/* ---------- v4.5 🏨 숙소(호텔·모텔·펜션·게스트하우스·캠핑·글램핑) 대분류 · 10번째 타일 가운데 정렬 ---------- */
+/* ---------- v4.5 🏨 숙소(호텔·모텔·펜션·게스트하우스·캠핑·글램핑) 대분류 · 마지막 타일(숙소·숙박) 가운데 정렬 ---------- */
 .topcat-grid>.topcat[data-topcat="stay"]{grid-column:2}
 .sd-stay{margin:10px 0 2px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f0fdfa);border:1.5px solid #93c5fd}
 .sd-stay-head{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:800;color:#1e3a5f;line-height:1.4}
@@ -1177,22 +1181,23 @@ const shops=[
  ['parkgolf','그린 실내파크골프장','스포츠','안산시 단원구','실내파크골프 당구장 스크린야구 스포츠','pin',9,'고잔동',37.3195,126.8185,[],'sports','실내파크골프']
 ];
 
-/* ---------- v2.7 🗂️ 상위 10대 카테고리 · 2단계 세부 업종 (사장님앱 MOA_TOP_CATS와 동일) ---------- */
+/* ---------- v2.7 🗂️ 상위 11대 카테고리 · 2단계 세부 업종 (사장님앱 MOA_TOP_CATS와 동일) ---------- */
 const MOA_TOP_CATS=[
  {key:'mart',emoji:'🛒',label:'마트·슈퍼',subs:['동네마트','식자재마트','슈퍼','편의점','정육점','수산시장/생선가게','청과/야채','반찬가게','떡집','건강식품']},
- {key:'restaurant',emoji:'🍽️',label:'식당',food:true,subs:[]},
- {key:'delivery',emoji:'🛵',label:'배달',food:true,subs:[]},
- {key:'sports',emoji:'⛳',label:'스포츠·레저',subs:['당구장','실내골프','실내파크골프','스크린야구','헬스/PT','요가/필라테스','볼링장','탁구장','수영장','스포츠용품']},
+ {key:'restaurant',emoji:'🍽️',label:'식당·맛집',food:true,subs:[]},
+ {key:'delivery',emoji:'🛵',label:'배달·포장',food:true,subs:[]},
+ {key:'hospital',emoji:'🏥',label:'병의원',isNew:true,subs:['내과/가정의학과','정형외과/재활','치과','한의원','이비인후과/소아과','피부과/성형','안과','산부인과/비뇨기과','정신건강/신경과','약국','동물병원','건강검진/기타']},
  {key:'fashion',emoji:'👕',label:'의류·패션',subs:['여성의류','남성의류','아동복','캐주얼','스포츠웨어','신발','가방/잡화','속옷','수선/리폼']},
  {key:'goods',emoji:'🧴',label:'용품·생활판매',subs:['생활용품','주방용품','문구/사무','철물/공구','인테리어/조명','가전/전자','휴대폰/PC','자동차용품','반려동물','꽃/화원','의료/건강기기']},
- {key:'farm',emoji:'🌱',label:'산지직송',subs:['과일/채소','쌀/잡곡','수산물','축산물','지역 특산물','가공식품']},
+ {key:'sports',emoji:'⛳',label:'스포츠·레저',subs:['당구장','실내골프','실내파크골프','스크린야구','헬스/PT','요가/필라테스','볼링장','탁구장','수영장','스포츠용품']},
  {key:'service',emoji:'✂️',label:'뷰티·생활서비스',subs:['미용실','네일/속눈썹','피부/마사지','세탁·수선','집수리/설비','청소','이사','학원/교습','사진/인쇄','대리운전']},
+ {key:'farm',emoji:'🌱',label:'산지직송',subs:['과일/채소','쌀/잡곡','수산물','축산물','지역 특산물','가공식품']},
  {key:'etc',emoji:'🏪',label:'기타 판매점',subs:['안경/보청기','금은방/시계','서점','완구','악기','중고/리사이클','캠핑/낚시','떡/베이커리','기타 자유업종']},
- {key:'stay',emoji:'🏨',label:'숙소',subs:['호텔','모텔','펜션','게스트하우스','캠핑·글램핑']}
+ {key:'stay',emoji:'🏨',label:'숙소·숙박',subs:['호텔','모텔','펜션','게스트하우스','캠핑·글램핑']}
 ];
 function topCatDef(key){for(let i=0;i<MOA_TOP_CATS.length;i++)if(MOA_TOP_CATS[i].key===key)return MOA_TOP_CATS[i];return null}
 function moaIsFoodTop(key){return key==='restaurant'||key==='delivery'}
-const TOPCAT_IMG={mart:'../assets/cats/cat_mart.webp',restaurant:'../assets/cats/cat_restaurant.webp',delivery:'../assets/cats/cat_delivery.webp',sports:'../assets/cats/cat_sports.webp',fashion:'../assets/cats/cat_fashion.webp',goods:'../assets/cats/cat_goods.webp',farm:'../assets/cats/cat_farm.webp',service:'../assets/cats/cat_service.webp',etc:'../assets/cats/cat_etc.webp',stay:'../assets/cats/cat_stay.webp'};
+const TOPCAT_IMG={mart:'../assets/cats/cat_mart.webp',restaurant:'../assets/cats/cat_restaurant.webp',delivery:'../assets/cats/cat_delivery.webp',hospital:'../assets/cats/cat_hospital.webp',sports:'../assets/cats/cat_sports.webp',fashion:'../assets/cats/cat_fashion.webp',goods:'../assets/cats/cat_goods.webp',farm:'../assets/cats/cat_farm.webp',service:'../assets/cats/cat_service.webp',etc:'../assets/cats/cat_etc.webp',stay:'../assets/cats/cat_stay.webp'};
 const QUICK_IMG={jobs_seek:'../assets/cats/quick_jobs_seek.webp',jobs_offer:'../assets/cats/quick_jobs_offer.webp',gift:'../assets/cats/quick_gift2.webp',ticket:'../assets/cats/quick_coupon2.webp'};
 
 /* ---------- v2.9 전국 17개 시·도 → 시·군·구 2단계 지역 선택 ---------- */
@@ -3204,10 +3209,10 @@ function favoritesSection(favs){
   '</section>';
 }
 function topCatGridHtml(){
-  return '<div class="cat-ribbon"><small>CATEGORY</small><b>카테고리</b></div><div class="topcat-grid" id="topCatGrid" role="group" aria-label="상위 카테고리 10개">'+MOA_TOP_CATS.map(c=>{
+  return '<div class="cat-ribbon"><small>CATEGORY</small><b>카테고리</b></div><div class="topcat-grid" id="topCatGrid" role="group" aria-label="상위 카테고리 11개">'+MOA_TOP_CATS.map(c=>{
     const on=homeFoodOpen===c.key;
     const img=TOPCAT_IMG[c.key];
-    return '<button type="button" class="topcat" data-topcat="'+c.key+'" aria-pressed="'+on+'">'+(img?'<img class="tc-img" src="'+img+'" alt="" width="56" height="56">':'<span class="tc-emoji" aria-hidden="true">'+c.emoji+'</span>')+'<span class="tc-name">'+escapeText(c.label)+'</span></button>';
+    return '<button type="button" class="topcat'+(c.isNew?' topcat-new':'')+'" data-topcat="'+c.key+'" aria-pressed="'+on+'">'+(c.isNew?'<span class="tc-new">NEW</span>':'')+(img?'<img class="tc-img" src="'+img+'" alt="" width="56" height="56">':'<span class="tc-emoji" aria-hidden="true">'+c.emoji+'</span>')+'<span class="tc-name">'+escapeText(c.label)+'</span></button>';
   }).join('')+'</div>';
 }
 
@@ -3288,7 +3293,7 @@ function storeView(params){
   const hasResult=list.length>0||prodMatches.length>0;
   const activeFilter=!!(top||sub||food!=='전체'||favOnly||area.kind!=='all');
 
-  const topChips='<div class="sub-scroll topcat-scroll" role="group" aria-label="상위 카테고리 10개">'+
+  const topChips='<div class="sub-scroll topcat-scroll" role="group" aria-label="상위 카테고리 11개">'+
     '<button type="button" class="sub-chip" data-topcat="" aria-pressed="'+(!top)+'">전체</button>'+
     MOA_TOP_CATS.map(c=>'<button type="button" class="sub-chip" data-topcat="'+c.key+'" aria-pressed="'+(top===c.key)+'">'+c.emoji+' '+escapeText(c.label)+'</button>').join('')+
   '</div>';

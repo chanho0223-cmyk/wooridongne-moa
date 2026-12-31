@@ -9767,6 +9767,7 @@ var MOA_CAT_TOP_KEYWORDS = {
   mart: ['마트', '슈퍼', '편의점', '식료품', '장보기', '우유', '과자', '라면', '음료', '생필품'],
   restaurant: ['식당', '음식', '밥', '외식', '메뉴', '점심', '저녁'],
   delivery: ['배달', '배달음식', '시켜먹기', '포장', '테이크아웃'],
+  hospital: ['병원', '의원', '병의원', '내과', '정형외과', '치과', '한의원', '이비인후과', '소아과', '피부과', '안과', '산부인과', '비뇨기과', '정신건강', '신경과', '약국', '동물병원', '건강검진'],
   sports: ['스포츠', '레저', '운동', '취미'],
   fashion: ['의류', '옷', '패션', '패션잡화'],
   goods: ['용품', '생활용품', '잡화', '생활'],
@@ -9840,6 +9841,18 @@ var MOA_CAT_SEARCH_ALIAS = {
   '캠핑/낚시': ['캠핑', '낚시', '낚시대', '캠핑용품'],
   '떡/베이커리': ['떡', '베이커리', '빵', '빵집', '제과', '케이크'],
   '기타 자유업종': ['기타', '자유업종', '기타업종'],
+  '내과/가정의학과': ['내과', '가정의학과', '가정의학', '병원', '의원'],
+  '정형외과/재활': ['정형외과', '재활', '재활의학과', '도수치료', '물리치료'],
+  '치과': ['치과', '치과의원', '임플란트', '교정'],
+  '한의원': ['한의원', '한의사', '한방', '침', '추나'],
+  '이비인후과/소아과': ['이비인후과', '소아과', '소아청소년과'],
+  '피부과/성형': ['피부과', '성형외과', '성형', '피부', '레이저'],
+  '안과': ['안과', '라식', '라섹'],
+  '산부인과/비뇨기과': ['산부인과', '비뇨기과'],
+  '정신건강/신경과': ['정신건강의학과', '신경과', '정신과', '심리상담'],
+  '약국': ['약국', '약방', '처방전'],
+  '동물병원': ['동물병원', '동물의원', '반려동물', '펫', '수의사'],
+  '건강검진/기타': ['건강검진', '검진', '종합검진'],
   '치킨': ['치킨', '후라이드', '양념치킨', '닭', '닭강정'],
   '한식': ['한식', '국밥', '백반', '찌개', '한정식'],
   '분식': ['분식', '떡볶이', '김밥', '라면', '순대'],
@@ -15880,18 +15893,19 @@ var MOA_FOOD_CATS = [
 var MOA_FOOD_CAT_NAMES = MOA_FOOD_CATS.map(function (c) { return c.name; });
 function moaIsFoodBiz(db) { return db === 'restaurant' || db === 'delivery'; }
 
-/* v2.7 — 🗂️ 상위 10대 카테고리 · 2단계 세부 업종 (소비자앱 MOA_TOP_CATS와 동일) */
+/* v2.7 — 🗂️ 상위 11대 카테고리 · 2단계 세부 업종 (소비자앱 MOA_TOP_CATS와 동일) */
 var MOA_TOP_CATS = [
   { key: 'mart', emoji: '🛒', label: '마트·슈퍼', subs: ['동네마트', '식자재마트', '슈퍼', '편의점', '정육점', '수산시장/생선가게', '청과/야채', '반찬가게', '떡집', '건강식품'] },
-  { key: 'restaurant', emoji: '🍽️', label: '식당', food: true, subs: [] },
-  { key: 'delivery', emoji: '🛵', label: '배달', food: true, subs: [] },
-  { key: 'sports', emoji: '⛳', label: '스포츠·레저', subs: ['당구장', '실내골프', '실내파크골프', '스크린야구', '헬스/PT', '요가/필라테스', '볼링장', '탁구장', '수영장', '스포츠용품'] },
+  { key: 'restaurant', emoji: '🍽️', label: '식당·맛집', food: true, subs: [] },
+  { key: 'delivery', emoji: '🛵', label: '배달·포장', food: true, subs: [] },
+  { key: 'hospital', emoji: '🏥', label: '병의원', subs: ['내과/가정의학과', '정형외과/재활', '치과', '한의원', '이비인후과/소아과', '피부과/성형', '안과', '산부인과/비뇨기과', '정신건강/신경과', '약국', '동물병원', '건강검진/기타'] },
   { key: 'fashion', emoji: '👕', label: '의류·패션', subs: ['여성의류', '남성의류', '아동복', '캐주얼', '스포츠웨어', '신발', '가방/잡화', '속옷', '수선/리폼'] },
   { key: 'goods', emoji: '🧴', label: '용품·생활판매', subs: ['생활용품', '주방용품', '문구/사무', '철물/공구', '인테리어/조명', '가전/전자', '휴대폰/PC', '자동차용품', '반려동물', '꽃/화원', '의료/건강기기'] },
-  { key: 'farm', emoji: '🌱', label: '산지직송', subs: ['과일/채소', '쌀/잡곡', '수산물', '축산물', '지역 특산물', '가공식품'] },
+  { key: 'sports', emoji: '⛳', label: '스포츠·레저', subs: ['당구장', '실내골프', '실내파크골프', '스크린야구', '헬스/PT', '요가/필라테스', '볼링장', '탁구장', '수영장', '스포츠용품'] },
   { key: 'service', emoji: '✂️', label: '뷰티·생활서비스', subs: ['미용실', '네일/속눈썹', '피부/마사지', '세탁·수선', '집수리/설비', '청소', '이사', '학원/교습', '사진/인쇄', '대리운전'] },
+  { key: 'farm', emoji: '🌱', label: '산지직송', subs: ['과일/채소', '쌀/잡곡', '수산물', '축산물', '지역 특산물', '가공식품'] },
   { key: 'etc', emoji: '🏪', label: '기타 판매점', subs: ['안경/보청기', '금은방/시계', '서점', '완구', '악기', '중고/리사이클', '캠핑/낚시', '떡/베이커리', '기타 자유업종'] },
-  { key: 'stay', emoji: '🏨', label: '숙소', subs: ['호텔', '모텔', '펜션', '게스트하우스', '캠핑·글램핑'] }
+  { key: 'stay', emoji: '🏨', label: '숙소·숙박', subs: ['호텔', '모텔', '펜션', '게스트하우스', '캠핑·글램핑'] }
 ];
 function moaTopDef(key) { for (var i = 0; i < MOA_TOP_CATS.length; i++) if (MOA_TOP_CATS[i].key === key) return MOA_TOP_CATS[i]; return null; }
 function moaTopIsFood(key) { return key === 'restaurant' || key === 'delivery'; }
@@ -16132,7 +16146,7 @@ function moaBizSwitcherHtml(store, withSearch) {
   '</div>';
   if (withSearch) h += moaCategorySearchHtml(store);
   h += '<div class="foodcat-store-pick" id="storeTopCatPick" style="margin-top:8px">' +
-    '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">🗂️ 상위 카테고리 <span style="font-weight:600">— 손님 홈 10대 카테고리에 표시돼요</span></div>' +
+    '<div class="tiny muted" style="font-weight:750;margin-bottom:5px">🗂️ 상위 카테고리 <span style="font-weight:600">— 손님 홈 11대 카테고리에 표시돼요</span></div>' +
     moaTopChipsHtml(topCur, 'store') +
   '</div>';
   if (moaTopIsFood(topCur)) {
@@ -16510,7 +16524,7 @@ function moaEntryStep2Html(st) {
       '<div class="hint">시·도를 고르면 그 지역의 시·군·구 전체가 펼쳐져요.</div></div>' +
     '<div class="field"><label class="label" for="suRoad">도로명·지번 주소 (번지 포함) <span class="req">*</span></label><input class="input" id="suRoad" placeholder="예: 광덕대로 123 또는 고잔동 543-1" value="' + esc(st.road || '') + '" oninput="S.sellerEntry.road=this.value"><div class="hint">번지까지 정확히 적어 주세요 — 손님 화면 「매장·원산지정보」에 표시돼요.</div></div>' +
     '<div class="field"><label class="label" for="suAddrDetail">상세주소 (층·호수·건물명) <span class="muted" style="font-weight:600">(선택)</span></label><input class="input" id="suAddrDetail" placeholder="예: 1층 102호" value="' + esc(st.detail || '') + '" oninput="S.sellerEntry.detail=this.value"></div>' +
-    '<div class="field" id="entryTopCatField"><label class="label">🗂️ 상위 카테고리 <span class="muted" style="font-weight:600">(손님 홈 10대 카테고리 · 선택)</span></label>' + moaTopChipsHtml(st.topCat || '', 'entry') + '<div class="hint">손님이 홈 화면 10대 카테고리에서 내 가게를 찾아요.</div></div>' +
+    '<div class="field" id="entryTopCatField"><label class="label">🗂️ 상위 카테고리 <span class="muted" style="font-weight:600">(손님 홈 11대 카테고리 · 선택)</span></label>' + moaTopChipsHtml(st.topCat || '', 'entry') + '<div class="hint">손님이 홈 화면 10대 카테고리에서 내 가게를 찾아요.</div></div>' +
     (moaTopIsFood(st.topCat) ? '<div class="field" id="entryFoodCatField"><label class="label">🍽️ 세부 음식 카테고리 <span class="muted" style="font-weight:600">(선택 · 하나만)</span></label>' + moaFoodCatChipsHtml(st.foodCat || '', 'entry') + '<div class="hint">손님이 「배달 · 식당 카테고리」에서 내 가게를 찾을 수 있어요.</div></div>'
       : (st.topCat ? '<div class="field" id="entrySubCatField"><label class="label">🏷️ 세부 업종 <span class="muted" style="font-weight:600">(선택 · 하나만)</span></label>' + moaSubChipsHtml(st.topCat, st.subCat || '', 'entry') + '<div class="hint">손님이 세부 업종 칩으로 내 가게를 찾을 수 있어요.</div></div>' : '')) +
     '<div class="field"><label class="label" for="suRate">대표 적립률 <span class="muted" style="font-weight:600">— 기본 2~3%</span></label><div class="input-wrap"><input class="input" id="suRate" type="number" inputmode="decimal" step="0.5" placeholder="3" value="' + esc(st.rate) + '" oninput="S.sellerEntry.rate=this.value"><span class="suffix">%</span></div>' +
