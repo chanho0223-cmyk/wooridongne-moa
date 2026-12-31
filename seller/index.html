@@ -1722,6 +1722,32 @@ textarea.input { resize: vertical; min-height: 58px; line-height: 1.45; }
 .resv-opt{min-height:52px;padding:9px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13px;font-weight:800;color:#26332d;line-height:1.3;white-space:normal}
 .resv-opt[aria-pressed="true"]{border-color:#059669;background:#ECFDF5;color:#065F46;box-shadow:0 0 0 2px rgba(5,150,105,.15)}
 @media (max-width:380px){.resv-opt-grid{grid-template-columns:1fr}}
+/* ---------- v5.6 🏥 병의원 진료 예약 · 🏨 숙소 전액 에스크로 · 취소·환불 규정 · 5% 수수료 ---------- */
+.resv-kind-tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:850;vertical-align:middle}
+.resv-kind-tag.hosp{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.resv-kind-tag.stay{background:#e0f2fe;color:#075985;border:1px solid #7dd3fc}
+.resv-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.resv-kpi{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;display:grid;gap:2px}
+.resv-kpi span{font-size:11.5px;font-weight:800;color:#54655e}
+.resv-kpi b{font-size:15px;font-weight:900;color:#0e7490}
+.resv-kpi small{font-size:11px;font-weight:700;color:#6b756f}
+.resv-cancelreq-box{margin-top:4px;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1.5px solid #fcd34d;font-size:12px;font-weight:800;color:#92400e;line-height:1.5}
+.resv-stay-note-box{padding:9px 11px;border-radius:11px;background:#ecfeff;border:1.5px solid #67e8f9;font-size:13px;font-weight:750;color:#155e75;line-height:1.5}
+.resv-pol-grid{display:grid;gap:6px;margin-top:5px}
+.resv-pol-row{display:grid;grid-template-columns:1fr 76px auto;gap:6px;align-items:center;font-size:13px;font-weight:750;color:#1f3a2e}
+.resv-pol-input{min-height:38px;text-align:right;padding:6px 8px}
+.resv-rf-line{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:750;color:#334155;padding:3px 0}
+.resv-rf-line span{color:#64748b}
+.resv-rf-amt{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#ecfeff;border:1.5px solid #67e8f9;font-size:13px;font-weight:800;color:#155e75;margin:6px 0}
+.resv-rf-amt b{font-size:16px}
+.resv-rf-calc{padding:8px 10px;border-radius:10px;background:#fffbeb;border:1.5px solid #fcd34d;font-size:12.5px;font-weight:800;color:#92400e;line-height:1.55;margin-bottom:6px}
+.resv-rf-policy{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px}
+.resv-rf-policy td{padding:4px 8px;border-bottom:1px solid var(--line);font-weight:700;color:#475569}
+.resv-rf-policy td:last-child{text-align:right;font-weight:850;color:#0f766e;white-space:nowrap}
+.resv-rf-quick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.resv-rf-preview{padding:9px 11px;border-radius:11px;background:#f8fafc;border:1.5px solid #cbd5e1;font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.6}
+.resv-rf-preview b{color:#0e7490}
+@media (max-width:360px){.resv-pol-row{grid-template-columns:1fr 68px auto}}
 
 /* ---------- v4.6 🏨 숙소 외부·공용 사진 5장 · 호실 사진 4장 ---------- */
 .sm-photo-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 20px; background: #e0f2fe; color: #075985; font-size: 11px; font-weight: 800; vertical-align: middle; white-space: nowrap; }
@@ -3146,8 +3172,11 @@ async function screenOwnerTableQr() {
       gallery: Array.isArray(s.gallery) ? s.gallery.slice() : [], cats: Array.isArray(s.cats) ? s.cats.slice() : [],
       delivery_enabled: !(s.delivery_enabled === 0 || s.delivery_enabled === false || s.delivery_enabled === '0' || s.delivery_enabled === 'false'),
       pickup_service_enabled: !(s.pickup_service_enabled === 0 || s.pickup_service_enabled === false || s.pickup_service_enabled === '0' || s.pickup_service_enabled === 'false'),
-      reservation_enabled: (s.reservation_enabled === undefined || s.reservation_enabled === null) ? ((s.biz_type === 'restaurant' || s.biz_type === 'delivery' || s.biz_type === 'stay' || ((s.biz_meta || {}).top_cat === 'restaurant' || (s.biz_meta || {}).top_cat === 'delivery' || (s.biz_meta || {}).top_cat === 'stay')) ? true : false) : !(s.reservation_enabled === 0 || s.reservation_enabled === false || s.reservation_enabled === '0' || s.reservation_enabled === 'false'),
-      reservation_deposit_type: s.reservation_deposit_type === 'percent10' ? 'percent10' : 'none',
+      reservation_enabled: (s.reservation_enabled === undefined || s.reservation_enabled === null) ? ((s.biz_type === 'restaurant' || s.biz_type === 'delivery' || s.biz_type === 'stay' || s.biz_type === 'hospital' || ((s.biz_meta || {}).top_cat === 'restaurant' || (s.biz_meta || {}).top_cat === 'delivery' || (s.biz_meta || {}).top_cat === 'stay' || (s.biz_meta || {}).top_cat === 'hospital')) ? true : false) : !(s.reservation_enabled === 0 || s.reservation_enabled === false || s.reservation_enabled === '0' || s.reservation_enabled === 'false'),
+      reservation_deposit_type: (s.biz_type === 'stay' || (s.biz_meta || {}).top_cat === 'stay') ? 'full_escrow' : (s.reservation_deposit_type === 'percent10' ? 'percent10' : 'none'),
+      refund_policy: Array.isArray(s.refund_policy) ? s.refund_policy : null,
+      reservation_hours: s.reservation_hours || '',
+      reservation_note: s.reservation_note || '',
       biz_reg_no: s.biz_reg_no || s.business_no || '',
       created_at: s.created_at,
     };
@@ -3304,8 +3333,11 @@ async function screenOwnerTableQr() {
       full_address: (function () { var fa = String(data.full_address || '').trim(); return fa || [String(data.address || '').trim(), String(data.address_detail || '').trim()].filter(Boolean).join(' '); })(),
       delivery_enabled: (data.delivery_enabled === false || data.delivery_enabled === 0 || data.delivery_enabled === '0' || data.delivery_enabled === 'false') ? 0 : 1,
       pickup_service_enabled: (data.pickup_service_enabled === false || data.pickup_service_enabled === 0 || data.pickup_service_enabled === '0' || data.pickup_service_enabled === 'false') ? 0 : 1,
-      reservation_enabled: (bt === 'restaurant' || bt === 'delivery' || bt === 'stay' || data.reservation_enabled === true || data.reservation_enabled === 1) ? 1 : 0,
-      reservation_deposit_type: data.reservation_deposit_type === 'percent10' ? 'percent10' : 'none',
+      reservation_enabled: (bt === 'restaurant' || bt === 'delivery' || bt === 'stay' || bt === 'hospital' || data.reservation_enabled === true || data.reservation_enabled === 1) ? 1 : 0,
+      reservation_deposit_type: (bt === 'stay') ? 'full_escrow' : (data.reservation_deposit_type === 'percent10' ? 'percent10' : 'none'),
+      refund_policy: Array.isArray(data.refund_policy) ? data.refund_policy : (bt === 'stay' ? MOA_STAY_POLICY_DEFAULT.map(function (x) { return { days: x.days, rate: x.rate }; }) : null),
+      reservation_hours: String(data.reservation_hours || '').trim().slice(0, 80),
+      reservation_note: String(data.reservation_note || '').trim().slice(0, 120),
       biz_reg_no: String(data.biz_reg_no || data.business_no || '').replace(/[^0-9]/g, '').slice(0, 10),
     };
     d.stores.push(s); save();
@@ -3331,7 +3363,23 @@ async function screenOwnerTableQr() {
     if (data.hours !== undefined && data.hours !== null) s.hours = String(data.hours).trim();
     ['delivery_enabled', 'pickup_service_enabled'].forEach(function (k) { if (data[k] !== undefined && data[k] !== null) s[k] = (data[k] === true || data[k] === 1 || data[k] === '1' || data[k] === 'true' || data[k] === 'on') ? 1 : 0; });
     if (data.reservation_enabled !== undefined && data.reservation_enabled !== null) s.reservation_enabled = (data.reservation_enabled === true || data.reservation_enabled === 1 || data.reservation_enabled === '1' || data.reservation_enabled === 'true' || data.reservation_enabled === 'on') ? 1 : 0;
-    if (data.reservation_deposit_type !== undefined && data.reservation_deposit_type !== null) s.reservation_deposit_type = (String(data.reservation_deposit_type) === 'percent10') ? 'percent10' : 'none';
+    if (data.reservation_deposit_type !== undefined && data.reservation_deposit_type !== null) {
+      var rdtv = String(data.reservation_deposit_type);
+      var stayStore = String(s.biz_type || '') === 'stay' || ((s.biz_meta || {}).top_cat === 'stay');
+      s.reservation_deposit_type = stayStore ? 'full_escrow' : (rdtv === 'percent10' ? 'percent10' : 'none');
+    }
+    if (data.refund_policy !== undefined && data.refund_policy !== null && Array.isArray(data.refund_policy)) {
+      var rpSeen = {}, rpOut = [];
+      data.refund_policy.forEach(function (x) {
+        if (!x || typeof x !== 'object') return;
+        var dd = Math.max(0, Math.floor(Number(x.days))); var rr = Math.max(0, Math.min(100, Math.round(Number(x.rate))));
+        if (isNaN(dd) || isNaN(rr) || rpSeen[dd]) return; rpSeen[dd] = 1; rpOut.push({ days: dd, rate: rr });
+      });
+      rpOut.sort(function (a, b) { return b.days - a.days; });
+      if (rpOut.length) s.refund_policy = rpOut;
+    }
+    if (data.reservation_hours !== undefined && data.reservation_hours !== null) s.reservation_hours = String(data.reservation_hours).trim().slice(0, 80);
+    if (data.reservation_note !== undefined && data.reservation_note !== null) s.reservation_note = String(data.reservation_note).trim().slice(0, 120);
     if (data.biz_reg_no !== undefined && data.biz_reg_no !== null) s.biz_reg_no = String(data.biz_reg_no).replace(/[^0-9]/g, '').slice(0, 10);
     if (data.delivery_radius !== undefined && data.delivery_radius !== null) s.delivery_radius = String(data.delivery_radius).trim();
     if (data.slug !== undefined && data.slug !== null && String(data.slug).trim()) s.slug = String(data.slug).trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || s.slug;
@@ -9694,13 +9742,66 @@ function moaAppOrdersSectionHtml(store) {
 
 /* ==========================================================================
    v4.4 📅 식당 예약 · 노쇼 방지 계약금 10% · 에스크로 안심 보관 & 입금 통보
+   v5.6 🏥 병의원 진료 예약(무료 접수 · 확정/일정 변경/취소/진료 완료)
+        🏨 숙소 전액 에스크로 결제(100%) · 취소·환불 규정 · 주인 직접 환불 · 이용 완료 5% 수수료 정산
    - 소비자앱 예약 저장(moa_reservations_v1 / 테스트 moa_test_reservations_v1)을 주문·접수 화면에서 확인
    - 계약금 없음: 무료 예약 → 예약 확정 / 취소
    - 계약금 10%: 에스크로 입금 확인 통보 → 예약 확정 / 방문 확인(정산)
+   - 숙박 전액 에스크로: 보관 → 이용 완료 정산(수수료 5% · 숙소 95%) / 에스크로 직접 환불(규정 환불율 · 부분 환불 · 노쇼)
    ========================================================================== */
-var MOA_RESV_STATUS = { requested: '접수 대기', confirmed: '예약 확정', visited: '방문 확인 완료', cancelled: '취소' };
+var MOA_RESV_STATUS = { requested: '접수 대기', confirmed: '예약 확정', visited: '방문 확인 완료', completed: '이용 완료', cancelled: '취소', cancel_requested: '취소 요청', no_show: '노쇼' };
 var MOA_RESV_WEEKDAY = ['일','월','화','수','목','금','토'];
+var MOA_STAY_FEE_RATE = 0.05;
+var MOA_STAY_POLICY_DAYS = [7, 3, 1, 0];
+var MOA_STAY_POLICY_LABELS = ['체크인 7일 전 취소', '체크인 3~6일 전 취소', '체크인 1~2일 전 취소', '체크인 당일·노쇼'];
+var MOA_STAY_POLICY_DEFAULT = [{ days: 7, rate: 100 }, { days: 3, rate: 70 }, { days: 1, rate: 50 }, { days: 0, rate: 0 }];
 
+function moaResvKind(r) {
+  var t = String((r && r.storeTopCat) || '');
+  if (t === 'hospital') return 'hospital';
+  if (t === 'stay' || (r && r.depositType === 'full_escrow')) return 'stay';
+  return 'food';
+}
+function moaResvEscrowState(r) { return String((r && (r.escrowStatus || r.depositStatus)) || ''); }
+function moaResvPolicyNorm(list) {
+  var dft = function () { return MOA_STAY_POLICY_DEFAULT.map(function (x) { return { days: x.days, rate: x.rate }; }); };
+  if (!Array.isArray(list)) return dft();
+  var seen = {}, out = [];
+  list.forEach(function (x) {
+    if (!x || typeof x !== 'object') return;
+    var d = Math.max(0, Math.floor(Number(x.days))); var rt = Math.max(0, Math.min(100, Math.round(Number(x.rate))));
+    if (isNaN(d) || isNaN(rt) || seen[d]) return; seen[d] = 1; out.push({ days: d, rate: rt });
+  });
+  if (!out.length) return dft();
+  out.sort(function (a, b) { return b.days - a.days; });
+  return out;
+}
+function moaResvPolicyFromStore(st) { return moaResvPolicyNorm(st && st.refund_policy); }
+function moaResvPolicyOf(r) { return moaResvPolicyNorm(r && r.refundPolicy); }
+function moaResvDaysUntil(dateStr) {
+  try {
+    var p = String(dateStr || '').split('-').map(Number); if (p.length !== 3 || !p[0]) return 0;
+    var t = new Date(); var t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+    return Math.round((new Date(p[0], p[1] - 1, p[2]).getTime() - t0) / 86400000);
+  } catch (e) { return 0; }
+}
+function moaResvRefundRate(policy, days) {
+  var pol = moaResvPolicyNorm(policy); var rate = 0;
+  for (var i = 0; i < pol.length; i++) { if (days >= pol[i].days) { rate = pol[i].rate; break; } }
+  return rate;
+}
+function moaResvPolicyRows(policy) {
+  var pol = moaResvPolicyNorm(policy); var rows = [];
+  for (var i = 0; i < pol.length; i++) {
+    var d = pol[i].days; var label;
+    if (d <= 0) label = '체크인 당일·노쇼';
+    else if (i === 0) label = '체크인 ' + d + '일 전 취소';
+    else { var up = pol[i - 1].days - 1; label = (up > d ? ('체크인 ' + d + '~' + up + '일 전 취소') : ('체크인 ' + d + '일 전 취소')); }
+    var rate = pol[i].rate;
+    rows.push({ label: label, rate: rate, text: rate >= 100 ? '100% 환불' : (rate <= 0 ? '0% 환불 (환불 불가)' : (rate + '% 환불')) });
+  }
+  return rows;
+}
 function moaReservationsRead() {
   try {
     var raw = JSON.parse(localStorage.getItem(MOA_APP_RESERVATIONS_KEY) || '[]');
@@ -9728,12 +9829,87 @@ function moaResvDateLabel(r) {
   return String((r && r.date) || '') + ' ' + String((r && r.time) || '');
 }
 function moaResvEscrowNote(r) {
-  if (r.depositStatus === 'settled_sim') return '✅ 에스크로 정산 완료';
-  if (r.depositStatus === 'refunded_sim') return '↩️ 에스크로 계약금 환불 완료';
+  var es = moaResvEscrowState(r);
+  var sim = '';
+  if (r.depositType === 'full_escrow') {
+    var amt = Number(r.amount || r.deposit) || 0;
+    if (es === 'refunded_sim') return '↩️ 전액 환불 완료 — 고객 환불 ' + money(r.refundAmount != null ? r.refundAmount : amt) + ' (' + (r.refundRate != null ? r.refundRate : 100) + '%) · 플랫폼 수수료 0원 · 숙소 정산 0원' + (r.refundReason ? ' · 사유: ' + r.refundReason : '');
+    if (es === 'partial_refunded_sim') return '↩️ 부분 환불 완료 — 고객 환불 ' + money(r.refundAmount || 0) + ' (' + (r.refundRate || 0) + '%) · 잔여 ' + money(amt - (Number(r.refundAmount) || 0)) + ' → 플랫폼 수수료 5% (' + money(r.platformFee || 0) + ') · 숙소 정산 95% (' + money(r.ownerPayout || 0) + ')' + (r.refundReason ? ' · 사유: ' + r.refundReason : '');
+    if (es === 'settled_sim' && String(r.status) === 'no_show') return '❌ 노쇼 · 환불 0원 — 총 결제 ' + money(amt) + ' → 플랫폼 수수료 5% (' + money(r.platformFee || 0) + ') · 숙소 정산 95% (' + money(r.ownerPayout || 0) + ')';
+    if (es === 'settled_sim') return '✅ 이용 완료 · 에스크로 정산 완료 — 총 결제 ' + money(amt) + ' → 플랫폼 수수료 5% (' + money(r.platformFee || 0) + ') · 숙소 정산 95% (' + money(r.ownerPayout || 0) + ')';
+    return '🔒 전액 에스크로 보관 중 · ' + money(amt) + ' (숙박 요금 100%' + (sim ? ' · 시연' : '') + ') · 이용 완료 시 플랫폼 수수료 5% · 숙소 정산 95%';
+  }
+  if (r.depositStatus === 'settled_sim') return '✅ 에스크로 정산 완료' + sim;
+  if (r.depositStatus === 'refunded_sim') return '↩️ 에스크로 계약금 환불 완료' + sim;
   return '🔒 에스크로 보관 중 (토스페이먼츠 지급대행 정식 연동 예정)';
+}
+function moaResvHospitalCardHtml(r, st) {
+  var mainLine = '<span class="resv-kind-tag hosp">🏥 진료 예약</span> 📅 ' + esc(moaResvDateLabel(r)) + ' · ' + (Number(r.party) || 0) + '명 · 진료 항목: ' + esc(r.clinicItem || '-');
+  var sub = '예약자 ' + esc(r.name || '') + ' · ' + esc(r.contact || '') + ' · ' + esc(fmtDateTime(r.createdAt));
+  var acts = '';
+  if (st === 'requested') {
+    acts = '<button class="btn btn-orange btn-sm" data-resv-act="confirmed" onclick="moaResvAdvance(\'' + esc(r.id) + '\',\'confirmed\')">예약 확정</button>' +
+      '<button class="btn btn-outline btn-sm" data-resv-act="change" onclick="moaResvOpenEditModal(\'' + esc(r.id) + '\')">일정 변경</button>' +
+      '<button class="btn btn-danger btn-sm" data-resv-act="cancelled" onclick="moaResvAdvance(\'' + esc(r.id) + '\',\'cancelled\')">취소</button>';
+  } else if (st === 'confirmed') {
+    acts = '<span class="resv-done-chip">✅ 예약 확정</span>' +
+      '<button class="btn btn-primary btn-sm" data-resv-act="visited" onclick="moaResvAdvance(\'' + esc(r.id) + '\',\'visited\')">🩺 진료 완료</button>' +
+      '<button class="btn btn-outline btn-sm" data-resv-act="change" onclick="moaResvOpenEditModal(\'' + esc(r.id) + '\')">일정 변경</button>' +
+      '<button class="btn btn-danger btn-sm" data-resv-act="cancelled" onclick="moaResvAdvance(\'' + esc(r.id) + '\',\'cancelled\')">취소</button>';
+  } else if (st === 'visited') {
+    acts = '<span class="resv-done-chip">🩺 진료 완료</span>';
+  } else {
+    acts = '<span class="resv-done-chip resv-cancel-chip">취소됨</span>';
+  }
+  return '<div class="resv-row' + (st === 'cancelled' ? ' is-cancelled' : (st === 'requested' ? '' : ' is-done')) + '" data-reservation-id="' + esc(r.id) + '" data-resv-status="' + esc(st) + '" data-resv-kind="hospital">' +
+    '<div class="resv-row-main"><div class="resv-row-line"><b>' + mainLine + '</b></div>' +
+      '<div class="resv-row-sub">' + sub + (r.note ? ' · 🩺 ' + esc(r.note) : '') + '</div>' +
+    '</div>' +
+    '<div class="resv-acts">' + acts + '</div>' +
+  '</div>';
+}
+function moaResvStayCardHtml(r, st) {
+  var es = moaResvEscrowState(r);
+  var amt = Number(r.amount || r.deposit) || 0;
+  var mainLine = '<span class="resv-kind-tag stay">🏨 숙박 예약</span> 체크인 ' + esc(moaResvDateLabel(r)) + ' · ' + (Number(r.party) || 0) + '명 · 🔒 전액 에스크로 ' + money(amt);
+  var sub = '예약자 ' + esc(r.name || '') + ' · ' + esc(r.contact || '') + ' · ' + esc(fmtDateTime(r.createdAt)) + (r.payLabel ? ' · ' + esc(r.payLabel) : '');
+  var escrowLine = '<div class="resv-row-escrow">' + esc(moaResvEscrowNote(r)) + '</div>';
+  var cancelReq = '';
+  if (st === 'cancel_requested') {
+    var ce = r.cancelEst || {};
+    var days = ce.daysUntil != null ? Number(ce.daysUntil) : moaResvDaysUntil(r.date);
+    var rate = ce.refundRate != null ? Number(ce.refundRate) : moaResvRefundRate(moaResvPolicyOf(r), days);
+    var est = ce.estimatedRefund != null ? Number(ce.estimatedRefund) : Math.round(amt * rate / 100);
+    cancelReq = '<div class="resv-cancelreq-box" id="moaResvCancelReq">⏳ 고객 취소 요청 · 체크인 ' + (days > 0 ? ('D-' + days) : ('D-' + Math.max(0, days))) + ' → 규정 환불율 ' + rate + '% · 예상 환불 ' + money(est) + ' — <b>💸 에스크로 직접 환불 처리</b>로 환불해 주세요.</div>';
+  }
+  var acts = '';
+  if (st === 'requested') {
+    acts = '<button class="btn btn-orange btn-sm" data-resv-act="confirmed" onclick="moaResvAdvance(\'' + esc(r.id) + '\',\'confirmed\')">예약 확정</button>';
+  } else if (st === 'confirmed') {
+    acts = '<span class="resv-done-chip">✅ 예약 확정</span>';
+  }
+  if ((st === 'requested' || st === 'confirmed') && es === 'escrow_paid_sim') {
+    acts += '<button class="btn btn-primary btn-sm" data-resv-act="settle" onclick="moaStaySettle(\'' + esc(r.id) + '\')">✅ 이용 완료 · 에스크로 정산</button>';
+  }
+  if (es === 'escrow_paid_sim') {
+    acts += '<button class="btn btn-danger btn-sm" data-resv-act="refund" onclick="moaStayOpenRefundModal(\'' + esc(r.id) + '\')">💸 에스크로 직접 환불 처리</button>';
+  }
+  if (st === 'completed') acts += '<span class="resv-done-chip">✅ 이용 완료 · 정산 완료</span>';
+  if (st === 'no_show') acts += '<span class="resv-done-chip resv-cancel-chip">❌ 노쇼 · 정산 완료</span>';
+  if (st === 'cancelled') acts += '<span class="resv-done-chip resv-cancel-chip">취소됨' + (r.refundAmount != null ? ' · 환불 ' + money(r.refundAmount) : '') + '</span>';
+  return '<div class="resv-row' + ((st === 'cancelled' || st === 'no_show') ? ' is-cancelled' : (st === 'requested' ? '' : ' is-done')) + '" data-reservation-id="' + esc(r.id) + '" data-resv-status="' + esc(st) + '" data-resv-kind="stay">' +
+    '<div class="resv-row-main"><div class="resv-row-line"><b>' + mainLine + '</b></div>' +
+      '<div class="resv-row-sub">' + sub + (r.note ? ' · 📝 ' + esc(r.note) : '') + '</div>' +
+      escrowLine + cancelReq +
+    '</div>' +
+    '<div class="resv-acts">' + acts + '</div>' +
+  '</div>';
 }
 function moaResvCardHtml(r) {
   var st = String(r.status || 'requested');
+  var kind = moaResvKind(r);
+  if (kind === 'stay') return moaResvStayCardHtml(r, st);
+  if (kind === 'hospital') return moaResvHospitalCardHtml(r, st);
   var dep10 = r.depositType === 'percent10';
   var payTxt = r.payMethod === 'bank' ? '계좌이체(현금)' : '카드 결제';
   var mainLine = '';
@@ -9769,33 +9945,232 @@ function moaResvCardHtml(r) {
     '<div class="resv-acts">' + acts + '</div>' +
   '</div>';
 }
+function moaResvStayKpiHtml(list) {
+  var stay = list.filter(function (r) { return r.depositType === 'full_escrow'; });
+  if (!stay.length) return '';
+  var held = 0, heldN = 0, refunded = 0, refundedN = 0, settled = 0, settledN = 0, fee = 0;
+  stay.forEach(function (r) {
+    var es = moaResvEscrowState(r);
+    var amt = Number(r.amount || r.deposit) || 0;
+    if (es === 'escrow_paid_sim' && r.status !== 'cancelled') { held += amt; heldN++; }
+    if (es === 'refunded_sim' || es === 'partial_refunded_sim') { refunded += (Number(r.refundAmount) || 0); refundedN++; }
+    if (es === 'settled_sim') { settled += (Number(r.ownerPayout) || 0); settledN++; fee += (Number(r.platformFee) || 0); }
+    if (es === 'partial_refunded_sim') { fee += (Number(r.platformFee) || 0); }
+  });
+  return '<div class="resv-kpi-grid" id="moaResvKpi">' +
+    '<div class="resv-kpi"><span>🔒 에스크로 보관 합계</span><b>' + money(held) + '</b><small>보관 중 ' + heldN + '건</small></div>' +
+    '<div class="resv-kpi"><span>↩️ 환불 완료</span><b>' + money(refunded) + '</b><small>환불 ' + refundedN + '건</small></div>' +
+    '<div class="resv-kpi"><span>✅ 정산 완료(95%)</span><b>' + money(settled) + '</b><small>정산 ' + settledN + '건</small></div>' +
+    '<div class="resv-kpi"><span>💰 플랫폼 수수료(5%)</span><b>' + money(fee) + '</b><small>환불 잔여분 포함</small></div>' +
+  '</div>';
+}
 function moaReservationsSectionHtml(store) {
   var list = moaReservationsForStore(store);
   var pending = list.filter(function (r) { return String(r.status || 'requested') === 'requested'; }).length;
-  return '<div class="section-title" style="margin-top:12px"><h2>📅 예약 · 계약금 접수함 <span class="badge badge-' + (pending ? 'orange' : 'gray') + '" id="moaResvBadge">' + (pending ? ('새 예약 · 입금 통보 ' + pending + '건') : '대기 없음') + '</span></h2><span class="tiny muted">손님 앱 예약 → 계약금 입금 통보 · 확정</span></div>' +
+  var cancelReqN = list.filter(function (r) { return String(r.status || '') === 'cancel_requested'; }).length;
+  var stay = moaIsStayBiz(store), hosp = moaIsHospitalBiz(store);
+  var title = stay ? '🏨 숙박 예약 · 전액 에스크로 접수함' : (hosp ? '🏥 진료 예약 접수함' : '📅 예약 · 계약금 접수함');
+  var subTxt = stay ? '손님 앱 숙박 예약 → 에스크로 보관 · 이용 완료 정산(5%) · 직접 환불' : (hosp ? '손님 앱 진료 예약 → 확정 · 일정 변경 · 취소 · 진료 완료' : '손님 앱 예약 → 계약금 입금 통보 · 확정');
+  var badge = pending ? ((stay || hosp) ? ('새 예약 ' + pending + '건') : ('새 예약 · 입금 통보 ' + pending + '건')) : '대기 없음';
+  if (stay && cancelReqN) badge += ' · 취소 요청 ' + cancelReqN + '건';
+  return '<div class="section-title" style="margin-top:12px"><h2 id="moaResvTitle">' + title + ' <span class="badge badge-' + (pending ? 'orange' : 'gray') + '" id="moaResvBadge">' + badge + '</span></h2><span class="tiny muted">' + subTxt + '</span></div>' +
+    moaResvStayKpiHtml(list) +
     '<div class="tcall-box resv-box" id="moaReservationInbox">' +
       (list.length ? list.slice(0, 30).map(moaResvCardHtml).join('') : '<div class="empty" style="padding:14px 10px"><div class="e-ico">📅</div>아직 손님 앱에서 들어온 예약이 없어요.</div>') +
-      '<div class="tcall-note">ℹ️ 같은 기기·브라우저에서 연동되며, 실제 손님 폰 → 사장님 폰 실시간 알림과 카드 결제·에스크로 정산은 정식 PG(토스페이먼츠 지급대행) 연동 후 지원됩니다.</div>' +
+      '<div class="tcall-note">' + 'ℹ️ 같은 기기·브라우저에서 연동되며, 실제 손님 폰 → 사장님 폰 실시간 알림과 카드 결제·에스크로 정산은 정식 PG(토스페이먼츠 지급대행) 연동 후 지원됩니다.' + '</div>' +
     '</div>';
 }
 function moaResvAdvance(id, target) {
   var list = moaReservationsRead();
   var r = list.filter(function (x) { return String(x.id) === String(id); })[0];
   if (!r) { toast('예약을 찾을 수 없어요.', 'err'); return; }
+  if (r.depositType === 'full_escrow') {
+    if (target === 'confirmed' && String(r.status || 'requested') === 'requested') {
+      var nowS = new Date().toISOString();
+      r.status = 'confirmed'; r.updatedAt = nowS;
+      if (!Array.isArray(r.timeline)) r.timeline = [];
+      r.timeline.push({ status: 'confirmed', at: nowS });
+      moaReservationsWrite(list);
+      toast('✅ 숙박 예약을 확정했어요.', 'ok');
+      S._keepScroll = window.scrollY || 0; render();
+      return;
+    }
+    if (target === 'cancelled') { moaStayOpenRefundModal(id); return; }
+    toast('숙박 예약은 이용 완료 정산 또는 에스크로 직접 환불 처리로 진행해 주세요.', 'err');
+    return;
+  }
   var st = String(r.status || 'requested');
   var allowed = (st === 'requested' && (target === 'confirmed' || target === 'visited' || target === 'cancelled')) ||
                 (st === 'confirmed' && (target === 'visited' || target === 'cancelled'));
   if (!allowed) { toast('지금 상태에서는 바꿀 수 없어요.', 'err'); return; }
   var now = new Date().toISOString();
   r.status = target; r.updatedAt = now;
-  if (target === 'visited' && r.depositStatus === 'escrow_paid_sim') { r.depositStatus = 'settled_sim'; r.settledAt = now; }
-  if (target === 'cancelled' && r.depositStatus === 'escrow_paid_sim') { r.depositStatus = 'refunded_sim'; r.cancelledAt = now; }
+  if (target === 'visited' && r.depositStatus === 'escrow_paid_sim') { r.depositStatus = 'settled_sim'; r.escrowStatus = 'settled_sim'; r.settledAt = now; }
+  if (target === 'cancelled' && r.depositStatus === 'escrow_paid_sim') { r.depositStatus = 'refunded_sim'; r.escrowStatus = 'refunded_sim'; r.cancelledAt = now; r.refundAmount = r.deposit; r.refundRate = 100; r.refundedAt = now; r.refundedBy = 'owner'; r.refundReason = '매장 취소'; r.platformFee = 0; r.ownerPayout = 0; }
   if (!Array.isArray(r.timeline)) r.timeline = [];
   r.timeline.push({ status: target, at: now });
   moaReservationsWrite(list);
+  var hosp = moaResvKind(r) === 'hospital';
   var msg = target === 'confirmed' ? '✅ 예약을 확정했어요.' :
-    target === 'visited' ? (r.depositType === 'percent10' ? '✅ 방문 확인 · 에스크로 계약금 정산 완료' : '✅ 방문 확인 · 예약 완료 처리했어요.') :
+    target === 'visited' ? (r.depositType === 'percent10' ? '✅ 방문 확인 · 에스크로 계약금 정산 완료' : (hosp ? '🩺 진료 완료로 바꿨어요.' : '✅ 방문 확인 · 예약 완료 처리했어요.')) :
     '예약을 취소했어요.';
+  toast(msg, 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+/* v5.6 🏥 병의원 진료 예약 — 일정 변경 모달 */
+function moaResvOpenEditModal(id) {
+  var list = moaReservationsRead();
+  var r = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!r) { toast('예약을 찾을 수 없어요.', 'err'); return; }
+  var html = '<div class="modal-head"><h3>🗓️ 진료 예약 일정 변경</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
+    '<div class="small muted" style="margin-bottom:8px">' + esc(r.shopName || '') + ' · ' + esc(r.name || '') + ' · ' + esc(r.clinicItem || '') + '</div>' +
+    '<div class="field"><label class="label" for="resvEditDate">예약 날짜</label><input class="input" type="date" id="resvEditDate" value="' + esc(r.date || '') + '"></div>' +
+    '<div class="field"><label class="label" for="resvEditTime">희망 시간</label><input class="input" type="time" id="resvEditTime" value="' + esc(r.time || '') + '"></div>' +
+    '<div class="field"><label class="label" for="resvEditClinic">진료 항목 / 방문 목적</label><input class="input" type="text" id="resvEditClinic" maxlength="40" value="' + esc(r.clinicItem || '') + '"></div>' +
+    '<div class="field"><label class="label" for="resvEditNote">메모</label><input class="input" type="text" id="resvEditNote" maxlength="200" value="' + esc(r.note || '') + '"></div>' +
+    '<div class="flex" style="gap:8px;margin-top:10px"><button class="btn btn-block" onclick="closeModal()">취소</button><button class="btn btn-primary btn-block" id="resvEditSaveBtn" onclick="moaResvSaveEdit(\'' + esc(r.id) + '\')">일정 변경 저장</button></div>';
+  openModal(html, { center: true });
+}
+function moaResvSaveEdit(id) {
+  var list = moaReservationsRead();
+  var r = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!r) { toast('예약을 찾을 수 없어요.', 'err'); closeModal(); return; }
+  var d = String((document.getElementById('resvEditDate') || {}).value || '').trim();
+  var t = String((document.getElementById('resvEditTime') || {}).value || '').trim();
+  if (!d || !t) { toast('예약 날짜와 시간을 입력해 주세요.', 'err'); return; }
+  var now = new Date().toISOString();
+  r.date = d; r.time = t;
+  r.clinicItem = String((document.getElementById('resvEditClinic') || {}).value || '').trim().slice(0, 40) || r.clinicItem || '';
+  r.note = String((document.getElementById('resvEditNote') || {}).value || '').trim().slice(0, 200);
+  r.updatedAt = now; r.changedAt = now;
+  if (!Array.isArray(r.timeline)) r.timeline = [];
+  r.timeline.push({ status: 'changed', at: now, date: d, time: t });
+  moaReservationsWrite(list);
+  closeModal();
+  toast('🗓️ 진료 예약 일정을 변경했어요.', 'ok');
+  S._keepScroll = window.scrollY || 0; render();
+}
+/* v5.6 🏨 숙소 이용 완료(체크아웃 확정) → 플랫폼 수수료 5% · 숙소 정산 95% */
+function moaStaySettle(id) {
+  var list = moaReservationsRead();
+  var r = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!r) { toast('예약을 찾을 수 없어요.', 'err'); return; }
+  if (r.depositType !== 'full_escrow') { toast('숙박 전액 에스크로 예약만 정산할 수 있어요.', 'err'); return; }
+  var st = String(r.status || 'requested'); var es = moaResvEscrowState(r);
+  if (es !== 'escrow_paid_sim' || (st !== 'requested' && st !== 'confirmed')) { toast('전액 에스크로 보관 중인 예약만 이용 완료 정산할 수 있어요.', 'err'); return; }
+  var amt = Math.floor(Number(r.amount || r.deposit) || 0);
+  var fee = Math.round(amt * MOA_STAY_FEE_RATE);
+  var payout = amt - fee;
+  var now = new Date().toISOString();
+  r.platformFeeRate = MOA_STAY_FEE_RATE; r.platformFee = fee; r.ownerPayout = payout;
+  r.escrowStatus = 'settled_sim'; r.depositStatus = 'settled_sim';
+  r.status = 'completed'; r.settledAt = now; r.updatedAt = now;
+  if (!Array.isArray(r.timeline)) r.timeline = [];
+  r.timeline.push({ status: 'completed', at: now });
+  moaReservationsWrite(list);
+  toast('✅ 이용 완료 · 에스크로 정산 완료 — 플랫폼 수수료 5% (' + money(fee) + ') · 숙소 정산 95% (' + money(payout) + ')', 'ok');
+  S._keepScroll = window.scrollY || 0;
+  render();
+}
+/* v5.6 🏨 숙소 사장님 — 에스크로에서 직접 환불 처리 */
+function moaStayOpenRefundModal(id) {
+  var list = moaReservationsRead();
+  var r = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!r) { toast('예약을 찾을 수 없어요.', 'err'); return; }
+  if (r.depositType !== 'full_escrow') { toast('숙박 전액 에스크로 예약만 직접 환불 처리할 수 있어요.', 'err'); return; }
+  if (moaResvEscrowState(r) !== 'escrow_paid_sim') { toast('이미 환불·정산된 예약이에요.', 'err'); return; }
+  var amt = Math.floor(Number(r.amount || r.deposit) || 0);
+  var pol = moaResvPolicyOf(r);
+  var days = moaResvDaysUntil(r.date);
+  var rate = moaResvRefundRate(pol, days);
+  var rec = Math.round(amt * rate / 100);
+  var dTxt = days > 0 ? ('D-' + days) : (days === 0 ? 'D-0 (당일)' : ('D+' + (-days)));
+  var defaultReason = String(r.status) === 'cancel_requested' ? '고객 취소 요청 · 규정 적용' : (rate >= 100 ? '규정 적용 전액 환불' : (rate > 0 ? '규정 적용 부분 환불' : '당일 취소·노쇼'));
+  var rows = moaResvPolicyRows(pol).map(function (x) { return '<tr><td>' + esc(x.label) + '</td><td>' + esc(x.text) + '</td></tr>'; }).join('');
+  var html = '<div class="modal-head"><h3>💸 에스크로 직접 환불 처리</h3><button class="modal-close" onclick="closeModal()">✕</button></div>' +
+    '<div class="resv-refund-modal" id="moaStayRefundModal" data-resv-id="' + esc(r.id) + '">' +
+      '<div class="resv-rf-line"><span>숙소 · 예약자</span><b>' + esc(r.shopName || '') + ' · ' + esc(r.name || '') + '</b></div>' +
+      '<div class="resv-rf-line"><span>체크인</span><b>' + esc(moaResvDateLabel(r)) + ' · ' + (Number(r.party) || 0) + '명</b></div>' +
+      '<div class="resv-rf-amt"><span>에스크로 보관 금액 (전액)</span><b id="srfEscrowAmt">' + money(amt) + '</b></div>' +
+      '<div class="resv-rf-calc" id="srfCalc">체크인까지 <b>' + esc(dTxt) + '</b> · 규정 환불율 <b>' + rate + '%</b> → 권장 환불액 <b>' + money(rec) + '</b></div>' +
+      '<table class="resv-rf-policy" id="srfPolicyTable"><tbody>' + rows + '</tbody></table>' +
+      '<div class="resv-rf-quick" role="group" aria-label="환불 금액 빠른 선택">' +
+        '<button type="button" class="btn btn-outline btn-sm" data-srf-quick="policy" onclick="moaStayRefundQuick(' + rec + ')">규정대로 환불 (' + rate + '%)</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-srf-quick="full" onclick="moaStayRefundQuick(' + amt + ')">전액 환불 (100%)</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-srf-quick="zero" onclick="moaStayRefundQuick(0)">환불 없음 (노쇼)</button>' +
+      '</div>' +
+      '<div class="field"><label class="label" for="srfAmount">실제 환불 금액 (0 ~ ' + money(amt) + ')</label><input class="input" type="number" id="srfAmount" inputmode="numeric" min="0" max="' + amt + '" step="100" value="' + rec + '" data-max="' + amt + '" oninput="moaStayRefundPreview()"></div>' +
+      '<div class="field"><label class="label" for="srfReason">환불 사유</label><input class="input" type="text" id="srfReason" maxlength="120" value="' + esc(defaultReason) + '"></div>' +
+      '<div class="resv-rf-preview" id="srfPreview"></div>' +
+      '<div class="flex" style="gap:8px;margin-top:10px"><button class="btn btn-block" onclick="closeModal()">닫기</button><button class="btn btn-danger btn-block" id="srfConfirmBtn" onclick="moaStayProcessRefund(\'' + esc(r.id) + '\')">💸 환불 처리하기</button></div>' +
+      '<div class="hint" style="margin-top:8px">ℹ️ 현재 시연판이에요. 실제 카드 취소·에스크로 지급대행(토스페이먼츠) 연동 시 같은 규칙으로 처리됩니다. · 플랫폼 수수료 5%는 <b>환불하지 않고 남는 금액(잔여)</b>에만 부과해요.</div>' +
+    '</div>';
+  openModal(html, { center: true });
+  try { moaStayRefundPreview(); } catch (e) {}
+}
+function moaStayRefundPreview() {
+  var el = document.getElementById('srfAmount');
+  if (!el) return;
+  var max = Math.floor(Number(el.getAttribute('data-max')) || 0);
+  var refund = Math.floor(Number(el.value) || 0);
+  if (refund < 0) refund = 0; if (refund > max) refund = max;
+  var retained = max - refund;
+  var fee = Math.round(retained * MOA_STAY_FEE_RATE);
+  var payout = retained - fee;
+  var rate = max > 0 ? Math.round(refund / max * 100) : 0;
+  var box = document.getElementById('srfPreview');
+  if (box) box.innerHTML = '<div>고객 환불 <b>' + money(refund) + '</b> (' + rate + '%) · 잔여(숙소 정산 대상) <b>' + money(retained) + '</b></div>' +
+    '<div>플랫폼 수수료 5% <b>' + money(fee) + '</b> · 숙소 실제 정산 95% <b>' + money(payout) + '</b></div>' +
+    (refund >= max ? '<div>↩️ 전액 환불 — 플랫폼 수수료 0원 · 숙소 정산 0원</div>' : (refund <= 0 ? '<div>❌ 환불 없음(노쇼) — 잔여 전액을 숙소 정산 (수수료 5% 공제)</div>' : '<div>↩️ 부분 환불 — 잔여 금액에만 수수료 5% 부과</div>'));
+}
+function moaStayRefundQuick(v) {
+  var el = document.getElementById('srfAmount');
+  if (!el) return;
+  el.value = String(v);
+  moaStayRefundPreview();
+}
+function moaStayProcessRefund(id) {
+  var list = moaReservationsRead();
+  var r = list.filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!r) { toast('예약을 찾을 수 없어요.', 'err'); closeModal(); return; }
+  if (r.depositType !== 'full_escrow' || moaResvEscrowState(r) !== 'escrow_paid_sim') { toast('이미 처리된 예약이에요.', 'err'); closeModal(); return; }
+  var amt = Math.floor(Number(r.amount || r.deposit) || 0);
+  var el = document.getElementById('srfAmount');
+  var refund = Math.floor(Number(el ? el.value : 0) || 0);
+  if (refund < 0) refund = 0; if (refund > amt) refund = amt;
+  var reason = String((document.getElementById('srfReason') || {}).value || '').trim().slice(0, 120) || '규정 적용 환불';
+  var retained = amt - refund;
+  var now = new Date().toISOString();
+  r.refundAmount = refund;
+  r.refundRate = amt > 0 ? Math.round(refund / amt * 100) : 0;
+  r.refundReason = reason;
+  r.refundedAt = now; r.refundedBy = 'owner';
+  r.platformFeeRate = MOA_STAY_FEE_RATE;
+  r.updatedAt = now;
+  var msg;
+  if (refund >= amt) {
+    r.escrowStatus = 'refunded_sim'; r.depositStatus = 'refunded_sim';
+    r.status = 'cancelled'; r.cancelledAt = now;
+    r.platformFee = 0; r.ownerPayout = 0;
+    msg = '↩️ 전액 환불 완료 — 고객 환불 ' + money(refund) + ' (100%) · 플랫폼 수수료 0원';
+  } else if (refund > 0) {
+    r.escrowStatus = 'partial_refunded_sim'; r.depositStatus = 'partial_refunded_sim';
+    r.status = 'cancelled'; r.cancelledAt = now;
+    r.platformFee = Math.round(retained * MOA_STAY_FEE_RATE);
+    r.ownerPayout = retained - r.platformFee;
+    msg = '↩️ 부분 환불 완료 — 고객 환불 ' + money(refund) + ' (' + r.refundRate + '%) · 잔여 ' + money(retained) + ' 중 플랫폼 수수료 5% ' + money(r.platformFee) + ' · 숙소 정산 95% ' + money(r.ownerPayout);
+  } else {
+    r.escrowStatus = 'settled_sim'; r.depositStatus = 'settled_sim';
+    r.status = 'no_show';
+    r.platformFee = Math.round(amt * MOA_STAY_FEE_RATE);
+    r.ownerPayout = amt - r.platformFee;
+    msg = '❌ 환불 없음(노쇼) — 총 결제 ' + money(amt) + ' 중 플랫폼 수수료 5% ' + money(r.platformFee) + ' · 숙소 정산 95% ' + money(r.ownerPayout);
+  }
+  if (!Array.isArray(r.timeline)) r.timeline = [];
+  r.timeline.push({ status: r.status, at: now, note: 'owner refund ' + refund + ' (' + reason + ')' });
+  moaReservationsWrite(list);
+  closeModal();
   toast(msg, 'ok');
   S._keepScroll = window.scrollY || 0;
   render();
@@ -9803,8 +10178,12 @@ function moaResvAdvance(id, target) {
 function ownerReservationAlertHtml(store) {
   var list = moaReservationsForStore(store);
   var pending = list.filter(function (r) { return String(r.status || 'requested') === 'requested'; }).length;
-  if (!pending) return '';
-  return '<div class="banner banner-warn" id="ownerResvAlert" role="status" style="cursor:pointer" onclick="go(\'#/owner/orders\')">📅 <b>새 예약 · 입금 통보 ' + pending + '건</b> — 확인하고 예약 확정해 주세요. <b>›</b></div>';
+  var cancelReqN = list.filter(function (r) { return String(r.status || '') === 'cancel_requested'; }).length;
+  if (!pending && !cancelReqN) return '';
+  var txt = [];
+  if (pending) txt.push('새 예약 ' + pending + '건');
+  if (cancelReqN) txt.push('숙박 취소 요청 ' + cancelReqN + '건');
+  return '<div class="banner banner-warn" id="ownerResvAlert" role="status" style="cursor:pointer" onclick="go(\'#/owner/orders\')">📅 <b>' + txt.join(' · ') + '</b> — 확인하고 예약을 처리해 주세요. <b>›</b></div>';
 }
 
 /* ==========================================================================
@@ -10774,10 +11153,24 @@ function v410BuildPayments(store) {
       });
     });
   } catch (e) {}
-  /* 3) 예약금 에스크로 (moa_reservations_v1 / 테스트 moa_test_reservations_v1) */
+  /* 3) 예약금·숙박 전액 에스크로 (moa_reservations_v1 / 테스트 moa_test_reservations_v1) */
   try {
     moaReservationsForStore(store).forEach(function (r) {
-      if (r.depositType !== 'percent10' || !(Number(r.deposit) > 0)) return;
+      var full = r.depositType === 'full_escrow';
+      if (!full && (r.depositType !== 'percent10' || !(Number(r.deposit) > 0))) return;
+      if (full) {
+        var fes = r.escrowStatus || r.depositStatus || '';
+        var fLabel = fes === 'refunded_sim' ? '전액 환불 완료' : (fes === 'partial_refunded_sim' ? '부분 환불 완료' : (fes === 'settled_sim' ? (r.status === 'no_show' ? '노쇼 · 정산 완료' : '이용 완료 · 정산 완료 (수수료 5%)') : '승인 · 전액 에스크로 보관'));
+        rows.push({
+          id: String(r.id || ''), src: 'resv', kind: 'escrow', badge: '숙박 전액 에스크로',
+          title: '숙박 ' + (r.date || '') + ' ' + (r.time || '') + ' · ' + (r.name || '') + ' (' + (Number(r.party) || 0) + '명) · 수수료 5% ' + (Number(r.platformFee) || 0).toLocaleString('ko-KR') + '원',
+          method: '토스페이먼츠 에스크로 (' + (r.payMethod === 'bank' ? '계좌이체' : '카드') + ')',
+          amount: Number(r.amount || r.deposit) || 0, at: r.createdAt || new Date().toISOString(), channel: 'toss_escrow',
+          payState: fLabel,
+          settle: (fes === 'refunded_sim' || fes === 'partial_refunded_sim') ? 'refunded' : (fes === 'settled_sim' ? 'settled' : 'escrow'), counted: fes === 'settled_sim', cancelled: r.status === 'cancelled' || r.status === 'no_show'
+        });
+        return;
+      }
       var settled = r.depositStatus === 'settled_sim', refunded = r.depositStatus === 'refunded_sim';
       rows.push({
         id: String(r.id || ''), src: 'resv', kind: 'escrow', badge: '예약금 에스크로',
@@ -17793,6 +18186,7 @@ var MOA_DEFAULT_STORE_CATS = {
   goods: ['인기상품', '신상품', '베스트', '생활용품', '행사특가'],
   farm: ['인기상품', '제철특가', '선물세트', '소포장', '정기배송'],
   service: ['인기서비스', '기본·케어', '패키지', '추천제품'],
+  hospital: ['진료 항목', '건강검진', '예방접종', '상담'],
   stay: ['인기객실', '숙박', '대실/당일', '추가 옵션', '행사특가'],
   etc: ['인기상품', '신상품', '추천', '행사특가']
 };
@@ -18428,19 +18822,27 @@ function moaIsReserveBiz(store) {
   if (!store) return false;
   var bt = String(store.biz_type || '');
   var bm = (store.biz_meta && typeof store.biz_meta === 'object') ? store.biz_meta : {};
-  return bt === 'restaurant' || bt === 'delivery' || bt === 'stay' || bm.top_cat === 'restaurant' || bm.top_cat === 'delivery' || bm.top_cat === 'stay';
+  return bt === 'restaurant' || bt === 'delivery' || bt === 'stay' || bt === 'hospital' || bm.top_cat === 'restaurant' || bm.top_cat === 'delivery' || bm.top_cat === 'stay' || bm.top_cat === 'hospital';
 }
 function moaIsStayBiz(store) {
   if (!store) return false;
   var bm = (store.biz_meta && typeof store.biz_meta === 'object') ? store.biz_meta : {};
   return String(store.biz_type || '') === 'stay' || bm.top_cat === 'stay';
 }
+function moaIsHospitalBiz(store) {
+  if (!store) return false;
+  var bm = (store.biz_meta && typeof store.biz_meta === 'object') ? store.biz_meta : {};
+  return String(store.biz_type || '') === 'hospital' || bm.top_cat === 'hospital';
+}
 function moaResvSettingsDraft(store) {
   if (!S.resvSettings || S.resvSettings.storeId !== store.id) {
     S.resvSettings = {
       storeId: store.id,
       enabled: store.reservation_enabled !== false,
-      type: store.reservation_deposit_type === 'percent10' ? 'percent10' : 'none'
+      type: store.reservation_deposit_type === 'percent10' ? 'percent10' : 'none',
+      policy: moaResvPolicyFromStore(store),
+      hours: store.reservation_hours || '',
+      note: store.reservation_note || ''
     };
   }
   return S.resvSettings;
@@ -18461,13 +18863,34 @@ async function saveReservationSettings() {
   var store = S.ownerStore || await ensureOwnerStore();
   if (!store) return;
   var d = moaResvSettingsDraft(store);
+  var stay = moaIsStayBiz(store), hosp = moaIsHospitalBiz(store);
+  var payload = { reservation_enabled: !!d.enabled };
+  if (stay) {
+    payload.reservation_deposit_type = 'full_escrow';
+    var els = document.querySelectorAll('[data-resv-pol-rate]');
+    var rates = [];
+    for (var i = 0; i < MOA_STAY_POLICY_DAYS.length; i++) {
+      var ev = els[i] ? Math.round(Number(els[i].value)) : NaN;
+      rates.push(isNaN(ev) ? MOA_STAY_POLICY_DEFAULT[i].rate : Math.max(0, Math.min(100, ev)));
+    }
+    payload.refund_policy = MOA_STAY_POLICY_DAYS.map(function (days, idx) { return { days: days, rate: rates[idx] }; });
+  } else if (hosp) {
+    payload.reservation_deposit_type = 'none';
+    var he = document.getElementById('smResvHours'); if (he) payload.reservation_hours = String(he.value || '').trim().slice(0, 80);
+    var ne = document.getElementById('smResvNote'); if (ne) payload.reservation_note = String(ne.value || '').trim().slice(0, 120);
+  } else {
+    payload.reservation_deposit_type = d.type;
+  }
   var btn = qs('#saveResvSettingsBtn'); if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
   try {
-    var updated = await MoaAPI.updateStore(store.id, { reservation_enabled: !!d.enabled, reservation_deposit_type: d.type });
+    var updated = await MoaAPI.updateStore(store.id, payload);
     S.ownerStore = updated;
     S.resvSettings = null;
     S._keepScroll = window.scrollY || 0;
-    toast('📅 예약 설정을 저장했어요 · ' + (updated.reservation_enabled ? ('예약 받기 ON · ' + (updated.reservation_deposit_type === 'percent10' ? '계약금 10% (노쇼 방지)' : '계약금 없음 (무료 예약)')) : '예약 받기 OFF'), 'ok');
+    var tmsg = stay ? ('🏨 숙소 예약 설정을 저장했어요 · ' + (updated.reservation_enabled ? '예약 받기 ON · 전액 에스크로 결제 · 플랫폼 수수료 5%' : '예약 받기 OFF')) :
+      (hosp ? ('🏥 병의원 진료 예약 설정을 저장했어요 · ' + (updated.reservation_enabled ? '예약 받기 ON · 무료 접수(계약금 없음)' : '예약 받기 OFF')) :
+      ('📅 예약 설정을 저장했어요 · ' + (updated.reservation_enabled ? ('예약 받기 ON · ' + (updated.reservation_deposit_type === 'percent10' ? '계약금 10% (노쇼 방지)' : '계약금 없음 (무료 예약)')) : '예약 받기 OFF')));
+    toast(tmsg, 'ok');
     render();
   } catch (e) {
     if (btn) { btn.disabled = false; btn.textContent = '💾 예약 설정 저장'; }
@@ -18476,20 +18899,48 @@ async function saveReservationSettings() {
 }
 function storeReservationCardHtml(store) {
   var d = moaResvSettingsDraft(store);
-  var food = moaIsReserveBiz(store);
+  var reserveBiz = moaIsReserveBiz(store);
   var stay = moaIsStayBiz(store);
-  return '<div class="card" id="smReservationCard">' +
-    '<div class="card-title">' + (stay ? '🏨 숙소 예약 · 노쇼 방지 예약금 설정' : '📅 식당 예약 · 노쇼 방지 예약금 설정') + ' <span class="badge ' + (d.enabled ? 'badge-green' : 'badge-gray') + '">' + (d.enabled ? '예약 받기 ON' : '예약 OFF') + '</span></div>' +
-    '<div class="hint" style="margin-bottom:8px">' + (stay ? '손님 앱 숙소 상세에 <b>📅 숙박 예약하기</b> 버튼이 생겨요.' : '손님 앱 가게 상세에 <b>📅 예약하기</b> 버튼이 생겨요.') + ' 노쇼가 걱정되면 <b>계약금 10%</b>를 받고, 부담 없이 받으려면 <b>계약금 없음(무료 예약)</b>을 고르세요.' + (food ? '' : ' <b>(식당·배달·숙소 매장용 — 지금 업종은 손님 화면 예약 버튼이 안 보여요)</b>') + '</div>' +
-    '<label for="smResvEnabled" style="display:flex;align-items:center;gap:8px;min-height:44px;font-weight:750;font-size:14px"><input type="checkbox" id="smResvEnabled" style="width:20px;height:20px;flex:none"' + (d.enabled ? ' checked' : '') + ' onchange="setResvEnabled(this.checked)"> 예약 받기 <span class="muted" style="font-weight:600;font-size:12.5px">— 끄면 손님 화면에서 예약 버튼이 사라져요</span></label>' +
-    '<div class="field" style="margin-top:6px"><span class="label">예약금 방식</span>' +
-      '<div class="resv-opt-grid" role="group" aria-label="예약금 방식">' +
-        '<button type="button" class="resv-opt" data-resv-type="none" aria-pressed="' + (d.type === 'none') + '" onclick="setResvType(\'none\')">계약금 없음 (무료 예약)</button>' +
-        '<button type="button" class="resv-opt" data-resv-type="percent10" aria-pressed="' + (d.type === 'percent10') + '" onclick="setResvType(\'percent10\')">계약금 10% 받기 (노쇼 방지)</button>' +
+  var hosp = moaIsHospitalBiz(store);
+  var head = stay ? '🏨 숙소 예약 · 전액 에스크로 · 취소·환불 규정 설정' : (hosp ? '🏥 병의원 진료 예약 설정' : '📅 식당 예약 · 노쇼 방지 예약금 설정');
+  var hint = stay ? '손님 앱 숙소 상세에 <b>📅 숙박 예약하기</b> 버튼이 생겨요. 숙박은 항상 <b>전액 결제(100% 에스크로 보관)</b>이고, 체크아웃(이용 완료) 확정 시 <b>플랫폼 수수료 5%</b>를 뗀 <b>숙소 95%</b>가 정산돼요. 아래 <b>취소·환불 규정</b>은 손님 예약 화면과 내 예약 카드에 그대로 표시돼요.'
+    : (hosp ? '손님 앱 병의원 상세에 <b>📅 진료 예약하기</b> 버튼이 생겨요. 진료 예약은 <b>무료 접수(계약금 없음)</b>이고, 예약 확정·일정 변경·취소·진료 완료는 <b>🧾 주문관리 > 예약 접수함</b>에서 처리해요.'
+      : '손님 앱 가게 상세에 <b>📅 예약하기</b> 버튼이 생겨요. 노쇼가 걱정되면 <b>계약금 10%</b>를 받고, 부담 없이 받으려면 <b>계약금 없음(무료 예약)</b>을 고르세요.' + (reserveBiz ? '' : ' <b>(식당·배달·숙소·병의원 매장용 — 지금 업종은 손님 화면 예약 버튼이 안 보여요)</b>'));
+  var toggle = '<label for="smResvEnabled" style="display:flex;align-items:center;gap:8px;min-height:44px;font-weight:750;font-size:14px"><input type="checkbox" id="smResvEnabled" style="width:20px;height:20px;flex:none"' + (d.enabled ? ' checked' : '') + ' onchange="setResvEnabled(this.checked)"> 예약 받기 <span class="muted" style="font-weight:600;font-size:12.5px">— 끄면 손님 화면에서 예약 버튼이 사라져요</span></label>';
+  var body = '';
+  if (stay) {
+    var rows = moaResvPolicyRows(d.policy);
+    body = toggle +
+      '<div class="resv-stay-note-box" id="smStayEscrowNote" style="margin-top:6px">🔒 <b>숙박은 항상 전액 결제 (100% 에스크로 보관)</b> — 체크아웃(이용 완료) 확정 시 <b>플랫폼 수수료 5% · 숙소 정산 95%</b> (시연 · 정식 PG/에스크로 연동 예정)</div>' +
+      '<div class="field" style="margin-top:8px"><span class="label">📋 취소·환불 규정 (환불율 %)</span>' +
+        '<div class="resv-pol-grid" id="smStayPolicyGrid">' + MOA_STAY_POLICY_DAYS.map(function (days, idx) {
+          var hit = null; for (var pi = 0; pi < d.policy.length; pi++) { if (d.policy[pi].days === days) { hit = d.policy[pi]; break; } }
+          var rate = hit ? hit.rate : MOA_STAY_POLICY_DEFAULT[idx].rate;
+          return '<label class="resv-pol-row"><span>' + esc(MOA_STAY_POLICY_LABELS[idx]) + '</span><input type="number" class="input resv-pol-input" data-resv-pol-rate="' + idx + '" data-pol-days="' + days + '" min="0" max="100" step="5" value="' + Number(rate) + '"><span>% 환불</span></label>';
+        }).join('') + '</div>' +
       '</div>' +
-    '</div>' +
-    '<div class="hint" style="margin-top:8px">💡 환불 규정: <b>' + (stay ? '체크인' : '방문') + ' 1일 전 취소 시 100% 환불 · 당일 취소/노쇼 시 매장 정책 적용</b></div>' +
-    '<div class="hint">🔒 계약금 10%는 손님이 <b>카드 결제</b> 또는 <b>계좌이체(현금)</b>로 우리동네 모아 안심 에스크로에 입금하면 <b>입금 확인 즉시 사장님께 통보</b>돼요. <b>(정식 PG/에스크로 연동 예정)</b></div>' +
+      '<div class="hint" style="margin-top:6px">💡 기본 규정: 체크인 7일 전 100% · 3~6일 전 70% · 1~2일 전 50% · 당일·노쇼 0%. 손님이 <b>예약 취소 요청</b>을 보내면 🧾 주문관리 > 예약 접수함에서 <b>💸 에스크로 직접 환불 처리</b>로 환불해요.</div>';
+  } else if (hosp) {
+    body = toggle +
+      '<div class="field" style="margin-top:6px"><label class="label" for="smResvHours">예약 가능 시간대 (손님 예약 화면에 표시)</label><input class="input" id="smResvHours" maxlength="80" placeholder="예: 평일 09:00~18:00 · 토 09:00~13:00 (점심 12:30~13:30)" value="' + esc(d.hours || '') + '"></div>' +
+      '<div class="field"><label class="label" for="smResvNote">예약 안내 문구 (한 줄)</label><input class="input" id="smResvNote" maxlength="120" placeholder="예: 예약 시간 10분 전까지 내원해 주세요." value="' + esc(d.note || '') + '"></div>' +
+      '<div class="hint" style="margin-top:8px">💡 진료 예약은 <b>무료 접수(계약금 없음)</b>로 받아요. 🧾 주문관리 > 예약 접수함에서 <b>예약 확정 · 일정 변경 · 취소 · 진료 완료</b>를 처리할 수 있어요.</div>' +
+      '<div class="hint">🧾 진료비 카드전표/현금영수증은 가게 사장님 사업자(서브몰) 명의로 발행돼요.</div>';
+  } else {
+    body = toggle +
+      '<div class="field" style="margin-top:6px"><span class="label">예약금 방식</span>' +
+        '<div class="resv-opt-grid" role="group" aria-label="예약금 방식">' +
+          '<button type="button" class="resv-opt" data-resv-type="none" aria-pressed="' + (d.type === 'none') + '" onclick="setResvType(\'none\')">계약금 없음 (무료 예약)</button>' +
+          '<button type="button" class="resv-opt" data-resv-type="percent10" aria-pressed="' + (d.type === 'percent10') + '" onclick="setResvType(\'percent10\')">계약금 10% 받기 (노쇼 방지)</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hint" style="margin-top:8px">💡 환불 규정: <b>방문 1일 전 취소 시 100% 환불 · 당일 취소/노쇼 시 매장 정책 적용</b></div>' +
+      '<div class="hint">🔒 계약금 10%는 손님이 <b>카드 결제</b> 또는 <b>계좌이체(현금)</b>로 우리동네 모아 안심 에스크로에 입금하면 <b>입금 확인 즉시 사장님께 통보</b>돼요. <b>(정식 PG/에스크로 연동 예정)</b></div>';
+  }
+  return '<div class="card" id="smReservationCard">' +
+    '<div class="card-title">' + head + ' <span class="badge ' + (d.enabled ? 'badge-green' : 'badge-gray') + '">' + (d.enabled ? '예약 받기 ON' : '예약 OFF') + '</span></div>' +
+    '<div class="hint" style="margin-bottom:8px">' + hint + '</div>' +
+    body +
     '<button type="button" class="btn btn-primary btn-block" id="saveResvSettingsBtn" style="margin-top:8px" onclick="saveReservationSettings()">💾 예약 설정 저장</button>' +
   '</div>';
 }

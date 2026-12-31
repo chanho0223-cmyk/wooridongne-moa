@@ -10118,13 +10118,63 @@ function adminReservationEscrowCardHtml() {
   var refunded = dep10.filter(function (r) { return r.depositStatus === 'refunded_sim'; });
   var holdingSum = holding.reduce(function (n, r) { return n + (Number(r.deposit) || 0); }, 0);
   var settledSum = settled.reduce(function (n, r) { return n + (Number(r.deposit) || 0); }, 0);
+  var hospN = list.filter(function (r) { return String(r.storeTopCat || '') === 'hospital'; }).length;
   return '<div class="card" id="adminResvEscrowCard" style="padding:18px 20px">' +
     '<div class="card-title" style="font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">📅 예약 에스크로 현황 <span style="display:inline-block;padding:2px 9px;border-radius:999px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:11.5px;font-weight:800">(시연 · 정식 PG 연동 예정)</span></div>' +
     '<div class="kpi-grid" style="margin-bottom:0">' +
-      kpiHtml('📅 예약 건수', list.length + '건', '계약금 10% ' + dep10.length + '건 · 무료 예약 ' + (list.length - dep10.length) + '건') +
+      kpiHtml('📅 예약 건수', list.length + '건', '계약금 10% ' + dep10.length + '건 · 무료 예약 ' + (list.length - dep10.length) + '건' + (hospN ? (' · 🏥 병의원 진료 예약 ' + hospN + '건') : '')) +
       kpiHtml('🔒 총 에스크로 보관 계약금 합계', money(holdingSum), '보관 중 ' + holding.length + '건 · 정산 완료 ' + money(settledSum) + ' (' + settled.length + '건) · 환불 ' + refunded.length + '건') +
     '</div>' +
     '<div class="small muted" style="margin-top:8px;line-height:1.55">손님앱 <b>📅 예약하기 → 계약금 10%</b>로 저장된 예약이에요. (현재 시연판 · 토스페이먼츠 지급대행/에스크로 정식 연동 예정 — 실제 카드 결제·정산은 아직 일어나지 않아요.)</div>' +
+  '</div>';
+}
+/* ---------- v5.6 🏨 숙박 전액 에스크로 · 취소 환불 규정 · 플랫폼 수수료 5% / 숙소 정산 95% ---------- */
+function adminStayEscrowCardHtml() {
+  var list = adminReservationsRead();
+  var stay = list.filter(function (r) { return r.depositType === 'full_escrow'; });
+  var esOf = function (r) { return String(r.escrowStatus || r.depositStatus || ''); };
+  var held = stay.filter(function (r) { return esOf(r) === 'escrow_paid_sim' && r.status !== 'cancelled'; });
+  var refunded = stay.filter(function (r) { return esOf(r) === 'refunded_sim' || esOf(r) === 'partial_refunded_sim'; });
+  var settled = stay.filter(function (r) { return esOf(r) === 'settled_sim'; });
+  var heldSum = held.reduce(function (n, r) { return n + (Number(r.amount || r.deposit) || 0); }, 0);
+  var refundSum = refunded.reduce(function (n, r) { return n + (Number(r.refundAmount) || 0); }, 0);
+  var feeSum = 0, payoutSum = 0, feeN = 0;
+  stay.forEach(function (r) {
+    var es = esOf(r);
+    if (es === 'settled_sim' || es === 'partial_refunded_sim') { feeSum += (Number(r.platformFee) || 0); payoutSum += (Number(r.ownerPayout) || 0); feeN++; }
+  });
+  var stLabel = function (r) { var st = String(r.status || 'requested'); return ({ requested: '접수 대기', confirmed: '예약 확정', completed: '이용 완료', cancelled: '취소', cancel_requested: '취소 요청', no_show: '노쇼', visited: '방문 확인' })[st] || st; };
+  var esLabel = function (r) { var es = esOf(r); return ({ escrow_paid_sim: '🔒 에스크로 보관 중', settled_sim: '✅ 정산 완료', refunded_sim: '↩️ 전액 환불', partial_refunded_sim: '↩️ 부분 환불', none: '-' })[es] || es; };
+  var rows = stay.map(function (r) {
+    var amt = Number(r.amount || r.deposit) || 0;
+    var es = esOf(r);
+    var rfCell = (es === 'refunded_sim' || es === 'partial_refunded_sim') ? (money(Number(r.refundAmount) || 0) + ' (' + (r.refundRate != null ? r.refundRate : 0) + '%)') : '—';
+    var feeCell = (r.platformFee != null && r.platformFee !== '') ? money(r.platformFee) : '—';
+    var payCell = (r.ownerPayout != null && r.ownerPayout !== '') ? money(r.ownerPayout) : '—';
+    return '<tr data-admin-stay-id="' + esc(r.id || '') + '" data-admin-stay-es="' + esc(es) + '">' +
+      '<td>' + esc(r.id || '') + '</td>' +
+      '<td><b>' + esc(r.shopName || '') + '</b><div class="tiny muted">' + esc(r.name || '') + ' · ' + esc(r.date || '') + ' ' + esc(r.time || '') + '</div></td>' +
+      '<td>' + esc(stLabel(r)) + '</td>' +
+      '<td class="num">' + money(amt) + '</td>' +
+      '<td class="num">' + rfCell + '</td>' +
+      '<td class="num">' + feeCell + '</td>' +
+      '<td class="num">' + payCell + '</td>' +
+      '<td>' + esc(esLabel(r)) + '</td>' +
+    '</tr>';
+  }).join('');
+  return '<div class="card" id="adminStayEscrowCard" style="padding:18px 20px">' +
+    '<div class="card-title" style="font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">🏨 숙박 전액 에스크로 · 5% 수수료 정산 <span style="display:inline-block;padding:2px 9px;border-radius:999px;background:#e0f2fe;border:1px solid #7dd3fc;color:#075985;font-size:11.5px;font-weight:800">(시연 · 정식 PG 연동 예정)</span></div>' +
+    '<div class="kpi-grid" style="margin-bottom:8px">' +
+      kpiHtml('🏨 숙박 에스크로 예약', stay.length + '건', '보관 중 ' + held.length + '건 · 환불 ' + refunded.length + '건 · 정산 ' + settled.length + '건') +
+      kpiHtml('🔒 에스크로 보관 합계', money(heldSum), '숙박 요금 100% 전액 보관 · 보관 중 ' + held.length + '건') +
+      kpiHtml('↩️ 환불 완료 합계', money(refundSum), '숙소 사장님 직접 환불 · ' + refunded.length + '건') +
+      kpiHtml('💰 플랫폼 수수료 수익 (5%)', money(feeSum), '이용 완료 정산·부분 환불 잔여분 · ' + feeN + '건', true) +
+      kpiHtml('🏦 숙소 정산 (95%)', money(payoutSum), '이용 완료 정산·부분 환불 잔여분 · ' + feeN + '건') +
+    '</div>' +
+    (stay.length
+      ? '<div class="table-wrap"><table class="tbl" id="adminStayEscrowTable"><thead><tr><th>예약번호</th><th>숙소 · 예약자</th><th>상태</th><th class="num">총 결제 (100%)</th><th class="num">고객 환불</th><th class="num">플랫폼 수수료 5%</th><th class="num">숙소 정산 95%</th><th>에스크로 상태</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      : '<div class="empty" style="padding:14px 10px"><div class="e-ico">🏨</div>아직 숙박 전액 에스크로 예약이 없어요.</div>') +
+    '<div class="small muted" style="margin-top:8px;line-height:1.55">숙박은 계약금 대신 <b>전액 결제(100%)</b>로 우리동네 모아 안심 에스크로에 보관하고, 손님이 <b>취소</b>하면 숙소의 <b>취소·환불 규정</b>에 따라 사장님이 에스크로에서 직접 환불 처리해요. 체크아웃(이용 완료) 확정 시 <b>플랫폼 수수료 5% · 숙소 정산 95%</b>로 정산되며, 부분 환불·노쇼는 환불하지 않고 남는 금액(잔여)에만 수수료 5%를 부과해요. (현재 시연판 · 토스페이먼츠 지급대행/에스크로 정식 연동 예정 — 실제 카드 결제·정산은 아직 일어나지 않아요.)</div>' +
   '</div>';
 }
 
@@ -10152,6 +10202,7 @@ async function screenAdminDashboard() {
       '</div>' +
 
       adminReservationEscrowCardHtml() +
+      adminStayEscrowCardHtml() +
 
       '<div class="flex wrap" style="gap:8px">' +
         '<button class="btn btn-primary" onclick="go(\'#/admin/settlements\')">🔄 교차 정산표 보기</button>' +
