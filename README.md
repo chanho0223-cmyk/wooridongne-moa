@@ -6,6 +6,18 @@
 > - 동기화 스크립트: `work/wooridongne-moa-sync-test.py` · 확인용 테스트 아이콘 3종: `work/wooridongne-moa-test-icons/`
 > - ⚠️ **2026-12-28 소비자 실전본 교체 이후**: 실전 소비자 홈은 `consumer/index.html`(v2 단일 HTML), 기존 소비자 앱 전체는 `consumer/app.html`로 이동했습니다. 동기화 스크립트는 `consumer/index.html`을 `test/consumer/index.html`로 복사하도록 되어 있으니, 소비자 쪽은 스크립트를 그대로 돌리지 말고 `consumer/app.html` → `test/consumer/index.html` 등 대상 파일을 확인한 뒤 동기화하세요. `test/consumer-v2/`는 수동 관리(스크립트 대상 아님).
 
+## 🆕 2026-12-31 — 🔥 우리동네 모아 v5.2 · 두 폰 작업 통합(v5.1 + Firebase `wooridongne-moa-5000d` 실시간 동기화 연동)
+
+- **v5.1 그대로 보존** — `origin/main` `7b03adf`(v5.1: 사장님 매장 주소 시·도→시·군·구 드롭다운 등) 위에 **Firebase 동기화 헬퍼만 추가**했습니다. 기존 UI·문구·레이아웃·로직·`/test/` 미러는 손대지 않았습니다(로컬 `localStorage['moa_local_db_v7']` 즉시 저장 그대로).
+- **새 파일 `assets/js/moa-firebase.js`** — Firebase 웹 앱 설정(`wooridongne-moa-5000d`) + `window.MOA_FIREBASE_CONFIG` + `window.moaFirebaseSync` 상태 도우미(`connecting` / `synced` / `offline` / `needs_firestore_setup`).
+  - 로드 시 Firestore REST 로 `moa_sync/live_db_v7` 문서를 먼저 읽어(원격 최신이면 `localStorage['moa_local_db_v7']` 갱신 + `moa:db-synced` 이벤트), DB 가 살아 있을 때만 Firebase JS SDK **13.5.1**(gstatic ES module, HTTP 200 확인)을 불러 `onSnapshot` 실시간 구독. SDK 가 안 되면 6초 REST 폴링·REST `PATCH` 푸시로 자동 대체.
+  - `localStorage.setItem` 을 `moa_local_db_v7` 키 하나만 안전하게 감싸 1.2초 디바운스 푸시(`{payload, updatedAt, source}`, 900KB 미만 · 에코/같은 내용 스킵 · 사용자 데이터 vs 빈 시드 덮어쓰기 방지 · 원격 적용 전 로컬 백업 1개 `moa_fb_pre_sync_backup_v1`).
+  - Firestore DB 가 아직 없어도(현재 상태: `HTTP 403 Permission denied on the service` → `needs_firestore_setup`) 조용히 상태만 바꾸고 앱은 100% 정상 동작(JS 오류·unhandled rejection 0).
+- **연결 화면** — `consumer/index.html` · `consumer/app.html` · `seller/index.html` · `admin/index.html` · `daeri/index.html` 맨 아래에 `<script src="../assets/js/moa-firebase.js" defer></script>` 1줄씩만 추가.
+- **`FIREBASE_RULES.md`** — 현재 상태 · Firestore DB `asia-northeast3` 생성 절차 · 임시 테스트 규칙 · 공개 출시 전 Firebase Auth 로 잠가야 한다는 경고.
+- 검증: 로컬 Playwright 390×844 5개 화면 HTTP 200 · JS 오류 0 · 레이아웃 v5.1과 픽셀 동일(daeri 배너 아이콘 미세 안티앨리어싱 차이만) · `/test/` 미러 정상 · 모의 Firestore 로 두 폰 실시간 동기화/에코 방지/빈 시드 보호/미설정 403/오프라인/SDK 불가 REST 대체/900KB 가드 **45/45 PASS**.
+- ⚠️ **아직 할 일**: Firebase Console 에서 **Firestore Database 생성(서울 `asia-northeast3`) + 규칙 게시** → 그래야 `synced` 가 됩니다. 자세한 절차·규칙은 `FIREBASE_RULES.md`.
+
 ## 🆕 2026-12-30 — 📱 우리동네 모아 v4.12 · 손님 QR에 사용할 포인트 미리 담기 + 아이폰 Safari 호환 카메라 QR 스캔(jsQR)
 
 - **손님앱** (`consumer/app.html` · `test/consumer/index.html`)
