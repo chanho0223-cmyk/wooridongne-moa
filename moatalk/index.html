@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- 인앱 WebView(viewport 무시 → 980px 표시) 방어. 페인트 전에 head에서 실행 -->
+<script>
+(function () {
+  var de = document.documentElement;
+  function moaVpGuard() {
+    try {
+      var iw = window.innerWidth || de.clientWidth || 0;
+      var sw = (window.screen && screen.width) || 0;
+      var sh = (window.screen && screen.height) || 0;
+      var sMin = Math.min(sw || 9999, sh || 9999);
+      var ua = '';
+      try { ua = navigator.userAgent || ''; } catch (e) {}
+      var uaPhone = /iPhone|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua));
+      var uaMobile = uaPhone || /iPad/i.test(ua) || /Mobile/i.test(ua);
+      var coarse = false;
+      try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+      var screenSmall = sMin <= 767;
+      var isMobile = iw <= 767 || uaMobile || coarse || screenSmall;
+
+      var targetW = 0;
+      var portrait = sh >= sw;
+      var dpr = window.devicePixelRatio || 1;
+      if (sw > 0 && sw <= 767) {
+        targetW = sw;
+      } else if (uaPhone && sw > 767 && dpr > 1 && (portrait || iw < sw * 0.9)) {
+        targetW = Math.round(sw / dpr);
+      }
+      if (!targetW) {
+        var vv = window.visualViewport;
+        var vs = (vv && vv.scale) || 0;
+        if (vs > 0 && vs < 0.95) targetW = Math.round(iw * vs);
+      }
+      // 인앱 WebView 가 화면 정보를 못 주거나(screen 0), viewport 메타를 무시해 980px 등
+      // 넓은 레이아웃(iw>=700)으로 열린 휴대폰이면 기준 폭을 390px 로 잡는다.
+      if (!targetW && uaPhone && (iw >= 700 || (!sw && !sh))) {
+        targetW = 390;
+      }
+
+      var wide = false, z = 1;
+      if (isMobile && iw >= 700 && targetW > 0 && iw > targetW * 1.15) {
+        wide = true;
+        z = Math.round((iw / targetW) * 1000) / 1000;
+        if (z < 1.15) z = 1.15;
+        if (z > 3.8) z = 3.8;
+      }
+
+      de.classList.toggle('moa-is-mobile', isMobile);
+      de.classList.toggle('moa-wide-narrow', wide && (iw / z) <= 372);
+      if (wide) {
+        de.classList.add('moa-wide-mobile');
+        de.style.setProperty('--moa-wm-z', String(z));
+        de.style.setProperty('--moa-wm-w', (iw / z).toFixed(1) + 'px');
+        de.style.setProperty('--moa-wm-h', ((window.innerHeight || sh || 844) / z).toFixed(1) + 'px');
+      } else {
+        de.classList.remove('moa-wide-mobile');
+        de.style.removeProperty('--moa-wm-z');
+        de.style.removeProperty('--moa-wm-w');
+      }
+      de.setAttribute('data-moa-iw', String(iw));
+      de.setAttribute('data-moa-sw', String(sw));
+      de.setAttribute('data-moa-z', String(z));
+    } catch (e) {}
+  }
+  moaVpGuard();
+  window.addEventListener('resize', moaVpGuard);
+  window.addEventListener('orientationchange', function () { setTimeout(moaVpGuard, 120); });
+  window.addEventListener('load', moaVpGuard);
+  document.addEventListener('DOMContentLoaded', moaVpGuard);
+  window.moaVpGuard = moaVpGuard;
+})();
+</script>
+
+<meta name="theme-color" content="#0a7ab8"><meta name="referrer" content="no-referrer">
+<meta name="description" content="MoaTalk — 이웃과 가볍게 나누는 우리 동네 이야기. 동네 맛집 · 할인 소식 · 솔직 후기 · 가벼운 소통을 한곳에서.">
+<title>MoaTalk · 이웃과 가볍게 나누는 우리 동네 이야기</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="MoaTalk"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="MoaTalk · 이웃과 가볍게 나누는 우리 동네 이야기">
+<meta property="og:description" content="오늘 뭐 먹지? 어디가 싸지? 지금 바로 공유해 보세요 — 동네 맛집 · 할인 소식 · 솔직 후기 · 가벼운 소통">
+<meta property="og:url" content="https://chanho0223-cmyk.github.io/wooridongne-moa/moatalk/">
+<meta property="og:image" content="https://chanho0223-cmyk.github.io/wooridongne-moa/moatalk/assets/moatalk-logo.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="MoaTalk · 이웃과 가볍게 나누는 우리 동네 이야기"><meta name="twitter:description" content="오늘 뭐 먹지? 어디가 싸지? 지금 바로 공유해 보세요">
+<link rel="canonical" href="https://chanho0223-cmyk.github.io/wooridongne-moa/moatalk/">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="MoaTalk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="stylesheet" href="../assets/css/moa-community.css">
+<style>
+:root{
+  --mt-cyan:#00b8f0;--mt-magenta:#f7086a;--mt-ink:#0f1a2b;--mt-sub:#5d6b7c;
+  /* 공용 moa-community.css 컴포넌트 색상 덮어쓰기 — MoaTalk 블루 계열 */
+  --ink:#16222e;--green:#0a7ab8;--muted:#5d6b7c;--line:#dfe7ee;--wash:#f1f6fa;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{color:var(--mt-ink);background:#fff;font:1rem/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:transparent}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none !important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f7086a;outline-offset:2px}
+
+.mt-shell{min-height:100dvh;background:#fff;position:relative}
+
+/* ---------- 테스트 미러 띠 (test/moatalk 전용) ---------- */
+.mt-testbar{position:relative;z-index:70;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;padding:7px 12px;background:#fff7e6;border-bottom:1px solid #f3dcae;color:#7a5a12;font-size:.78rem;font-weight:800;text-align:center}
+.mt-testbar a{color:#0a5fa0;text-decoration:underline}
+
+/* ---------- 오프닝(시작) 화면 ---------- */
+.mt-intro{position:relative;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:
+    radial-gradient(680px 420px at 8% 4%, rgba(0,184,240,.18), transparent 62%),
+    radial-gradient(640px 460px at 96% 98%, rgba(247,8,106,.15), transparent 62%),
+    linear-gradient(178deg,#ffffff 0%,#f2fbff 46%,#fff4fa 100%);}
+.mt-intro::before,.mt-intro::after{content:"";position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none}
+.mt-intro::before{width:250px;height:250px;left:-84px;top:-70px;background:radial-gradient(circle,#8fe6ff 0%,rgba(143,230,255,0) 70%);opacity:.7}
+.mt-intro::after{width:290px;height:290px;right:-100px;bottom:-100px;background:radial-gradient(circle,#ff9cc8 0%,rgba(255,156,200,0) 70%);opacity:.65}
+.mt-intro-inner{position:relative;z-index:1;width:100%;max-width:430px;margin:0 auto;padding:34px 24px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.mt-logo-wrap{display:block;width:min(62vw,236px);aspect-ratio:1 / 1;max-width:236px}
+.mt-logo-wrap img{display:block;width:100%;height:100%;object-fit:contain;border-radius:23%;filter:drop-shadow(0 18px 34px rgba(0,140,220,.20)) drop-shadow(0 6px 14px rgba(247,8,106,.12))}
+.mt-intro-title{margin-top:26px;font-size:clamp(1.5rem,6vw,1.9rem);font-weight:900;line-height:1.34;letter-spacing:-.05em;color:#0f1a2b;word-break:keep-all}
+.mt-line{display:inline-block}
+.mt-grad{background:linear-gradient(95deg,#00a9e6 0%,#7a4df0 48%,#f7086a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.mt-intro-sub{margin-top:12px;font-size:.98rem;font-weight:650;line-height:1.6;color:#4f5f71;letter-spacing:-.02em}
+.mt-start-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:344px;min-height:60px;margin-top:30px;padding:14px 20px;border-radius:20px;color:#fff;font-size:1.08rem;font-weight:850;letter-spacing:-.03em;
+  background:linear-gradient(95deg,#00b8f0 0%,#7a4df0 48%,#f7086a 100%);
+  box-shadow:0 14px 30px rgba(247,8,106,.24),0 4px 12px rgba(0,160,230,.22);transition:transform .12s ease,box-shadow .12s ease}
+.mt-start-btn:active{transform:translateY(1px) scale(.99)}
+.mt-start-btn .mt-arrow{font-size:1.15rem;line-height:1}
+.mt-intro-foot{margin-top:26px;font-size:.78rem;font-weight:650;color:#8a98a8;letter-spacing:-.01em}
+
+@keyframes mtLogoIn{0%{opacity:0;transform:scale(.86) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes mtUpIn{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes mtIntroOut{to{opacity:0;transform:scale(1.03)}}
+@keyframes mtFeedIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+.mt-intro.mt-play .mt-logo-wrap{animation:mtLogoIn .72s cubic-bezier(.2,.85,.25,1) both}
+.mt-intro.mt-play .mt-intro-title{animation:mtUpIn .55s ease .16s both}
+.mt-intro.mt-play .mt-intro-sub{animation:mtUpIn .55s ease .26s both}
+.mt-intro.mt-play .mt-start-btn{animation:mtUpIn .55s ease .36s both}
+.mt-intro.mt-play .mt-intro-foot{animation:mtUpIn .55s ease .46s both}
+.mt-intro.mt-leave{position:fixed;left:0;right:0;top:0;bottom:0;z-index:80;pointer-events:none;animation:mtIntroOut .28s ease forwards}
+.mt-feed.mt-in{animation:mtFeedIn .34s ease both}
+
+/* ---------- 피드 화면 ---------- */
+.mt-feed{display:flex;flex-direction:column;min-height:100dvh;background:linear-gradient(180deg,#f6fbff 0%,#ffffff 230px)}
+.mt-head{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px clamp(14px,4.5vw,22px);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #e9eff6}
+.mt-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.mt-brand img{display:block;width:36px;height:36px;border-radius:10px;flex:none}
+.mt-brand-name{font-size:1.17rem;font-weight:900;letter-spacing:-.045em;background:linear-gradient(95deg,#00a9e6 0%,#7a4df0 52%,#f7086a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.mt-intro-link{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:20px;border:1px solid #dbe6f0;background:#fff;color:#3a556b;font-size:.8rem;font-weight:750;white-space:nowrap}
+.mt-content{flex:1;width:100%;max-width:600px;margin:0 auto;padding:10px clamp(14px,4.5vw,22px) 30px;outline:none}
+.mt-content:focus{outline:none}
+.mt-foot{width:100%;max-width:600px;margin:0 auto;padding:18px clamp(14px,4.5vw,22px) calc(28px + env(safe-area-inset-bottom));border-top:1px solid #edf1f6;color:#7a8898;font-size:.72rem;line-height:1.6;text-align:center}
+.mt-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin-bottom:8px}
+.mt-foot-links a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #dbe6f0;background:#fff;color:#3a556b;font-size:.78rem;font-weight:750}
+.mt-foot a{color:#3a556b}
+.mt-copy{margin-top:6px;color:#9aa7b5}
+
+/* ---------- 공용 모듈이 쓰는 기본 컴포넌트 (소비자앱 CSS 의존 제거) ---------- */
+.page-title{padding:8px 0 2px}
+.page-title h1{font-size:1.66rem;font-weight:900;letter-spacing:-.055em;line-height:1.25;color:#0f1a2b}
+.back{display:inline-flex;align-items:center;gap:1px;min-height:44px;color:#0a7ab8;font-size:.9rem;font-weight:800}
+.back svg{width:18px;height:18px;transform:rotate(180deg)}
+.ico{width:22px;height:22px;display:inline-block;flex:none}
+.empty{padding:32px 16px;background:var(--wash,#f1f6fa);border-radius:18px;text-align:center}
+.empty-ico{font-size:2rem;line-height:1;margin-bottom:6px}
+.empty strong{display:block;font-size:1rem;line-height:1.4;color:#16222e}
+.empty p{margin:5px 0 2px;font-size:.88rem;color:#5d6b7c;line-height:1.55}
+.primary,.secondary{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;min-height:50px;padding:12px 16px;margin-top:10px;font-size:.97rem;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.primary{background:var(--green,#0a7ab8);color:#fff}
+.secondary{border:1px solid var(--line,#dfe7ee);background:#fff;color:#16222e}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:400;max-width:min(340px,88vw);padding:11px 16px;border-radius:22px;background:rgba(15,26,43,.93);color:#fff;font-size:.87rem;font-weight:750;line-height:1.45;text-align:center;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 인앱 WebView(980px 축소) 대응 ---------- */
+html.moa-wide-mobile body,html.moa-vp-fallback body{width:var(--moa-wm-w,390px);max-width:none;margin:0;overflow-x:hidden;overflow-x:clip}
+html.moa-wide-mobile .mt-intro.mt-leave,html.moa-vp-fallback .mt-intro.mt-leave{left:0;right:auto;width:var(--moa-wm-w,390px)}
+html.moa-wide-mobile .mt-head,html.moa-vp-fallback .mt-head{left:0;right:auto;width:var(--moa-wm-w,390px)}
+html.moa-wide-mobile .toast,html.moa-vp-fallback .toast{left:0;right:0;margin-inline:auto;width:max-content}
+
+@media(max-width:360px){
+  .mt-intro-inner{padding-inline:18px}
+  .mt-intro-title{font-size:1.42rem}
+  .mt-intro-sub{font-size:.92rem}
+  .page-title h1{font-size:1.5rem}
+}
+</style></head>
+<body>
+<div class="mt-shell" id="mtShell">
+
+<!-- ===== 오프닝(시작) 화면 ===== -->
+<section class="mt-intro mt-play" id="mtIntro" aria-labelledby="mtIntroTitle">
+  <div class="mt-intro-inner">
+    <picture class="mt-logo-wrap">
+      <source srcset="assets/moatalk-logo.webp" type="image/webp">
+      <img id="mtIntroLogo" src="assets/moatalk-logo.png" alt="MoaTalk 로고" width="236" height="236">
+    </picture>
+    <h1 class="mt-intro-title" id="mtIntroTitle"><span class="mt-line">이웃과 가볍게 나누는</span> <span class="mt-line mt-grad">우리 동네 이야기</span></h1>
+    <p class="mt-intro-sub">오늘 뭐 먹지? 어디가 싸지? 지금 바로 공유해 보세요</p>
+    <button type="button" class="mt-start-btn" id="mtStartBtn"><span class="mt-start-txt">동네 SNS 시작하기</span> <span class="mt-arrow" aria-hidden="true">→</span></button>
+    <p class="mt-intro-foot">우리동네 모아 · 오리온글로벌</p>
+  </div>
+</section>
+
+<!-- ===== SNS 피드 화면 ===== -->
+<div class="mt-feed" id="mtFeed" hidden>
+  <header class="mt-head">
+    <a class="mt-brand" id="mtBrandLink" href="#intro" aria-label="MoaTalk 시작 화면 보기">
+      <picture><source srcset="assets/moatalk-logo.webp" type="image/webp"><img id="mtHeadLogo" src="assets/moatalk-logo.png" alt="MoaTalk" width="36" height="36"></picture>
+      <span class="mt-brand-name">MoaTalk</span>
+    </a>
+    <a class="mt-intro-link" id="mtIntroLink" href="#intro">처음 화면</a>
+  </header>
+  <main id="content" class="mt-content" tabindex="-1"></main>
+  <footer class="mt-foot" aria-label="오리온글로벌 사업자 정보">
+    <div class="mt-foot-links"><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a><a href="../delete-account.html">계정 삭제 안내</a></div>
+    <p>상호: 오리온글로벌 | 대표: 김찬호 | 사업자등록번호: 251-08-00943 | 통신판매업신고번호: 제2019-경기안산-1183호</p>
+    <p>주소: 경기도 안산시 단원구 능안로 81, 6033호 (안산디지털파크) | 고객센터: <a href="tel:01025730260">010-2573-0260</a> | 이메일: <a href="mailto:moa25730260@gmail.com">moa25730260@gmail.com</a></p>
+    <p class="mt-copy">© 오리온글로벌 · MoaTalk</p>
+  </footer>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/moa-regions-data.js"></script>
+
+<script>window.MOA_COMMUNITY_CONFIG={prefix:'moa_',test:false,seed:false,ui:true,homeHref:'#intro',homeLabel:'시작 화면'};</script>
+<script src="../assets/js/moa-community.js"></script>
+<script>
+/* =========================================================================
+   MoaTalk — 오프닝(시작) 화면 ↔ 피드(#community…) 라우터
+   · 열자마자(해시 없음 또는 #intro) 오프닝 화면 → [동네 SNS 시작하기 →] → #community 피드
+   · 상단 MoaTalk 로고·‘처음 화면’ 링크 → #intro 로 오프닝 다시 보기
+   · 공용 모듈(assets/js/moa-community.js)이 호출하는 호스트 함수를 여기서 제공
+   ========================================================================= */
+(function () {
+  var intro = document.getElementById('mtIntro');
+  var feed = document.getElementById('mtFeed');
+  var content = document.getElementById('content');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var TITLE_INTRO = 'MoaTalk · 이웃과 가볍게 나누는 우리 동네 이야기';
+  var TITLE_FEED = '동네생활 · MoaTalk';
+
+  window.showToast = function (msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  };
+  window.heading = function (title) { return '<div class="page-title"><h1>' + String(title) + '</h1></div>'; };
+  window.icon = function () {
+    return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
+  };
+
+  function parseHash() {
+    var raw = String(location.hash || '').replace(/^#/, '');
+    var bits = raw.split('?');
+    var seg = (bits[0] || '').split('/');
+    return { route: seg[0] || '', id: seg[1] || '', params: new URLSearchParams(bits[1] || '') };
+  }
+
+  function renderCommunity() {
+    var r = parseHash();
+    if (r.route !== 'community') return;
+    content.innerHTML = MoaCommunity.view(r.params, r.id);
+    document.title = TITLE_FEED;
+  }
+  window.refreshInPlace = function () {
+    var y = window.scrollY || 0;
+    renderCommunity();
+    window.scrollTo(0, y);
+  };
+
+  function showIntro() {
+    feed.hidden = true;
+    intro.hidden = false;
+    intro.classList.remove('mt-leave');
+    intro.classList.remove('mt-play');
+    void intro.offsetWidth;           /* 등장 애니메이션 다시 재생 */
+    intro.classList.add('mt-play');
+    document.title = TITLE_INTRO;
+    window.scrollTo(0, 0);
+  }
+  function showFeed() {
+    if (!intro.hidden) {
+      intro.classList.add('mt-leave');   /* 부드럽게 페이드아웃 → 피드 페이드인 */
+      setTimeout(function () {
+        intro.hidden = true;
+        intro.classList.remove('mt-leave', 'mt-play');
+      }, 290);
+    }
+    feed.hidden = false;
+    feed.classList.remove('mt-in');
+    void feed.offsetWidth;
+    feed.classList.add('mt-in');
+    renderCommunity();
+  }
+
+  function route() {
+    var r = parseHash();
+    if (r.route === 'community') showFeed();
+    else showIntro();
+  }
+  window.addEventListener('hashchange', route);
+
+  document.getElementById('mtStartBtn').addEventListener('click', function () {
+    if (location.hash === '#community') showFeed();
+    else location.hash = '#community';
+  });
+
+  route();
+})();
+</script>
+</body></html>

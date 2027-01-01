@@ -1,5 +1,5 @@
-/* 우리동네 모아 v5.7 — /test/ 미러 전용 동네생활 샘플 글 (본판에는 로드되지 않음)
-   · 모든 샘플 글은 제목 앞에 [테스트] 표기
+/* MoaTalk v5.8 — /test/moatalk/ 전용 동네생활 샘플 글 (본판 moatalk/ 에는 로드되지 않음)
+   · 모든 샘플 글은 제목 앞에 [테스트] 표기 · ts-post-8 은 📊 투표 글(선택지 3개·기존 득표 5명)
    · 저장 키: moa_test_community_v1 (본판 moa_community_v1 과 완전 분리)
    · 사진 경로는 /test/assets/ 안의 사진만 사용 (../assets/... → /test/assets/...) */
 window.MOA_COMMUNITY_SEED = [
@@ -88,6 +88,23 @@ window.MOA_COMMUNITY_SEED = [
     createdAt: '2026-12-31T10:00:00+09:00', updatedAt: null,
     likes: [],
     comments: [],
+    status: 'visible', pinned: false
+  },
+  {
+    id: 'ts-post-8', cat: 'ask', region: '경기도 안산시 단원구',
+    title: '[테스트] 이번 주말 가족 외식, 어디가 좋을까요?',
+    body: '투표로 골라 주세요. 많이 나온 곳으로 가 보려고요!',
+    photo: '', shopId: '', shopName: '',
+    authorId: 'ts-u3', authorName: '초지동 주민', authorRole: 'guest',
+    createdAt: '2027-01-01T09:40:00+09:00', updatedAt: null,
+    likes: ['ts-u1'], comments: [],
+    poll: {
+      question: '이번 주말 가족 외식 메뉴는?',
+      options: [ { id: 'o1', text: '국밥·탕' }, { id: 'o2', text: '고기구이' }, { id: 'o3', text: '파스타·피자' } ],
+      multi: false, days: 0, closesAt: null,
+      createdAt: '2027-01-01T09:40:00+09:00',
+      votes: { 'ts-u1': ['o1'], 'ts-u2': ['o2'], 'ts-u4': ['o1'], 'ts-u5': ['o3'], 'ts-u6': ['o2'] }
+    },
     status: 'visible', pinned: false
   }
 ];

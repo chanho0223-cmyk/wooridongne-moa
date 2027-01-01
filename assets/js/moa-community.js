@@ -22,7 +22,7 @@
 (function () {
   'use strict';
 
-  var CFG = { prefix: 'moa_', test: false, seed: false, ui: true };
+  var CFG = { prefix: 'moa_', test: false, seed: false, ui: true, homeHref: '#home', homeLabel: '홈' };
   try { if (window.MOA_COMMUNITY_CONFIG) Object.assign(CFG, window.MOA_COMMUNITY_CONFIG); } catch (e) {}
   var ls = null;
   try { ls = window.localStorage; } catch (e) {}
@@ -186,6 +186,90 @@
     return null;
   }
 
+  /* ======================= 📊 투표 ======================= */
+  function pollClosed(poll) {
+    return !!(poll && poll.closesAt && Date.parse(poll.closesAt) <= Date.now());
+  }
+  function pollQuestion(post) {
+    var q = post && post.poll ? String(post.poll.question || '').trim() : '';
+    if (q) return q;
+    var t = String((post && post.title) || '').trim();
+    if (t) return t;
+    return clip((post && post.body) || '', 50) || '투표';
+  }
+  function pollMyVotes(poll, uid) {
+    if (!poll || !poll.votes || typeof poll.votes !== 'object') return [];
+    var arr = poll.votes[uid];
+    return Array.isArray(arr) ? arr.slice() : [];
+  }
+  function pollTally(poll) {
+    var counts = {}, voters = 0, totalVotes = 0;
+    var opts = (poll && Array.isArray(poll.options)) ? poll.options : [];
+    opts.forEach(function (o) { counts[o.id] = 0; });
+    var votes = (poll && poll.votes && typeof poll.votes === 'object') ? poll.votes : {};
+    Object.keys(votes).forEach(function (uid) {
+      var arr = votes[uid]; if (!Array.isArray(arr)) arr = arr ? [arr] : [];
+      var seen = false;
+      arr.forEach(function (oid) {
+        if (Object.prototype.hasOwnProperty.call(counts, String(oid))) { counts[oid]++; totalVotes++; seen = true; }
+      });
+      if (seen) voters++;
+    });
+    var pct = {};
+    opts.forEach(function (o) { pct[o.id] = voters > 0 ? Math.round(counts[o.id] / voters * 100) : 0; });
+    return { counts: counts, pct: pct, voters: voters, totalVotes: totalVotes };
+  }
+  function pollLeftLabel(poll) {
+    if (!poll || !poll.closesAt) return '';
+    var t = Date.parse(poll.closesAt); if (!t) return '';
+    var diff = t - Date.now();
+    if (diff <= 0) return '마감됨';
+    if (diff < 3600000) return '곧 마감';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + '시간 남음';
+    return Math.ceil(diff / 86400000) + '일 남음';
+  }
+  function pollBlockHtml(p, meUid) {
+    var poll = p ? p.poll : null;
+    if (!poll || !Array.isArray(poll.options) || !poll.options.length) return '';
+    var closed = pollClosed(poll);
+    var my = pollMyVotes(poll, meUid);
+    var voted = my.length > 0;
+    var showRes = voted || closed;
+    var t = pollTally(poll);
+    var pid = esc(p.id);
+    var left = pollLeftLabel(poll);
+    var optsHtml = poll.options.map(function (o) {
+      var picked = my.indexOf(o.id) >= 0;
+      if (showRes) {
+        var pct = t.pct[o.id] || 0;
+        var n = t.counts[o.id] || 0;
+        return '<button type="button" class="cc-poll-opt res' + (picked ? ' picked' : '') + (closed ? ' closed' : '') + '" data-cc-act="vote" data-post="' + pid + '" data-opt="' + esc(o.id) + '" aria-pressed="' + picked + '"' + (closed ? ' disabled' : '') + '>' +
+          '<span class="cc-poll-fill" style="width:' + pct + '%"></span>' +
+          '<span class="cc-poll-label">' + (picked ? '<span class="cc-poll-check" aria-label="내 선택">✓</span>' : '') + esc(o.text) + '</span>' +
+          '<span class="cc-poll-num"><b>' + pct + '%</b><small>' + n + '표</small></span>' +
+        '</button>';
+      }
+      return '<button type="button" class="cc-poll-opt" data-cc-act="vote" data-post="' + pid + '" data-opt="' + esc(o.id) + '" aria-pressed="false">' +
+        '<span class="cc-poll-label">' + esc(o.text) + '</span><span class="cc-poll-pick" aria-hidden="true">선택</span></button>';
+    }).join('');
+    var foot = '';
+    if (voted && !closed) {
+      var myTexts = poll.options.filter(function (o) { return my.indexOf(o.id) >= 0; }).map(function (o) { return o.text; }).join(', ');
+      foot = '<div class="cc-poll-foot"><span class="cc-poll-my">내 선택 · <b>' + esc(myTexts) + '</b></span>' +
+        '<button type="button" class="cc-poll-cancel" data-cc-act="vote-cancel" data-post="' + pid + '">↩ 투표 취소</button></div>';
+    } else if (closed) {
+      foot = '<div class="cc-poll-foot"><span class="cc-poll-note">마감된 투표예요 · 결과만 볼 수 있어요</span></div>';
+    } else if (poll.multi) {
+      foot = '<div class="cc-poll-foot"><span class="cc-poll-note">복수 선택 가능 · 여러 개를 고를 수 있어요</span></div>';
+    }
+    return '<div class="cc-poll" id="ccPollBox-' + pid + '" data-poll-post="' + pid + '" data-poll-closed="' + closed + '">' +
+      '<div class="cc-poll-head"><span class="cc-poll-ico" aria-hidden="true">📊</span><b class="cc-poll-q">' + esc(pollQuestion(p)) + '</b></div>' +
+      '<div class="cc-poll-meta">' + (closed ? '<span class="cc-badge closed">⏱ 마감됨</span>' : (left ? '<span class="cc-poll-left">⏱ ' + esc(left) + '</span>' : '')) +
+        '<span class="cc-poll-voters">👥 <b>' + t.voters + '명 참여</b></span>' + (poll.multi ? '<span>· 복수 선택</span>' : '') + '</div>' +
+      optsHtml + foot +
+    '</div>';
+  }
+
   var Store = {
     keys: KEYS,
     config: CFG,
@@ -272,7 +356,42 @@
       }
       return writeBlocks(list);
     },
-    unblock: function (uid) { return writeBlocks(readBlocks().filter(function (b) { return String(b.uid) !== String(uid); })); }
+    unblock: function (uid) { return writeBlocks(readBlocks().filter(function (b) { return String(b.uid) !== String(uid); })); },
+    /* ---- 📊 투표: 브라우저 사용자 ID(uid) 기준 1인 1표(또는 복수) 저장 ---- */
+    vote: function (postId, optId, uid) {
+      var st = readState(); uid = uid || st.uid;
+      var p = null;
+      for (var i = 0; i < st.posts.length; i++) if (String(st.posts[i].id) === String(postId)) { p = st.posts[i]; break; }
+      if (!p || !p.poll) return { ok: false, reason: 'no_poll' };
+      var poll = p.poll;
+      if (pollClosed(poll)) return { ok: false, reason: 'closed' };
+      var opt = null;
+      (poll.options || []).forEach(function (o) { if (String(o.id) === String(optId)) opt = o; });
+      if (!opt) return { ok: false, reason: 'no_option' };
+      if (!poll.votes || typeof poll.votes !== 'object') poll.votes = {};
+      var cur = pollMyVotes(poll, uid);
+      var cancelled = false;
+      if (poll.multi) {
+        var at = cur.indexOf(opt.id);
+        if (at >= 0) { cur.splice(at, 1); cancelled = true; } else cur.push(opt.id);
+      } else {
+        if (cur.length === 1 && String(cur[0]) === String(opt.id)) { cur = []; cancelled = true; }
+        else cur = [opt.id];
+      }
+      if (cur.length) poll.votes[uid] = cur; else delete poll.votes[uid];
+      if (!writeState(st)) return { ok: false, reason: 'quota' };
+      return { ok: true, cancelled: cancelled, my: cur, tally: pollTally(poll) };
+    },
+    cancelVote: function (postId, uid) {
+      var st = readState(); uid = uid || st.uid;
+      var p = null;
+      for (var i = 0; i < st.posts.length; i++) if (String(st.posts[i].id) === String(postId)) { p = st.posts[i]; break; }
+      if (!p || !p.poll || !p.poll.votes) return false;
+      delete p.poll.votes[uid];
+      return writeState(st);
+    },
+    pollTally: pollTally,
+    pollClosed: pollClosed
   };
 
   /* ======================= 소비자 UI (MoaCommunity) ======================= */
@@ -321,11 +440,13 @@
       '<div class="cc-card-top">' +
         (p.pinned ? '<span class="cc-badge pin">📌 공지</span>' : '') +
         '<span class="cc-badge cat ' + esc(c.key) + '">' + c.emoji + ' ' + esc(c.label) + '</span>' +
+        (p.poll ? '<span class="cc-badge poll">📊 투표</span>' : '') +
         (p.region ? '<span class="cc-meta cc-region-inline">📍 ' + esc(p.region) + '</span>' : '') +
       '</div>' +
       (title ? '<div class="cc-title">' + esc(title) + '</div>' : '') +
       '<p class="cc-body">' + esc(excerpt) + '</p>' +
       (p.photo ? '<div class="cc-photo"><img src="' + esc(p.photo) + '" alt="' + esc(title || '글 사진') + '" loading="lazy"></div>' : '') +
+      pollBlockHtml(p, meUid) +
       '<div class="cc-author-row"><span class="cc-author">' + esc(p.authorName || '손님') + '</span>' + roleBadge(p.authorRole) +
         '<span class="cc-meta">· ' + esc(timeLabel(p.createdAt)) + '</span></div>' +
       '<div class="cc-foot">' +
@@ -370,8 +491,11 @@
         ? '<a class="cc-region-toggle" id="ccRegionToggle" href="' + buildHref(cat, false) + '">🏠 우리 동네만 보기</a>'
         : '<a class="cc-region-toggle on" id="ccRegionToggle" href="' + buildHref(cat, true) + '">🌏 전체 동네 보기</a>';
     }
-    var toolbar = '<div class="cc-toolbar">' +
-      '<span class="cc-region" id="ccRegionBadge">📍 ' + esc(allDong ? '전체 동네' : area) + '</span>' + toggle +
+    var hasRegions = (CFG.regionPicker !== false) && Array.isArray(window.MOA_KR_REGIONS) && window.MOA_KR_REGIONS.length > 0;
+    var regionBadge = hasRegions
+      ? '<button type="button" class="cc-region cc-region-pick" id="ccRegionBadge" data-cc-act="region-open" aria-haspopup="dialog" aria-label="동네 선택 · 현재 ' + esc(allDong ? '전체 동네' : area) + '"><span class="cc-region-txt">📍 ' + esc(allDong ? '전체 동네' : area) + '</span><span class="cc-region-caret" aria-hidden="true">▾</span></button>'
+      : '<span class="cc-region" id="ccRegionBadge">📍 ' + esc(allDong ? '전체 동네' : area) + '</span>';
+    var toolbar = '<div class="cc-toolbar">' + regionBadge + toggle +
       '<button type="button" class="cc-blockbtn" id="ccBlocksBtn" data-cc-act="blocks-open">🚫 차단 관리' + (blocks.length ? ' ' + blocks.length : '') + '</button>' +
     '</div>';
 
@@ -409,7 +533,7 @@
       listHtml = html;
     }
 
-    return backLink('#home', '홈') + heading('동네생활') +
+    return backLink(CFG.homeHref || '#home', CFG.homeLabel || '홈') + heading('동네생활') +
       '<p class="cc-lead">이웃과 맛집 · 할인 소식, 동네 질문을 가볍게 나눠요.</p>' +
       toolbar + chips +
       '<button type="button" class="cc-write" id="ccWriteBtn" data-cc-act="new"><span aria-hidden="true">📝</span> 우리 동네 글쓰기</button>' +
@@ -468,6 +592,7 @@
       '<div class="cc-d-body">' + esc(p.body || '') + '</div>' +
       (p.photo ? '<div class="cc-d-photo"><img src="' + esc(p.photo) + '" alt="' + esc(title || '글 사진') + '"></div>' : '') +
       shopLinkHtml(p) +
+      pollBlockHtml(p, meUid) +
       '<div class="cc-actions">' +
         '<button type="button" class="cc-like' + (liked ? ' on' : '') + '" id="ccDetailLike" data-cc-act="like" data-id="' + esc(p.id) + '" aria-pressed="' + liked + '" aria-label="공감">👍 공감 <b>' + likes.length + '</b></button>' +
         '<span class="cc-cmt">💬 댓글 <b>' + cmts.length + '</b></span>' +
@@ -517,6 +642,7 @@
     else if (sheet.type === 'report') inner = reportSheetHtml();
     else if (sheet.type === 'blocks') inner = blocksSheetHtml();
     else if (sheet.type === 'confirmDelete') inner = confirmDeleteSheetHtml();
+    else if (sheet.type === 'region') inner = regionSheetHtml();
     if (!inner) return '';
     return '<div class="cc-backdrop" id="ccBackdrop" data-cc-backdrop="1">' + inner + '</div>';
   }
@@ -530,6 +656,44 @@
     if (!ph) return '';
     return '<div class="cc-photo-prev" id="ccPhotoPrev"><img src="' + esc(ph) + '" alt="첨부한 사진 미리보기">' +
       '<button type="button" class="cc-photo-rm" id="ccPhotoRemove" data-cc-act="photo-remove">✕ 사진 빼기</button></div>';
+  }
+
+  function pollOptRowHtml(i, text, canDel) {
+    return '<div class="cc-poll-opt-row"><input type="text" class="cc-poll-opt" maxlength="40" placeholder="선택지 ' + (i + 1) + '" aria-label="선택지 ' + (i + 1) + '" value="' + esc(text || '') + '">' +
+      '<button type="button" class="cc-poll-opt-del" data-cc-act="poll-opt-del" aria-label="선택지 삭제"' + (canDel ? '' : ' hidden') + '>✕</button></div>';
+  }
+  function pollFormHtml(d) {
+    var p = (d && d.poll) || {};
+    var on = !!(d && d.pollOn);
+    var texts = (Array.isArray(p.options) && p.options.length)
+      ? p.options.map(function (o) { return typeof o === 'string' ? o : (o.text || ''); })
+      : ['', ''];
+    while (texts.length < 2) texts.push('');
+    texts = texts.slice(0, 5);
+    var rows = texts.map(function (t, i) { return pollOptRowHtml(i, t, texts.length > 2); }).join('');
+    var days = Number(p.days || 0);
+    var dayOpts = [['0', '제한 없음'], ['1', '1일'], ['3', '3일'], ['7', '7일']].map(function (x) {
+      return '<option value="' + x[0] + '"' + (String(days) === x[0] ? ' selected' : '') + '>' + x[1] + '</option>';
+    }).join('');
+    var multi = !!p.multi;
+    return '<div class="cc-poll-toggle-row"><button type="button" class="cc-poll-toggle" id="ccPollToggle" data-cc-act="poll-toggle" aria-pressed="' + on + '"><span aria-hidden="true">📊</span> 투표 추가하기</button></div>' +
+      '<div class="cc-poll-box" id="ccPollBox"' + (on ? '' : ' hidden') + '>' +
+        '<div class="cc-f"><label for="ccPollQuestion">투표 질문 <small>(선택 — 비워 두면 제목·본문으로 표시)</small></label><input type="text" id="ccPollQuestion" maxlength="60" placeholder="예: 이번 주말 점심 메뉴는?" value="' + esc(p.question || '') + '"></div>' +
+        '<div class="cc-f"><label>선택지 <small>(2~5개)</small></label><div id="ccPollOpts">' + rows + '</div>' +
+          '<button type="button" class="cc-poll-opt-add" id="ccPollAddOpt" data-cc-act="poll-opt-add"' + (texts.length >= 5 ? ' disabled' : '') + '>＋ 선택지 추가</button></div>' +
+        '<div class="cc-f"><label for="ccPollDays">마감 기간</label><select id="ccPollDays">' + dayOpts + '</select></div>' +
+        '<div class="cc-f"><label>중복 선택</label><button type="button" class="cc-switch" id="ccPollMulti" data-cc-act="poll-multi-toggle" aria-pressed="' + multi + '" aria-label="중복 선택 설정"><span class="cc-switch-knob" aria-hidden="true"></span><span class="cc-switch-txt">' + (multi ? '복수 선택 가능' : '단일 선택 (1인 1표)') + '</span></button></div>' +
+        '<p class="cc-poll-note">선택지 2개 이상 입력하면 투표가 만들어져요. 한 사람(브라우저)당 한 표로 집계돼요.</p>' +
+      '</div>';
+  }
+  function refreshPollOptUi() {
+    var box = document.getElementById('ccPollOpts'); if (!box) return;
+    var rows = box.querySelectorAll('.cc-poll-opt-row');
+    for (var i = 0; i < rows.length; i++) {
+      var inp = rows[i].querySelector('.cc-poll-opt'); if (inp) { inp.placeholder = '선택지 ' + (i + 1); inp.setAttribute('aria-label', '선택지 ' + (i + 1)); }
+      var del = rows[i].querySelector('.cc-poll-opt-del'); if (del) del.hidden = rows.length <= 2;
+    }
+    var addBtn = document.getElementById('ccPollAddOpt'); if (addBtn) addBtn.disabled = rows.length >= 5;
   }
 
   function writeSheetHtml() {
@@ -549,11 +713,12 @@
       '<div class="cc-f"><label for="ccTitle">제목 <small>(선택)</small></label><input type="text" id="ccTitle" maxlength="50" placeholder="예: 고잔동 새로 생긴 국밥집 다녀왔어요" value="' + esc(d.title || '') + '"></div>' +
       '<div class="cc-f"><label for="ccRegion">지역 <small>(기본값은 지금 고른 동네 · 바꿀 수 있어요)</small></label><input type="text" id="ccRegion" maxlength="40" placeholder="예: 경기도 안산시 단원구" value="' + esc(d.region || '') + '"></div>' +
       '<div class="cc-f"><label for="ccBody">본문 <b class="cc-req">*</b></label><textarea id="ccBody" rows="5" maxlength="1000" placeholder="이웃에게 알려 주고 싶은 내용을 적어 주세요">' + esc(d.body || '') + '</textarea></div>' +
+      pollFormHtml(d) +
       '<div class="cc-f"><label for="ccPhotoInput">사진 1장 <small>(선택 · 자동으로 960px 이하로 줄여 저장)</small></label>' +
         '<div class="cc-photo-row"><label class="cc-photo-add" for="ccPhotoInput">📷 사진 첨부</label><input type="file" id="ccPhotoInput" accept="image/*" class="cc-file-hidden"></div>' +
         '<div id="ccPhotoBox">' + photoPreviewHtml() + '</div>' +
       '</div>' +
-      '<div class="cc-f"><label for="ccShop">매장 태그 <small>(선택 · 우리동네 모아에 등록된 매장 연결)</small></label><select id="ccShop" aria-label="매장 태그">' + opts + '</select></div>' +
+      (shops.length ? '<div class="cc-f"><label for="ccShop">매장 태그 <small>(선택 · 우리동네 모아에 등록된 매장 연결)</small></label><select id="ccShop" aria-label="매장 태그">' + opts + '</select></div>' : '') +
       '<div class="cc-f"><label for="ccNick">닉네임 <small>(비우면 ‘손님’으로 표시)</small></label><input type="text" id="ccNick" maxlength="16" placeholder="예: 고잔동 이웃" value="' + esc(d.nick || '') + '"></div>' +
       '<div class="cc-agree-row"><input type="checkbox" id="ccAgree"><label for="ccAgree">커뮤니티 운영원칙 및 이용약관에 동의합니다 <b class="cc-req">(필수)</b></label></div>' +
       '<p class="cc-agree-note">서로 존중하는 말로 소통해요 · 광고·욕설·허위정보 금지 · <a href="../terms.html" target="_blank" rel="noopener">이용약관 보기</a></p>' +
@@ -626,6 +791,38 @@
     '</div>';
   }
 
+  function regionSheetHtml() {
+    var regs = Array.isArray(window.MOA_KR_REGIONS) ? window.MOA_KR_REGIONS : [];
+    var sido = sheet.sido || '';
+    var area = currentArea();
+    var body = '', title = '📍 동네 선택';
+    if (!sido) {
+      body = '<div class="cc-region-grid">' +
+        '<button type="button" class="cc-region-item' + (!area ? ' on' : '') + '" data-cc-act="region-all">전체 동네</button>' +
+        regs.map(function (r) {
+          return '<button type="button" class="cc-region-item' + (area.indexOf(r.name) === 0 ? ' on' : '') + '" data-cc-act="region-sido" data-sido="' + esc(r.name) + '">' + esc(r.name) + '</button>';
+        }).join('') +
+      '</div>';
+    } else {
+      var reg = regs.filter(function (r) { return r.name === sido; })[0] || { name: sido, cities: [] };
+      title = '📍 ' + esc(sido);
+      body = '<button type="button" class="cc-region-back" data-cc-act="region-back">← 시·도 다시 선택</button>' +
+        '<div class="cc-region-grid">' +
+        '<button type="button" class="cc-region-item' + (area === sido ? ' on' : '') + '" data-cc-act="region-pick" data-sido="' + esc(sido) + '" data-city="">' + esc(sido) + ' 전체</button>' +
+        reg.cities.map(function (c) {
+          var lab = sido + ' ' + c;
+          return '<button type="button" class="cc-region-item' + (area === lab ? ' on' : '') + '" data-cc-act="region-pick" data-sido="' + esc(sido) + '" data-city="' + esc(c) + '">' + esc(c) + '</button>';
+        }).join('') +
+        '</div>';
+    }
+    return '<div class="cc-sheet cc-region-sheet" id="ccRegionSheet" role="dialog" aria-modal="true" aria-labelledby="ccSheetTitle">' +
+      sheetHead(title) +
+      '<p class="cc-note">동네를 고르면 그 동네 이웃의 글을 먼저 보여줘요. 언제든 바꿀 수 있어요.</p>' +
+      body +
+      '<div class="cc-btns"><button type="button" class="primary" data-cc-act="close">닫기</button></div>' +
+    '</div>';
+  }
+
   function blocksSheetHtml() {
     var bl = readBlocks();
     var rows = bl.length ? bl.map(function (b) {
@@ -659,7 +856,8 @@
       var p = Store.post(id);
       if (!p) { hostToast('글을 찾을 수 없어요.'); return; }
       if (String(p.authorId) !== String(st.uid)) { hostToast('내가 쓴 글만 수정할 수 있어요.'); return; }
-      sheet = { type: 'write', editId: String(id), draft: { cat: p.cat || '', title: p.title || '', region: p.region || '', body: p.body || '', photo: p.photo || '', shopId: p.shopId || '', nick: p.authorName || st.nick || '' } };
+      var pp = p.poll ? JSON.parse(JSON.stringify(p.poll)) : null;
+      sheet = { type: 'write', editId: String(id), draft: { cat: p.cat || '', title: p.title || '', region: p.region || '', body: p.body || '', photo: p.photo || '', shopId: p.shopId || '', nick: p.authorName || st.nick || '', pollOn: !!pp, poll: pp } };
       rerender('#ccTitle');
     } else {
       var params = new URLSearchParams((location.hash.split('?')[1] || ''));
@@ -667,7 +865,7 @@
       if (preCat === 'all' || !CATS.some(function (c) { return c.key === preCat; })) preCat = '';
       var area = currentArea();
       if (!area) { try { if (typeof window.checkoutDefaultArea === 'function') area = String(window.checkoutDefaultArea() || ''); } catch (e) {} }
-      sheet = { type: 'write', editId: '', draft: { cat: preCat, title: '', region: area || '', body: '', photo: '', shopId: '', nick: st.nick || memberName() || '' } };
+      sheet = { type: 'write', editId: '', draft: { cat: preCat, title: '', region: area || '', body: '', photo: '', shopId: '', nick: st.nick || memberName() || '', pollOn: false, poll: null } };
       rerender('#ccCat');
     }
   }
@@ -682,12 +880,35 @@
     var region = val('ccRegion').slice(0, 40);
     var body = val('ccBody');
     var nick = val('ccNick').slice(0, 16);
-    var shopId = val('ccShop');
+    var shopSel = document.getElementById('ccShop');
+    var shopId = shopSel ? val('ccShop') : ((sheet && sheet.draft && sheet.draft.shopId) || '');
     var agree = document.getElementById('ccAgree');
 
     if (!cat) { hostToast('말머리를 선택해 주세요.'); var elc = document.getElementById('ccCat'); if (elc) { try { elc.focus(); } catch (e) {} } return; }
     if (body.length < 2) { hostToast('본문을 2자 이상 입력해 주세요.'); var elb = document.getElementById('ccBody'); if (elb) { try { elb.focus(); } catch (e) {} } return; }
     if (!agree || !agree.checked) { hostToast('커뮤니티 운영원칙에 동의해야 등록할 수 있어요.'); if (agree) { try { agree.focus(); } catch (e) {} } return; }
+
+    /* 📊 투표(선택) — 켜져 있으면 질문·선택지 2~5개·마감 기간·중복 선택을 읽는다 */
+    var pollToggle = document.getElementById('ccPollToggle');
+    var pollOn = !!(pollToggle && pollToggle.getAttribute('aria-pressed') === 'true');
+    var newPoll = null;
+    if (pollOn) {
+      var pOptEls = document.querySelectorAll('#ccPollOpts .cc-poll-opt');
+      var pTexts = [];
+      for (var pi = 0; pi < pOptEls.length; pi++) { var pt = String(pOptEls[pi].value || '').trim(); if (pt) pTexts.push(pt.slice(0, 40)); }
+      pTexts = pTexts.slice(0, 5);
+      if (pTexts.length < 2) { hostToast('투표 선택지를 2개 이상 입력해 주세요.'); return; }
+      var pDays = Number(val('ccPollDays') || 0); if ([0, 1, 3, 7].indexOf(pDays) < 0) pDays = 0;
+      var pMultiBtn = document.getElementById('ccPollMulti');
+      var pMulti = !!(pMultiBtn && pMultiBtn.getAttribute('aria-pressed') === 'true');
+      newPoll = {
+        question: val('ccPollQuestion').slice(0, 60),
+        options: pTexts.map(function (t, i) { return { id: 'o' + (i + 1), text: t }; }),
+        multi: pMulti, days: pDays,
+        closesAt: (pDays > 0 ? new Date(Date.now() + pDays * 86400000).toISOString() : null),
+        createdAt: nowIso(), votes: {}
+      };
+    }
 
     var photo = sheet.draft ? (sheet.draft.photo || '') : '';
     var shopName = '';
@@ -702,6 +923,18 @@
       var p = null;
       for (var k = 0; k < st.posts.length; k++) if (String(st.posts[k].id) === String(sheet.editId)) { p = st.posts[k]; break; }
       if (!p) { sheet = null; rerender(); hostToast('글을 찾을 수 없어요.'); return; }
+      /* 투표 수정: 선택지 문구·개수가 그대로면 기존 득표 유지, 바뀌면 득표 초기화 */
+      var prevPoll = p.poll || null;
+      if (newPoll && prevPoll) {
+        var sameOpts = Array.isArray(prevPoll.options) && prevPoll.options.length === newPoll.options.length &&
+          prevPoll.options.every(function (o, oi) { return String(o.text) === String(newPoll.options[oi].text); });
+        if (sameOpts) {
+          newPoll.votes = prevPoll.votes || {};
+          newPoll.createdAt = prevPoll.createdAt || newPoll.createdAt;
+          if (Number(prevPoll.days || 0) === newPoll.days && prevPoll.closesAt) newPoll.closesAt = prevPoll.closesAt;
+        }
+      }
+      p.poll = newPoll;
       p.cat = cat; p.title = title; p.region = region; p.body = body; p.photo = photo; p.shopId = shopId; p.shopName = shopName;
       p.authorName = nickFinal; p.updatedAt = nowIso(); st.nick = nickFinal;
       if (!writeState(st)) { hostToast('저장 공간이 부족해 수정하지 못했어요. 사진을 빼고 다시 시도해 주세요.'); return; }
@@ -712,7 +945,7 @@
     var post = {
       id: genId('c'), cat: cat, title: title, body: body, region: region, photo: photo, shopId: shopId, shopName: shopName,
       authorId: st.uid, authorName: nickFinal, authorRole: myRole(),
-      createdAt: nowIso(), updatedAt: null, likes: [], comments: [], status: 'visible', pinned: false
+      createdAt: nowIso(), updatedAt: null, likes: [], comments: [], status: 'visible', pinned: false, poll: newPoll
     };
     st.posts.unshift(post);
     st.nick = nickFinal;
@@ -888,6 +1121,84 @@
       if (fromType === 'post' && location.hash.indexOf('#community/') === 0) location.hash = '#community';
       else rerender();
       hostToast('🚫 ' + aname + ' 님을 차단했어요 · 글·댓글이 내 화면에서 숨겨져요');
+      return;
+    }
+    if (act === 'region-open') { e.preventDefault(); sheet = { type: 'region', sido: '' }; rerender(); return; }
+    if (act === 'region-sido') { e.preventDefault(); sheet = { type: 'region', sido: el.getAttribute('data-sido') || '' }; rerender(); return; }
+    if (act === 'region-back') { e.preventDefault(); sheet = { type: 'region', sido: '' }; rerender(); return; }
+    if (act === 'region-pick' || act === 'region-all') {
+      e.preventDefault();
+      var rsido = el.getAttribute('data-sido') || '', rcity = el.getAttribute('data-city') || '';
+      var isAll = (act === 'region-all') || !rsido;
+      try { if (isAll) ls.removeItem(AREA_KEY); else ls.setItem(AREA_KEY, rsido + (rcity ? ' ' + rcity : '')); } catch (err) {}
+      var rlabel = isAll ? '전체 동네' : (rsido + (rcity ? ' ' + rcity : ''));
+      sheet = null;
+      var rqs = (location.hash.split('?')[1] || '');
+      var rcat = new URLSearchParams(rqs).get('cat') || 'all';
+      var rnext = buildHref(rcat, false);
+      if (location.hash !== rnext) location.hash = rnext; else rerender();
+      hostToast('📍 ' + rlabel + '로 설정했어요');
+      return;
+    }
+    if (act === 'vote') {
+      e.preventDefault(); e.stopPropagation();
+      var vp = el.getAttribute('data-post') || '', vo = el.getAttribute('data-opt') || '';
+      if (vp && vo) {
+        var vr = Store.vote(vp, vo, readState().uid);
+        if (vr && vr.ok) {
+          rerender();
+          hostToast(vr.cancelled ? '↩ 투표를 취소했어요' : ('🗳️ 투표했어요 · ' + vr.tally.voters + '명 참여'));
+        } else if (vr && vr.reason === 'closed') hostToast('⏱ 마감된 투표예요 · 결과만 볼 수 있어요');
+        else hostToast('투표를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      }
+      return;
+    }
+    if (act === 'vote-cancel') {
+      e.preventDefault(); e.stopPropagation();
+      var cp = el.getAttribute('data-post') || '';
+      if (cp) { Store.cancelVote(cp); rerender(); hostToast('↩ 투표를 취소했어요 · 다시 선택할 수 있어요'); }
+      return;
+    }
+    if (act === 'poll-toggle') {
+      e.preventDefault();
+      var pbox = document.getElementById('ccPollBox');
+      var pon = el.getAttribute('aria-pressed') === 'true';
+      el.setAttribute('aria-pressed', pon ? 'false' : 'true');
+      if (pbox) pbox.hidden = pon;
+      if (sheet && sheet.draft) sheet.draft.pollOn = !pon;
+      return;
+    }
+    if (act === 'poll-multi-toggle') {
+      e.preventDefault();
+      var pmon = el.getAttribute('aria-pressed') === 'true';
+      el.setAttribute('aria-pressed', pmon ? 'false' : 'true');
+      var ptxt = el.querySelector('.cc-switch-txt');
+      if (ptxt) ptxt.textContent = pmon ? '단일 선택 (1인 1표)' : '복수 선택 가능';
+      if (sheet && sheet.draft) { sheet.draft.poll = sheet.draft.poll || {}; sheet.draft.poll.multi = !pmon; }
+      return;
+    }
+    if (act === 'poll-opt-add') {
+      e.preventDefault();
+      var pboxEl = document.getElementById('ccPollOpts');
+      if (!pboxEl) return;
+      var rowsNow = pboxEl.querySelectorAll('.cc-poll-opt-row').length;
+      if (rowsNow >= 5) { hostToast('선택지는 최대 5개까지 만들 수 있어요.'); return; }
+      var wrap = document.createElement('div');
+      wrap.innerHTML = pollOptRowHtml(rowsNow, '', true);
+      var newRow = wrap.firstChild;
+      pboxEl.appendChild(newRow);
+      refreshPollOptUi();
+      try { var pinp = newRow.querySelector('input'); if (pinp) pinp.focus(); } catch (e2) {}
+      return;
+    }
+    if (act === 'poll-opt-del') {
+      e.preventDefault();
+      var prow = el.closest('.cc-poll-opt-row');
+      var pboxDel = document.getElementById('ccPollOpts');
+      if (!prow || !pboxDel) return;
+      if (pboxDel.querySelectorAll('.cc-poll-opt-row').length <= 2) { hostToast('선택지는 최소 2개가 필요해요.'); return; }
+      prow.parentNode.removeChild(prow);
+      refreshPollOptUi();
       return;
     }
     if (act === 'blocks-open') { e.preventDefault(); sheet = { type: 'blocks' }; rerender(); return; }
