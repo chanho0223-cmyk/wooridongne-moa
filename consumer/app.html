@@ -840,6 +840,7 @@ table.csv-tbl tr.bad-row td { background: #FFF7F7; color: var(--red); }
 .shortcut-card.jobs { border-color: #BBF7D0; background: linear-gradient(150deg, #F0FDF4, #FFFFFF 70%); }
 .shortcut-card.errand { border-color: #FED7AA; background: linear-gradient(150deg, #FFF7ED, #FFFFFF 70%); }
 .shortcut-card.cleaning { border-color: #C7D2FE; background: linear-gradient(150deg, #EEF2FF, #FFFFFF 70%); }
+.shortcut-card.community { border-color: #BBE5CC; background: linear-gradient(150deg, #ECF9F0, #FFFFFF 70%); }
 
 .jobs-action-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 8px; }
 .jobs-filter-chips { margin-top: 2px; }
@@ -6535,6 +6536,11 @@ function homeServiceShortcutsHtml() {
     '<div class="shortcut-card flower" onclick="go(\'#/mall/flower\')">' +
       '<div class="sc-ico">💐</div><div class="grow"><div class="sc-title">꽃집 전국배달</div>' +
       '<div class="sc-sub">화환·꽃다발·화분 · 전국 당일 3시간 배송</div></div><span class="store-arrow">›</span></div>' +
+  '</div>' +
+  '<div class="shortcut-row" style="grid-template-columns:1fr;margin-top:9px">' +
+    '<a class="shortcut-card community" id="appCommunityLink" href="index.html#community" style="text-decoration:none;color:inherit">' +
+      '<div class="sc-ico">💬</div><div class="grow"><div class="sc-title">동네생활</div>' +
+      '<div class="sc-sub">이웃과 맛집·할인소식·동네질문·방문후기 나누기</div></div><span class="store-arrow">›</span></a>' +
   '</div>';
 }
 

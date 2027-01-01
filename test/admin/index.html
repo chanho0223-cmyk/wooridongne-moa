@@ -10089,6 +10089,7 @@ function adminTabsHtml(active) {
     ['ledger', '📜 전체 원장', '#/admin/ledger'],
     ['teststores', '🧪 테스트 업소 관리', '#/admin/teststores'],
     ['pg', '💳 분리 결제(듀얼 PG)', '#/admin/pg'],
+    ['community', '💬 동네생활 관리', '#/admin/community'],
   ];
   return '<div class="page wide" style="padding-bottom:0">' +
     '<div class="flex-between wrap" style="margin-bottom:12px">' +
@@ -10789,6 +10790,242 @@ async function screenAdminPgConfig() {
   return { html: html };
 }
 
+/* ==========================================================================
+   v5.7 💬 동네생활 관리 — 신고 접수 처리(숨김 · 복구 · 영구 삭제) · 게시글 관리 · 공지 고정
+   - 게시글 저장: moa_test_community_v1 · 신고 저장: moa_test_community_reports_v1
+   - 소비자앱 동네생활(localStorage)을 같은 브라우저에서 직접 읽고 처리한다
+   - 숨김 status='hidden' → 소비자 피드에서 감춤 · 복구 'visible' · 영구 삭제 → 목록에서 제거
+   ========================================================================== */
+var ADMIN_COMMUNITY_KEY = 'moa_test_community_v1';
+var ADMIN_COMMUNITY_REPORTS_KEY = 'moa_test_community_reports_v1';
+var ADMIN_COMMUNITY_CATS = { food: '🍜 맛집', deal: '🏷️ 할인소식', ask: '❓ 동네질문', review: '📸 방문후기' };
+var ADMIN_COMMUNITY_RSTATUS = { open: '⏳ 접수 대기', hidden: '🙈 숨김 처리됨', restored: '♻️ 복구(노출)', deleted: '🗑️ 영구 삭제됨' };
+
+function admCommRead() {
+  try {
+    var v = JSON.parse(localStorage.getItem(ADMIN_COMMUNITY_KEY) || 'null');
+    if (v && typeof v === 'object' && !Array.isArray(v)) { if (!Array.isArray(v.posts)) v.posts = []; return v; }
+  } catch (e) {}
+  return { v: 1, uid: '', nick: '', posts: [] };
+}
+function admCommSave(st) { try { localStorage.setItem(ADMIN_COMMUNITY_KEY, JSON.stringify(st)); return true; } catch (e) { return false; } }
+function admCommReadReports() {
+  try { var a = JSON.parse(localStorage.getItem(ADMIN_COMMUNITY_REPORTS_KEY) || '[]'); return Array.isArray(a) ? a.filter(function (r) { return r && r.id; }) : []; } catch (e) { return []; }
+}
+function admCommSaveReports(list) { try { localStorage.setItem(ADMIN_COMMUNITY_REPORTS_KEY, JSON.stringify(list || [])); return true; } catch (e) { return false; } }
+function admCommFindPost(st, id) { for (var i = 0; i < st.posts.length; i++) if (String(st.posts[i].id) === String(id)) return st.posts[i]; return null; }
+function admCommFindComment(post, cid) {
+  var cs = (post && Array.isArray(post.comments)) ? post.comments : [];
+  for (var i = 0; i < cs.length; i++) if (String(cs[i].id) === String(cid)) return cs[i];
+  return null;
+}
+function admCommClip(s, n) { s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function admCommJsId(x) { return String(x == null ? '' : x).replace(/[^A-Za-z0-9_\-]/g, ''); }
+function admCommWhen(iso) { try { return fmtDateTime(iso); } catch (e) { return String(iso || ''); } }
+function admCommDone(msg) { if (msg) toast(msg, 'ok'); S._keepScroll = window.scrollY || 0; render(); }
+
+/* ---------- 게시글: 숨김 · 복구 · 공지 고정 ---------- */
+function admCommPostHide(id) {
+  var st = admCommRead(); var p = admCommFindPost(st, id);
+  if (!p) { toast('게시글을 찾을 수 없어요.', 'err'); return; }
+  p.status = 'hidden'; p.updatedAt = new Date().toISOString(); admCommSave(st);
+  admCommDone('🙈 게시글을 숨겼어요 · 소비자 피드에서 감춰져요');
+}
+function admCommPostRestore(id) {
+  var st = admCommRead(); var p = admCommFindPost(st, id);
+  if (!p) { toast('게시글을 찾을 수 없어요.', 'err'); return; }
+  p.status = 'visible'; p.updatedAt = new Date().toISOString(); admCommSave(st);
+  admCommDone('♻️ 게시글을 복구했어요 · 다시 노출돼요');
+}
+function admCommPinToggle(id) {
+  var st = admCommRead(); var p = admCommFindPost(st, id);
+  if (!p) { toast('게시글을 찾을 수 없어요.', 'err'); return; }
+  p.pinned = !p.pinned; admCommSave(st);
+  admCommDone(p.pinned ? '📌 공지로 고정했어요 · 동네생활 피드 맨 위에 보여요' : '📌 공지 고정을 해제했어요');
+}
+function admCommAskDeletePost(id) { S.acAsk = { kind: 'post', id: String(id) }; S._keepScroll = window.scrollY || 0; render(); }
+function admCommAskDeleteComment(postId, cid) { S.acAsk = { kind: 'comment', id: String(cid), postId: String(postId) }; S._keepScroll = window.scrollY || 0; render(); }
+function admCommAskCancel() { S.acAsk = null; S._keepScroll = window.scrollY || 0; render(); }
+function admCommDeleteNow() {
+  var ask = S.acAsk; if (!ask) return;
+  var st = admCommRead();
+  if (ask.kind === 'comment') {
+    var p = admCommFindPost(st, ask.postId);
+    if (p) p.comments = (p.comments || []).filter(function (c) { return String(c.id) !== String(ask.id); });
+  } else {
+    st.posts = st.posts.filter(function (x) { return String(x.id) !== String(ask.id); });
+  }
+  admCommSave(st);
+  var reps = admCommReadReports();
+  var now = new Date().toISOString();
+  reps.forEach(function (r) {
+    var hit;
+    if (ask.kind === 'comment') hit = (r.targetType === 'comment' && String(r.targetId) === String(ask.id));
+    else hit = ((r.targetType === 'post' && String(r.targetId) === String(ask.id)) || String(r.postId) === String(ask.id));
+    if (hit && r.status !== 'deleted') { r.status = 'deleted'; r.handledAt = now; }
+  });
+  admCommSaveReports(reps);
+  S.acAsk = null;
+  admCommDone(ask.kind === 'comment' ? '🗑️ 댓글을 영구 삭제했어요' : '🗑️ 게시글을 영구 삭제했어요');
+}
+function admCommCommentHide(postId, cid, hidden) {
+  var st = admCommRead(); var c = admCommFindComment(admCommFindPost(st, postId), cid);
+  if (!c) { toast('댓글을 찾을 수 없어요.', 'err'); return; }
+  c.hidden = !!hidden; admCommSave(st);
+  admCommDone(hidden ? '🙈 댓글을 숨겼어요' : '♻️ 댓글을 복구했어요');
+}
+
+/* ---------- 신고 처리: 숨김 · 복구 · 영구 삭제 ---------- */
+function admCommReportAct(rid, act) {
+  var reps = admCommReadReports();
+  var r = null;
+  reps.forEach(function (x) { if (String(x.id) === String(rid)) r = x; });
+  if (!r) { toast('신고를 찾을 수 없어요.', 'err'); return; }
+  var st = admCommRead();
+  var p = admCommFindPost(st, r.postId);
+  var target = r.targetType === 'comment' ? admCommFindComment(p, r.targetId) : p;
+  if (act === 'askdelete') {
+    S.acAsk = r.targetType === 'comment'
+      ? { kind: 'comment', id: String(r.targetId), postId: String(r.postId), rid: String(r.id) }
+      : { kind: 'post', id: String(r.postId), rid: String(r.id) };
+    S._keepScroll = window.scrollY || 0; render(); return;
+  }
+  if (!target) {
+    r.status = 'deleted'; r.handledAt = new Date().toISOString(); admCommSaveReports(reps);
+    admCommDone('대상 글·댓글이 이미 삭제되어 신고를 정리했어요'); return;
+  }
+  if (act === 'hide') {
+    if (r.targetType === 'comment') target.hidden = true; else p.status = 'hidden';
+    r.status = 'hidden'; r.handledAt = new Date().toISOString();
+    admCommSave(st); admCommSaveReports(reps);
+    admCommDone('🙈 신고된 ' + (r.targetType === 'comment' ? '댓글' : '게시글') + '을 숨겼어요');
+  } else if (act === 'restore') {
+    if (r.targetType === 'comment') target.hidden = false; else p.status = 'visible';
+    r.status = 'restored'; r.handledAt = new Date().toISOString();
+    admCommSave(st); admCommSaveReports(reps);
+    admCommDone('♻️ ' + (r.targetType === 'comment' ? '댓글' : '게시글') + '을 복구했어요 · 다시 노출돼요');
+  }
+}
+
+/* ---------- 본사: 💬 동네생활 관리 화면 ---------- */
+async function screenAdminCommunity() {
+  var st = admCommRead();
+  var reps = admCommReadReports();
+  var posts = st.posts.slice().sort(function (a, b) {
+    var pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0;
+    if (pa !== pb) return pb - pa;
+    return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  });
+  var totalComments = 0;
+  posts.forEach(function (p) { totalComments += (p.comments || []).length; });
+  var hiddenN = posts.filter(function (p) { return p.status === 'hidden'; }).length;
+  var openN = reps.filter(function (r) { return (r.status || 'open') === 'open'; }).length;
+  var ask = S.acAsk || null;
+
+  function askBox(kind) {
+    return '<div class="banner banner-warn" style="margin-top:8px" data-ac-confirm="' + esc(kind) + '">' +
+      '🗑️ <b>정말 영구 삭제할까요?</b> 되돌릴 수 없어요.' +
+      '<div class="flex" style="gap:6px;margin-top:6px">' +
+        '<button class="btn btn-sm" data-ac="del-cancel" onclick="admCommAskCancel()">취소</button>' +
+        '<button class="btn btn-sm btn-primary" data-ac="del-now" data-kind="' + esc(kind) + '" onclick="admCommDeleteNow()">영구 삭제하기</button>' +
+      '</div></div>';
+  }
+
+  function repCard(r) {
+    var post = admCommFindPost(st, r.postId);
+    var cmt = r.targetType === 'comment' ? admCommFindComment(post, r.targetId) : null;
+    var gone = !post || (r.targetType === 'comment' && !cmt);
+    var status = r.status || 'open';
+    var typeLabel = r.targetType === 'comment' ? '💬 댓글' : '📝 게시글';
+    var title = r.snapshotTitle || (post && post.title) || (r.targetType === 'comment' ? '댓글' : '(제목 없음)');
+    var body = r.snapshotBody || (cmt && cmt.body) || (post && post.body) || '';
+    var tState = '';
+    if (!gone) {
+      var isHidden = r.targetType === 'comment' ? !!cmt.hidden : (post.status === 'hidden');
+      tState = isHidden ? '<span class="badge badge-red">🙈 숨김 상태</span>' : '<span class="badge badge-green">노출 상태</span>';
+    } else {
+      tState = '<span class="badge badge-gray">🗑️ 대상 삭제됨</span>';
+    }
+    var asking = ask && String(ask.rid || '') === String(r.id);
+    var ridJs = admCommJsId(r.id);
+    var btns = '';
+    if (status !== 'deleted') {
+      if (status !== 'hidden') btns += '<button class="btn btn-sm btn-outline" data-ac="rep-hide" data-rid="' + esc(r.id) + '" onclick="admCommReportAct(\'' + ridJs + '\',\'hide\')">🙈 숨김</button>';
+      if (status !== 'restored') btns += '<button class="btn btn-sm btn-outline" data-ac="rep-restore" data-rid="' + esc(r.id) + '" onclick="admCommReportAct(\'' + ridJs + '\',\'restore\')">♻️ 복구</button>';
+      btns += '<button class="btn btn-sm btn-outline" data-ac="rep-del-ask" data-rid="' + esc(r.id) + '" onclick="admCommReportAct(\'' + ridJs + '\',\'askdelete\')">🗑️ 영구 삭제</button>';
+    }
+    return '<div class="card flat" id="acReport-' + esc(r.id) + '" data-ac-report="' + esc(r.id) + '" data-ac-rstatus="' + esc(status) + '" style="padding:13px 15px;margin-bottom:9px">' +
+      '<div class="flex wrap" style="gap:4px;align-items:center">' +
+        '<span class="badge badge-red">🚨 신고 접수</span>' +
+        '<span class="badge badge-blue">' + typeLabel + '</span>' +
+        '<span class="badge badge-amber">사유 · ' + esc(r.reason || '-') + '</span>' +
+        '<span class="badge ' + (status === 'open' ? 'badge-amber' : (status === 'deleted' ? 'badge-gray' : 'badge-green')) + '" data-ac="rstatus-badge">' + esc(ADMIN_COMMUNITY_RSTATUS[status] || status) + '</span>' +
+        '<span class="tiny muted" style="margin-left:auto">' + esc(admCommWhen(r.createdAt)) + '</span>' +
+      '</div>' +
+      '<div class="bold" style="margin-top:6px;font-size:14.5px">' + esc(title) + '</div>' +
+      '<div class="small" style="margin-top:3px;color:#334155;white-space:pre-wrap">' + esc(admCommClip(body, 180)) + '</div>' +
+      '<div class="tiny muted mt4">작성자 <b>' + esc(r.reportedName || '손님') + '</b> · 신고자 ' + esc(r.reporterName || '손님') + (r.memo ? ' · 메모: ' + esc(r.memo) : '') + '</div>' +
+      '<div class="flex wrap" style="gap:5px;align-items:center;margin-top:6px"><span class="tiny muted">대상 상태</span>' + tState + '</div>' +
+      (btns ? '<div class="flex wrap" style="gap:6px;margin-top:8px">' + btns + '</div>' : '') +
+      (asking ? askBox(r.targetType === 'comment' ? 'comment' : 'post') : '') +
+    '</div>';
+  }
+
+  function postCard(p) {
+    var cmts = p.comments || [];
+    var likes = Array.isArray(p.likes) ? p.likes : [];
+    var catLabel = ADMIN_COMMUNITY_CATS[p.cat] || '💬 이야기';
+    var isHidden = p.status === 'hidden';
+    var pReports = reps.filter(function (r) { return String(r.postId) === String(p.id); }).length;
+    var pidJs = admCommJsId(p.id);
+    var asking = ask && ask.kind === 'post' && String(ask.id) === String(p.id) && !ask.rid;
+    return '<div class="card flat" id="acPost-' + esc(p.id) + '" data-ac-post="' + esc(p.id) + '" data-ac-status="' + esc(p.status || 'visible') + '" data-ac-pinned="' + (p.pinned ? '1' : '0') + '" style="padding:12px 14px;margin-bottom:8px">' +
+      '<div class="flex wrap" style="gap:4px;align-items:center">' +
+        (p.pinned ? '<span class="badge badge-blue">📌 공지 고정</span>' : '') +
+        '<span class="badge">' + esc(catLabel) + '</span>' +
+        (isHidden ? '<span class="badge badge-red">🙈 숨김됨</span>' : '<span class="badge badge-green">노출 중</span>') +
+        '<span class="tiny muted" style="margin-left:auto">' + esc(admCommWhen(p.createdAt)) + '</span>' +
+      '</div>' +
+      '<div class="bold" style="margin-top:5px;font-size:14.5px">' + esc(p.title || admCommClip(p.body, 50)) + '</div>' +
+      (p.title ? '<div class="tiny" style="margin-top:2px;color:#475569">' + esc(admCommClip(p.body, 70)) + '</div>' : '') +
+      '<div class="tiny muted mt4">' + esc(p.authorName || '손님') + ' (' + (p.authorRole === 'owner' ? '사장님' : '손님') + ') · 📍 ' + esc(p.region || '-') + ' · 👍 ' + likes.length + ' · 💬 ' + cmts.length + (pReports ? ' · 🚨 신고 ' + pReports : '') + '</div>' +
+      '<div class="flex wrap" style="gap:6px;margin-top:8px">' +
+        '<button class="btn btn-sm ' + (p.pinned ? 'btn-primary' : 'btn-outline') + '" data-ac="pin" data-id="' + esc(p.id) + '" onclick="admCommPinToggle(\'' + pidJs + '\')">' + (p.pinned ? '📌 공지 고정 해제' : '📌 공지 고정') + '</button>' +
+        (isHidden
+          ? '<button class="btn btn-sm btn-outline" data-ac="restore" data-id="' + esc(p.id) + '" onclick="admCommPostRestore(\'' + pidJs + '\')">♻️ 복구(노출)</button>'
+          : '<button class="btn btn-sm btn-outline" data-ac="hide" data-id="' + esc(p.id) + '" onclick="admCommPostHide(\'' + pidJs + '\')">🙈 숨김</button>') +
+        '<button class="btn btn-sm btn-outline" data-ac="del-ask" data-id="' + esc(p.id) + '" onclick="admCommAskDeletePost(\'' + pidJs + '\')">🗑️ 영구 삭제</button>' +
+      '</div>' +
+      (asking ? askBox('post', p.id) : '') +
+    '</div>';
+  }
+
+  var pending = reps.filter(function (r) { return (r.status || 'open') === 'open'; });
+  var done = reps.filter(function (r) { return (r.status || 'open') !== 'open'; });
+
+  var html = adminTabsHtml('community') +
+    '<div class="page wide" style="padding-top:14px">' +
+      '<div class="admin-h"><div><h2>💬 동네생활 관리</h2><div class="small muted">신고 접수 처리(숨김 · 복구 · 영구 삭제) · 게시글 관리 · 공지 고정</div></div></div>' +
+      '<div class="kpi-grid">' +
+        kpiHtml('📝 게시글', posts.length + '개', '공지 고정 ' + posts.filter(function (p) { return p.pinned; }).length + '개 · 숨김 ' + hiddenN + '개', true) +
+        kpiHtml('💬 댓글', totalComments + '개', '게시글에 달린 댓글 전체') +
+        kpiHtml('🚨 신고 대기', openN + '건', '처리 완료 ' + done.length + '건') +
+        kpiHtml('🙈 숨김 게시글', hiddenN + '개', '소비자 피드에서 감춘 글', false) +
+      '</div>' +
+
+      '<div class="section-title"><h2>🚨 신고 접수 — 처리 대기 (' + pending.length + ')</h2><span class="tiny muted">숨김 · 복구 · 영구 삭제를 고르면 신고가 처리돼요</span></div>' +
+      (pending.length ? pending.map(repCard).join('') : '<div class="card flat tight small muted" id="acReportsEmpty">아직 처리 대기 중인 신고가 없어요. 동네생활에서 신고가 접수되면 여기에 모여요.</div>') +
+
+      '<div class="section-title"><h2>✅ 처리 완료된 신고 (' + done.length + ')</h2><span class="tiny muted">숨김 · 복구 · 삭제 처리 이력</span></div>' +
+      (done.length ? done.map(repCard).join('') : '<div class="card flat tight small muted" id="acReportsDoneEmpty">아직 처리 완료된 신고가 없어요.</div>') +
+
+      '<div class="section-title"><h2>📝 게시글 목록 (' + posts.length + ')</h2><span class="tiny muted">공지 고정 · 숨김 · 복구 · 영구 삭제</span></div>' +
+      (posts.length ? posts.map(postCard).join('') : '<div class="card flat tight small muted" id="acPostsEmpty">아직 동네생활에 등록된 게시글이 없어요.</div>') +
+      '<div class="mt16"></div>' +
+    '</div>';
+  return { html: html };
+}
+
 /* ---------- 본사 라우터 ---------- */
 async function screenAdmin(page) {
   switch (page) {
@@ -10802,6 +11039,7 @@ async function screenAdmin(page) {
     case 'ledger': return screenAdminLedger();
     case 'teststores': return screenAdminTestStores();
     case 'pg': return screenAdminPgConfig();
+    case 'community': return screenAdminCommunity();
     case 'dashboard':
     default: return screenAdminDashboard();
   }
