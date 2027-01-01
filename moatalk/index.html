@@ -176,11 +176,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:400;max-width:min(340px,88vw);padding:11px 16px;border-radius:22px;background:rgba(15,26,43,.93);color:#fff;font-size:.87rem;font-weight:750;line-height:1.45;text-align:center;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- 인앱 WebView(980px 축소) 대응 ---------- */
-html.moa-wide-mobile body,html.moa-vp-fallback body{width:var(--moa-wm-w,390px);max-width:none;margin:0;overflow-x:hidden;overflow-x:clip}
-html.moa-wide-mobile .mt-intro.mt-leave,html.moa-vp-fallback .mt-intro.mt-leave{left:0;right:auto;width:var(--moa-wm-w,390px)}
-html.moa-wide-mobile .mt-head,html.moa-vp-fallback .mt-head{left:0;right:auto;width:var(--moa-wm-w,390px)}
-html.moa-wide-mobile .toast,html.moa-vp-fallback .toast{left:0;right:0;margin-inline:auto;width:max-content}
+/* ---------- 인앱 WebView(980px 축소) 대응 (consumer/index.html moaVpGuard와 동일한 패턴) ---------- */
+html.moa-wide-mobile{
+  zoom:var(--moa-wm-z,2.5);
+  width:var(--moa-wm-w,390px);min-width:0;
+  overflow-x:hidden;overflow-x:clip;
+  -webkit-text-size-adjust:100%;
+}
+html.moa-wide-mobile body{width:var(--moa-wm-w,390px);max-width:none;margin:0;overflow-x:hidden;overflow-x:clip}
+html.moa-wide-mobile .mt-shell{width:var(--moa-wm-w,390px);max-width:none;min-height:var(--moa-wm-h,100dvh)}
+html.moa-wide-mobile .mt-intro,html.moa-wide-mobile .mt-feed{min-height:var(--moa-wm-h,100dvh)}
+html.moa-wide-mobile .mt-intro.mt-leave{position:fixed;left:0;right:auto;top:0;width:var(--moa-wm-w,390px);height:var(--moa-wm-h,100dvh)}
+html.moa-wide-mobile .mt-head{left:0;right:auto;width:var(--moa-wm-w,390px)}
+html.moa-wide-mobile .mt-head,html.moa-wide-mobile .mt-content,html.moa-wide-mobile .mt-foot{padding-inline:18px}
+html.moa-wide-mobile .mt-intro-title{font-size:1.5rem}
+html.moa-wide-mobile .toast{left:calc(var(--moa-wm-w,390px) / 2);right:auto;max-width:calc(var(--moa-wm-w,390px) - 32px);margin:0}
 
 @media(max-width:360px){
   .mt-intro-inner{padding-inline:18px}
