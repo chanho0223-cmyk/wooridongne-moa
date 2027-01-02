@@ -124,7 +124,7 @@
 - 사용자가 보낸 단일 HTML(228KB · 인라인 WebP 2장)을 **`/test/consumer-v2/index.html`**로 추가 배포 — 기존 `/consumer/`·`/test/consumer/`·`/test/seller/`는 손대지 않음.
 - 이미지·CSS 전부 파일 안에 내장: 히어로 `--hero`(1400×467 WebP), 특가 3종 스프라이트 `--food`(1200×400 WebP 3패널, `background-position` left/center/right) — 외부 CSS/JS/img 요청 0건.
 - 내부 링크는 기존 테스트 미러로 연결: `.../test/consumer/#/consumer/qr` · `#/consumer/orders` · `#/consumer/me` · `#/consumer/family` · `#/consumer/deals` · `#/consumer/errand` · `#/consumer/errand/helper` · `#/consumer/request/cleaning` · `#/consumer/jobs` · `#/consumer/store/<id>` · `#/mall/<slug>`, `.../test/seller/`.
-- 라이브: https://chanho0223-cmyk.github.io/wooridongne-moa/test/consumer-v2/ (테스트용 `noindex, nofollow` 메타 추가 · `test/` 동기화 스크립트는 이 폴더를 건드리지 않음 — 수동 관리).
+- 라이브: https://orionapp119.github.io/wooridongne-moa/test/consumer-v2/ (테스트용 `noindex, nofollow` 메타 추가 · `test/` 동기화 스크립트는 이 폴더를 건드리지 않음 — 수동 관리).
 - **v2.1 위치·가까운 순·❤️ 단골 가게 (2026-12-28)**: 가게 9곳에 좌표(안산 단원구 고잔·중앙·초지·선부·원곡동, 서귀포, 통영, 전국 배송/출장) 부여 · 기본은 **안산시 단원구 중심 기준 직선거리(약 0.6km~)** 표시 + **가까운 순/기본순** 토글 · **`📍 내 위치로 가까운 순`**(`navigator.geolocation`, 권한 거부/실패 시 친절 안내 + 단원구 중심 거리 유지) · 홈 **`📍 내 주위 가까운 매장`** 미리보기. **`❤️ 단골 가게`**(`localStorage('moa_fav_shops_v1')`) — 가게 찾기 각 행·가게 상세 `🤍 단골 등록 ↔ ❤️ 단골 가게` 토글, `❤️ 단골만` 필터 칩, 홈 단골 섹션, `내 정보`의 `내 단골 가게 N곳 ›` → `#favorites` 전용 화면(주문·상세 이동·해제). 같은 가게가 홈의 가까운 매장/단골 카드에 중복 노출되지 않게 단골은 가까운 매장에서 제외.
 - **v2.2 실사 음식 사진 6장(WebP 600px) + 스프라이트 분리 썸네일**: 채소(프레시마트 신선 채소), 한우 등심(한우마을), 삼겹살(한우마을 대표 상품), 딸기(프레시마트·제주 농장 대표 상품), 고등어(통영 수산), 제주 감귤(특가 0번 사진 교체 + 제주 농장 대표) — `object-fit:cover` 둥근 썸네일(가게 찾기·홈·내 단골·가게 상세 히어로/대표 상품). 기존 `--hero`·`--food`(소금빵·국밥 패널)는 그대로 보존하고, 소금빵·국밥은 스프라이트 패널을 잘라 가게 사진으로 사용.
 - **v2.3 로그인 · 회원가입 버튼**: `내 정보` 맨 위 카드 + 상단 헤더 컴팩트 `로그인 · 가입`(로그인 상태면 `내 정보`) → 기존 테스트 앱 로그인/가입 화면 `/test/consumer/?from=v2#/consumer/home`으로 연결(로그인 상태면 기존 앱에서 관리 링크 `…#/consumer/me`만 안내).
@@ -175,8 +175,8 @@
 
 동네 모든 가게(마트·식당·카페·정육·옷가게)에 대리운전·전국 꽃배달·일일/장기 알바·동네 심부름·파출부청소까지 하나의 통합 포인트로 연결하고, **마트 POS 상품 리스트·가격을 한 번에 쇼핑몰에 일괄 등록 · POS 가격이 변하면 쇼핑몰 가격도 즉시 자동 반영**하는 **우리동네 모아 v1.6.0 시연판** 단일 HTML 앱입니다. 가상계좌 월 구독 자동 연장, 토스페이먼츠 지급대행 정산 지갑, 농부·어부 산지직송 개인샵, 🛡️ AI 원본 사진 6종, 9개 축 통합 수입구조, 통합 상품 검색·지역 검색·부모님께 보내기까지 담았습니다.
 
-- **바로 열기 (HTTPS)**: https://chanho0223-cmyk.github.io/wooridongne-moa/
-- **미리보기 이미지**: https://chanho0223-cmyk.github.io/wooridongne-moa/og-preview.png
+- **바로 열기 (HTTPS)**: https://orionapp119.github.io/wooridongne-moa/
+- **미리보기 이미지**: https://orionapp119.github.io/wooridongne-moa/og-preview.png
 
 ## 역할별 전용 페이지 (v2 · 2026-12-25)
 

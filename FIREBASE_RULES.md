@@ -44,7 +44,7 @@ service cloud.firestore {
 ```
 
 - 이 규칙은 **인증 없이** 누구나 `moa_sync/live_db_v7` 문서를 읽고 덮어쓸 수 있습니다.
-- 사이트 주소(`https://chanho0223-cmyk.github.io/wooridongne-moa/`)와 API 키는 공개되어 있어도,
+- 사이트 주소(`https://orionapp119.github.io/wooridongne-moa/`)와 API 키는 공개되어 있어도,
   지금은 **주소를 아는 사람이면 누구나** 이 문서를 읽거나 바꿀 수 있는 상태입니다. → 지인 테스트·초기 검증용으로만 쓰세요.
 - 앱 자체는 `moa_test_*` 저장소(테스트 미러)를 건드리지 않으며, 이 규칙은 `moa_sync` 컬렉션 하나만 엽니다.
 
